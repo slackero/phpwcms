@@ -1836,3 +1836,26 @@ $BL['be_security_detail_root_missing'] = 'No shipped server configuration with t
 $BL['be_security_detail_token_fallback'] = 'form_token_key is empty; falls back to db_user + db_pass.';
 $BL['be_security_detail_token_ok'] = 'A dedicated form_token_key is configured.';
 $BL['be_security_detail_setup_present'] = 'setup/ is still present; remove or block it.';
+
+// Inline template editor for content-part/article templates (ACE)
+$BL['be_cnt_template_edit'] = 'edit selected template';
+$BL['be_cnt_template_create'] = 'create template';
+$BL['be_cnt_template_duplicate'] = 'duplicate template';
+$BL['be_cnt_template_delete'] = 'delete template';
+$BL['be_cnt_template_edit_hint'] = 'Note: changes affect every content part that uses this template. Saved when you click Update or Save.';
+$BL['be_cnt_template_edit_close'] = 'close';
+$BL['be_cnt_template_edit_none'] = 'No template selected.';
+$BL['be_cnt_template_edit_error'] = 'The template could not be loaded.';
+$BL['be_cnt_template_edit_standard'] = 'Editing the default template is not possible. To edit it, please create a duplicate first.';
+$BL['be_cnt_template_create_prompt'] = 'Name for the new template:';
+$BL['be_cnt_template_create_error'] = 'The template could not be created.';
+$BL['be_cnt_template_duplicate_prompt'] = 'Name for the copy:';
+$BL['be_cnt_template_duplicate_error'] = 'The template could not be duplicated.';
+$BL['be_cnt_template_duplicate_exists'] = 'A template with this name already exists.';
+$BL['be_cnt_template_duplicate_invalid'] = 'Please enter a valid file name.';
+$BL['be_cnt_template_delete_confirm'] = 'Really delete the template "%s"?';
+$BL['be_cnt_template_delete_confirm_unverified'] = "This template's usage can't be checked automatically. Delete it anyway?";
+$BL['be_cnt_template_delete_error'] = 'The template could not be deleted.';
+$BL['be_cnt_template_delete_inuse'] = 'This template is still in use:';
+$BL['be_cnt_template_delete_inuse_section'] = 'Content part ID';
+$BL['be_cnt_template_delete_standard'] = 'The default template cannot be deleted.';

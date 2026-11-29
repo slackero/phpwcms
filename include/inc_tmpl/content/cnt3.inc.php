@@ -41,7 +41,11 @@ if(is_array($tmpllist) && count($tmpllist)) {
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('linkemail'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('linkemail', $content["template"] ?? ''); ?>
 
 <div class="form-group align-items-center row g-2">
   <label for="clink" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_directlink'] ?></label>

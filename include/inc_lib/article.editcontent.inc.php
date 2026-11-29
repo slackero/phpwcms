@@ -479,8 +479,37 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
 
                 _dbSaveCategories($article["article_keyword"], 'article', $article["article_id"], ',');
 
+                // Inline template editor (edit/create/duplicate/delete) for the two
+                // article-summary templates above - see article.editsummary.tmpl.php's
+                // render_cnt_template_editor_panel() call for why these two share one
+                // editor ($extra_targets) and use 'default' as their "Standard" value.
+                cnt_template_editor_save(
+                    'articlesummary/list',
+                    'article_tmpllist',
+                    false,
+                    'default',
+                    array(
+                        array(
+                            'dir'           => 'articlesummary/article',
+                            'post_field'    => 'article_tmplfull',
+                            'split'         => false,
+                            'default_value' => 'default',
+                        ),
+                    )
+                );
+
+                // if that inline editor was open before "Aktualisieren" was clicked,
+                // keep it open (and reloaded with whichever template was active) after
+                // the redirect - same mechanism as the content-part editor above
+                // (tmpl_edit=1), plus which of the two templates was open (tmpl_edit_field),
+                // since this page can have either one active.
+                $cnt_tmpl_editor_flag = '';
+                if (!empty($_POST['cnt_template_editor_open']) && !empty($_POST['cnt_template_active_field'])) {
+                    $cnt_tmpl_editor_flag = '&tmpl_edit=1&tmpl_edit_field=' . rawurlencode($_POST['cnt_template_active_field']);
+                }
+
                 $update = isset($_POST['updatesubmit']) ? '&aktion=1' : '';
-                headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1'.$update.'&id='.$article["article_id"]);
+                headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1'.$update.'&id='.$article["article_id"].$cnt_tmpl_editor_flag);
             }
 
         } else {
@@ -764,7 +793,16 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
                             if(!empty($_POST['teaser_filter_category_by_tags'])) {
                                 $_SESSION['teaser_filter_category_by_tags'] = true;
                             }
-                            headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1&aktion=2&id='.$content["aid"]."&acid=".$content["id"]);
+                            // If the inline template editor was open for this content part
+                            // before "Aktualisieren" was clicked, keep it open (reloaded with
+                            // whichever template was active) after the redirect - same
+                            // mechanism as the article-summary templates further below
+                            // (tmpl_edit=1 / tmpl_edit_field).
+                            $cnt_tmpl_editor_flag = '';
+                            if (!empty($_POST['cnt_template_editor_open']) && !empty($_POST['cnt_template_active_field'])) {
+                                $cnt_tmpl_editor_flag = '&tmpl_edit=1&tmpl_edit_field=' . rawurlencode($_POST['cnt_template_active_field']);
+                            }
+                            headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1&aktion=2&id='.$content["aid"]."&acid=".$content["id"].$cnt_tmpl_editor_flag);
                         } else {
                             headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1&id='.$content["aid"].'#'.$content["id"]);
                         }

@@ -75,6 +75,8 @@ $fmp_data = array(
     'fmp_set_downloadbutton'    => empty($_POST['fmp_set_downloadbutton']) ? 0 : 1
 );
 
+cnt_template_editor_save('flashplayer', 'fmp_template');
+
 // make some checks
 // Flash
 if(empty($fmp_data['fmp_external_file']) && $fmp_data['fmp_int_ext'] == 1) {

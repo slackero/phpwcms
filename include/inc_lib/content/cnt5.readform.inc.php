@@ -46,3 +46,4 @@ if(is_array($clinklist) && count($clinklist)) {
 	$content["text"] = implode(LF, $clink);
 }
 $content["template"] = sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('linklist', 'template');

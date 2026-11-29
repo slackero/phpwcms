@@ -37,6 +37,7 @@ $content["image_limit"] 	= intval($_POST["cimage_limit"]);
 $content["image_cctext"] 	= explode(LF, $content["image_caption"]);
 
 $content["image_template"]	= sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('images', 'template');
 
 $content["text"]			= slweg($_POST["ctext"]);
 

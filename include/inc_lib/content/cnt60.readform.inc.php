@@ -17,6 +17,11 @@ if (!defined('PHPWCMS_ROOT')) {
 
 $content['custom_html']     = isset($_POST['custom_html']) ? slweg($_POST['custom_html']) : '';
 $content['custom_template'] = isset($_POST['template']) ? clean_slweg($_POST['template']) : '';
+// Inline template editor (edit/create/duplicate/delete, see cnt60.inc.php) -
+// operates directly on the "template" field above. $split=true since that
+// field's value isn't always a plain filename (see cnt60.inc.php's comment
+// right before its render_cnt_template_editor_panel() call).
+cnt_template_editor_save('custom', 'template', true);
 $content['custom_form']     = array(
     'custom_elements' => array(),
     'fieldgroup'      => $content['module'] ?? ''

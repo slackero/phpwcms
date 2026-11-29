@@ -34,6 +34,7 @@ $content["image_zoom"]      = empty($_POST["cimage_zoom"]) ? 0 : 1;
 $content["image_cctext"]    = explode("\n", $content["image_caption"]);
 
 $content["template"]        = sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('imagetable', 'template');
 
 $content['tmp_images']      = array();
 $imgx = 0;

@@ -88,7 +88,11 @@ $content['recipe']['all_keywords'] = convertStringToArray($content['recipe']['al
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('recipe', false, 'recipe_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('recipe', $content['recipe']['template'] ?? '', 'recipe_template'); ?>
 
 <hr />
 
