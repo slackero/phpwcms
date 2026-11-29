@@ -12,7 +12,12 @@
 //images (gallery)
 $image = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
-if(is_array($image) && ($image_count = count($image))) {
+// {IMAGE_COUNT} is the number of listed images, not the payload keys
+$image_count = (is_array($image) && !empty($image['images']) && is_array($image['images'])) ? count($image['images']) : 0;
+
+if($image_count) {
+
+    $image['pos'] = empty($image['pos']) ? 0 : (int)$image['pos'];
 
     // load special functions
     require_once(PHPWCMS_ROOT.'/include/inc_front/img.func.inc.php');
