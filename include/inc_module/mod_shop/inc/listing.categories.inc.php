@@ -230,7 +230,7 @@ if(isset($data[0]['cat_id'])) {
 
             echo '<a href="'.$_controller_link.'&amp;delete='.$row["cat_id"];
             echo '" title="delete: '.html_specialchars($row['cat_name']).'"';
-            echo ' onclick="return confirm(\''.js_inline_string($BLM['delete_entry'].$row['cat_name']).'\');">';
+            echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_entry'].$row['cat_name']).'\');">';
             echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" /></a>';
 
         echo '</td>'.LF;

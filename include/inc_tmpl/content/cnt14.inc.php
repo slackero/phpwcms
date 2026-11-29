@@ -236,7 +236,7 @@ endif;
         if(count($cnt_fieldgroups)): ?>
     <script>
     function toggleTabsTemplate(e) {
-		if(confirm('<?php echo correct_charset($BL['be_tab_template_toggle_warning'], true); ?>')) {
+		if(confirm('<?php echo js_confirm_message($BL['be_tab_template_toggle_warning']); ?>')) {
 			e.form.submit();
 			return true;
 		}

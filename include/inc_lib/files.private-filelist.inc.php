@@ -83,7 +83,7 @@ if(isset($file_result[0]['f_id'])) {
             //if user is owner then delete button is active
             echo "<a href=\"include/inc_act/act_file.php?trash=".$file_row["f_id"].'%7C'."1".
              "\" title=\"".$BL['be_fprivfunc_movetrash'].": ".$filename."\" onclick=\"return confirm('".
-             js_inline_string($BL['be_fprivfunc_jsmovetrash1']."\n[".$file_row["f_name"]."]  \n".$BL['be_fprivfunc_jsmovetrash2'])."');\">".
+             html_js_confirm($BL['be_fprivfunc_jsmovetrash1']."\n[".$file_row["f_name"]."]  \n".$BL['be_fprivfunc_jsmovetrash2'])."');\">".
              "<img src=\"img/button/trash_13x13_1.gif\" border=\"0\"></a>";
         } else {
             echo "<img src=\"img/button/trash_13x13_0.gif\" border=\"0\">";

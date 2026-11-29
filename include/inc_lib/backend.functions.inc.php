@@ -1487,6 +1487,52 @@ function correct_charset($text='', $js=false) {
     return $text;
 }
 
+/**
+ * Normalise a language text for a confirm dialog: HTML entities are decoded,
+ * literal `\n` sequences become real line breaks and the result is converted
+ * to the site charset.
+ *
+ * Callers may concatenate user data. A literal backslash followed by `n` in
+ * that data is therefore expanded too; dialog messages have no legitimate
+ * use for that sequence.
+ *
+ * @access public
+ * @param string $text
+ * @return string
+ */
+function confirm_plain($text) {
+
+    $text = str_replace(array('\r\n', '\n', '\r'), array("\r\n", "\n", "\r"), decode_entities((string)$text));
+
+    return correct_charset($text);
+}
+
+/**
+ * Confirm dialog message as JavaScript string literal.
+ *
+ * @access public
+ * @param string $text
+ * @return string
+ */
+function js_confirm_message($text) {
+
+    return js_string(confirm_plain($text));
+}
+
+/**
+ * Confirm dialog message for a JavaScript event attribute such as onclick:
+ * JavaScript-escaped first, then HTML-encoded so a quote cannot leave the
+ * string or the attribute.
+ *
+ * @access public
+ * @param string $text
+ * @return string
+ */
+function html_js_confirm($text) {
+
+    return html(js_confirm_message($text), true);
+}
+
 
 /**
  * Render IPTC fields (for use in image info fields)
