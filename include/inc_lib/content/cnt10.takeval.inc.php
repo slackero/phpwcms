@@ -16,7 +16,8 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 // Content Type Form Email
-$content["form"]			= explode("#:#", $row["acontent_form"]);
+$content["form"]			= explode("#:#", (string)$row["acontent_form"]);
+$content["form"]			= array_pad($content["form"], 5, '');
 $content["mailform"]		= base64_decode($content["form"][0]);
 $content["mailsubject"]		= $content["form"][1];
 $content["mailrecipient"]	= $content["form"][2];

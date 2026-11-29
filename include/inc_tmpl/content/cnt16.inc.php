@@ -23,9 +23,7 @@ $imgx = 0;
 $img_thumbs = '';
 $caption_box = '';
 
-if(!isset($content['ecard'])) {
-
-    $content['ecard'] = array(
+$content['ecard'] = array_merge(array(
 
         'subject'   => '',
         'selector'  => 0,
@@ -44,9 +42,7 @@ if(!isset($content['ecard'])) {
         'space'     => '',
         'zoom'  => 0
 
-    );
-
-}
+    ), isset($content['ecard']) && is_array($content['ecard']) ? $content['ecard'] : array());
 
 ?>
 
