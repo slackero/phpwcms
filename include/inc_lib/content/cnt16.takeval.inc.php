@@ -18,4 +18,9 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 // Content Type E-Card
-$content["ecard"]	= unserialize($row["acontent_form"], ['allowed_classes' => false]);
+// A payload written by another content part is not serialized here; the
+// suppressed warning is expected and the value falls back to an empty array.
+$content["ecard"]	= empty($row["acontent_form"]) ? array() : @unserialize($row["acontent_form"], ['allowed_classes' => false]);
+if(!is_array($content["ecard"])) {
+	$content["ecard"] = array();
+}
