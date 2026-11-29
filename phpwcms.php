@@ -489,7 +489,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                 // @phpstan-ignore-next-line
                 $system_subnav .= subnavtext($BL['be_flush_image_cache'], '#', 1, 0, 0, 'data-confirm-type="warning" data-confirm-action="' . html($BL['modal_flush']) . '" onclick="return flush_image_cache(this,\'include/inc_act/ajax_connector.php?' . get_token_get_string() . '&action=flush_image_cache&value=1\', \'' . js_singlequote($BL['be_flush_image_cache_confirm']) . '\', \'' . js_singlequote($BL['be_flush_image_cache_success']) . '\');" ');
                 // @phpstan-ignore-next-line
-                $system_subnav .= subnavtext($BL['be_cnt_move_deleted'], 'include/inc_act/act_file.php?' . get_token_get_string() . '&movedeletedfiles='. $_SESSION['wcs_user_id'], 1, 0, 0, 'class="confirm-link" data-confirm-type="primary" data-confirm-action="' . html($BL['modal_move']) . '" data-confirm="' . html($BL['be_cnt_move_deleted_msg']) . '" ');
+                $system_subnav .= subnavtext($BL['be_cnt_move_deleted'], 'include/inc_act/act_file.php?' . get_token_get_string() . '&movedeletedfiles='. $_SESSION['wcs_user_id'], 1, 0, 0, 'class="confirm-link" data-confirm-type="primary" data-confirm-action="' . html($BL['modal_move']) . '" data-confirm="' . confirm_text($BL['be_cnt_move_deleted_msg']) . '" ');
                 $system_subnav .= subnavtext($BL['be_subnav_admin_update'] ?? 'System Update', 'phpwcms.php?do=admin&amp;p=18', $p, 18, 0);
                 $system_subnav .= subnavtext($BL['be_security_check'] ?? 'Security Check', 'phpwcms.php?do=admin&amp;p=20', $p, 20, 0);
                 $system_subnav .= subnavtext('phpinfo()', 'phpwcms.php?do=admin&amp;p=15', $p, 15, 0);

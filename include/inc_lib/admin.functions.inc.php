@@ -300,7 +300,7 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         //delete article
         if(article_is_writable_by_current_user($article[$akey]["article_uid"])) {
           $a .= '<a class="dropdown-item confirm-link" href="include/inc_act/act_articlecontent.php?do=1,'.$article[$akey]["article_id"].'"';
-          $a .= " data-confirm-type=\"danger\" data-confirm-action=\"".html($GLOBALS['BL']['modal_delete'])."\" data-confirm=\"".html($GLOBALS['BL']['be_func_struct_del_jsmsg']." [".$article[$akey]["article_title"]."]")."\">";
+          $a .= " data-confirm-type=\"danger\" data-confirm-action=\"".html($GLOBALS['BL']['modal_delete'])."\" data-confirm=\"".confirm_text($GLOBALS['BL']['be_func_struct_del_jsmsg']." [".$article[$akey]["article_title"]."]")."\">";
           $a .= '<i class="fa-regular fa-trash-alt fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_article_cnt_delpart'].'</a>';
         } else {
           $a .= '<span class="dropdown-item disabled" aria-disabled="true"><i class="fa-regular fa-trash-alt fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_article_cnt_delpart'].'</span>';

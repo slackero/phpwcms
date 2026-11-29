@@ -329,7 +329,7 @@ function getLocation(btn) {
 
     if (address_line == '') {
         if (btn != undefined || btn != null) {
-            alert('<?php echo $BLM['proof_address_alert2']; ?>');
+            alert('<?php echo js_confirm_message($BLM['proof_address_alert2']); ?>');
         }
         return;
     }
@@ -354,14 +354,14 @@ function geocodeWithNominatim(address_line, btn) {
                 document.getElementById('detail_float2').value = data[0].lon;
             } else {
                 if(btn) {
-                    alert(('<?php echo $BLM['proof_address_alert1']; ?>').replace('%s', address_line));
+                    alert(('<?php echo js_confirm_message($BLM['proof_address_alert1']); ?>').replace('%s', address_line));
                 }
             }
         })
         .catch(function(err) {
             hideLoader();
             if(btn) {
-                alert("<?php echo $BLM['geocoding_error']; ?>" + err.message);
+                alert("<?php echo js_confirm_message($BLM['geocoding_error']); ?>" + err.message);
             }
         });
 }
@@ -405,7 +405,7 @@ function showMap() {
         mapurl += '&sll=' + lat + ',' + lng + '&z=16&iwloc=addr&om=1';
         window.open(mapurl, 'GoogleMap');
     } else {
-        alert('<?php echo $BLM['proof_address']; ?>');
+        alert('<?php echo js_confirm_message($BLM['proof_address']); ?>');
     }
 }
 </script>

@@ -508,7 +508,7 @@ if(count($custom_cnt_fields_hidden)) {
 }
 if(count($cnt_fieldgroups)): ?><script>
     function toggleTabsTemplate(e) {
-        bsConfirmWarning('<?php echo correct_charset($BL['be_tab_template_toggle_warning'], true) ?>', function() {
+        bsConfirmWarning('<?php echo js_confirm_message($BL['be_tab_template_toggle_warning']) ?>', function() {
             e.form.submit();
         });
         return false;
@@ -550,7 +550,7 @@ if(count($cnt_onchange_templates)): ?>
 
         $('#template').on('change', function() {
             var new_template = this.value;
-            bsConfirmWarning('<?php echo correct_charset($BL['be_imagediv_template_toggle_warning'], true) ?>', function() {
+            bsConfirmWarning('<?php echo js_confirm_message($BL['be_imagediv_template_toggle_warning']) ?>', function() {
                 if(new_template !== selected_template && $.inArray(new_template, custom_field_templates) !== -1) {
                     $('#submit-button').trigger('click');
                 }

@@ -282,7 +282,7 @@ if(isset($_GET['open'])) {
           echo "<i class=\"fas ".($row["fcat_aktiv"] ? 'fa-eye' : 'fa-eye-slash')."\"></i></a>";
           echo '</div>';
 
-          echo "<a href=\"include/inc_act/act_filecat.php?do=8,".$row["fcat_id"]."\" class=\"btn btn-sm btn-danger ms-1 confirm-link\" data-confirm=\"".$BL['be_admin_fcat_delcatmsg']." [".html($row["fcat_name"])."]\" title=\"".$BL['be_admin_fcat_delcat']."\">";
+          echo "<a href=\"include/inc_act/act_filecat.php?do=8,".$row["fcat_id"]."\" class=\"btn btn-sm btn-danger ms-1 confirm-link\" data-confirm=\"".confirm_text($BL['be_admin_fcat_delcatmsg']." [".$row["fcat_name"]."]")."\" title=\"".$BL['be_admin_fcat_delcat']."\">";
           echo "<i class=\"fa-regular fa-trash-alt\"></i></a>";
 
           echo "</td>\n</tr>\n";
@@ -303,7 +303,7 @@ if(isset($_GET['open'])) {
                       echo "<i class=\"fas ".($krow['fkey_aktiv'] ? 'fa-eye' : 'fa-eye-slash')."\"></i></a>";
                       echo '</div>';
 
-                      echo "<a href=\"include/inc_act/act_filecat.php?do=9,".$krow['fkey_id'].",".($krow['fkey_cid'])."\" class=\"btn btn-sm btn-danger ms-1 confirm-link\" data-confirm=\"".$BL['be_admin_fcat_delmsg']." [".html($krow['fkey_name'])."]\" title=\"".$BL['be_admin_fcat_delkey']."\">";
+                      echo "<a href=\"include/inc_act/act_filecat.php?do=9,".$krow['fkey_id'].",".($krow['fkey_cid'])."\" class=\"btn btn-sm btn-danger ms-1 confirm-link\" data-confirm=\"".confirm_text($BL['be_admin_fcat_delmsg']." [".$krow['fkey_name']."]")."\" title=\"".$BL['be_admin_fcat_delkey']."\">";
                       echo "<i class=\"fa-regular fa-trash-alt\"></i></a>";
                       echo "</td>\n</tr>\n";
                   }

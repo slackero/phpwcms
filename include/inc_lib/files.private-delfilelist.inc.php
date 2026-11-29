@@ -43,7 +43,7 @@ if(isset($file_result[0]['f_id'])) {
         $delete_msg  = str_replace('{VAL}', $filename, $BL['be_ftrash_delete']);
 
         echo '<a class="btn btn-sm btn-blue me-1" href="include/inc_act/act_file.php?trash='.$file_row["f_id"].'|0'.
-             '" data-bs-toggle="tooltip" title="'.$BL['be_ftrash_undo'].': '.$filename.'" data-confirm-warning="'.html_specialchars($restore_msg).'">'.
+             '" data-bs-toggle="tooltip" title="'.$BL['be_ftrash_undo'].': '.$filename.'" data-confirm-warning="'.confirm_text($restore_msg).'">'.
              '<i class="fa-solid fa-arrow-up fa-fw"></i></a>';
 
         echo '<a class="btn btn-sm btn-danger" href="include/inc_act/act_file.php?trash='.$file_row["f_id"].'|9'.

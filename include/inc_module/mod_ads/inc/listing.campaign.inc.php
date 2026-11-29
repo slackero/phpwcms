@@ -211,7 +211,7 @@ if($_SESSION['ads_page'] > $_entry['pages_total']) {
 						echo '<i class="fas ' . (($row["adcampaign_status"]) ? 'fa-eye' : 'fa-eye-slash') . ' fa-fw"></i></a>';
 						echo '</div>';
 
-						echo '<a href="' . MODULE_HREF . '&amp;campaign=1&amp;delete=' . $row["adcampaign_id"] . '" class="btn btn-sm btn-danger ms-1" title="' . $BL['be_cnt_delete'] . ': ' . html_specialchars($row["adcampaign_title"]) . '" data-confirm-type="danger" data-confirm-action="' . $BLM['delete_entry'] . '" data-confirm="' . html($BLM['delete_entry']) . ' ' . html($BLM['campaign_title'] . ': ' . $row["adcampaign_title"]) . '">';
+						echo '<a href="' . MODULE_HREF . '&amp;campaign=1&amp;delete=' . $row["adcampaign_id"] . '" class="btn btn-sm btn-danger ms-1" title="' . $BL['be_cnt_delete'] . ': ' . html_specialchars($row["adcampaign_title"]) . '" data-confirm-type="danger" data-confirm-action="' . confirm_text($BLM['delete_entry']) . '" data-confirm="' . confirm_text($BLM['delete_entry'] . ' ' . $BLM['campaign_title'] . ': ' . $row["adcampaign_title"]) . '">';
 						echo '<i class="fa-regular fa-trash-alt"></i></a>';
 						echo '</td>';
 						echo '</tr>';

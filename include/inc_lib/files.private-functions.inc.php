@@ -113,7 +113,7 @@ function list_private($pid, $counter, $zieldatei, $userID, $cutID, $phpwcms) {
         // Delete directory button if empty
         if(!$count_wert) {
             echo '<a class="dropdown-item" href="include/inc_act/act_file.php?delete='.$row["f_id"].'%7C'.'9'.
-                 '" data-bs-toggle="tooltip" title="'.$GLOBALS['BL']['be_fprivfunc_deldir'].': '.$dirname.'" data-confirm-danger="'.html_specialchars($GLOBALS['BL']['be_fprivfunc_jsdeldir'] . " \n[".$dirname."]? ") . '">';
+                 '" data-bs-toggle="tooltip" title="'.$GLOBALS['BL']['be_fprivfunc_deldir'].': '.$dirname.'" data-confirm-danger="'.confirm_text($GLOBALS['BL']['be_fprivfunc_jsdeldir'] . " \n[".$dirname."]? ") . '">';
             echo '<i class="ms-1 disabled fa-regular fa-fw fa-trash-alt" aria-hidden="true"></i> '.$GLOBALS['BL']['be_fprivfunc_deldir'].'</a>';
         } else {
             echo '<div class="dropdown-item disabled text-muted"><i class="ms-1 disabled fa-regular fa-fw fa-trash-alt text-muted" aria-hidden="true" data-bs-toggle="tooltip" title="';

@@ -67,14 +67,16 @@ $BL['be_cnt_field'] = array_merge(
 $field_counter = 0;
 $BE['BODY_CLOSE']['custom_js'] = '<script type="text/javascript">
 function initMathSpam(idx) {
+    // field labels are embedded in a JavaScript string, so they are escaped
+    // with the dialog helper before the literal \n separators follow
     const el = document.getElementById("cform_field_value_" + idx);
     if (el) {
         el.value = "+ = ' .
-        js_string($BL['be_cnt_field']['summing']) . '\n- = ' .
-        js_string($BL['be_cnt_field']['subtract']) . '\n* = ' .
-        js_string($BL['be_cnt_field']['multiply']) . '\n: = ' .
-        js_string($BL['be_cnt_field']['divide']) . '\ncalc = ' .
-        js_string($BL['be_cnt_field']['calculation']) . '";
+        js_confirm_message($BL['be_cnt_field']['summing']) . '\n- = ' .
+        js_confirm_message($BL['be_cnt_field']['subtract']) . '\n* = ' .
+        js_confirm_message($BL['be_cnt_field']['multiply']) . '\n: = ' .
+        js_confirm_message($BL['be_cnt_field']['divide']) . '\ncalc = ' .
+        js_confirm_message($BL['be_cnt_field']['calculation']) . '";
     }
 }
 
