@@ -144,25 +144,21 @@ $_last10_article = _dbQuery($_asql_1);
 		<div class="col">
   			<h2><?php echo $BL['be_ctype'] .' <span class="smalltext">('. $_be_search .')</span>' ?></h2>
   		</div>
-  		<div class="col">
-		<form class="formRightInput float-end" action="phpwcms.php?<?php echo get_token_get_string(); ?>" id="setHomeMaxCntParts" name="setHomeMaxCntParts" method="post">
-		<div class="row g-2">
-			<div class="col">
-			<select class="form-select form-select-sm" name="homeCntType" onChange="this.form.submit();">
+  		<div class="col-sm-auto text-end">
+		<form class="formRightInput" action="phpwcms.php?<?php echo get_token_get_string(); ?>" id="setHomeMaxCntParts" name="setHomeMaxCntParts" method="post">
+		<div class="d-flex gap-2 justify-content-end">
+			<select class="form-select form-select-sm w-auto" name="homeCntType" onChange="this.form.submit();">
 				<option value="">&#8211;</option>
 				<?php foreach ($wcs_content_type as $key => $value): ?>
 				<option value="<?php echo $key ?>"<?php is_selected($_phpwcms_home['homeCntType'], $key) ?>><?php echo $value ?></option>
 				<?php endforeach; ?>
 			</select>
-			</div>
-			<div class="col">
-			<select class="form-select form-select-sm" name="homeMaxCntParts" onchange="this.form.submit();">
+			<select class="form-select form-select-sm w-auto" name="homeMaxCntParts" onchange="this.form.submit();">
 				<?php foreach (array(5,10,15,25,50,75,100,150,200,250) as $x): ?>
 				<option value="<?php echo $x ?>"<?php is_selected($_phpwcms_home['homeMaxCntParts'], $x) ?>><?php echo $x ?></option>
 				<?php endforeach; ?>
 				<option value="99999"<?php is_selected(99999, $_phpwcms_home['homeMaxCntParts']) ?>><?php echo $BL['be_ftptakeover_all'] ?></option>
 			</select>
-			</div>
 		</div>
 		</form>
 	</div>
