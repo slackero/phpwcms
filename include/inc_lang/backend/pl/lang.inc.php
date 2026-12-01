@@ -142,7 +142,7 @@ $BL['be_profile_label_button'] = 'Uaktualnij dane osobiste';
 
 // profile.account.tmpl.php
 $BL['be_profile_account_title'] = 'Twoje dane do logowania';
-$BL['be_profile_account_text'] = 'Normalnie nie ma potrzeby zmieniać swojej nazwy użytkownika.<br />Za to powinieneś od czasu do czasu zmienić swoje hasło.';
+$BL['be_profile_account_text'] = 'Zazwyczaj nie ma potrzeby zmieniać swojej nazwy użytkownika.<br />Jednak powinieneś od czasu do czasu zmienić swoje hasło.';
 $BL['be_profile_label_err'] = 'Proszę sprawdź';
 $BL['be_profile_label_username'] = 'Nazwa użytkownika';
 $BL['be_profile_label_newpass'] = 'Nowe hasło';
@@ -1025,8 +1025,8 @@ $BL['be_cnt_pos9'] = 'Tabela, prawo';
 $BL['be_cnt_pos8i'] = 'Wyrównaj obraz w lewo w tabeli';
 $BL['be_cnt_pos9i'] = 'Wyrównaj obraz w prawo w tabeli';
 
-$BL['be_WYSIWYG'] = 'WYSIWYG edytor';
-$BL['be_WYSIWYG_disabled'] = 'WYSIWYG edytor wyłączony';
+$BL['be_WYSIWYG'] = 'Edytor WYSIWYG';
+$BL['be_WYSIWYG_disabled'] = 'Edytor WYSIWYG wyłączony';
 
 $BL['be_admin_struct_acat_hiddenactive'] = 'widoczny kiedy aktywny';
 
@@ -1039,13 +1039,13 @@ $BL['be_cnt_articlemenu_maxchar'] = 'max. znaków';
 $BL['be_cnt_sysadmin_system'] = 'System';
 
 // version check - taken from phpBB ;-)
-$BL['Version_up_to_date'] = 'Twoja instalacja jest aktualna,brak możliwych aktualizacji tej wersji phpwcms.';
+$BL['Version_up_to_date'] = 'Twoja instalacja jest aktualna, brak dostępnych aktualizacji tej wersji phpwcms.';
 $BL['Version_not_up_to_date'] = 'Twoja instalacja <b>nie</b> wydaje się być aktualna. Dostępne są,aktualizacje tej wersji phpwcms-a. Proszę odwiedź <a href="https://github.com/slackero/phpwcms/releases" target="_blank">GitHub Releases</a> aby poznać szczegóły.';
 $BL['Latest_version_info'] = 'Ostatnia dostępna wersja to <b>phpwcms %s</b>.';
 $BL['Current_version_info'] = 'Twój bieżący <b>phpwcms %s</b>.';
-$BL['Connect_socket_error'] = 'Nie można otworzyć połączenia z serwerem phpwcms , zgłaszany jest błąd:<br />%s';
+$BL['Connect_socket_error'] = 'Nie można otworzyć połączenia z serwerem phpwcms, zgłaszany jest błąd:<br />%s';
 $BL['Socket_functions_disabled'] = 'Niemożliwe jest użycie funkcji socket';
-$BL['Mailing_list_subscribe_reminder'] = 'Aby otrzymywać informacje o aktualizacjach do Twojego phpwcms,prenumeruj <a href="http://eepurl.com/bm-BrH" target="_blank">listę mailingową</a>.';
+$BL['Mailing_list_subscribe_reminder'] = 'Aby otrzymywać informacje o aktualizacjach do Twojego phpwcms, prenumeruj <a href="http://eepurl.com/bm-BrH" target="_blank">listę mailingową</a>.';
 $BL['Version_information'] = 'Informacja o wersji phpwcms';
 
 $BL['be_cnt_search_highlight'] = 'Podświetlenie';
@@ -1236,8 +1236,10 @@ $BL['be_off'] = 'wył';
 $BL['be_on'] = 'wł';
 $BL['be_random'] = 'losowo';
 $BL['be_sorted'] = 'posortowane';
-$BL['be_granted_download'] = 'bezpieczne pobieranie tylko w witrynie';
-$BL['be_granted_feuser'] = 'Tylko dla zalogowanych użytkowników serwisu';
+$BL['be_granted_download'] = 'Bezpieczne pobieranie tylko w witrynie';
+$BL['be_granted_feuser'] = 'Widoczny dla zalogowanych użytkowników serwisu';
+$BL['be_hidden_for_feuser'] = 'Ukryty dla zalogowanych użytkowników serwisu';
+$BL['be_visible_for_everybody'] = 'Widoczny dla wszystkich (domyślnie)';
 $BL['be_fileuploader_typeError'] = "{file} ma nieprawidłowe rozszerzenie. Prawidłowe rozszerzenie(a): {extensions}.";
 $BL['be_fileuploader_sizeError'] = "{file} jest zbyt duży, maksymalny rozmiar pliku to {sizeLimit}.";
 $BL['be_fileuploader_minSizeError'] = "{file} jest zbyt mały, minimalny rozmiar pliku to {minSizeLimit}.";
@@ -1502,8 +1504,8 @@ $BL['disposition_attachment_description'] = 'pobieranie bezpośrednie';
 $BL['disposition_inline'] = 'Inline';
 $BL['disposition_inline_description'] = 'wyświetl w przeglądarce';
 
-$BL['be_robots'] = 'Search index';
-$BL['be_robots_noindex'] = 'block search indexing (noindex)';
+$BL['be_robots'] = 'Indeks wyszukiwarek';
+$BL['be_robots_noindex'] = 'blokuj indeksowanie wyszukiwarek (noindex)';
 $BL['be_robots_nofollow'] = 'nie podążaj za linkami (nofollow)';
 
 $BL['be_cnt_form_direct_download'] = 'zezwól na pobieranie';
