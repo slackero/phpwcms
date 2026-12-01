@@ -80,7 +80,11 @@ if ($content['shop']['tmpl_file'] !== '') {
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('module/shop', false, 'shop_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('module/shop', $content['shop']['shop_template'], 'shop_template'); ?>
 
 <div class="form-group align-items-center row g-2">
 	<label for="shop_action" class="col-sm-2 col-form-label text-end"><?php echo $content['shop']['module_lang']['cp_action']; ?></label>

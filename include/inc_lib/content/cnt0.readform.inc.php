@@ -19,6 +19,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // Content Type Text
 $content["text"] 			= isset($_POST["ctext"]) ? slweg($_POST["ctext"], 0, false) : '';
 $content["template"]		= sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('plaintext', 'template');
 $content["ctext_format"]	= clean_slweg($_POST['ctext_format']);
 
 switch($content["ctext_format"]) {

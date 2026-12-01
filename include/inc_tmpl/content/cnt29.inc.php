@@ -112,7 +112,10 @@ $cnt_fieldgroups_active = isset($cnt_fieldgroup_templates['default']) ? $cnt_fie
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('images'); ?>
 </div>
+
+<?php render_cnt_template_editor_panel('images', $content['image_template'] ?? ''); ?>
 
 <div class="form-group align-items-center row g-2">
   <label for="cimage_center" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_image_align'] ?></label>

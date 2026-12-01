@@ -284,9 +284,9 @@ function bsConfirmFlush(message, callback, customConfirmText, customCancelText) 
     bsConfirm('flush', message, callback, customConfirmText, customCancelText);
 }
 
-function bsAlert(message, callback) {
+function bsAlert(message, callback, rawHtml) {
     if (window.parent && window.parent !== window && typeof window.parent.bsAlert === 'function') {
-        window.parent.bsAlert(message, callback);
+        window.parent.bsAlert(message, callback, rawHtml);
         return;
     }
 
@@ -322,7 +322,13 @@ function bsAlert(message, callback) {
         });
     }
 
-    $modal.find('.confirm-message').html(formatConfirmMessage(message));
+    // rawHtml=true: the caller already built safe, well-formed HTML (e.g. a
+    // list of links from the template "in use" check in general.inc.php) and
+    // it must be inserted as-is - running it through formatConfirmMessage()
+    // would HTML-escape the markup itself, showing literal tags/entities
+    // instead of a rendered list. Default (falsy) keeps the normal, safe
+    // plain-text escaping for ordinary alert messages.
+    $modal.find('.confirm-message').html(rawHtml ? message : formatConfirmMessage(message));
 
     const bsModalInstance = (typeof bootstrap !== 'undefined' && bootstrap.Modal)
         ? bootstrap.Modal.getOrCreateInstance($modal[0])
@@ -337,6 +343,155 @@ function bsAlert(message, callback) {
         if (typeof callback === 'function') {
             callback();
         }
+    });
+
+    if (bsModalInstance) {
+        bsModalInstance.show();
+    } else {
+        $modal.modal('show');
+    }
+}
+
+/**
+ * Text-input counterpart to bsConfirm()/bsAlert() - same modal look (icon/
+ * color scheme per type), but with a single text field instead of Yes/No
+ * buttons. Used by the inline template editor (general.inc.php) for
+ * "Vorlage erstellen"/"Vorlage duplizieren", where a file name has to be
+ * typed in - phpwcms itself has no built-in input prompt.
+ *
+ * @param {string} promptType     'info'|'warning'|'danger'|... (same palette as bsConfirm)
+ * @param {string} message        label shown above the input field
+ * @param {string} defaultValue   pre-filled, pre-selected input value
+ * @param {function} callback     called with the entered (trimmed) string on confirm
+ * @param {string} [customConfirmText]
+ * @param {string} [customCancelText]
+ * @param {function} [cancelCallback]
+ */
+function bsPrompt(promptType, message, defaultValue, callback, customConfirmText, customCancelText, cancelCallback) {
+    if (window.parent && window.parent !== window && typeof window.parent.bsPrompt === 'function') {
+        window.parent.bsPrompt(promptType, message, defaultValue, callback, customConfirmText, customCancelText, cancelCallback);
+        return;
+    }
+
+    const modalId = 'bootstrapPromptModal';
+    let $modal = $('#' + modalId);
+    if ($modal.length === 0) {
+        const modalHtml =
+            '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 2000;">' +
+            '  <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">' +
+            '    <div class="modal-content border-0 bg-transparent">' +
+            '      <div class="alert shadow-lg mb-0 p-4 alert-container" role="alert" style="border-radius: 8px;">' +
+            '        <div class="d-flex align-items-start">' +
+            '          <div class="me-3 icon-container" style="font-size: 2rem; line-height: 1;">' +
+            '            <i></i>' +
+            '          </div>' +
+            '          <div style="flex: 1; min-width: 0;">' +
+            '            <p class="confirm-message mb-2 text-dark fw-bold" style="font-size: 1.1rem;"></p>' +
+            '            <input type="text" class="form-control form-control-sm mb-3 prompt-input">' +
+            '            <div class="d-flex justify-content-end">' +
+            '              <button type="button" class="btn btn-secondary me-2 cancel-btn" data-bs-dismiss="modal"></button>' +
+            '              <button type="button" class="btn confirm-btn fw-bold"></button>' +
+            '            </div>' +
+            '          </div>' +
+            '        </div>' +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>';
+        $('body').append(modalHtml);
+        $modal = $('#' + modalId);
+        $modal.on('hide.bs.modal', function () {
+            if ($modal.has(document.activeElement).length) {
+                document.activeElement.blur();
+            }
+        });
+        $modal.find('.prompt-input').on('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                $modal.find('.confirm-btn').trigger('click');
+            }
+        });
+    }
+
+    const cancelText = customCancelText || (window.PHPWCMS_LANG && window.PHPWCMS_LANG.cancel) || 'Cancel';
+    $modal.find('.cancel-btn').text(cancelText);
+
+    const confirmText = customConfirmText || (window.PHPWCMS_LANG && window.PHPWCMS_LANG.ok) || 'OK';
+    const type = (promptType || 'info').toLowerCase().trim();
+
+    let btnClass = 'btn-info text-white';
+    let textClass = 'text-info';
+    let iconClass = 'fa-solid fa-info-circle';
+
+    if (type === 'danger' || type === 'delete') {
+        btnClass = 'btn-danger text-white';
+        textClass = 'text-danger';
+        iconClass = 'fa-solid fa-trash-alt';
+    } else if (type === 'primary' || type === 'move') {
+        btnClass = 'btn-primary text-white';
+        textClass = 'text-primary';
+        iconClass = 'fa-solid fa-arrows-alt';
+    } else if (type === 'warning' || type === 'flush') {
+        btnClass = 'btn-warning text-dark';
+        textClass = 'text-warning';
+        iconClass = 'fa-solid fa-exclamation-triangle';
+    } else if (type === 'success') {
+        btnClass = 'btn-success text-white';
+        textClass = 'text-success';
+        iconClass = 'fa-solid fa-check-circle';
+    }
+
+    $modal.find('.alert-container')
+        .removeClass('alert-warning alert-danger alert-primary alert-info alert-success')
+        .addClass('alert-light')
+        .css('border', '1px solid #dee2e6');
+
+    $modal.find('.icon-container')
+        .removeClass('text-warning text-danger text-primary text-info text-success')
+        .addClass(textClass);
+
+    $modal.find('.icon-container i')
+        .removeClass()
+        .addClass(iconClass);
+
+    $modal.find('.confirm-btn')
+        .removeClass('btn-danger btn-primary btn-info btn-warning btn-success text-white text-dark')
+        .addClass(btnClass)
+        .text(confirmText);
+
+    $modal.find('.confirm-message').html(formatConfirmMessage(message));
+
+    const $input = $modal.find('.prompt-input');
+    $input.val(defaultValue || '');
+
+    const bsModalInstance = (typeof bootstrap !== 'undefined' && bootstrap.Modal)
+        ? bootstrap.Modal.getOrCreateInstance($modal[0])
+        : null;
+
+    let confirmed = false;
+
+    $modal.find('.confirm-btn').off('click').on('click', function() {
+        const value = $input.val();
+        confirmed = true;
+        if (bsModalInstance) {
+            bsModalInstance.hide();
+        } else {
+            $modal.modal('hide');
+        }
+        if (typeof callback === 'function') {
+            callback(value);
+        }
+    });
+
+    $modal.off('hidden.bs.modal').on('hidden.bs.modal', function() {
+        if (!confirmed && typeof cancelCallback === 'function') {
+            cancelCallback();
+        }
+        confirmed = false;
+    });
+
+    $modal.off('shown.bs.modal').on('shown.bs.modal', function() {
+        $input.trigger('focus').trigger('select');
     });
 
     if (bsModalInstance) {

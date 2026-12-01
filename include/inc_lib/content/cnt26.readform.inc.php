@@ -28,6 +28,7 @@ $content['recipe'] = array(
     'severity' => intval($_POST['recipe_severity']),
     'template' => sanitize_template_name(clean_slweg($_POST['recipe_template']))
 );
+cnt_template_editor_save('recipe', 'recipe_template');
 
 if($content['recipe']['severity'] < 1) {
 	$content['recipe']['severity'] = 1;

@@ -20,6 +20,13 @@ if (!defined('PHPWCMS_ROOT')) {
 $content["html"]		= slweg($_POST["chtml"]);
 $content["template"]	= sanitize_template_name(clean_slweg($_POST['template']));
 
+// inline template editing (ACE editor): write the edited source back to the
+// selected content-part template file, if an editor for it was actually opened.
+// Restricted to backend admins - see ajax_template.php action "cntform".
+// (shared helper, reused by every rolled-out content-part type - see
+// include/inc_lib/general.inc.php)
+cnt_template_editor_save('wysiwyg', 'template');
+
 $cnt_fieldgroup_fields = null;
 $cnt_fieldgroup_field_render = array('html', 'markdown', 'wysiwyg');
 if(empty($_POST['cnt_fieldgroup'])) {

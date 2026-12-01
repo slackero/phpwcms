@@ -2431,6 +2431,682 @@ function sanitize_template_name($name) {
     return preg_match('/^[\p{L}\p{N}._ -]+$/u', $name) ? $name : '';
 }
 
+// path_is_within() now lives in include/inc_lib/default.inc.php (upstream,
+// loaded before this file in every entry point) - removed here to avoid a
+// duplicate declaration.
+
+// ----------------------------------------------------------------
+// Inline editor (ACE) for content-part / article-level template files.
+// See Readme-Abschnitts-Vorlagen-Editor.md. Server side: include/inc_act/ajax_template.php
+// ----------------------------------------------------------------
+
+/**
+ * Is $dir a Custom Content Part's own template subfolder
+ * ("custom/<cpt_key>")? cpt_key is normalized to a-z0-9_- when a Custom
+ * Content Part is defined, so nothing else (no traversal) ever matches.
+ * The folder itself may not exist yet (cntcreate creates it on demand).
+ *
+ * @param string $dir
+ *
+ * @return bool
+ */
+function cnt_tmpl_custom_dir_valid($dir) {
+    return (bool) preg_match('#^custom/[a-z0-9_-]+$#', (string) $dir);
+}
+
+/**
+ * Value a Type 60 "Vorlage" dropdown stores for a template that lives in
+ * $dir (acontent_template): "<cpt_key>/<file>" for a subfolder
+ * ("custom/<cpt_key>"), plain "<file>" for the shared "custom" root.
+ *
+ * @param string $dir
+ * @param string $file
+ *
+ * @return string
+ */
+function cnt_tmpl_custom_match_value($dir, $file) {
+    $dir = (string) $dir;
+    if (cnt_tmpl_custom_dir_valid($dir)) {
+        return substr($dir, strlen('custom/')) . '/' . $file;
+    }
+    return (string) $file;
+}
+
+/**
+ * Split a Type 60 dropdown value ("<cpt_key>/<file>" or "<file>") into the
+ * template directory and the bare file name. Only the bare file name goes
+ * through sanitize_template_name() (which rejects slashes on purpose).
+ *
+ * @param string $base_dir base directory, i.e. 'custom'
+ * @param string $value    dropdown value
+ *
+ * @return array{dir: string, file: string} file is '' if invalid/empty
+ */
+function cnt_tmpl_split_value($base_dir, $value) {
+    $base_dir = (string) $base_dir;
+    $value    = (string) $value;
+    $pos      = strpos($value, '/');
+
+    if ($pos === false) {
+        return array('dir' => $base_dir, 'file' => sanitize_template_name($value));
+    }
+
+    $key  = substr($value, 0, $pos);
+    $file = sanitize_template_name(substr($value, $pos + 1));
+    if ($base_dir !== 'custom' || !preg_match('/^[a-z0-9_-]+$/', $key)) {
+        return array('dir' => $base_dir, 'file' => '');
+    }
+
+    return array('dir' => $base_dir . '/' . $key, 'file' => $file);
+}
+
+/**
+ * Resolve a 'module/<module_key>' $dir to that module's own template/
+ * folder (absolute path, no trailing slash) - or null if $dir isn't one
+ * of the module keys vetted below, or that module isn't actually
+ * installed/enabled right now.
+ *
+ * Only hand-picked module keys are accepted here, unlike the open
+ * 'custom/<cpt_key>' pattern (cnt_tmpl_custom_dir_valid()): a module's
+ * own template/ folder isn't guaranteed to hold only templates (the
+ * glossary module's also has a default/ subfolder and a .js asset; the
+ * shop module's has a .css asset) and its "Standard" fallback file (if
+ * any) differs per module, so each addition needs the same review as
+ * these two, not just adding a key to an array.
+ *
+ * @param string $dir
+ *
+ * @return string|null
+ */
+function cnt_tmpl_module_base($dir) {
+    // Deliberately NOT read from $phpwcms['modules'][...]['path'] - that array
+    // is only populated by include/inc_lib/modules.check.inc.php, which the
+    // lightweight AJAX bootstrap in ajax_template.php does not load (it only
+    // pulls in conf.inc.php, default.inc.php, helper.session.php,
+    // dbcon.inc.php, general.inc.php, backend.functions.inc.php and a lang
+    // file - no module registry). The include/inc_module/<folder>/ layout is
+    // a stable install-time convention (see modules.check.inc.php, which
+    // itself derives every module's 'path' from nothing but this same folder
+    // name), so the folder is hardcoded per vetted module key here instead,
+    // independent of whether $phpwcms['modules'] happens to be populated in
+    // the current request.
+    $module_dirs = array(
+        'module/glossary' => 'mod_glossary',
+        'module/shop'     => 'mod_shop',
+    );
+
+    $folder = $module_dirs[(string) $dir] ?? null;
+    if ($folder === null) {
+        return null;
+    }
+
+    $base = PHPWCMS_ROOT . '/include/inc_module/' . $folder . '/template';
+
+    return is_dir($base) ? $base : null;
+}
+
+/**
+ * The "Standard" (no file selected) fallback source for a module dir, used
+ * by action "cntduplicate" in ajax_template.php when duplicating "Standard"
+ * itself. Only the glossary module has one (template/default/default.tmpl,
+ * the same file include/inc_module/mod_glossary/inc/cnt.article.php falls
+ * back to at render time) - the shop module has no single fixed default
+ * template file, so duplicating its "Standard" stays unsupported, same as
+ * a few of the regular content-part types (linkemail, felogin, recipe,
+ * faq) that also have no inc_default/* file of their own.
+ *
+ * @param string $dir
+ *
+ * @return string|null
+ */
+function cnt_tmpl_module_default_src($dir) {
+    if ((string) $dir !== 'module/glossary') {
+        return null;
+    }
+    $base = cnt_tmpl_module_base($dir);
+    if ($base === null) {
+        return null;
+    }
+    $default = $base . '/default/default.tmpl';
+    return is_file($default) ? $default : null;
+}
+
+/**
+ * The four editor links (edit / create / duplicate / delete) below a
+ * template dropdown. Admins only. Wired up by the JS emitted from
+ * render_cnt_template_editor_panel() via the data-tmpl-* attributes.
+ *
+ * @param string $dir             template directory below inc_cntpart/ (e.g. 'wysiwyg')
+ * @param bool   $usage_reliable  false: usage can't be checked automatically before
+ *                                deleting (warning modal instead of the cntusage check)
+ * @param string $field_id        id of the <select> this belongs to
+ * @param string $default_value   the dropdown's own "Standard" option value
+ * @param string $label           name of this target (shown when targets share one panel)
+ * @param string $wrapper_class   CSS class(es) of the wrapper div
+ */
+function render_cnt_template_editor_links(
+    $dir,
+    $usage_reliable = true,
+    $field_id = 'template',
+    $default_value = '',
+    $label = '',
+    $wrapper_class = 'col-sm-6 pt-1'
+) {
+    if (empty($_SESSION['wcs_user_admin'])) {
+        return;
+    }
+
+    $BL = $GLOBALS['BL'] ?? array();
+
+    echo '<div class="' . html($wrapper_class) . ' cnt-tmpl-links"'
+        . ' data-tmpl-group'
+        . ' data-tmpl-dir="' . html($dir) . '"'
+        . ' data-tmpl-field-id="' . html($field_id) . '"'
+        . ' data-tmpl-default-value="' . html($default_value) . '"'
+        . ' data-tmpl-label="' . html($label) . '"'
+        . ' data-usage-reliable="' . ($usage_reliable ? '1' : '0') . '">' . LF;
+
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="edit"><i class="fa-solid fa-pen-to-square"></i> '
+        . html($BL['be_cnt_template_edit'] ?? 'ausgewählte Vorlage bearbeiten') . '</a>' . LF;
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="create"><i class="fa-solid fa-plus"></i> '
+        . html($BL['be_cnt_template_create'] ?? 'Vorlage erstellen') . '</a>' . LF;
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="duplicate"><i class="fa-regular fa-copy"></i> '
+        . html($BL['be_cnt_template_duplicate'] ?? 'Vorlage duplizieren') . '</a>' . LF;
+    echo '  <a href="#" class="small text-danger text-nowrap" data-tmpl-action="delete"><i class="fa-regular fa-trash-alt"></i> '
+        . html($BL['be_cnt_template_delete'] ?? 'Vorlage löschen') . '</a>' . LF;
+
+    echo '</div>' . LF;
+}
+
+/**
+ * The shared inline ACE editor row for template files plus all the
+ * JavaScript wiring it to the links of render_cnt_template_editor_links().
+ * There is exactly ONE editor per page, even if several targets (dropdowns)
+ * share it ($extra_targets) - it just switches between them.
+ *
+ * Saving is implicit: the edited source travels with the normal form submit
+ * (hidden/disabled-when-closed textarea) and is written by
+ * cnt_template_editor_save() from the matching *.readform.inc.php.
+ *
+ * @param string $dir            template directory of the primary target
+ * @param string $current_file   the primary dropdown's current value
+ * @param string $field_id       id of the primary <select>
+ * @param bool   $split          true for Type 60's "<cpt_key>/<file>" values
+ * @param string $default_value  the primary dropdown's "Standard" value
+ * @param string $label          banner label (used once there are several targets)
+ * @param array  $extra_targets  more targets sharing this panel, each:
+ *                               ['dir','field_id','current_file','default_value','label','split'(opt.)]
+ */
+function render_cnt_template_editor_panel(
+    $dir,
+    $current_file,
+    $field_id = 'template',
+    $split = false,
+    $default_value = '',
+    $label = '',
+    $extra_targets = array()
+) {
+    static $style_done = false;
+
+    if (empty($_SESSION['wcs_user_admin'])) {
+        return;
+    }
+
+    if (function_exists('initAceEditor')) {
+        initAceEditor();
+    }
+
+    $BL = $GLOBALS['BL'] ?? array();
+
+    $targets = array(array(
+        'dir'          => (string) $dir,
+        'fieldId'      => (string) $field_id,
+        'currentFile'  => (string) $current_file,
+        'defaultValue' => (string) $default_value,
+        'label'        => (string) $label,
+        'split'        => (bool) $split,
+    ));
+    foreach ((array) $extra_targets as $extra) {
+        $targets[] = array(
+            'dir'          => (string) ($extra['dir'] ?? ''),
+            'fieldId'      => (string) ($extra['field_id'] ?? 'template'),
+            'currentFile'  => (string) ($extra['current_file'] ?? ''),
+            'defaultValue' => (string) ($extra['default_value'] ?? ''),
+            'label'        => (string) ($extra['label'] ?? ''),
+            'split'        => !empty($extra['split']),
+        );
+    }
+
+    $lang_keys = array(
+        'edit_hint', 'edit_none', 'edit_error', 'edit_standard',
+        'create_prompt', 'create_error',
+        'duplicate_prompt', 'duplicate_error', 'duplicate_exists', 'duplicate_invalid',
+        'delete_confirm', 'delete_confirm_unverified', 'delete_error',
+        'delete_inuse', 'delete_inuse_section', 'delete_standard',
+    );
+    $lang = array();
+    foreach ($lang_keys as $key) {
+        // Lang strings in this codebase are written with HTML entities
+        // (project convention, matches every other be_* key) for safe direct
+        // echo via html(). These particular keys are also consumed by the
+        // panel's own JS (bsPrompt()/bsAlert() messages), which HTML-escapes
+        // plain text itself before inserting it - so entities must be
+        // decoded back to plain UTF-8 here, or they'd show up double-escaded
+        // (e.g. literal "f&uuml;r" instead of "für").
+        $lang[$key] = html_entity_decode((string) ($BL['be_cnt_template_' . $key] ?? ''), ENT_QUOTES, 'UTF-8');
+    }
+
+    // reopen after "Aktualisieren" (see article.editcontent.inc.php)
+    $auto_open       = !empty($_GET['tmpl_edit']);
+    $auto_open_field = isset($_GET['tmpl_edit_field']) ? preg_replace('/[^A-Za-z0-9_-]/', '', (string) $_GET['tmpl_edit_field']) : '';
+
+    $config = array(
+        'ajaxUrl'       => 'include/inc_act/ajax_template.php',
+        'token'         => get_token_get_string(),
+        'targets'       => $targets,
+        'multi'         => count($targets) > 1,
+        'autoOpen'      => $auto_open,
+        'autoOpenField' => $auto_open_field,
+        'lang'          => $lang,
+    );
+
+    if (!$style_done) {
+        $style_done = true;
+        echo '<style>#cnt-template-edit-wrap .phpwcms-ace-editor{height:320px;min-height:120px;resize:vertical;overflow:auto}</style>' . LF;
+    }
+    ?>
+<div class="form-group row g-2" id="cnt-template-edit-wrap" style="display:none">
+  <div class="col-sm-2"></div>
+  <div class="col">
+    <div class="alert alert-warning small py-2 mb-2 d-flex justify-content-between align-items-start gap-2">
+      <div><span><?php echo html($BL['be_cnt_template_edit_hint'] ?? ''); ?></span>
+        <strong id="cnt-template-edit-label"></strong> <code id="cnt-template-edit-filename"></code></div>
+      <a href="#" id="cnt-template-edit-close" class="text-nowrap"><i class="fa-solid fa-xmark"></i> <?php echo html($BL['be_cnt_template_edit_close'] ?? ''); ?></a>
+    </div>
+    <input type="hidden" name="cnt_template_editor_open" id="cnt-template-editor-open" value="0">
+    <input type="hidden" name="cnt_template_active_field" id="cnt-template-active-field" value="">
+    <input type="hidden" name="cnt_template_editor_file" id="cnt-template-editor-file" value="">
+    <textarea name="cnt_template_editor_content" id="cnt-template-edit-textarea" class="form-control form-control-sm" rows="14" data-mode="html" spellcheck="false" disabled="disabled"></textarea>
+  </div>
+</div>
+<?php
+    $js = <<<'JSEOF'
+(function () {
+    var cfg = __CONFIG__;
+    var wrap = document.getElementById('cnt-template-edit-wrap');
+    var ta = document.getElementById('cnt-template-edit-textarea');
+    var labelEl = document.getElementById('cnt-template-edit-label');
+    var fileEl = document.getElementById('cnt-template-edit-filename');
+    var fldOpen = document.getElementById('cnt-template-editor-open');
+    var fldActive = document.getElementById('cnt-template-active-field');
+    var fldFile = document.getElementById('cnt-template-editor-file');
+    var closeLink = document.getElementById('cnt-template-edit-close');
+    var active = null;
+
+    if (!wrap || !ta) { return; }
+
+    function t(key) { return (cfg.lang && cfg.lang[key]) || ''; }
+    function enc(v) { return encodeURIComponent(v); }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function notify(msg, raw) {
+        if (typeof bsAlert === 'function') { bsAlert(msg, null, raw); } else { window.alert(String(msg).replace(/<[^>]+>/g, '')); }
+    }
+    function api(query) {
+        return cfg.ajaxUrl + '?' + query + '&' + cfg.token;
+    }
+    function getJson(query) {
+        return fetch(api(query), { credentials: 'same-origin' }).then(function (r) { return r.json(); });
+    }
+    function byField(id) {
+        for (var i = 0; i < cfg.targets.length; i++) {
+            if (cfg.targets[i].fieldId === id) { return cfg.targets[i]; }
+        }
+        return null;
+    }
+    function getSelect(tg) { return document.getElementById(tg.fieldId); }
+
+    // current dropdown value -> directory / bare file / value prefix.
+    // Type 60 ("split") stores "<cpt_key>/<file>" for a per-CPT subfolder.
+    function resolve(tg) {
+        var sel = getSelect(tg);
+        var value = sel ? sel.value : (tg.currentFile || '');
+        if (value === tg.defaultValue) { value = ''; }
+        var dir = tg.dir, file = value, prefix = '';
+        if (tg.split && value.indexOf('/') > 0) {
+            var i = value.indexOf('/');
+            prefix = value.substring(0, i + 1);
+            dir = tg.dir + '/' + value.substring(0, i);
+            file = value.substring(i + 1);
+        }
+        return { dir: dir, file: file, value: value, prefix: prefix };
+    }
+
+    function ensureEditor() {
+        if (ta._aceEditor) { return ta._aceEditor; }
+        if (!window.ace || typeof initAceForTextarea !== 'function') { return null; }
+        initAceForTextarea(ta);
+        var ed = ta._aceEditor;
+        if (ed) {
+            // fixed, user-resizable height instead of auto-grow (only this instance)
+            ed.setOptions({ minLines: null, maxLines: null });
+        }
+        return ed || null;
+    }
+
+    function openPanel(tg, content, filename) {
+        active = tg;
+        wrap.style.display = '';
+        ta.disabled = false;
+        fldOpen.value = '1';
+        fldActive.value = tg.fieldId;
+        fldFile.value = resolve(tg).value;
+        var label = cfg.multi ? (tg.label || '') : '';
+        if (label && label.slice(-1) !== ':') { label += ':'; }
+        labelEl.textContent = label;
+        fileEl.textContent = filename;
+        var ed = ensureEditor();
+        if (ed) {
+            ed.setValue(content, -1);
+            ed.resize();
+        } else {
+            ta.value = content;
+        }
+    }
+
+    function closePanel() {
+        active = null;
+        wrap.style.display = 'none';
+        ta.disabled = true;
+        fldOpen.value = '0';
+        fldActive.value = '';
+        fldFile.value = '';
+    }
+
+    function loadAndOpen(tg) {
+        var r = resolve(tg);
+        if (r.file === '') {
+            notify(t(getSelect(tg) ? 'edit_standard' : 'edit_none'));
+            return;
+        }
+        fetch(api('action=cntform&dir=' + enc(r.dir) + '&file=' + enc(r.file)), { credentials: 'same-origin' })
+            .then(function (res) {
+                if (!res.ok) { throw new Error('http'); }
+                return res.text();
+            })
+            .then(function (txt) {
+                if (txt === 'Sorry, access forbidden') { throw new Error('forbidden'); }
+                openPanel(tg, txt, r.file);
+            })
+            .catch(function () { notify(t('edit_error')); });
+    }
+
+    function selectValue(tg, value, text) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        var found = false;
+        for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === value) { found = true; break; }
+        }
+        if (!found) {
+            var opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = text;
+            sel.appendChild(opt);
+        }
+        sel.value = value;
+    }
+
+    function removeValue(tg, value) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        for (var i = sel.options.length - 1; i >= 0; i--) {
+            if (sel.options[i].value === value) { sel.remove(i); }
+        }
+        sel.value = tg.defaultValue;
+    }
+
+    function nameError(err, fallbackKey) {
+        if (err === 'exists') { return t('duplicate_exists'); }
+        if (err === 'invalid_name') { return t('duplicate_invalid'); }
+        return t(fallbackKey);
+    }
+
+    function doCreate(tg) {
+        if (typeof bsPrompt !== 'function') { return; }
+        bsPrompt('info', t('create_prompt'), '', function (name) {
+            name = (name || '').trim();
+            if (name === '') { return; }
+            getJson('action=cntcreate&dir=' + enc(tg.dir) + '&newname=' + enc(name))
+                .then(function (j) {
+                    if (j && j.success) {
+                        selectValue(tg, j.file, j.file);
+                        loadAndOpen(tg);
+                    } else {
+                        notify(nameError(j && j.error, 'create_error'));
+                    }
+                })
+                .catch(function () { notify(t('create_error')); });
+        });
+    }
+
+    function doDuplicate(tg) {
+        if (typeof bsPrompt !== 'function') { return; }
+        var r = resolve(tg);
+        var base = r.file ? r.file.replace(/\.[^.]*$/, '') : 'standard';
+        bsPrompt('info', t('duplicate_prompt'), base + '-kopie', function (name) {
+            name = (name || '').trim();
+            if (name === '') { return; }
+            getJson('action=cntduplicate&dir=' + enc(r.dir) + '&file=' + enc(r.file) + '&newname=' + enc(name))
+                .then(function (j) {
+                    if (j && j.success) {
+                        selectValue(tg, r.prefix + j.file, j.file);
+                        loadAndOpen(tg);
+                    } else {
+                        notify(nameError(j && j.error, 'duplicate_error'));
+                    }
+                })
+                .catch(function () { notify(t('duplicate_error')); });
+        });
+    }
+
+    // the actual deletion - shared by both confirmation paths
+    function doTemplateDelete(tg, r) {
+        getJson('action=cntdelete&dir=' + enc(r.dir) + '&file=' + enc(r.file))
+            .then(function (j) {
+                if (j && j.success) {
+                    removeValue(tg, r.value);
+                    if (active === tg) { closePanel(); }
+                } else if (j && j.error === 'in_use') {
+                    notify(t('delete_inuse'));
+                } else {
+                    notify(t('delete_error'));
+                }
+            })
+            .catch(function () { notify(t('delete_error')); });
+    }
+
+    function doDelete(tg, usageReliable) {
+        var r = resolve(tg);
+        if (r.file === '') {
+            notify(t('delete_standard'));
+            return;
+        }
+        if (!usageReliable) {
+            // usage can't be checked automatically for this type: warn instead
+            if (typeof bsConfirmWarning === 'function') {
+                bsConfirmWarning(t('delete_confirm_unverified'), function () { doTemplateDelete(tg, r); });
+            } else if (window.confirm(t('delete_confirm_unverified'))) {
+                doTemplateDelete(tg, r);
+            }
+            return;
+        }
+        getJson('action=cntusage&dir=' + enc(r.dir) + '&file=' + enc(r.file))
+            .then(function (j) {
+                if (!j || !j.success) { throw new Error('usage'); }
+                if (j.count > 0) {
+                    var html = esc(t('delete_inuse')) + '<ul class="small text-start mt-2 mb-0 ps-3">';
+                    (j.items || []).forEach(function (it) {
+                        html += '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.article_title) + '</a>'
+                            + ' (' + esc(t('delete_inuse_section')) + ' ' + esc(it.acontent_id) + ')</li>';
+                    });
+                    html += '</ul>';
+                    notify(html, true);
+                } else if (typeof bsConfirmDanger === 'function') {
+                    bsConfirmDanger(t('delete_confirm').replace('%s', r.file), function () { doTemplateDelete(tg, r); });
+                } else if (window.confirm(t('delete_confirm').replace('%s', r.file))) {
+                    doTemplateDelete(tg, r);
+                }
+            })
+            .catch(function () { notify(t('delete_error')); });
+    }
+
+    // wire up every link group (there can be several per page, one panel)
+    document.querySelectorAll('[data-tmpl-group]').forEach(function (group) {
+        var tg = byField(group.getAttribute('data-tmpl-field-id'));
+        if (!tg) { return; }
+        var reliable = group.getAttribute('data-usage-reliable') !== '0';
+        group.querySelectorAll('[data-tmpl-action]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                var action = a.getAttribute('data-tmpl-action');
+                if (action === 'edit') { loadAndOpen(tg); }
+                else if (action === 'create') { doCreate(tg); }
+                else if (action === 'duplicate') { doDuplicate(tg); }
+                else if (action === 'delete') { doDelete(tg, reliable); }
+            });
+        });
+    });
+
+    // switching the dropdown of the target that is currently open reloads the
+    // editor ("Standard" closes it); the other targets' dropdowns don't touch it
+    cfg.targets.forEach(function (tg) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        sel.addEventListener('change', function () {
+            if (active !== tg) { return; }
+            if (resolve(tg).file === '') { closePanel(); } else { loadAndOpen(tg); }
+        });
+    });
+
+    if (closeLink) {
+        closeLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            closePanel();
+        });
+    }
+
+    if (cfg.autoOpen) {
+        window.addEventListener('load', function () {
+            var tg = byField(cfg.autoOpenField) || cfg.targets[0];
+            if (tg && resolve(tg).file !== '') { loadAndOpen(tg); }
+        });
+    }
+})();
+JSEOF;
+
+    echo '<script>' . LF
+        . str_replace('__CONFIG__', json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), $js)
+        . LF . '</script>' . LF;
+}
+
+/**
+ * Write the template source edited in the inline editor back to its file.
+ * Call from the matching *.readform.inc.php right after the template name
+ * is read from $_POST. Re-reads $_POST[$post_field] itself (the type may
+ * keep the name in a nested/serialized $content array). A no-op unless the
+ * editor was open, the active target is this one, "Standard" isn't selected
+ * and the dropdown still names the file that was loaded into the editor.
+ *
+ * @param string $dir            template directory below inc_cntpart/
+ * @param string $post_field     $_POST name of the template dropdown
+ * @param bool   $split          true for Type 60's "<cpt_key>/<file>" values
+ * @param string $default_value  the dropdown's "Standard" value
+ * @param array  $extra_targets  more targets sharing the editor, each:
+ *                               ['dir','post_field','split','default_value']
+ *
+ * @return bool true if a file was written
+ */
+function cnt_template_editor_save($dir, $post_field = 'template', $split = false, $default_value = '', $extra_targets = array()) {
+    if (empty($_SESSION['wcs_user_admin'])
+        || empty($_POST['cnt_template_editor_open'])
+        || !isset($_POST['cnt_template_editor_content'])) {
+        return false;
+    }
+
+    $targets = array(array(
+        'dir'           => (string) $dir,
+        'post_field'    => (string) $post_field,
+        'split'         => (bool) $split,
+        'default_value' => (string) $default_value,
+    ));
+    foreach ((array) $extra_targets as $extra) {
+        $targets[] = array(
+            'dir'           => (string) ($extra['dir'] ?? ''),
+            'post_field'    => (string) ($extra['post_field'] ?? ''),
+            'split'         => !empty($extra['split']),
+            'default_value' => (string) ($extra['default_value'] ?? ''),
+        );
+    }
+
+    $target = null;
+    if (count($targets) === 1) {
+        $target = $targets[0];
+    } else {
+        $active = isset($_POST['cnt_template_active_field']) ? (string) $_POST['cnt_template_active_field'] : '';
+        foreach ($targets as $candidate) {
+            if ($candidate['post_field'] === $active) {
+                $target = $candidate;
+                break;
+            }
+        }
+    }
+    if ($target === null) {
+        return false;
+    }
+
+    $value = isset($_POST[$target['post_field']]) ? (string) $_POST[$target['post_field']] : '';
+    if ($value === '' || $value === $target['default_value']) {
+        return false;
+    }
+
+    // the dropdown must still name the file that was loaded into the editor
+    if (!isset($_POST['cnt_template_editor_file']) || (string) $_POST['cnt_template_editor_file'] !== $value) {
+        return false;
+    }
+
+    if ($target['split']) {
+        $parts    = cnt_tmpl_split_value($target['dir'], $value);
+        $tmpl_dir = $parts['dir'];
+        $file     = $parts['file'];
+    } else {
+        $tmpl_dir = $target['dir'];
+        $file     = sanitize_template_name($value);
+    }
+    if ($file === '') {
+        return false;
+    }
+
+    $base = cnt_tmpl_module_base($tmpl_dir) ?? (PHPWCMS_TEMPLATE . 'inc_cntpart/' . $tmpl_dir);
+    $full = $base . '/' . $file;
+    if (!path_is_within($full, $base) || !is_file($full)) {
+        return false;
+    }
+
+    // browsers submit textareas with CRLF: keep the file's own line ending style
+    $content = str_replace(array("\r\n", "\r"), "\n", (string) $_POST['cnt_template_editor_content']);
+    $current = read_textfile($full);
+    if (is_string($current) && strpos($current, "\r\n") !== false) {
+        $content = str_replace("\n", "\r\n", $content);
+    }
+    if ($current === $content) {
+        return false;
+    }
+
+    return write_textfile($full, $content);
+}
+
 function saveUploadedFile($file, $target, $exttype = '', $imgtype = '', $rename = 0, $maxsize = 0) {
     // imgtype can be all exif_imagetype supported by your PHP install
     // see http://www.php.net/exif_imagetype

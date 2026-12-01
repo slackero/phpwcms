@@ -81,7 +81,11 @@ if(is_array($tmpllist) && count($tmpllist)) {
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('imagetable'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('imagetable', $content["template"] ?? ''); ?>
 
 
 <div class="form-group row g-2">

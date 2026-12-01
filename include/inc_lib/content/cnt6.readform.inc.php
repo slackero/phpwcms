@@ -18,3 +18,4 @@ if (!defined('PHPWCMS_ROOT')) {
 // Content Type Plain HTML
 $content["html"]		= slweg($_POST["chtml"]);
 $content["template"]	= sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('html', 'template');

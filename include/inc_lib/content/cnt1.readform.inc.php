@@ -72,3 +72,4 @@ if(isset($img_result[0]['f_id'])) {
 }
 
 $content["template"] = sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('imagetext', 'template');

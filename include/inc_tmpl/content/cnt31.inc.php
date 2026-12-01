@@ -106,7 +106,10 @@ if(isset($template_default['settings']['imagespecial_custom_fields']) && is_arra
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('imagespecial'); ?>
 </div>
+
+<?php render_cnt_template_editor_panel('imagespecial', $content["image_template"] ?? ''); ?>
 
 <div class="form-group align-items-center row g-2">
   <label for="cimage_center" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_image_align']; ?></label>
