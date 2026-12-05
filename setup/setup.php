@@ -44,7 +44,13 @@ $do       = isset($_POST['do']) ? (int)$_POST['do'] : 0;
 $err      = 0;
 $prepend  = $phpwcms["db_prepend"];
 
-if ($do) {
+if ($do && empty($NO_ACCESS)) {
+    $setup_csrf_posted = isset($_POST['setup_csrf_token']) && is_string($_POST['setup_csrf_token']) ? $_POST['setup_csrf_token'] : '';
+    $setup_csrf_expected = isset($_SESSION['setup_csrf_token']) && is_string($_SESSION['setup_csrf_token']) ? $_SESSION['setup_csrf_token'] : '';
+    if ($setup_csrf_expected === '' || !hash_equals($setup_csrf_expected, $setup_csrf_posted)) {
+        http_response_code(403);
+        die('Invalid setup CSRF token. Please reload the page and try again.');
+    }
     require_once $DOCROOT . '/setup/inc/setup.check.inc.php';
 }
 

@@ -24,6 +24,7 @@ $detected_timezone = ini_get('date.timezone') ?: (date_default_timezone_get() ?:
 $selected_timezone = !empty($phpwcms['php_timezone']) ? $phpwcms['php_timezone'] : $detected_timezone;
 ?>
 <form action="setup.php?step=3" method="post">
+    <input type="hidden" name="setup_csrf_token" value="<?php echo html_specialchars($_SESSION['setup_csrf_token'] ?? ''); ?>" />
 
     <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">Site URL &amp; Timezone</div>

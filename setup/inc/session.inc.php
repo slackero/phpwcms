@@ -122,4 +122,7 @@ function setup_start_session($root) {
         // Prevent session fixation: the upgrader stores its CSRF token here.
         $_SESSION['phpwcmsSetupSessionInit'] = true;
     }
+    if (empty($_SESSION['setup_csrf_token'])) {
+        $_SESSION['setup_csrf_token'] = bin2hex(random_bytes(24));
+    }
 }

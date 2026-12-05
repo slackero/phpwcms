@@ -9,6 +9,14 @@
  **/
 
 $base_path = __DIR__;
+$root_path = dirname($base_path);
+
+if (is_file($root_path . '/include/config/conf.inc.php')) {
+	http_response_code(403);
+	header('Content-Type: text/plain; charset=utf-8');
+	echo 'Forbidden: installation is already configured.';
+	exit();
+}
 
 if (is_file($base_path . '/setup.conf.inc.php')) {
 

@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-@ini_set('display_errors', '1');
+@ini_set('display_errors', '0');
 @error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
 @set_time_limit(0);
 @ini_set('memory_limit', '512M');
@@ -1797,6 +1797,26 @@ function apply_release_zip(
             if ($zip->open($zipFile) !== true) {
                 throw new RuntimeException('Cannot open release zip archive: ' . $zipFile);
             }
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $entryName = $zip->getNameIndex($i);
+                if (!is_string($entryName) || $entryName === '' || str_contains($entryName, "\0") || str_contains($entryName, '\\')) {
+                    $zip->close();
+                    throw new RuntimeException('Unsafe entry in release archive.');
+                }
+                if ($entryName[0] === '/' || preg_match('#(^|/)\.\.(/|$)#', $entryName)) {
+                    $zip->close();
+                    throw new RuntimeException('Path traversal entry rejected in release archive: ' . $entryName);
+                }
+                $opsys = 0;
+                $attr  = 0;
+                if ($zip->getExternalAttributesIndex($i, $opsys, $attr) && $opsys === ZipArchive::OPSYS_UNIX) {
+                    $mode = ($attr >> 16) & 0170000;
+                    if ($mode === 0120000) {
+                        $zip->close();
+                        throw new RuntimeException('Symlink entry rejected in release archive: ' . $entryName);
+                    }
+                }
+            }
             $zip->extractTo($tempStage);
             $zip->close();
         } elseif (function_exists('shell_exec')) {
@@ -1923,6 +1943,15 @@ function apply_release_zip(
                 }
             }
             if ($skip) {
+                continue;
+            }
+
+            if ($item->isLink()) {
+                continue;
+            }
+
+            // When a verified .update-manifest is present, copy ONLY files listed in it
+            if ($manifestVerified && !$item->isDir() && !isset($manifest[$relNormalized])) {
                 continue;
             }
 
@@ -2701,28 +2730,98 @@ if (!isset($cmsgoMigrationNotice)) {
 }
 $mysqli = null;
 
+$dbConnectError = '';
 try {
     $mysqli = get_mysqli_connection($phpwcms);
 } catch (Exception $e) {
-    $error = $e->getMessage();
+    $dbConnectError = $e->getMessage();
+    error_log('phpwcms upgrade: database connection failed: ' . $dbConnectError);
+    $error = 'Database connection is not available. Please check your configuration.';
 }
+
+// Server-side sliding-window rate limiter (persisted in content/tmp so dropping cookies cannot bypass it)
+function upgrade_rate_limit_dir(string $docRoot, array $phpwcms): string {
+    $contentPath = trim((string)($phpwcms['content_path'] ?? 'content'), '/\\');
+    $candidate = rtrim($docRoot, '/\\') . '/' . $contentPath . '/tmp';
+    if (is_dir($candidate) && is_writable($candidate)) {
+        return $candidate;
+    }
+    return rtrim(sys_get_temp_dir(), '/\\');
+}
+
+function upgrade_rate_limit(string $dir, string $bucket, int $maxAttempts, int $windowSeconds, bool $recordHit = true): bool {
+    if (!is_dir($dir) || !is_writable($dir)) {
+        return false;
+    }
+    $file = $dir . '/rl_upg_' . hash('sha256', $bucket) . '.json';
+    $now = time();
+    $fp = @fopen($file, 'c+b');
+    if ($fp === false) {
+        return false;
+    }
+    $limited = false;
+    if (@flock($fp, LOCK_EX)) {
+        $raw = stream_get_contents($fp);
+        $hits = is_string($raw) && $raw !== '' ? json_decode($raw, true) : array();
+        if (!is_array($hits)) {
+            $hits = array();
+        }
+        $cutoff = $now - $windowSeconds;
+        $hits = array_values(array_filter($hits, static function ($ts) use ($cutoff): bool {
+            return is_int($ts) && $ts > $cutoff;
+        }));
+        if (count($hits) >= $maxAttempts) {
+            $limited = true;
+        } elseif ($recordHit) {
+            $hits[] = $now;
+        }
+        if ($recordHit || count($hits) > 0) {
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, (string)json_encode($hits));
+            fflush($fp);
+        }
+        flock($fp, LOCK_UN);
+    }
+    fclose($fp);
+    return $limited;
+}
+
+function upgrade_rate_limit_clear(string $dir, string $bucket): void {
+    $file = $dir . '/rl_upg_' . hash('sha256', $bucket) . '.json';
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
+$upgradeRlDir = upgrade_rate_limit_dir($docRoot, $phpwcms);
+$upgradeClientIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 
 // Brute-force throttling for browser sessions
 if (empty($_SESSION['upgrade_failed_attempts'])) {
     $_SESSION['upgrade_failed_attempts'] = 0;
 }
 
+$csrfValid = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $csrf = $_POST['csrf_token'] ?? '';
+    $csrf = isset($_POST['csrf_token']) && is_string($_POST['csrf_token']) ? $_POST['csrf_token'] : '';
     if (!hash_equals($_SESSION['upgrade_csrf_token'], $csrf)) {
         $error = 'Invalid security token (CSRF). Please reload the page.';
+    } else {
+        $csrfValid = true;
+    }
+
+    if (!$csrfValid) {
+        // CSRF rejected
     } elseif ($action === 'login') {
-        if ($_SESSION['upgrade_failed_attempts'] >= 5) {
+        $user = trim($_POST['username'] ?? '');
+        $ipLimited = upgrade_rate_limit($upgradeRlDir, 'upg_login_ip:' . $upgradeClientIp, 15, 900, false);
+        $userLimited = $user !== '' && upgrade_rate_limit($upgradeRlDir, 'upg_login_user:' . strtolower($user), 5, 900, false);
+        if ($_SESSION['upgrade_failed_attempts'] >= 5 || $ipLimited || $userLimited) {
             $error = 'Too many failed login attempts. Please wait a few minutes.';
         } elseif (!$mysqli instanceof mysqli) {
-            $error = 'Database connection is not available: ' . ($error ?: 'Unknown error');
+            $error = 'Database connection is not available.';
         } else {
-            $user = trim($_POST['username'] ?? '');
             $pass = trim($_POST['password'] ?? '');
             $chk = verify_admin_credentials($mysqli, $dbPrepend, $user, $pass);
             if ($chk !== false) {
@@ -2732,36 +2831,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['upgrade_authenticated'] = true;
                     $_SESSION['upgrade_user'] = $chk['usr_name'] ?: $chk['usr_login'];
                     $_SESSION['upgrade_failed_attempts'] = 0;
+                    upgrade_rate_limit_clear($upgradeRlDir, 'upg_login_user:' . strtolower($user));
                     unset($_SESSION['upgrade_2fa_pending']);
                 }
             } else {
                 $_SESSION['upgrade_failed_attempts']++;
-                $error = 'Invalid credentials. Only active administrator accounts can perform upgrades.';
-                // If the user table was resolved via fallback (whitelabel prefix),
-                // hint at the brand_table_prefix that likely needs to be configured.
-                $wl_hint_table = get_upgrade_user_table($mysqli, $dbPrepend);
-                if ($wl_hint_table !== $dbPrepend . 'user' && $wl_hint_table !== $dbPrepend . 'phpwcms_user') {
-                    $wl_hint_prefix = rtrim(substr($wl_hint_table, 0, -strlen('_user')), '_');
-                    $error .= ' Note: user accounts were found in "' . upgrade_html_specialchars($wl_hint_table) . '" — this looks like a whitelabel installation. Set $phpwcms[\'brand_table_prefix\'] to \'' . upgrade_html_specialchars($wl_hint_prefix) . '\' in conf.inc.php.';
+                upgrade_rate_limit($upgradeRlDir, 'upg_login_ip:' . $upgradeClientIp, 15, 900, true);
+                if ($user !== '') {
+                    upgrade_rate_limit($upgradeRlDir, 'upg_login_user:' . strtolower($user), 5, 900, true);
                 }
+                $error = 'Invalid credentials. Only active administrator accounts can perform upgrades.';
             }
         }
     } elseif ($action === 'verify_2fa') {
-        if (empty($_SESSION['upgrade_2fa_pending'])) {
+        $pendingUser = $_SESSION['upgrade_2fa_pending'] ?? null;
+        $pendingUid = is_array($pendingUser) ? (int)($pendingUser['usr_id'] ?? 0) : 0;
+        $tfaLimited = ($pendingUid > 0 && upgrade_rate_limit($upgradeRlDir, 'upg_2fa_uid:' . $pendingUid, 5, 900, false))
+            || upgrade_rate_limit($upgradeRlDir, 'upg_2fa_ip:' . $upgradeClientIp, 15, 900, false);
+        if ($_SESSION['upgrade_failed_attempts'] >= 5 || $tfaLimited) {
+            unset($_SESSION['upgrade_2fa_pending']);
+            $error = 'Too many failed attempts. Please log in again later.';
+        } elseif (empty($pendingUser) || !is_array($pendingUser)) {
             $error = '2FA session expired. Please log in again.';
         } elseif (!$mysqli instanceof mysqli) {
             $error = 'Database connection is not available.';
         } else {
             $code = trim($_POST['two_factor_code'] ?? '');
-            $pendingUser = $_SESSION['upgrade_2fa_pending'];
             if (verify_and_consume_2fa_code($mysqli, $dbPrepend, $pendingUser, $code)) {
                 $_SESSION['upgrade_authenticated'] = true;
                 $_SESSION['upgrade_user'] = $pendingUser['usr_name'] ?: $pendingUser['usr_login'];
                 $_SESSION['upgrade_failed_attempts'] = 0;
+                if ($pendingUid > 0) {
+                    upgrade_rate_limit_clear($upgradeRlDir, 'upg_2fa_uid:' . $pendingUid);
+                }
+                if (!empty($pendingUser['usr_login'])) {
+                    upgrade_rate_limit_clear($upgradeRlDir, 'upg_login_user:' . strtolower((string)$pendingUser['usr_login']));
+                }
                 unset($_SESSION['upgrade_2fa_pending']);
             } else {
                 $_SESSION['upgrade_failed_attempts']++;
-                $error = 'Invalid 2FA code or backup code. Please try again.';
+                upgrade_rate_limit($upgradeRlDir, 'upg_2fa_ip:' . $upgradeClientIp, 15, 900, true);
+                if ($pendingUid > 0) {
+                    upgrade_rate_limit($upgradeRlDir, 'upg_2fa_uid:' . $pendingUid, 5, 900, true);
+                }
+                if ($_SESSION['upgrade_failed_attempts'] >= 5) {
+                    unset($_SESSION['upgrade_2fa_pending']);
+                    $error = 'Too many failed 2FA attempts. Please log in again.';
+                } else {
+                    $error = 'Invalid 2FA code or backup code. Please try again.';
+                }
             }
         }
     } elseif ($action === 'cancel_2fa') {
@@ -2861,7 +2979,7 @@ $isAuthenticated = !empty($_SESSION['upgrade_authenticated']);
 // for an authenticated request. The CLI branch above always exits, so only
 // browser requests reach this point.
 if ($isAuthenticated) {
-    if (isset($_POST['storage_path'])) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $csrfValid && isset($_POST['storage_path'])) {
         $upgrade_storage_override = trim((string)$_POST['storage_path']);
         if ($upgrade_storage_override !== '') {
             $upgrade_storage_path = $upgrade_storage_override;
@@ -3202,7 +3320,7 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
                     <div class="mt-3">
                         <a href="../login.php" class="btn btn-primary">Return to Backend</a>
                     </div>
-                <?php elseif (isset($_POST['execute_upgrade'])): ?>
+                <?php elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $csrfValid && isset($_POST['execute_upgrade'])): ?>
                     <?php if ($upgrade_storage_error !== ''): ?>
                         <div class="alert alert-danger">
                             The private storage directory <code><?= upgrade_html_specialchars($upgrade_storage_error) ?></code>

@@ -31,6 +31,7 @@ $_has_sodium       = function_exists('sodium_crypto_sign_verify_detached');
 <?php endif; ?>
 
 <form action="setup.php?step=1" method="post">
+    <input type="hidden" name="setup_csrf_token" value="<?php echo html_specialchars($_SESSION['setup_csrf_token'] ?? ''); ?>" />
 
     <div class="row mb-4">
         <div class="col-md-6 mb-3 mb-md-0">

@@ -94,7 +94,7 @@ if (isset($step)) {
         $phpwcms['db_user'] = slweg($_POST['db_user']);
         $phpwcms['db_pass'] = slweg($_POST['db_pass']);
         $phpwcms['db_table'] = slweg($_POST['db_table']);
-        $phpwcms['db_prepend'] = rtrim(slweg($_POST['db_prepend']), '_');
+        $phpwcms['db_prepend'] = rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', slweg($_POST['db_prepend'])), '_');
         if (isset($_POST['brand_table_prefix'])) {
             $phpwcms['brand_table_prefix'] = preg_replace('/[^a-zA-Z0-9_]/', '', trim((string)$_POST['brand_table_prefix']));
             $_SESSION['brand_table_prefix'] = $phpwcms['brand_table_prefix'];

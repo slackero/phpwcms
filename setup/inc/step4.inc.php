@@ -25,6 +25,7 @@ if (!defined('PHPWCMS_SETUP')) {
 <?php endif; ?>
 
 <form action="setup.php?step=4" method="post">
+    <input type="hidden" name="setup_csrf_token" value="<?php echo html_specialchars($_SESSION['setup_csrf_token'] ?? ''); ?>" />
     <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">System Paths &amp; Directories</div>
         <div class="card-body">

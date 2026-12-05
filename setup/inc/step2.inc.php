@@ -56,6 +56,7 @@ $detected_db_port = detect_mysql_port($current_db_host, $phpwcms['db_port'] ?? n
 $display_db_port = (!empty($phpwcms['db_port']) && (int)$phpwcms['db_port'] !== 3306) ? (int)$phpwcms['db_port'] : ($detected_db_port !== 3306 ? $detected_db_port : '');
 ?>
 <form action="setup.php?step=2" method="post" autocomplete="off">
+    <input type="hidden" name="setup_csrf_token" value="<?php echo html_specialchars($_SESSION['setup_csrf_token'] ?? ''); ?>" />
 
     <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">Database Server Connection</div>
@@ -353,14 +354,15 @@ $display_db_port = (!empty($phpwcms['db_port']) && (int)$phpwcms['db_port'] !== 
                 if ($_brand_prefix === '') {
                     $_brand_prefix = 'phpwcms';
                 }
-                $_db_prepend = ($phpwcms['db_prepend'] ? mysqli_real_escape_string($db, $phpwcms['db_prepend']) . '_' : '') . $_brand_prefix . '_';
+                $_clean_db_prepend = rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', (string)$phpwcms['db_prepend']), '_');
+                $_db_prepend = ($_clean_db_prepend !== '' ? $_clean_db_prepend . '_' : '') . $_brand_prefix . '_';
                 $create_user = false;
                 $update_user = false;
                 try {
-                    $user_check = _dbQuery('SELECT * FROM ' . $_db_prepend . "user WHERE usr_login='" . mysqli_real_escape_string($db, $phpwcms['admin_user']) . "'");
+                    $user_check = _dbQuery('SELECT * FROM `' . $_db_prepend . "user` WHERE usr_login='" . mysqli_real_escape_string($db, $phpwcms['admin_user']) . "'");
 
                     if ($user_check !== false && count($user_check)) {
-                        $sql  = "UPDATE " . $_db_prepend . "user SET ";
+                        $sql  = "UPDATE `" . $_db_prepend . "user` SET ";
                         $sql .= "usr_login      = '" . mysqli_real_escape_string($db, $phpwcms['admin_user']) . "', ";
                         $sql .= "usr_pass       = '" . mysqli_real_escape_string($db, $phpwcms['admin_pass']) . "', ";
                         $sql .= "usr_email      = '" . mysqli_real_escape_string($db, $phpwcms['admin_email']) . "', ";
@@ -371,7 +373,7 @@ $display_db_port = (!empty($phpwcms['db_port']) && (int)$phpwcms['db_port'] !== 
                         $sql .= "WHERE usr_login='" . mysqli_real_escape_string($db, $phpwcms['admin_user']) . "' LIMIT 1";
                         $update_user = _dbQuery($sql, 'UPDATE');
                     } elseif ($user_check !== false) {
-                        $sql  = "INSERT INTO " . $_db_prepend . "user (";
+                        $sql  = "INSERT INTO `" . $_db_prepend . "user` (";
                         $sql .= "usr_login, usr_pass, usr_email, usr_admin, usr_aktiv, usr_name, usr_var_structure, usr_var_publicfile, usr_var_privatefile, usr_lang, usr_wysiwyg, usr_fe, usr_2fa_enabled, usr_2fa_secret, usr_vars";
                         $sql .= ") VALUES (";
                         $sql .= "'" . mysqli_real_escape_string($db, $phpwcms['admin_user']) . "', '" . mysqli_real_escape_string($db, $phpwcms['admin_pass']) . "', '" . mysqli_real_escape_string($db, $phpwcms['admin_email']) . "', 1, 1, ";

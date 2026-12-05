@@ -66,8 +66,8 @@ $phpwcms['root'] = !empty($phpwcms['root']) ? '/' . trim($phpwcms['root'], '/') 
 
         foreach ($dir_checks as $label => $path):
             $status = check_path_status($path);
-            if ($status !== 2) {
-                $status = set_chmod($path, in_array($path, $private_checks, true) ? $private_mode : 0777, $status);
+            if ($status !== 1 && $status !== 2) {
+                $status = set_chmod($path, in_array($path, $private_checks, true) ? $private_mode : 0775, $status);
             }
             $is_ok = ($status === 2 || $status === 1);
             ?>
@@ -104,13 +104,25 @@ if (!is_file($this_root . '/include/config/conf.inc.php')) {
     }
 }
 
+if ($result && is_file($this_root . '/setup/setup.conf.inc.php')) {
+    if (!@unlink($this_root . '/setup/setup.conf.inc.php')) {
+        $existing_setup_conf = read_textfile($this_root . '/setup/setup.conf.inc.php');
+        if ($existing_setup_conf && !str_contains($existing_setup_conf, '$NO_ACCESS')) {
+            @write_textfile($this_root . '/setup/setup.conf.inc.php', $existing_setup_conf . "\n\$NO_ACCESS = true;\n");
+        }
+    }
+}
+
 // only a fresh install seeds the installation config files; re-running the
 // wizard on a live install must not recreate files the admin removed
 $user_config = $result
     ? write_user_config_files($this_root)
     : array('created' => array(), 'failed' => array());
 
-@write_textfile($this_root . '/setup/.htaccess', 'Deny from all');
+@write_textfile(
+    $this_root . '/setup/.htaccess',
+    "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n"
+);
 ?>
 
 <div class="card mb-4 border">

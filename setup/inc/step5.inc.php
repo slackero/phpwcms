@@ -16,6 +16,7 @@ if (!defined('PHPWCMS_SETUP')) {
 <h2 class="h4 text-primary fw-normal mb-3">7. Content &amp; Media Defaults</h2>
 
 <form action="setup.php?step=5" method="post">
+    <input type="hidden" name="setup_csrf_token" value="<?php echo html_specialchars($_SESSION['setup_csrf_token'] ?? ''); ?>" />
     <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">Content &amp; Image Dimension Limits</div>
         <div class="card-body">
