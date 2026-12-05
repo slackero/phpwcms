@@ -1241,7 +1241,8 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
             // try to read the template files
             // 1. try to check if template was read
             if(!isset($tmpllist[ $article["article_image"]['tmpllist'] ])) {
-                $tmpllist[ $article["article_image"]['tmpllist'] ] = @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/list/'.$article["article_image"]['tmpllist']);
+                $tmpllist_path = phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/articlesummary/list', $article["article_image"]['tmpllist']);
+                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_path !== null ? @file_get_contents($tmpllist_path) : false;
             }
             if($tmpllist[ $article["article_image"]['tmpllist'] ]) {
 
@@ -2868,9 +2869,11 @@ function include_url($url, $ignore_ssl=false) {
     $url            = $url[0];
     $cache_status   = 'MISSING';
 
-    // Fetch HTTP(S) pages only. Local stream wrappers such as file:// or
-    // php:// would turn this helper into a reader for arbitrary files.
-    if (!in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
+    // Fetch public HTTP(S) pages only via the shared SSRF guard.
+    if (!in_array(strtolower((string)parse_url($url, PHP_URL_SCHEME)), array('http', 'https'), true)) {
+        return '';
+    }
+    if (function_exists('phpwcms_assert_safe_url') && phpwcms_assert_safe_url($url, false) === false) {
         return '';
     }
 
@@ -2902,17 +2905,11 @@ function include_url($url, $ignore_ssl=false) {
             $include_urlparts['path'] = dirname($include_urlparts['path']);
             $include_urlparts['path'] = str_replace('\\', '/', $include_urlparts['path']);
         }
-        if($ignore_ssl && function_exists('stream_context_create')) {
-            $context = array(
-                'ssl' => array(
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                ),
-            );
-            $k = @file_get_contents($url, false, stream_context_create($context));
-        } else {
-            $k = @file_get_contents($url);
-        }
+        $k = phpwcms_safe_http_get($url, array(
+            'verify_ssl' => !$ignore_ssl,
+            'timeout'    => 10,
+            'max_bytes'  => 2 * 1024 * 1024,
+        ));
 
         if($k) {
             // now check against charset
@@ -3820,23 +3817,56 @@ function getPageInfoGetValue($type='string') {
 
 function _getFeUserLoginStatus() {
     $login_key = session_id();
-    if(empty($login_key)) {
+    if (empty($login_key)) {
         return false;   // user is not logged in
-    } elseif(empty($_SESSION[$login_key])) {
+    }
+    if (!empty($_SESSION['PHPWCMS_FE_LOGIN'])) {
+        headerAvoidPageCaching();
+        return true;
+    }
+    if (empty($_SESSION[$login_key])) {
         return false;   // this is the false session and/or false user
-    } elseif(isset($_GET[$login_key])) {
+    } elseif (isset($_GET[$login_key])) {
         return false;   // hm, somebody is trying to inject by GET in case register_globals ON
-    } elseif(isset($_POST[$login_key])) {
+    } elseif (isset($_POST[$login_key])) {
         return false;   // hm, somebody is trying to inject by POST in case register_globals ON
     }
     headerAvoidPageCaching();
     return true;
 }
 
-function _checkFrontendUserLogin($user='', $pass='', $validate_db=array('userdetail'=>1, 'backenduser'=>1, 'email_login'=>0)) {
+/**
+ * Verify a frontend user's password against a stored bcrypt/argon2 or legacy
+ * MD5 hash. When a raw password matches a legacy MD5 hash, transparently
+ * upgrades the stored hash to password_hash() in the database.
+ */
+function _verifyFeUserPassword(string $storedHash, string $password, bool $isRawPassword, string $table, string $idColumn, int $rowId): bool {
+    if ($storedHash === '' || $password === '') {
+        return false;
+    }
+
+    if ($isRawPassword) {
+        if (str_starts_with($storedHash, '$')) {
+            return password_verify($password, $storedHash);
+        }
+        if (strlen($storedHash) === 32 && hash_equals(strtolower($storedHash), md5($password))) {
+            $upgraded = password_hash($password, PASSWORD_DEFAULT);
+            $col = $table === 'userdetail' ? 'detail_password' : 'usr_pass';
+            _dbUpdate($table, array($col => $upgraded), 'WHERE ' . $idColumn . '=' . $rowId);
+            return true;
+        }
+        return false;
+    }
+
+    // Legacy pre-hashed (MD5) callers
+    return strlen($storedHash) === 32 && hash_equals(strtolower($storedHash), strtolower($password));
+}
+
+function _checkFrontendUserLogin($user='', $pass='', $validate_db=array('userdetail'=>1, 'backenduser'=>1, 'email_login'=>0), $is_raw_password=false) {
     if(empty($user) || empty($pass)) {
         return false;
     }
+    $result = array();
     // check against database
     if(!empty($validate_db['userdetail'])) {
         $sql = 'SELECT * FROM '.DB_PREPEND.'userdetail WHERE ';
@@ -3849,9 +3879,11 @@ function _checkFrontendUserLogin($user='', $pass='', $validate_db=array('userdet
         } else {
             $sql .= '(detail_login=' . _dbEscape($user) . ') AND ';
         }
-        $sql .= 'detail_password=' . _dbEscape($pass) . ' AND ';
         $sql .= 'detail_aktiv=1 LIMIT 1';
-        $result = _dbQuery($sql);
+        $rows = _dbQuery($sql);
+        if (isset($rows[0]['detail_password']) && _verifyFeUserPassword((string)$rows[0]['detail_password'], (string)$pass, (bool)$is_raw_password, 'userdetail', 'detail_id', (int)$rows[0]['detail_id'])) {
+            $result = $rows;
+        }
     }
     // hm, seems no user found - OK test against cms users
     if(!empty($validate_db['backenduser']) && !isset($result[0])) {
@@ -3867,11 +3899,42 @@ function _checkFrontendUserLogin($user='', $pass='', $validate_db=array('userdet
         } else {
             $sql .= '(usr_login=' . _dbEscape($user) . ') AND ';
         }
-        $sql .= 'usr_pass=' . _dbEscape($pass) . ' AND ';
         $sql .= 'usr_aktiv=1 AND usr_fe IN (0,2) LIMIT 1';
-        $result = _dbQuery($sql);
+        $rows = _dbQuery($sql);
+        if (isset($rows[0]['usr_pass']) && _verifyFeUserPassword((string)$rows[0]['usr_pass'], (string)$pass, (bool)$is_raw_password, 'user', 'usr_id', (int)$rows[0]['usr_id'])) {
+            $result = $rows;
+        }
     }
     return (isset($result[0]) && is_array($result)) ? $result[0] : false;
+}
+
+/**
+ * Create a server-stored selector:validator remember-me token for a frontend user.
+ */
+function _createFeRememberToken(string $source, int $id, int $ttlSeconds): string {
+    $selector  = bin2hex(random_bytes(8));
+    $validator = bin2hex(random_bytes(32));
+    $record = array(
+        'validator_hash' => hash('sha256', $validator),
+        'source'         => $source,
+        'id'             => $id,
+        'expires'        => time() + max(60, $ttlSeconds),
+    );
+    @file_put_contents(PHPWCMS_TEMP . 'felogin_' . $selector . '.json', (string)json_encode($record));
+    return $selector . ':' . $validator;
+}
+
+/**
+ * Revoke a server-stored selector:validator remember-me token if present.
+ */
+function _revokeFeRememberToken(string $cookieValue): void {
+    $parts = explode(':', $cookieValue, 2);
+    if (count($parts) === 2 && preg_match('/^[a-f0-9]{16}$/', $parts[0])) {
+        $file = PHPWCMS_TEMP . 'felogin_' . $parts[0] . '.json';
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
 }
 
 function _getFrontendUserBaseData($data) {
@@ -3911,28 +3974,61 @@ function _getFrontendUserBaseData($data) {
 }
 
 function _checkFrontendUserAutoLogin() {
-    if(!_getFeUserLoginStatus() && session_id() && !empty($_COOKIE['phpwcmsFeLoginRemember']) && !isset($_POST['phpwcmsFeLoginRemember']) && !isset($_GET['phpwcmsFeLoginRemember'])) {
-        $_loginData = explode('##-|-##', $_COOKIE['phpwcmsFeLoginRemember']);
-        if(!empty($_loginData[0]) && !empty($_loginData[1])) {
-            $_loginData['validate_db']['userdetail']    = empty($_loginData[2]) ? 0 : 1;
-            $_loginData['validate_db']['backenduser']   = empty($_loginData[3]) ? 0 : 1;
-            $_loginData['query_result'] = _checkFrontendUserLogin($_loginData[0], $_loginData[1], $_loginData['validate_db']);
-            if($_loginData['query_result'] !== false && is_array($_loginData['query_result']) && count($_loginData['query_result'])) {
-                if(isset($_loginData['query_result']['usr_login'])) {
-                    $_SESSION[ session_id() ] = $_loginData['query_result']['usr_login'];
-                } elseif($_loginData['query_result']['detail_login']) {
-                    $_SESSION[ session_id() ] = $_loginData['query_result']['detail_login'];
+    if(!_getFeUserLoginStatus() && session_id() && !empty($_COOKIE['phpwcmsFeLoginRemember']) && is_string($_COOKIE['phpwcmsFeLoginRemember']) && !isset($_POST['phpwcmsFeLoginRemember']) && !isset($_GET['phpwcmsFeLoginRemember'])) {
+        $parts = explode(':', $_COOKIE['phpwcmsFeLoginRemember'], 2);
+        $matched_row = false;
+        if (count($parts) === 2 && preg_match('/^[a-f0-9]{16}$/', $parts[0]) && preg_match('/^[a-f0-9]{64}$/', $parts[1])) {
+            $token_file = PHPWCMS_TEMP . 'felogin_' . $parts[0] . '.json';
+            if (is_file($token_file)) {
+                $record = @json_decode((string)@file_get_contents($token_file), true);
+                if (
+                    is_array($record)
+                    && !empty($record['validator_hash'])
+                    && !empty($record['expires'])
+                    && (int)$record['expires'] >= time()
+                    && hash_equals((string)$record['validator_hash'], hash('sha256', $parts[1]))
+                ) {
+                    $row_id = (int)($record['id'] ?? 0);
+                    if ($row_id > 0 && ($record['source'] ?? '') === 'PROFILE') {
+                        $rows = _dbQuery('SELECT * FROM ' . DB_PREPEND . 'userdetail WHERE detail_id=' . $row_id . ' AND detail_aktiv=1 LIMIT 1');
+                        $matched_row = $rows[0] ?? false;
+                    } elseif ($row_id > 0 && ($record['source'] ?? '') === 'BACKEND') {
+                        $rows = _dbQuery('SELECT * FROM ' . DB_PREPEND . 'user LEFT JOIN ' . DB_PREPEND . 'userdetail ON usr_id = detail_pid WHERE usr_id=' . $row_id . ' AND usr_aktiv=1 AND usr_fe IN (0,2) LIMIT 1');
+                        $matched_row = $rows[0] ?? false;
+                    }
+                } else {
+                    @unlink($token_file);
                 }
-                $_SESSION[ session_id().'_userdata'] = _getFrontendUserBaseData($_loginData['query_result']);
-            } else {
-                unset($_COOKIE['phpwcmsFeLoginRemember']);
             }
+        }
+        if (is_array($matched_row) && count($matched_row)) {
+            if (!headers_sent()) {
+                session_regenerate_id(true);
+            }
+            $login_name = $matched_row['usr_login'] ?? ($matched_row['detail_login'] ?? '');
+            $userdata   = _getFrontendUserBaseData($matched_row);
+            $_SESSION['PHPWCMS_FE_LOGIN']    = $login_name;
+            $_SESSION['PHPWCMS_FE_USERDATA'] = $userdata;
+            $_SESSION[session_id()]          = $login_name;
+            $_SESSION[session_id() . '_userdata'] = $userdata;
+        } else {
+            unset($_COOKIE['phpwcmsFeLoginRemember']);
         }
     }
     // logout
     if(session_id() && (isset($_POST['feLogout']) || isset($_GET['feLogout']))) {
-        unset($_SESSION[ session_id() ]);
-        setcookie('phpwcmsFeLoginRemember', '', time()-3600, '/',  getCookieDomain(), PHPWCMS_SSL, true);
+        if (!empty($_COOKIE['phpwcmsFeLoginRemember']) && is_string($_COOKIE['phpwcmsFeLoginRemember'])) {
+            _revokeFeRememberToken($_COOKIE['phpwcmsFeLoginRemember']);
+        }
+        unset($_SESSION['PHPWCMS_FE_LOGIN'], $_SESSION['PHPWCMS_FE_USERDATA'], $_SESSION[session_id()], $_SESSION[session_id() . '_userdata']);
+        setcookie('phpwcmsFeLoginRemember', '', array(
+            'expires'  => time() - 3600,
+            'path'     => '/',
+            'domain'   => getCookieDomain(),
+            'secure'   => PHPWCMS_SSL,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ));
     }
     if (!defined('FEUSER_LOGIN_STATUS')) {
         define('FEUSER_LOGIN_STATUS', _getFeUserLoginStatus() );

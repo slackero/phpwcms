@@ -39,7 +39,11 @@ if((!RESPONSIVE_MODE && $content["image_width"] > $temp_img_maxwidth) || ($conte
 }
 
 // check for image information and get alle infos from file
-$img_sql = "SELECT * FROM " . DB_PREPEND . "file WHERE f_id=" . $content["image_id"] . " LIMIT 1";
+$file_binding = phpwcms_file_binding_sql(
+    (int)($_SESSION['wcs_user_id'] ?? 0),
+    phpwcms_file_binding_can_access_all()
+);
+$img_sql = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE f_id=' . $content['image_id'] . ' AND ' . $file_binding . ' LIMIT 1';
 $img_result = _dbQuery($img_sql);
 
 if(isset($img_result[0]['f_id'])) {

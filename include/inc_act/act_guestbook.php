@@ -19,6 +19,33 @@ checkLogin();
 validate_csrf_tokens();
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
+/**
+ * Verify the current backend user owns the guestbook's parent article or has
+ * edit-all article permission.
+ */
+function act_guestbook_can_manage(int $cid): bool {
+    if ($cid <= 0) {
+        return false;
+    }
+    if (has_article_edit_all_permission()) {
+        return true;
+    }
+    $uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+    if ($uid <= 0) {
+        return false;
+    }
+    $sql  = 'SELECT ac.acontent_id FROM ' . DB_PREPEND . 'articlecontent ac ';
+    $sql .= 'INNER JOIN ' . DB_PREPEND . 'article ar ON ar.article_id = ac.acontent_aid ';
+    $sql .= 'WHERE ac.acontent_id=' . $cid . ' AND ac.acontent_trash=0 AND ar.article_deleted=0 AND ar.article_uid=' . $uid . ' LIMIT 1';
+    return !empty(_dbQuery($sql));
+}
+
+$requested_cid = isset($_POST['gbcid']) ? (int)$_POST['gbcid'] : (isset($_GET['cid']) ? (int)$_GET['cid'] : 0);
+if ($requested_cid && !act_guestbook_can_manage($requested_cid)) {
+    headerRedirect('', 403);
+    die('Sorry, access forbidden');
+}
+
 if(isset($_GET['del']) && intval($_GET['del'])) {
 
     $sql  = "UPDATE ".DB_PREPEND."guestbook SET guestbook_trashed=9 WHERE guestbook_cid=";
@@ -139,7 +166,14 @@ if(isset($result[0]['guestbook_cid'])) {
     echo '<a href="mailto:'.htmlspecialchars($row['guestbook_email']);
     echo '">'.htmlspecialchars($row['guestbook_email']).'</a>';
     if($row['guestbook_url']) {
-        echo ' (<a href="'.htmlspecialchars($row['guestbook_url']).'" target="_blank" title="'.htmlspecialchars($row['guestbook_url']).'">URL</a>)';
+        $gb_url_display = trim((string)$row['guestbook_url']);
+        if (!preg_match('/^[a-z][a-z0-9+.\-]*:/i', $gb_url_display) || preg_match('#^https?://#i', $gb_url_display)) {
+            $gb_url_href = preg_match('#^https?://#i', $gb_url_display) ? $gb_url_display : ('https://' . ltrim($gb_url_display, '/'));
+            $gb_url_scheme = strtolower((string)parse_url($gb_url_href, PHP_URL_SCHEME));
+            if (in_array($gb_url_scheme, array('http', 'https'), true)) {
+                echo ' (<a href="' . html($gb_url_href) . '" target="_blank" rel="noopener noreferrer" title="' . html($gb_url_display) . '">URL</a>)';
+            }
+        }
     }
 
         if($row['guestbook_msg']) {

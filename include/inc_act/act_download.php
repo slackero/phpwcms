@@ -60,9 +60,10 @@ if($dl) {
                 $download["f_type"] = get_mimetype_by_extension($download["f_ext"]);
             }
 
-            header("Content-type: ".$download["f_type"]);
-            header('Content-Disposition: attachment; filename="'.$download["f_name"].'"');
-            header("Content-Length: " . filesize($dl_path.$dl_filename));
+            header('Content-Type: ' . $download['f_type']);
+            header('X-Content-Type-Options: nosniff');
+            header('Content-Disposition: attachment; ' . phpwcms_content_disposition_filename($download['f_name']));
+            header('Content-Length: ' . filesize($dl_path.$dl_filename));
 
             if(readfile($dl_path.$dl_filename)) {
                 exit();

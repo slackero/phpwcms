@@ -300,8 +300,8 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         //End Check Date
 
         $article['image'] = array(
-            'tmpllist' => slweg($_POST["article_tmpllist"]),
-            'tmplfull' => slweg($_POST["article_tmplfull"]),
+            'tmpllist' => sanitize_template_name(slweg($_POST["article_tmpllist"])),
+            'tmplfull' => sanitize_template_name(slweg($_POST["article_tmplfull"])),
 
         	// get summary image info for article detail
             'name' => clean_slweg($_POST["cimage_name"]),
@@ -334,10 +334,16 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
             $article['image']['list_width'] = $phpwcms["content_width"];
         }
 
+        $file_binding = phpwcms_file_binding_sql(
+            (int)($_SESSION['wcs_user_id'] ?? 0),
+            phpwcms_file_binding_can_access_all()
+        );
+
         if($article['image']['id']) {
             // check for image information and get alle infos from file
-            $img_sql  = "SELECT * FROM " . DB_PREPEND . "file WHERE f_id=";
-            $img_sql .= $article['image']['id']." LIMIT 1";
+            $img_sql  = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE f_id=';
+            $img_sql .= $article['image']['id'] . ' AND ';
+            $img_sql .= $file_binding . ' LIMIT 1';
 
             $img_result = _dbQuery($img_sql);
 
@@ -348,13 +354,22 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
                 $article['image']['hash']   = $img_result[0]['f_hash'];
                 $article['image']['ext']    = $img_result[0]['f_ext'];
 
+            } else {
+
+                // Drop a binding the user must not see
+                $article['image']['id']     = 0;
+                $article['image']['name']   = '';
+                $article['image']['hash']   = '';
+                $article['image']['ext']    = '';
+
             }
         }
 
         if($article['image']['list_id']) {
             // check for image information and get alle infos from file
-            $img_sql  = "SELECT * FROM " . DB_PREPEND . "file WHERE f_id=";
-            $img_sql .= $article['image']['list_id']." LIMIT 1";
+            $img_sql  = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE f_id=';
+            $img_sql .= $article['image']['list_id'] . ' AND ';
+            $img_sql .= $file_binding . ' LIMIT 1';
 
             $img_result = _dbQuery($img_sql);
 
@@ -364,6 +379,14 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
                 $article['image']['list_name']  = $img_result[0]['f_name'];
                 $article['image']['list_hash']  = $img_result[0]['f_hash'];
                 $article['image']['list_ext']   = $img_result[0]['f_ext'];
+
+            } else {
+
+                // Drop a binding the user must not see
+                $article['image']['list_id']    = 0;
+                $article['image']['list_name']  = '';
+                $article['image']['list_hash']  = '';
+                $article['image']['list_ext']   = '';
 
             }
         }

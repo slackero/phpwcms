@@ -170,7 +170,10 @@ $count_user_files = _dbQuery($sql, 'COUNT');
   <button type="button" class="btn btn-blue btn-sm" id="showuploader"><i class="fas fa-cloud-upload-alt me-1"></i><?php echo $BL['be_file_multiple_upload'] ?></button>
 </div>
 	<div class="uploader filebrowser-uploader" id="filebrowser-uploader" style="display:none">
-      <form action="include/inc_act/act_multiupload.php?<?php echo get_token_get_string(); ?>" class="dropzone mb-2" id="filebrowser-dropzone"></form>
+      <form action="include/inc_act/act_multiupload.php?<?php echo get_token_get_string(); ?>" class="dropzone mb-2" id="filebrowser-dropzone">
+        <input type="hidden" name="csrf_token_name" value="csrf_form_token" />
+        <input type="hidden" name="csrf_token_value" value="<?php echo html(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>" />
+      </form>
       <div id="dropzone-errors" class="mb-3"></div>
       <div class="filebrowser-form card card-body bg-light p-3 mb-3">
 			<div class="form-group mb-2">

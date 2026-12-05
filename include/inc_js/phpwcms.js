@@ -248,7 +248,8 @@ function initTomSelectTagAutosuggest(inputSelector, hiddenSelector, actionType, 
                 data: {
                     action: actionType || 'category',
                     method: 'json',
-                    value: query
+                    value: query,
+                    csrftoken: window.PHPWCMS_CSRF_GET || (typeof CSRF_GET_TOKEN !== 'undefined' ? CSRF_GET_TOKEN : '')
                 },
                 error: function() { callback(); },
                 success: function(res) {
@@ -628,7 +629,14 @@ function flush_image_cache(link, url, confirm_msg, success_msg) {
         link.classList.add('ajax-running');
         $.ajax({
             url: url,
+            type: 'POST',
             dataType: 'json',
+            data: {
+                action: 'flush_image_cache',
+                value: 1,
+                csrf_token_name: window.PHPWCMS_CSRF_POST_NAME || 'csrf_form_token',
+                csrf_token_value: window.PHPWCMS_CSRF_POST_VALUE || ''
+            },
             xhrFields: {
                 withCredentials: true,
             },
@@ -1451,7 +1459,9 @@ function initPhpwcmsTheme() {
         if (saveRemote && typeof $ !== 'undefined' && (!document.body || document.body.id !== 'login')) {
             $.post('include/inc_act/ajax_connector.php', {
                 action: 'set_theme',
-                value: theme
+                value: theme,
+                csrf_token_name: window.PHPWCMS_CSRF_POST_NAME || 'csrf_form_token',
+                csrf_token_value: window.PHPWCMS_CSRF_POST_VALUE || ''
             }).catch(() => {});
         }
     }

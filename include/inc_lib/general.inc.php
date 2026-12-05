@@ -1463,7 +1463,8 @@ function cleanUpSpecialHtmlEntities($string = '') {
 }
 
 function cleanUpFormMailerPostValue($string = '') {
-    if (str_contains("\n", $string)) {
+    $string = (string)$string;
+    if (str_contains($string, "\n") || str_contains($string, "\r")) {
         return '';
     }
     $string = clean_slweg($string);

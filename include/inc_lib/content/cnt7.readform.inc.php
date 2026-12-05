@@ -36,13 +36,11 @@ if(isset($matches[0]) && is_array($matches[0]) && count($matches[0]) == 1) {
 // first get all file IDs
 //
 if (count($content["file_list"])) {
-	foreach($content["file_list"] as $key => $value) {
-		if (intval($value)) {
-			$content["file_list"][$key] = intval($value);
-		} else {
-			unset($content["file_list"][$key]);
-		}
-	}
+	$content["file_list"] = phpwcms_filter_accessible_file_ids(
+		$content["file_list"],
+		(int)($_SESSION['wcs_user_id'] ?? 0),
+		phpwcms_file_binding_can_access_all()
+	);
 	if (count($content["file_list"])) {
 		$content["file_id_list"] = implode(":", $content["file_list"]);
 	} else {

@@ -182,7 +182,7 @@ if($file_id) {
       $crow["acontent_files"]   = explode(':', $crow['acontent_files']);
       foreach($crow["acontent_files"] as $fkey => $value) {
         if(intval($value) == intval($file_id) ) {
-          $frows .= "<a href=phpwcms.php?do=articles&p=2&s=1&id=".$crow['article_id']." target=_blank>".$crow['article_title']."</a><br>";
+          $frows .= '<a href="phpwcms.php?' . get_token_get_string() . '&amp;do=articles&amp;p=2&amp;s=1&amp;id=' . (int)$crow['article_id'] . '" target="_blank">' . html($crow['article_title']) . '</a><br />';
         }
       }
     }

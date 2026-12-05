@@ -39,6 +39,7 @@ if (empty($_SESSION['wcs_user_lang'])) {
 }
 
 checkLogin();
+validate_csrf_tokens();
 
 $indexpage = get_indexpage_data();
 
@@ -52,7 +53,8 @@ if (isset($_GET['open'])) {
 }
 
 $js_aktion = isset($_GET['opt']) ? intval($_GET['opt']) : 1;
-$field = isset($_GET['field']) ? clean_slweg($_GET['field']) : 'id';
+$field_raw = isset($_GET['field']) ? clean_slweg($_GET['field']) : 'id';
+$field = preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $field_raw) ? $field_raw : 'id';
 // restrict selectable items: 'category' shows structure levels only, 'article' allows articles only
 $idtype = isset($_GET['idtype']) && in_array($_GET['idtype'], array('article', 'category'), true) ? $_GET['idtype'] : '';
 if (isset($_GET['CKEditorFuncNum'])) {
@@ -172,14 +174,14 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 
     $child_count = get_root_childcount(0);
     $an = $indexpage['acat_name'];
-    $field_param = ($field !== 'id' ? '&amp;field=' . $field : '') . ($idtype ? '&amp;idtype=' . $idtype : '');
+    $field_param = ($field !== 'id' ? '&amp;field=' . rawurlencode($field) : '') . ($idtype ? '&amp;idtype=' . rawurlencode($idtype) : '');
     $is_root_open = !empty($_SESSION['structure'][0]);
 
     $a = '<tr bgcolor="#e8e8e8" class="struct" id="cat-0">';
     $a .= '<td>';
     $a .= '<table class="table-borderless w-100"><tr>';
     $a .= '<td class="text-nowrap">';
-    $a .= $child_count ? '<a href="articlebrowser.php?opt=' . $js_aktion . $field_param . '&amp;open=0:' . ($is_root_open ? 0 : 1) . (($is_root_open ? 0 : 1) ? '#catend-0' : '#cat-0') . '">' : '';
+    $a .= $child_count ? '<a href="articlebrowser.php?' . get_token_get_string() . '&amp;opt=' . $js_aktion . $field_param . '&amp;open=0:' . ($is_root_open ? 0 : 1) . (($is_root_open ? 0 : 1) ? '#catend-0' : '#cat-0') . '">' : '';
 
     $a .= '<i class="fa-solid fa-caret-' . (($child_count) ? ($is_root_open ? 'down' : 'right') : 'right');
     $a .= ' fa-fw" aria-hidden="true"></i>' . (($child_count) ? '</a>' : '');
@@ -265,7 +267,7 @@ function articlebrowser_struct_levellist($struct, $key, $counter, $js, $js_aktio
 
     global $BL, $field, $idtype;
 
-    $field_param = ($field !== 'id' ? '&amp;field=' . $field : '') . ($idtype ? '&amp;idtype=' . $idtype : '');
+    $field_param = ($field !== 'id' ? '&amp;field=' . rawurlencode($field) : '') . ($idtype ? '&amp;idtype=' . rawurlencode($idtype) : '');
     $child_count = get_root_childcount($struct[$key]['acat_id']);
     $is_open = !empty($_SESSION['structure'][$struct[$key]['acat_id']]);
 
@@ -275,7 +277,7 @@ function articlebrowser_struct_levellist($struct, $key, $counter, $js, $js_aktio
     $a .= '<table class="table-borderless"><tr>';
     $a .= '<td class="text-end text-nowrap">';
     $target_open = $is_open ? 0 : 1;
-    $a .= ($child_count) ? '<a href="articlebrowser.php?opt=' . $js_aktion . $field_param . '&amp;open=' . rawurlencode($struct[$key]['acat_id'] . ':' . $target_open) . ($target_open ? '#catend-' : '#cat-') . $struct[$key]['acat_id'] . '">' : '';
+    $a .= ($child_count) ? '<a href="articlebrowser.php?' . get_token_get_string() . '&amp;opt=' . $js_aktion . $field_param . '&amp;open=' . rawurlencode($struct[$key]['acat_id'] . ':' . $target_open) . ($target_open ? '#catend-' : '#cat-') . $struct[$key]['acat_id'] . '">' : '';
     $a .= '<i class="fa-solid fa-caret-' . ($child_count ? ($is_open ? 'down' : 'right') : 'right') . ' fa-fw slist-' . $counter . '" aria-hidden="true"></i>' . ($child_count ? '</a>' : '');
 
     $info = '<table class="text-start">';

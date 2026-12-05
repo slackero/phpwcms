@@ -270,6 +270,9 @@ header('Content-Type: text/html; charset=' . PHPWCMS_CHARSET);
     <?php echo get_brand_custom_css(); ?>
     <script>
         const CSRF_GET_TOKEN = <?php echo json_encode(CSRF_GET_TOKEN); ?>;
+        window.PHPWCMS_CSRF_GET = CSRF_GET_TOKEN;
+        window.PHPWCMS_CSRF_POST_NAME = 'csrf_form_token';
+        window.PHPWCMS_CSRF_POST_VALUE = <?php echo json_encode(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>;
         if (localStorage.getItem('phpwcms_sidebar_collapsed') === 'true') {
             document.documentElement.classList.add('sidebar-collapsed');
         }
@@ -733,30 +736,43 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
         switch ($p) {
 
             case 0: // List articles
-                include PHPWCMS_ROOT.'/include/inc_tmpl/article.structlist.tmpl.php';
-                $phpwcms['be_parse_lang_process'] = true;
+                if (has_admin_permission('artcent')) {
+                    include PHPWCMS_ROOT.'/include/inc_tmpl/article.structlist.tmpl.php';
+                    $phpwcms['be_parse_lang_process'] = true;
+                }
                 break;
 
             // Edit/create article
             case 1:
-            case 2:
-                include PHPWCMS_ROOT.'/include/inc_lib/contentpart.functions.php';
-                include PHPWCMS_ROOT.'/include/inc_lib/article.editcontent.inc.php';
+                if (has_admin_permission('artnew') || has_admin_permission('artcent')) {
+                    include PHPWCMS_ROOT.'/include/inc_lib/contentpart.functions.php';
+                    include PHPWCMS_ROOT.'/include/inc_lib/article.editcontent.inc.php';
+                }
+                break;
 
+            case 2:
+                if (has_admin_permission('artcent') || has_admin_permission('artnew')) {
+                    include PHPWCMS_ROOT.'/include/inc_lib/contentpart.functions.php';
+                    include PHPWCMS_ROOT.'/include/inc_lib/article.editcontent.inc.php';
+                }
                 break;
 
             case 3: // News
-                include PHPWCMS_ROOT.'/include/inc_lib/news.inc.php';
-                include PHPWCMS_ROOT.'/include/inc_tmpl/news.tmpl.php';
+                if (has_admin_permission('artnews')) {
+                    include PHPWCMS_ROOT.'/include/inc_lib/news.inc.php';
+                    include PHPWCMS_ROOT.'/include/inc_tmpl/news.tmpl.php';
+                }
                 break;
 
             case 6: // Article structure
-              include PHPWCMS_ROOT.'/include/inc_lib/admin.structure.inc.php';
-              if (isset($_GET['struct'])) {
-                  include PHPWCMS_ROOT.'/include/inc_tmpl/admin.structform.tmpl.php';
-              } else {
-                  include PHPWCMS_ROOT.'/include/inc_tmpl/article.structlist.tmpl.php';
-                  $phpwcms['be_parse_lang_process'] = true;
+              if (has_admin_permission('artstruc')) {
+                  include PHPWCMS_ROOT.'/include/inc_lib/admin.structure.inc.php';
+                  if (isset($_GET['struct'])) {
+                      include PHPWCMS_ROOT.'/include/inc_tmpl/admin.structform.tmpl.php';
+                  } else {
+                      include PHPWCMS_ROOT.'/include/inc_tmpl/article.structlist.tmpl.php';
+                      $phpwcms['be_parse_lang_process'] = true;
+                  }
               }
               break;
         }

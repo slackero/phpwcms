@@ -22,9 +22,14 @@ if(!empty($_SESSION["wcs_user_lang_custom"]) && preg_match('/^[a-z]{2}$/i', $_SE
   include(PHPWCMS_ROOT.'/include/inc_lang/backend/'.substr($_SESSION["wcs_user_lang"],0,2).'/lang.inc.php');
 }
 
-if(empty($_SESSION["wcs_user_id"]) || !validate_csrf_get_token()) {
+if (!checkLogin('RETURN')) {
+    headerRedirect('', 401);
     die('Sorry, access forbidden');
 }
+validate_csrf_tokens();
+
+$can_manage_all_aliases = has_admin_permission('admialias') || !empty($_SESSION['wcs_user_admin']);
+$file_owner_clause = $can_manage_all_aliases ? '' : ' AND (f_public=1 OR f_uid=' . (int)$_SESSION['wcs_user_id'] . ')';
 
 $file_alias   = $_GET['file_alias'] ?? '';
 $file_id    = isset($_GET['file_id']) ? intval($_GET['file_id']) : '';
@@ -34,8 +39,12 @@ $value    = $_POST['value'] ?? 'json';
 $value = makeCharsetConversion($value, 'utf-8', PHPWCMS_CHARSET);
 
 if($file_id && !$file_alias) {
-    $sql = 'SELECT * FROM '.DB_PREPEND.'file WHERE f_id='.$file_id.' AND f_trash=0 AND f_kid=1 LIMIT 1;';
+    $sql = 'SELECT * FROM '.DB_PREPEND.'file WHERE f_id='.$file_id.' AND f_trash=0 AND f_kid=1' . $file_owner_clause . ' LIMIT 1;';
     $result = _dbQuery($sql);
+    if (!isset($result[0]['f_name'])) {
+        headerRedirect('', 403);
+        die('Sorry, access forbidden');
+    }
     if(isset($result[0]['f_name'])) {
         $file_oldname = html_specialchars($result[0]["f_name"]);
         $file_created = intval($result[0]["f_created"]);
@@ -97,13 +106,18 @@ if($file_id && !$file_alias) {
 }
 
 if($file_id && $file_alias) {
+  $check_sql = 'SELECT f_id FROM ' . DB_PREPEND . 'file WHERE f_id=' . $file_id . ' AND f_trash=0 AND f_kid=1' . $file_owner_clause . ' LIMIT 1';
+  if (empty(_dbQuery($check_sql))) {
+    headerRedirect('', 403);
+    die('Sorry, access forbidden');
+  }
   if(phpwcms_alias_too_long(phpwcms_alias_sanitize($file_alias, 'FILE'))) {
     echo '<div class="col text-danger">'.sprintf($BL['be_alias_err_too_long'], PHPWCMS_ALIAS_MAXLEN).'</div>';
     exit;
   }
   $file_alias = proof_file_alias($file_id, $file_alias);
 
-  $sql_alias =  "UPDATE ".DB_PREPEND."file SET f_alias = "._dbEscape($file_alias)." WHERE f_id = ".$file_id;
+  $sql_alias =  "UPDATE ".DB_PREPEND."file SET f_alias = "._dbEscape($file_alias)." WHERE f_id = ".$file_id . $file_owner_clause;
   _dbQuery($sql_alias, 'UPDATE');
 
   echo '<div class="col">'.html_specialchars($file_alias);

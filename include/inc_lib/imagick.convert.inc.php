@@ -212,6 +212,15 @@ function get_cached_image($val=array(), $db_track=true, $return_all_imageinfo=tr
         'svg' => false
     );
 
+    // Defense in depth: a file from the private archive may only be copied or
+    // rendered into the public image directory when an active, public,
+    // non-restricted file record exists (or, in backend preview context only,
+    // when owned by the current backend user or superadmin).
+    $allow_backend_owner = !defined('FEUSER_LOGIN_STATUS') && !empty($_SESSION['wcs_user_id']);
+    if (phpwcms_image_dir_is_archive($val['image_dir']) && !phpwcms_archive_file_is_public($val['image_name'], $allow_backend_owner)) {
+        return false;
+    }
+
     if($val['target_ext'] === 'svg' && is_file($val['image_dir'].$val['image_name'])) {
 
         $thumb_image_info['svg'] = true;

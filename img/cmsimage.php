@@ -202,7 +202,7 @@ if(isset($data[1])) {
                 $name = '';
             }
 
-        } elseif(strlen($hash) === 32 && (!$ext || !is_file(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$hash.'.'.$ext))) {
+        } elseif(strlen($hash) === 32) {
 
             $phpwcms['SESSION_START'] = true;
             require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
@@ -237,8 +237,8 @@ if(isset($data[1])) {
         if(strlen($hash) === 32 && $ext) {
 
             $attribute  = explode('x', $data[0]);
-            $width      = intval($attribute[0]);
-            $height     = isset($attribute[1]) ? intval($attribute[1]) : 0;
+            $width      = max(0, min(4096, (int)$attribute[0]));
+            $height     = isset($attribute[1]) ? max(0, min(4096, (int)$attribute[1])) : 0;
             $crop       = isset($attribute[2]) ? $attribute[2] : 0;
             $crop_pos   = ''; // the old behavior center,center | cc
             $grid       = 0;
@@ -324,20 +324,26 @@ if(isset($data[1])) {
                 if($svg_edit) {
 
                     $doc = new DOMDocument();
-                    $doc->load(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$value['image_name']);
-                    $svg_tag = $doc->getElementsByTagName('svg')->item(0);
-                    $svg_tag->setAttribute('width', round($value['max_width']) . 'px');
-                    $svg_tag->setAttribute('height', round($value['max_height']) . 'px');
-                    // Fix Affinity related SVG attribute error
-                    $svg_viewBox = $svg_tag->getAttribute('viewBox');
-                    if($svg_viewBox === '' && ($svg_viewbox = $svg_tag->getAttribute('viewbox')) !== '') {
-                        $svg_tag->setAttribute('viewBox', $svg_viewbox);
+                    if($doc->load(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$value['image_name'], LIBXML_NONET)) {
+                        $svg_tag = $doc->getElementsByTagName('svg')->item(0);
+                        if($svg_tag !== null) {
+                            $svg_tag->setAttribute('width', round($value['max_width']) . 'px');
+                            $svg_tag->setAttribute('height', round($value['max_height']) . 'px');
+                            // Fix Affinity related SVG attribute error
+                            $svg_viewBox = $svg_tag->getAttribute('viewBox');
+                            if($svg_viewBox === '' && ($svg_viewbox = $svg_tag->getAttribute('viewbox')) !== '') {
+                                $svg_tag->setAttribute('viewBox', $svg_viewbox);
+                            }
+                            if($svg_preserveAspectRatio) {
+                                $svg_tag->setAttribute('preserveAspectRatio', $svg_preserveAspectRatio);
+                            }
+                        }
+                        $svg = $doc->saveXML();
+                        $svg_length = strlen((string)$svg);
+                    } else {
+                        $svg = '';
+                        $svg_length = 0;
                     }
-                    if($svg_preserveAspectRatio) {
-                        $svg_tag->setAttribute('preserveAspectRatio', $svg_preserveAspectRatio);
-                    }
-                    $svg = $doc->saveXML();
-                    $svg_length = mb_strlen($svg, PHPWCMS_CHARSET);
 
                 } else {
 
@@ -351,8 +357,10 @@ if(isset($data[1])) {
                 }
 
                 header('Content-Type: image/svg+xml');
+                header("Content-Security-Policy: default-src 'none'; sandbox");
+                header('X-Content-Type-Options: nosniff');
                 header('Content-length: '.$svg_length);
-                header('Content-Disposition: inline; filename="'.rawurlencode($name).'"');
+                header('Content-Disposition: inline; ' . phpwcms_content_disposition_filename($name));
 
                 echo $svg;
                 exit();

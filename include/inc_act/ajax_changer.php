@@ -18,10 +18,11 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
-if(empty($_SESSION["wcs_user_id"]) || !validate_csrf_get_token()) {
+if (!checkLogin('RETURN')) {
     headerRedirect('', 401);
     die('Sorry, access forbidden');
 }
+validate_csrf_tokens();
 
 $table = isset($_GET['table']) ? _dbEscape(clean_slweg($_GET['table']), false) : false;
 $field = isset($_GET['field']) ? _dbEscape(clean_slweg($_GET['field']), false) : false;
@@ -46,7 +47,7 @@ function ajax_toggle_rules() {
         'subscription'   => ['subscription_active' => ['id' => 'subscription_id', 'admin' => true]],
         'address'        => ['address_verified'    => ['id' => 'address_id',      'admin' => true]],
         'usergroup'      => ['group_active'        => ['id' => 'group_id',        'permission' => 'admugroup']],
-        'user'           => ['usr_aktiv'           => ['id' => 'usr_id',          'permission' => 'admuser']],
+        'user'           => ['usr_aktiv'           => ['id' => 'usr_id',          'permission' => 'admuser', 'non_admin_only' => true]],
         'shop_products'  => ['shopprod_status'     => ['id' => 'shopprod_id',     'module' => 'shop']],
         'categories'     => ['cat_status'          => ['id' => 'cat_id',          'module' => 'shop']],
     ];
@@ -98,6 +99,10 @@ function ajax_toggle_restriction($rule, $user_id) {
         $allowed = is_user_in_module_group($user_id, $rule['module']);
     } elseif (!empty($rule['admin'])) {
         $allowed = !empty($_SESSION['wcs_user_admin']);
+    }
+
+    if ($allowed && !empty($rule['non_admin_only']) && empty($_SESSION['wcs_user_admin'])) {
+        $where .= ' AND usr_admin=0';
     }
 
     return [$allowed, $where];

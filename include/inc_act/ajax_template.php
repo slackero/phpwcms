@@ -21,7 +21,13 @@ if(!empty($_SESSION["wcs_user_lang_custom"]) && preg_match('/^[a-z]{2}$/i', $_SE
     include(PHPWCMS_ROOT.'/include/inc_lang/backend/'.substr($_SESSION["wcs_user_lang"],0,2).'/lang.inc.php');
 }
 
-if(empty($_SESSION["wcs_user_id"]) || !validate_csrf_get_token()) {
+if (!checkLogin('RETURN')) {
+    headerRedirect('', 401);
+    die('Sorry, access forbidden');
+}
+validate_csrf_tokens();
+if (!has_admin_permission('admctptemp')) {
+    headerRedirect('', 403);
     die('Sorry, access forbidden');
 }
 

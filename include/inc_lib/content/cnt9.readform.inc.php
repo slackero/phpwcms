@@ -37,6 +37,17 @@ $content["image_name"]			= clean_slweg($_POST["cimage_name"]);
 $content["image_id"]			= empty($_POST["cimage_id"]) ? '' : intval($_POST["cimage_id"]);
 $content["image_caption"]		= clean_slweg($_POST["cimage_caption"]);
 
+$file_binding_uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+$file_binding_all = phpwcms_file_binding_can_access_all();
+if ($content['media_id'] > 0 && !phpwcms_is_file_binding_allowed($content['media_id'], $file_binding_uid, $file_binding_all)) {
+	$content['media_id'] = 0;
+	$content['media_name'] = '';
+}
+if (!empty($content['image_id']) && !phpwcms_is_file_binding_allowed((int)$content['image_id'], $file_binding_uid, $file_binding_all)) {
+	$content['image_id'] = '';
+	$content['image_name'] = '';
+}
+
 
 $content['media']	= array();
 

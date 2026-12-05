@@ -124,7 +124,11 @@ if($action == 'edit') {
 
             if(count($plugin['data']['shopprod_images'])) {
 
-                $img_all = _dbQuery('SELECT * FROM '.DB_PREPEND.'file WHERE f_id IN ('.implode(',', $plugin['data']['shopprod_images']).')');
+                $file_binding = phpwcms_file_binding_sql(
+                    (int)($_SESSION['wcs_user_id'] ?? 0),
+                    phpwcms_file_binding_can_access_all()
+                );
+                $img_all = _dbQuery('SELECT * FROM '.DB_PREPEND.'file WHERE '.$file_binding.' AND f_id IN ('.implode(',', $plugin['data']['shopprod_images']).')');
 
                 // take all values from db
                 $temp_img_row = array();
@@ -167,7 +171,11 @@ if($action == 'edit') {
 
             if(count($plugin['data']['shopprod_files'])) {
 
-                $img_all = _dbQuery('SELECT * FROM '.DB_PREPEND.'file WHERE f_id IN ('.implode(',', $plugin['data']['shopprod_files']).')');
+                $file_binding = phpwcms_file_binding_sql(
+                    (int)($_SESSION['wcs_user_id'] ?? 0),
+                    phpwcms_file_binding_can_access_all()
+                );
+                $img_all = _dbQuery('SELECT * FROM '.DB_PREPEND.'file WHERE '.$file_binding.' AND f_id IN ('.implode(',', $plugin['data']['shopprod_files']).')');
 
                 // take all values from db
                 $temp_img_row = array();

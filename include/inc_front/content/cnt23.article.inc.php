@@ -553,6 +553,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 // check if message should be sent by email address of this field
                 if($POST_DO && ($cnt_form['sendertype'] === 'emailfield_'.$POST_name) && empty($POST_ERR[$key]) && is_valid_email($cnt_form["fields"][$key]['value'])) {
                     $cnt_form['sender'] = $cnt_form["fields"][$key]['value'];
+                    $cnt_form['sender_is_visitor'] = true;
                 }
 
                 $form_field .= '<input type="'.(HTML5_MODE ? 'email' : 'text').'" name="'.$form_name.'" id="'.$form_name.'" ';
@@ -703,6 +704,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     // check if message should be sent by email address of this field
                     if( ($cnt_form['sendertype'] == 'emailfield_'.$POST_name) && is_valid_email($POST_val[$POST_name])) {
                         $cnt_form['sender'] = $POST_val[$POST_name];
+                        $cnt_form['sender_is_visitor'] = true;
                     }
                 }
                 //
@@ -2243,7 +2245,10 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
             $mail->Subject          = $cnt_form["subject"];
             $mail->Body             = $cnt_form['template_doubleoptin'];
 
-            $mail->setFrom($cnt_form['sender'], $cnt_form['sendername']);
+            $envelope_from = (!empty($cnt_form['sender_is_visitor']) && !empty($phpwcms['SMTP_FROM_EMAIL']))
+                ? $phpwcms['SMTP_FROM_EMAIL']
+                : $cnt_form['sender'];
+            $mail->setFrom($envelope_from, $cnt_form['sendername']);
             $mail->addReplyTo($cnt_form['sender']);
 
             $cnt_form["copytoError"] = array();
@@ -2284,7 +2289,10 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
             $mail->Subject          = $cnt_form["subject"];
             $mail->Body             = $cnt_form['template_copy'];
 
-            $mail->setFrom($cnt_form['sender'], $cnt_form['sendername']);
+            $envelope_from = (!empty($cnt_form['sender_is_visitor']) && !empty($phpwcms['SMTP_FROM_EMAIL']))
+                ? $phpwcms['SMTP_FROM_EMAIL']
+                : $cnt_form['sender'];
+            $mail->setFrom($envelope_from, $cnt_form['sendername']);
             $mail->addReplyTo($cnt_form['sender']);
 
             $cnt_form["copytoError"] = array();
@@ -2329,7 +2337,10 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
             $cnt_form["fromEmail"] = $phpwcms['SMTP_FROM_EMAIL'];
         }
 
-        $mail->setFrom($cnt_form['sender'], $cnt_form['sendername']);
+        $envelope_from = (!empty($cnt_form['sender_is_visitor']) && !empty($phpwcms['SMTP_FROM_EMAIL']))
+            ? $phpwcms['SMTP_FROM_EMAIL']
+            : $cnt_form['sender'];
+        $mail->setFrom($envelope_from, $cnt_form['sendername']);
         $mail->addReplyTo($cnt_form['sender']);
 
         if(!empty($cnt_form["target"]) && is_array($cnt_form["target"]) && count($cnt_form["target"])) {
@@ -2414,10 +2425,13 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
                     if(!empty($form_newletter_setting['double_optin'])) {
 
                         if(empty($cnt_form['verifyemail'])) {
-                            if(empty($form_newletter_setting['optin_template']) || !is_file(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/'.trim($form_newletter_setting['optin_template']))) {
+                            $optin_tmpl_path = !empty($form_newletter_setting['optin_template'])
+                                ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/newsletter/email', trim($form_newletter_setting['optin_template']))
+                                : null;
+                            if($optin_tmpl_path === null) {
                                 $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
                             } else {
-                                $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/'.trim($form_newletter_setting['optin_template']));
+                                $cnt_form['verifyemail'] = file_get_contents($optin_tmpl_path);
                                 if(trim($cnt_form['verifyemail']) === '') {
                                     $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
                                 }

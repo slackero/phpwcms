@@ -15,10 +15,13 @@ require_once $PHPWCMS_ROOT.'/include/inc_lib/default.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
+require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
-if(empty($_SESSION["wcs_user_id"]) || !validate_csrf_get_token()) {
-	die('{"success":false}');
+if (!checkLogin('RETURN')) {
+    headerRedirect('', 401);
+    die('{"success":false}');
 }
+validate_csrf_tokens();
 
 // check against user's language
 if(!empty($_SESSION["wcs_user_lang"]) && preg_match('/[a-z]{2}/i', $_SESSION["wcs_user_lang"])) {

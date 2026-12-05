@@ -425,7 +425,7 @@ foreach($_POST['cform_field_type'] as $key => $value) {
                                 $newletter_array['double_optin'] = intval($newsletter[1]) ? 1 : 0;
                                 break;
                             case 'optin_template':
-                                $newletter_array['optin_template'] = $newsletter[1];
+                                $newletter_array['optin_template'] = sanitize_template_name($newsletter[1]);
                                 break;
                             case 'subject':
                                 $newletter_array['subject'] = $newsletter[1];

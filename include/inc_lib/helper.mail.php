@@ -405,8 +405,16 @@ function render_system_email(string $key, array $data = [], ?string $lang = null
     $subject = str_replace(array_keys($data), array_values($data), $template['subject']);
     $subject = cleanUpForEmailHeader(decode_entities(i18n_substitute_text($subject)));
 
-    // Replace placeholders in HTML content
-    $content_html = str_replace(array_keys($data), array_values($data), $template['content_html']);
+    // Replace placeholders in HTML content — HTML-escape all scalar values
+    // except explicit pre-rendered HTML slots
+    $raw_html_slots = ['{BUTTON}', '{SIGNATURE}', '{CREDENTIALS_TABLE}'];
+    $html_data = [];
+    foreach ($data as $placeholder => $val) {
+        $html_data[$placeholder] = in_array($placeholder, $raw_html_slots, true)
+            ? (string)$val
+            : html((string)$val);
+    }
+    $content_html = str_replace(array_keys($html_data), array_values($html_data), $template['content_html']);
     $content_html = i18n_substitute_text($content_html);
 
     // Replace placeholders in Plain Text content

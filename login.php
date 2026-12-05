@@ -70,12 +70,9 @@ $err = 0;
 $wcs_user = '';
 $revision_status = true;
 
-// make compatibility check — only on CSRF-validated login form submissions,
-// so no unauthenticated request can trigger DB migrations
-$csrf_error = $_SERVER['REQUEST_METHOD'] === 'POST' && (empty($_POST['logintoken']) || $_POST['logintoken'] !== get_token_get_value());
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$csrf_error && phpwcms_revision_check_temp($phpwcms["revision"]) !== true) {
-    $revision_status = phpwcms_revision_check($phpwcms["revision"]);
-}
+// Validate CSRF token on POST requests; DB revision checks only run after
+// successful administrator authentication (never on unauthenticated POSTs)
+$csrf_error = $_SERVER['REQUEST_METHOD'] === 'POST' && (empty($_POST['logintoken']) || !is_string($_POST['logintoken']) || !hash_equals((string)get_token_get_value(), $_POST['logintoken']));
 
 define('LOGIN_TOKEN', generate_get_token());
 
@@ -112,35 +109,47 @@ function register_failed_login($login_name = '') {
     $fails++;
     $_SESSION['wcs_login_fails'] = $fails;
 
+    // Server-side per-IP and per-account tracking so clearing cookies cannot bypass throttling
+    phpwcms_rate_limit('be_login_ip:' . getRemoteIP(), 20, 900, true);
+    if ($login_name !== '') {
+        phpwcms_rate_limit('be_login_user:' . strtolower((string)$login_name), 10, 900, true);
+    }
+
     // Send security alert notification after 5 failed attempts
     if ($fails === 5 && !empty($login_name)) {
         $u_sql = 'SELECT usr_id, usr_login, usr_email, usr_name, usr_lang FROM ' . DB_PREPEND . 'user WHERE usr_login = ' . _dbEscape($login_name) . ' AND usr_aktiv = 1 LIMIT 1';
         $u_res = _dbQuery($u_sql);
         if (!empty($u_res[0]['usr_email']) && is_valid_email($u_res[0]['usr_email'])) {
-            $u_row = $u_res[0];
-            $u_lang = !empty($u_row['usr_lang']) ? $u_row['usr_lang'] : ($_SESSION['wcs_user_lang'] ?? 'en');
-            $rendered_alert = render_system_email('account_locked', [
-                '{NAME}'       => empty($u_row['usr_name']) ? $u_row['usr_login'] : $u_row['usr_name'],
-                '{LOGIN}'      => $u_row['usr_login'],
-                '{IP}'         => PHPWCMS_GDPR_MODE ? getAnonymizedIp() : getRemoteIP(),
-                '{DATE}'       => date('Y-m-d H:i:s'),
-                '{SITE}'       => PHPWCMS_HOST,
-                '{SITE_URL}'   => PHPWCMS_URL,
-                '{LOGIN_PAGE}' => PHPWCMS_URL . get_login_file(),
-                '{RESET_LINK}' => PHPWCMS_URL . get_login_file() . '?reset=1',
-                '{ADMIN_EMAIL}'=> $GLOBALS['phpwcms']['admin_email'] ?? $GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] ?? ''
-            ], $u_lang);
+            $mail_site_url = phpwcms_mail_site_url();
+            if ($mail_site_url === '') {
+                error_log('phpwcms: refusing to send account_locked alert because configured site URL is empty or invalid.');
+            } else {
+                $mail_site_host = (string)(parse_url($mail_site_url, PHP_URL_HOST) ?? '');
+                $u_row = $u_res[0];
+                $u_lang = !empty($u_row['usr_lang']) ? $u_row['usr_lang'] : ($_SESSION['wcs_user_lang'] ?? 'en');
+                $rendered_alert = render_system_email('account_locked', [
+                    '{NAME}'        => empty($u_row['usr_name']) ? $u_row['usr_login'] : $u_row['usr_name'],
+                    '{LOGIN}'       => $u_row['usr_login'],
+                    '{IP}'          => PHPWCMS_GDPR_MODE ? getAnonymizedIp() : getRemoteIP(),
+                    '{DATE}'        => date('Y-m-d H:i:s'),
+                    '{SITE}'        => $mail_site_host,
+                    '{SITE_URL}'    => $mail_site_url,
+                    '{LOGIN_PAGE}'  => $mail_site_url . get_login_file(),
+                    '{RESET_LINK}'  => $mail_site_url . get_login_file() . '?reset=1',
+                    '{ADMIN_EMAIL}' => $GLOBALS['phpwcms']['admin_email'] ?? $GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] ?? ''
+                ], $u_lang);
 
-            sendEmail([
-                'recipient'  => $u_row['usr_email'],
-                'toName'     => $u_row['usr_name'],
-                'subject'    => $rendered_alert['subject'],
-                'isHTML'     => true,
-                'html'       => $rendered_alert['html'],
-                'text'       => $rendered_alert['text'],
-                'from'       => $GLOBALS['phpwcms']['admin_email'] ?? $GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] ?? '',
-                'fromName'   => get_brand_name()
-            ]);
+                sendEmail([
+                    'recipient'  => $u_row['usr_email'],
+                    'toName'     => $u_row['usr_name'],
+                    'subject'    => $rendered_alert['subject'],
+                    'isHTML'     => true,
+                    'html'       => $rendered_alert['html'],
+                    'text'       => $rendered_alert['text'],
+                    'from'       => $GLOBALS['phpwcms']['admin_email'] ?? $GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] ?? '',
+                    'fromName'   => get_brand_name()
+                ]);
+            }
         }
     }
 
@@ -188,7 +197,7 @@ if(empty($_SESSION["wcs_user_lang"])) {
             if (isset($lang_aliases[$al_code])) {
                 $al_code = $lang_aliases[$al_code];
             }
-            if (is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$al_code.'/lang.inc.php')) {
+            if (preg_match('/^[a-z]{2}(?:-[a-z]{2})?$/', $al_code) && is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$al_code.'/lang.inc.php')) {
                 $detected_lang = $al_code;
                 break;
             }
@@ -196,7 +205,7 @@ if(empty($_SESSION["wcs_user_lang"])) {
             if (isset($lang_aliases[$base_code])) {
                 $base_code = $lang_aliases[$base_code];
             }
-            if (is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$base_code.'/lang.inc.php')) {
+            if (preg_match('/^[a-z]{2}(?:-[a-z]{2})?$/', $base_code) && is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$base_code.'/lang.inc.php')) {
                 $detected_lang = $base_code;
                 break;
             }
@@ -251,8 +260,12 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
     $pending_uid = (int)$_SESSION['wcs_2fa_pending_uid'];
     $submitted_2fa_code = slweg($_POST['form_2fa_code'] ?? '');
+    $tfa_fails = (int)($_SESSION['wcs_2fa_fails'] ?? 0);
 
-    if (!$csrf_error && $revision_status && $submitted_2fa_code !== '') {
+    if ($tfa_fails >= 5 || phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, false)) {
+        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+        $err = 1;
+    } elseif (!$csrf_error && $revision_status && $submitted_2fa_code !== '') {
 
         $sql_query = 'SELECT * FROM ' . DB_PREPEND . 'user WHERE usr_id=' . $pending_uid . ' AND usr_aktiv=1 AND (usr_fe=1 OR usr_fe=2) LIMIT 1';
         $result = _dbQuery($sql_query);
@@ -281,7 +294,9 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
             if ($tfa_valid) {
                 $wcs_user = $result[0]['usr_login'];
-                unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang']);
+                unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+                phpwcms_rate_limit_clear('be_2fa_uid:' . $pending_uid);
+                phpwcms_rate_limit_clear('be_login_user:' . strtolower($wcs_user));
 
                 $_SESSION['wcs_user']           = $wcs_user;
                 $_SESSION['wcs_user_name']      = empty($result[0]['usr_name']) ? $wcs_user : $result[0]['usr_name'];
@@ -293,6 +308,13 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                 $_SESSION['wcs_user_logtime']   = time();
                 $_SESSION['wcs_user_admin']     = intval($result[0]['usr_admin']);
                 $_SESSION['wcs_user_thumb']     = 1;
+
+                if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision']) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
+                    $revision_status = phpwcms_revision_check($phpwcms['revision']);
+                    if ($revision_status && !empty($GLOBALS['phpwcms']['revision_success'])) {
+                        $_SESSION['wcs_revision_notice'] = $BL['login_revision_success'] . ': ' . implode(', ', $GLOBALS['phpwcms']['revision_success']) . '.';
+                    }
+                }
 
                 if (empty($_POST['customlang']) && !empty($result[0]['usr_lang'])) {
                     $usr_lang = strtolower($result[0]['usr_lang']);
@@ -374,9 +396,16 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
         }
     }
 
+    $_SESSION['wcs_2fa_fails'] = $tfa_fails + 1;
+    phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, true);
     register_failed_login();
     $err = 1;
-    $step_2fa = true;
+    if ($_SESSION['wcs_2fa_fails'] >= 5) {
+        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+        $step_2fa = false;
+    } else {
+        $step_2fa = true;
+    }
 
 } elseif (isset($_POST['form_aktion']) && $_POST['form_aktion'] == 'login' && $json_check === 1) {
 
@@ -388,7 +417,10 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
     $sql_query  = "SELECT * FROM " . DB_PREPEND . "user WHERE usr_login=" . _dbEscape($wcs_user) . " AND usr_aktiv=1 AND (usr_fe=1 OR usr_fe=2)";
 
-    if(!$csrf_error && $revision_status) {
+    $login_rate_limited = phpwcms_rate_limit('be_login_ip:' . getRemoteIP(), 20, 900, false)
+        || ($wcs_user !== '' && phpwcms_rate_limit('be_login_user:' . strtolower($wcs_user), 10, 900, false));
+
+    if(!$csrf_error && $revision_status && !$login_rate_limited) {
 
         $result = _dbQuery($sql_query);
 
@@ -450,6 +482,13 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                     $_SESSION["wcs_user_logtime"]   = time();
                     $_SESSION["wcs_user_admin"]     = intval($result[0]["usr_admin"]);
                     $_SESSION["wcs_user_thumb"]     = 1;
+
+                    if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision']) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
+                        $revision_status = phpwcms_revision_check($phpwcms['revision']);
+                        if ($revision_status && !empty($GLOBALS['phpwcms']['revision_success'])) {
+                            $_SESSION['wcs_revision_notice'] = $BL['login_revision_success'] . ': ' . implode(', ', $GLOBALS['phpwcms']['revision_success']) . '.';
+                        }
+                    }
                     if(empty($_POST['customlang']) && !empty($result[0]["usr_lang"])) {
                         $usr_lang = strtolower($result[0]["usr_lang"]);
                         if (isset($lang_aliases[$usr_lang])) {
@@ -589,6 +628,9 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'send_reset_link')
     $reset_account = slweg($_POST['form_reset_account'] ?? '');
 
     if (!$csrf_error && $reset_account !== '') {
+        $reset_throttled = phpwcms_password_reset_rate_limited('be_reset_ip:' . getRemoteIP(), 60)
+            || phpwcms_password_reset_rate_limited('be_reset_acct:' . strtolower($reset_account), 120);
+        if (!$reset_throttled) {
         $sql = 'SELECT usr_id, usr_login, usr_email, usr_name, usr_vars FROM ' . DB_PREPEND . 'user WHERE (usr_login = ' . _dbEscape($reset_account) . ' OR LOWER(usr_email) = ' . _dbEscape(strtolower($reset_account)) . ') AND usr_aktiv = 1 AND (usr_fe = 1 OR usr_fe = 2) LIMIT 1';
         $user_res = _dbQuery($sql);
 
@@ -611,26 +653,33 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'send_reset_link')
 
             _dbUpdate('user', ['usr_vars' => serialize($u_vars)], 'WHERE usr_id = ' . (int)$user['usr_id']);
 
-            $reset_link = PHPWCMS_URL . get_login_file() . '?reset_token=' . rawurlencode($raw_token) . '&u=' . (int)$user['usr_id'];
-            $rendered_mail = render_system_email('password_reset', [
-                '{NAME}'       => empty($user['usr_name']) ? $user['usr_login'] : $user['usr_name'],
-                '{LOGIN}'      => $user['usr_login'],
-                '{SITE}'       => PHPWCMS_HOST,
-                '{SITE_URL}'   => PHPWCMS_URL,
-                '{RESET_LINK}' => $reset_link,
-                '{EXPIRES}'    => '1 hour'
-            ]);
+            $mail_site_url = phpwcms_mail_site_url();
+            if ($mail_site_url === '') {
+                error_log('phpwcms: refusing to send password_reset email because configured site URL is empty or invalid.');
+            } else {
+                $mail_site_host = (string)(parse_url($mail_site_url, PHP_URL_HOST) ?? '');
+                $reset_link = $mail_site_url . get_login_file() . '?reset_token=' . rawurlencode($raw_token) . '&u=' . (int)$user['usr_id'];
+                $rendered_mail = render_system_email('password_reset', [
+                    '{NAME}'       => empty($user['usr_name']) ? $user['usr_login'] : $user['usr_name'],
+                    '{LOGIN}'      => $user['usr_login'],
+                    '{SITE}'       => $mail_site_host,
+                    '{SITE_URL}'   => $mail_site_url,
+                    '{RESET_LINK}' => $reset_link,
+                    '{EXPIRES}'    => '1 hour'
+                ]);
 
-            sendEmail([
-                'recipient'  => $user['usr_email'],
-                'toName'     => $user['usr_name'],
-                'subject'    => $rendered_mail['subject'],
-                'isHTML'     => true,
-                'html'       => $rendered_mail['html'],
-                'text'       => $rendered_mail['text'],
-                'from'       => $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? '',
-                'fromName'   => get_brand_name()
-            ]);
+                sendEmail([
+                    'recipient'  => $user['usr_email'],
+                    'toName'     => $user['usr_name'],
+                    'subject'    => $rendered_mail['subject'],
+                    'isHTML'     => true,
+                    'html'       => $rendered_mail['html'],
+                    'text'       => $rendered_mail['text'],
+                    'from'       => $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? '',
+                    'fromName'   => get_brand_name()
+                ]);
+            }
+        }
         }
 
         // Always show the same neutral success message to prevent user enumeration
@@ -707,25 +756,31 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'set_new_password'
 
                         // Send confirmation email
                         if (!empty($user_res[0]['usr_email']) && is_valid_email($user_res[0]['usr_email'])) {
-                            $rendered_mail = render_system_email('password_changed', [
-                                '{NAME}'       => empty($user_res[0]['usr_name']) ? $user_res[0]['usr_login'] : $user_res[0]['usr_name'],
-                                '{LOGIN}'      => $user_res[0]['usr_login'],
-                                '{SITE}'       => PHPWCMS_HOST,
-                                '{SITE_URL}'   => PHPWCMS_URL,
-                                '{LOGIN_PAGE}' => PHPWCMS_URL . get_login_file(),
-                                '{ADMIN_EMAIL}'=> $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? ''
-                            ]);
+                            $mail_site_url = phpwcms_mail_site_url();
+                            if ($mail_site_url === '') {
+                                error_log('phpwcms: refusing to send password_changed email because configured site URL is empty or invalid.');
+                            } else {
+                                $mail_site_host = (string)(parse_url($mail_site_url, PHP_URL_HOST) ?? '');
+                                $rendered_mail = render_system_email('password_changed', [
+                                    '{NAME}'        => empty($user_res[0]['usr_name']) ? $user_res[0]['usr_login'] : $user_res[0]['usr_name'],
+                                    '{LOGIN}'       => $user_res[0]['usr_login'],
+                                    '{SITE}'        => $mail_site_host,
+                                    '{SITE_URL}'    => $mail_site_url,
+                                    '{LOGIN_PAGE}'  => $mail_site_url . get_login_file(),
+                                    '{ADMIN_EMAIL}' => $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? ''
+                                ]);
 
-                            sendEmail([
-                                'recipient'  => $user_res[0]['usr_email'],
-                                'toName'     => $user_res[0]['usr_name'],
-                                'subject'    => $rendered_mail['subject'],
-                                'isHTML'     => true,
-                                'html'       => $rendered_mail['html'],
-                                'text'       => $rendered_mail['text'],
-                                'from'       => $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? '',
-                                'fromName'   => get_brand_name()
-                            ]);
+                                sendEmail([
+                                    'recipient'  => $user_res[0]['usr_email'],
+                                    'toName'     => $user_res[0]['usr_name'],
+                                    'subject'    => $rendered_mail['subject'],
+                                    'isHTML'     => true,
+                                    'html'       => $rendered_mail['html'],
+                                    'text'       => $rendered_mail['text'],
+                                    'from'       => $phpwcms['admin_email'] ?? $phpwcms['SMTP_FROM_EMAIL'] ?? '',
+                                    'fromName'   => get_brand_name()
+                                ]);
+                            }
                         }
                     }
                 }

@@ -12,23 +12,30 @@ $phpwcms = array();
 require_once( '../include/config/conf.inc.php' );
 require_once( '../include/inc_lib/default.inc.php' );
 
-$img_file = ( isset( $_GET['i'] ) ) ? rawurldecode( $_GET['i'] ) : '';
+$img_dir = realpath(PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img');
+$img_file_raw = isset($_GET['i']) ? basename(str_replace('\\', '/', rawurldecode($_GET['i']))) : '';
+$img_file_path = ($img_dir !== false && $img_file_raw !== '' && $img_file_raw !== '.' && $img_file_raw !== '..')
+    ? realpath($img_dir . DIRECTORY_SEPARATOR . $img_file_raw)
+    : false;
+if ($img_file_path === false || $img_dir === false || !str_starts_with($img_file_path, $img_dir . DIRECTORY_SEPARATOR) || !is_file($img_file_path)) {
+    $img_file_path = '';
+}
 $img_quality = 87;
-$img_info = @getimagesize( PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img/' . $img_file );
+$img_info = $img_file_path !== '' ? @getimagesize($img_file_path) : false;
 $img_val = ( isset( $_GET['v'] ) ) ? explode( ',', $_GET['v'] ) : array( 1, 7, 7, 'FFFFFF', 'FF4000' );
-$img_val[0] = intval( $img_val[0] ); // border in px
-$img_val[1] = empty( $img_val[1] ) ? 0 : intval( $img_val[1] ); // width in px
-$img_val[2] = empty( $img_val[2] ) ? 0 : intval( $img_val[2] ); // height in px
+$img_val[0] = max(0, min(64, (int)($img_val[0] ?? 1))); // border in px
+$img_val[1] = max(1, min(256, (int)($img_val[1] ?? 7))); // width in px
+$img_val[2] = max(1, min(256, (int)($img_val[2] ?? 7))); // height in px
 $img_val[3] = empty( $img_val[3] ) ? hex2rgb( 'FFFFFF' ) : hex2rgb( $img_val[3] ); // background color array RGB
 $img_val[4] = empty( $img_val[4] ) ? hex2rgb( 'FF4000' ) : hex2rgb( $img_val[4] ); // fill color array RGB
 $img_val[5] = round( $img_val[1] / 2 ); // position -x
 $img_val[6] = round( $img_val[2] / 2 ); // position -y
-$img_val[7] = $img_val[1] - ( 2 * $img_val[0] ); // width inner fill
-$img_val[8] = $img_val[2] - ( 2 * $img_val[0] ); // height inner fill
+$img_val[7] = max(0, $img_val[1] - ( 2 * $img_val[0] )); // width inner fill
+$img_val[8] = max(0, $img_val[2] - ( 2 * $img_val[0] )); // height inner fill
 $do = 0;
 
 if ( $img_info ) {
-    $img_file = PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img/' . $img_file;
+    $img_file = $img_file_path;
 
     switch ( $img_info[2] ) {
         case IMAGETYPE_GIF: // GIF
@@ -90,8 +97,9 @@ if ( $img_info ) {
     unset( $img_point );
 }
 
-if ( $do ) {
+if ( $do && !empty($img_source) ) {
     header( 'Content-type: ' . $img_mimetype );
+    header( 'X-Content-Type-Options: nosniff' );
 
     switch ( $img_target ) {
         case 'jpg':

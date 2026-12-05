@@ -75,6 +75,22 @@ $fmp_data = array(
     'fmp_set_downloadbutton'    => empty($_POST['fmp_set_downloadbutton']) ? 0 : 1
 );
 
+// Validate bound archive file IDs against user visibility
+$file_binding_uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+$file_binding_all = phpwcms_file_binding_can_access_all();
+foreach (array(
+    'fmp_internal_id'      => 'fmp_internal_name',
+    'fmp_internal_id_h264' => 'fmp_internal_name_h264',
+    'fmp_internal_id_webm' => 'fmp_internal_name_webm',
+    'fmp_internal_id_ogg'  => 'fmp_internal_name_ogg',
+    'fmp_img_id'           => 'fmp_img_name',
+) as $id_key => $name_key) {
+    if ($fmp_data[$id_key] > 0 && !phpwcms_is_file_binding_allowed($fmp_data[$id_key], $file_binding_uid, $file_binding_all)) {
+        $fmp_data[$id_key] = 0;
+        $fmp_data[$name_key] = '';
+    }
+}
+
 // make some checks
 // Flash
 if(empty($fmp_data['fmp_external_file']) && $fmp_data['fmp_int_ext'] == 1) {

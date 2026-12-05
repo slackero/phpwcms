@@ -1099,7 +1099,9 @@ $content['all'] = str_replace('{RSSIMG}', $template_default['rss']['image'], $co
 $content['all'] = preg_replace_callback('/\{KEYWORD:(.*?)\}/', 'get_keyword_link', $content['all']);
 
 // include external HTML page but only part between <body></body>
-$content['all'] = preg_replace_callback('/\{URL:(.*?)\}/i', 'include_url', $content['all']);
+if (!empty($phpwcms['enable_url_rptag'])) {
+    $content['all'] = preg_replace_callback('/\{URL:(.*?)\}/i', 'include_url', $content['all']);
+}
 
 // special browse the content links: UP, NEXT, PREVIOUS
 // echo get_index_link_up('UP')." | ".get_index_link_prev('PREV',1).' | '.get_index_link_next('NEXT',1);

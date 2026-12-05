@@ -38,7 +38,11 @@ $content['reference']['showlist']   = 0;
 
 if(is_array($content['reference']["list"]) && count($content['reference']["list"])) {
 
-    $img_sql = "SELECT * FROM ".DB_PREPEND."file WHERE (";
+    $file_binding = phpwcms_file_binding_sql(
+        (int)($_SESSION['wcs_user_id'] ?? 0),
+        phpwcms_file_binding_can_access_all()
+    );
+    $img_sql = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE ' . $file_binding . ' AND (';
     $imgx = 0;
 
     foreach($content['reference']["list"] as $key => $value) {
@@ -84,6 +88,17 @@ if(is_array($content['reference']["list"]) && count($content['reference']["list"
                 }
             }
         }
+        $filtered_list = array();
+        foreach ($content['reference']['list'] as $entry) {
+            if (isset($entry[0])) {
+                $filtered_list[] = $entry;
+            }
+        }
+        $content['reference']['list'] = $filtered_list;
+        $content['reference']['col']  = count($filtered_list);
+    } else {
+        $content['reference']['list'] = array();
+        $content['reference']['col']  = 0;
     }
 
     // check if more than 1 reference image available

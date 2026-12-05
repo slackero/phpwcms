@@ -35,7 +35,11 @@ $content['tmp_images'] = array();
 $imgx = 0;
 
 if(is_array($content["poll_list"]) && sizeof($content["poll_list"])) {
-    $img_sql = "SELECT * FROM " . DB_PREPEND . "file WHERE (";
+    $file_binding = phpwcms_file_binding_sql(
+        (int)($_SESSION['wcs_user_id'] ?? 0),
+        phpwcms_file_binding_can_access_all()
+    );
+    $img_sql = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE ' . $file_binding . ' AND (';
     $img_sort = array();
 
     foreach($content["poll_list"] as $key => $value) {

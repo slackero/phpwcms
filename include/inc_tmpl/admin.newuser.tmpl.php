@@ -32,7 +32,7 @@ if(isset($_POST["form_aktion"]) && $_POST["form_aktion"] === "create_account") {
     $new_email          = clean_slweg($_POST["form_newemail"]);
     $new_name           = clean_slweg($_POST["form_newrealname"]);
     $set_user_aktiv     = isset($_POST["form_active"]) ? 1 : 0;
-    $set_user_admin     = isset($_POST["form_admin"]) ? 1 : 0;
+    $set_user_admin     = (!empty($_SESSION['wcs_user_admin']) && isset($_POST["form_admin"])) ? 1 : 0;
     $set_user_fe        = isset($_POST["form_feuser"]) ? intval($_POST["form_feuser"]) : 0;
     if($set_user_admin) {
         $set_user_fe = 2;

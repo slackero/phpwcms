@@ -82,13 +82,17 @@ function dl_file_resume($file='', $fileinfo=array(), $onsuccess = false) {
 
     // Inline delivery is limited to MIME types that cannot execute scripts.
     // The detected type wins over the stored, possibly client supplied, one.
-    if($disposition === 'inline' && extension_loaded('fileinfo') && ($finfo = finfo_open(FILEINFO_MIME))) {
-        $detected_mimetype = finfo_file($finfo, $file);
-        unset($finfo);
-        if(empty($detected_mimetype) || !is_inline_mimetype($detected_mimetype)) {
+    if($disposition === 'inline') {
+        if(extension_loaded('fileinfo') && ($finfo = finfo_open(FILEINFO_MIME))) {
+            $detected_mimetype = finfo_file($finfo, $file);
+            unset($finfo);
+            if(empty($detected_mimetype) || !is_inline_mimetype($detected_mimetype)) {
+                $disposition = 'attachment';
+            } else {
+                $fileinfo['mimetype'] = $detected_mimetype;
+            }
+        } elseif(empty($fileinfo['mimetype']) || !is_inline_mimetype($fileinfo['mimetype'])) {
             $disposition = 'attachment';
-        } else {
-            $fileinfo['mimetype'] = $detected_mimetype;
         }
     }
 
@@ -120,7 +124,7 @@ function dl_file_resume($file='', $fileinfo=array(), $onsuccess = false) {
 
     $size = filesize($file);
 
-    header('Content-Disposition: '.$disposition.'; filename="'.$filename.'"');
+    header('Content-Disposition: ' . $disposition . '; ' . phpwcms_content_disposition_filename($filename));
     header('Content-Length: '.$size);
 
     //reset time limit for big files

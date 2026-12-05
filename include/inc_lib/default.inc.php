@@ -1054,9 +1054,17 @@ function cleanupPOSTandGET() {
 function remove_unsecure_rptags($check) {
     // remove special replacement tags for security reasons
     // bc input fields can be used for code injection
-    $check = preg_replace(['/\{PHP:.*?\}/i', '/\{PHPVAR:.*?\}[\r\n]*/si', '/\[PHP\].*?\[\/PHP\][\r\n]*/si', '/\{URL:.*?\}/i'], '', $check);
+    if (!is_string($check)) {
+        return $check;
+    }
 
-    return str_replace(['[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'], '', $check);
+    do {
+        $before = $check;
+        $check = preg_replace(['/\{PHP:.*?\}/i', '/\{PHPVAR:.*?\}[\r\n]*/si', '/\[PHP\].*?\[\/PHP\][\r\n]*/si', '/\{URL:.*?\}/i'], '', $check);
+        $check = str_ireplace(['[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'], '', (string)$check);
+    } while ($check !== $before);
+
+    return $check;
 }
 
 /**
@@ -1858,6 +1866,503 @@ function phpwcms_archive_visibility_sql($anonymous = true) {
     }
 
     return $sql;
+}
+
+/**
+ * Visibility clause for a file record referenced by ID in content bindings.
+ *
+ * A binding must point to an active, non-trashed file that is either public
+ * or owned by the current user. Users with full file-center access (see
+ * phpwcms_file_binding_can_access_all()) may bind every such record.
+ *
+ * @param int  $uid          Current backend user ID
+ * @param bool $canAccessAll Whether the user may access all file records
+ *
+ * @return string SQL fragment, without a leading AND
+ */
+function phpwcms_file_binding_sql(int $uid, bool $canAccessAll): string {
+    $sql = 'f_trash=0 AND f_aktiv=1';
+    if (!$canAccessAll) {
+        if ($uid > 0) {
+            $sql .= ' AND (f_public=1 OR f_uid=' . $uid . ')';
+        } else {
+            $sql .= ' AND f_public=1';
+        }
+    }
+
+    return $sql;
+}
+
+/**
+ * Whether the current user may bind any file record.
+ *
+ * Only superadmins may bind private files owned by other users.
+ *
+ * @return bool
+ */
+function phpwcms_file_binding_can_access_all(): bool {
+    return !empty($_SESSION['wcs_user_admin']);
+}
+
+/**
+ * Filter a list of archive file IDs to those the current user may bind,
+ * preserving the original order and deduplicating.
+ *
+ * @param array<int|string> $ids
+ * @param int               $uid
+ * @param bool              $canAccessAll
+ *
+ * @return array<int, int>
+ */
+function phpwcms_filter_accessible_file_ids(array $ids, int $uid, bool $canAccessAll): array {
+    $clean = array();
+    foreach ($ids as $id) {
+        $intId = (int)$id;
+        if ($intId > 0) {
+            $clean[] = $intId;
+        }
+    }
+    if (!$clean) {
+        return array();
+    }
+
+    $unique = array_values(array_unique($clean));
+    $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'file WHERE f_id IN (' . implode(',', $unique) . ') AND ' . phpwcms_file_binding_sql($uid, $canAccessAll);
+    $rows = _dbQuery($sql);
+    if (!is_array($rows) || !$rows) {
+        return array();
+    }
+
+    $allowed = array();
+    foreach ($rows as $row) {
+        $allowed[(int)$row['f_id']] = true;
+    }
+
+    $filtered = array();
+    foreach ($clean as $intId) {
+        if (isset($allowed[$intId])) {
+            $filtered[] = $intId;
+        }
+    }
+
+    return $filtered;
+}
+
+/**
+ * Check whether a single archive file ID may be bound by the given user.
+ *
+ * @param int  $fileId
+ * @param int  $uid
+ * @param bool $canAccessAll
+ *
+ * @return bool
+ */
+function phpwcms_is_file_binding_allowed(int $fileId, int $uid, bool $canAccessAll): bool {
+    if ($fileId <= 0) {
+        return false;
+    }
+
+    $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'file WHERE f_id=' . $fileId . ' AND ' . phpwcms_file_binding_sql($uid, $canAccessAll) . ' LIMIT 1';
+    return !empty(_dbQuery($sql));
+}
+
+/**
+ * Check whether an archive file name has a publicly visible file record.
+ *
+ * The archive stores files as `<f_hash>.<f_ext>`. Before such a file is
+ * copied or rendered into the public image directory, an active, public,
+ * non-restricted record (`f_granted=0`) must exist so protected files are
+ * never written to publicly web-accessible `content/images/`.
+ *
+ * In backend requests (`$allowBackendOwner = true`, never during frontend
+ * rendering), an authenticated backend user may also render thumbnails for
+ * their own non-trashed files (or any non-trashed file for superadmins).
+ *
+ * @param string $name              File name inside the private archive
+ * @param bool   $allowBackendOwner Allow backend owner/superadmin preview
+ *
+ * @return bool
+ */
+function phpwcms_archive_file_is_public($name, $allowBackendOwner = false) {
+    $name = (string)$name;
+    if ($name === '' || $name !== basename(str_replace('\\', '/', $name)) || str_contains($name, "\0")) {
+        return false;
+    }
+
+    if (!defined('PHPWCMS_DB_VERSION')) {
+        require_once PHPWCMS_ROOT . '/include/inc_lib/dbcon.inc.php';
+    }
+
+    $hash = _dbEscape(cut_ext($name));
+    $ext  = _dbEscape(which_ext($name));
+
+    if ($allowBackendOwner && !defined('FEUSER_LOGIN_STATUS') && !empty($_SESSION['wcs_user_id'])) {
+        $uid = (int)$_SESSION['wcs_user_id'];
+        $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'file WHERE f_hash=' . $hash . ' AND f_ext=' . $ext . ' AND f_trash=0';
+        if (!phpwcms_file_binding_can_access_all()) {
+            $sql .= ' AND ((f_public=1 AND f_aktiv=1) OR f_uid=' . $uid . ')';
+        }
+        $sql .= ' LIMIT 1';
+
+        return !empty(_dbQuery($sql));
+    }
+
+    $sql  = 'SELECT f_id FROM ' . DB_PREPEND . 'file WHERE ';
+    $sql .= 'f_hash=' . $hash . ' AND ';
+    $sql .= 'f_ext=' . $ext . ' AND ';
+    $sql .= phpwcms_archive_visibility_sql(true) . ' LIMIT 1';
+
+    return !empty(_dbQuery($sql));
+}
+
+/**
+ * Format a safe Content-Disposition filename parameter pair
+ * (`filename="..."` ASCII fallback + RFC 5987 `filename*=UTF-8''...`).
+ *
+ * Strips path components, control characters (including CR/LF), and quotes
+ * so attacker-controlled filenames cannot inject headers.
+ *
+ * @param string $filename Raw filename
+ *
+ * @return string Parameter fragment (`filename="..."; filename*=UTF-8''...`)
+ */
+function phpwcms_content_disposition_filename(string $filename): string {
+    $clean = basename(str_replace('\\', '/', $filename));
+    $clean = preg_replace('/[\x00-\x1F\x7F]/u', '', $clean);
+    if ($clean === null || $clean === '') {
+        $clean = 'download';
+    }
+    $ascii = preg_replace('/[^A-Za-z0-9._\- ]/', '_', $clean);
+    if ($ascii === null || trim($ascii) === '') {
+        $ascii = 'download';
+    }
+    $ascii = str_replace(array('"', '\\'), '_', $ascii);
+
+    return 'filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($clean);
+}
+
+/**
+ * Check whether an IPv4 or IPv6 address is publicly routable (not loopback,
+ * RFC1918 private, link-local, CGNAT, multicast, or reserved).
+ *
+ * @param string $ip
+ *
+ * @return bool
+ */
+function phpwcms_is_safe_ip(string $ip): bool {
+    $ip = trim($ip, '[]');
+    if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+        return false;
+    }
+
+    // Reject IPv4-mapped IPv6 addresses unless the embedded IPv4 is safe
+    if (str_contains($ip, ':')) {
+        $packed = @inet_pton($ip);
+        if ($packed === false || strlen($packed) !== 16) {
+            return false;
+        }
+        // ::ffff:0:0/96
+        if (substr($packed, 0, 12) === "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff") {
+            $ipv4 = @inet_ntop(substr($packed, 12, 4));
+            return is_string($ipv4) && phpwcms_is_safe_ip($ipv4);
+        }
+        // Reject unspecified (::), loopback (::1), multicast (ff00::/8),
+        // link-local (fe80::/10), unique local (fc00::/7), and 6to4 (2002::/16) with non-public IPv4
+        $first = ord($packed[0]);
+        $second = ord($packed[1]);
+        if ($first === 0x20 && $second === 0x02) {
+            $ipv4 = @inet_ntop(substr($packed, 2, 4));
+            if (!is_string($ipv4) || !phpwcms_is_safe_ip($ipv4)) {
+                return false;
+            }
+        }
+        if ($first === 0xff || ($first === 0xfe && ($second & 0xc0) === 0x80) || ($first & 0xfe) === 0xfc) {
+            return false;
+        }
+    } else {
+        $long = ip2long($ip);
+        if ($long === false) {
+            return false;
+        }
+        // Explicitly reject CGNAT 100.64.0.0/10, 0.0.0.0/8, 127.0.0.0/8,
+        // 169.254.0.0/16, benchmarking 198.18.0.0/15, multicast/reserved >= 224.0.0.0
+        $u = (int)sprintf('%u', $long);
+        if (
+            ($u & 0xff000000) === 0x00000000 ||
+            ($u & 0xff000000) === 0x7f000000 ||
+            ($u & 0xffc00000) === 0x64400000 ||
+            ($u & 0xffff0000) === 0xa9fe0000 ||
+            ($u & 0xfffe0000) === 0xc6120000 ||
+            ($u & 0xe0000000) === 0xe0000000
+        ) {
+            return false;
+        }
+    }
+
+    return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+}
+
+/**
+ * Validate an outbound HTTP(S) URL against SSRF targets.
+ *
+ * Enforces http/https schemes only, rejects credentials in URL, resolves DNS
+ * records when requested, and verifies that every resolved IP is publicly
+ * routable.
+ *
+ * @param string $url        URL to validate
+ * @param bool   $resolveDns Whether to resolve hostnames via DNS
+ *
+ * @return array{url: string, scheme: string, host: string, port: int, ips: array<int, string>}|false
+ */
+function phpwcms_assert_safe_url(string $url, bool $resolveDns = true) {
+    $url = trim($url);
+    if ($url === '' || preg_match('/[\x00-\x1F\x7F]/', $url)) {
+        return false;
+    }
+
+    $parts = @parse_url($url);
+    if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+        return false;
+    }
+
+    $scheme = strtolower($parts['scheme']);
+    if ($scheme !== 'http' && $scheme !== 'https') {
+        return false;
+    }
+
+    if (isset($parts['user']) || isset($parts['pass'])) {
+        return false;
+    }
+
+    $host = trim($parts['host'], '[]');
+    if ($host === '' || str_contains($host, ' ')) {
+        return false;
+    }
+
+    $port = isset($parts['port']) ? (int)$parts['port'] : ($scheme === 'https' ? 443 : 80);
+    if ($port < 1 || $port > 65535) {
+        return false;
+    }
+
+    $ips = array();
+    if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
+        if (!phpwcms_is_safe_ip($host)) {
+            return false;
+        }
+        $ips[] = $host;
+    } elseif ($resolveDns) {
+        if (function_exists('dns_get_record')) {
+            $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+            if (is_array($records)) {
+                foreach ($records as $record) {
+                    if (!empty($record['ip'])) {
+                        $ips[] = $record['ip'];
+                    } elseif (!empty($record['ipv6'])) {
+                        $ips[] = $record['ipv6'];
+                    }
+                }
+            }
+        }
+        if (!$ips) {
+            $fallback = @gethostbynamel($host);
+            if (is_array($fallback)) {
+                $ips = $fallback;
+            }
+        }
+        if (!$ips) {
+            return false;
+        }
+        foreach ($ips as $ip) {
+            if (!phpwcms_is_safe_ip($ip)) {
+                return false;
+            }
+        }
+    }
+
+    return array(
+        'url'    => $url,
+        'scheme' => $scheme,
+        'host'   => $host,
+        'port'   => $port,
+        'ips'    => array_values(array_unique($ips)),
+    );
+}
+
+/**
+ * Perform an SSRF-safe outbound HTTP(S) GET request with pinned IP resolution,
+ * manual redirect re-validation, strict timeouts, and a maximum response size.
+ *
+ * @param string               $url
+ * @param array<string, mixed> $options
+ *
+ * @return string|false
+ */
+function phpwcms_safe_http_get(string $url, array $options = array()) {
+    if (!function_exists('curl_init')) {
+        return false;
+    }
+
+    $timeout        = max(1, (int)($options['timeout'] ?? 10));
+    $connectTimeout = max(1, (int)($options['connect_timeout'] ?? 5));
+    $maxBytes       = max(1024, (int)($options['max_bytes'] ?? (5 * 1024 * 1024)));
+    $maxRedirects   = max(0, min(5, (int)($options['max_redirects'] ?? 3)));
+    $verifySsl      = array_key_exists('verify_ssl', $options) ? (bool)$options['verify_ssl'] : true;
+    $userAgent      = (string)($options['user_agent'] ?? ('phpwcms/' . (defined('PHPWCMS_VERSION') ? PHPWCMS_VERSION : '2')));
+    $headOnly       = !empty($options['head_only']);
+
+    $currentUrl = $url;
+
+    for ($hop = 0; $hop <= $maxRedirects; $hop++) {
+        $validated = phpwcms_assert_safe_url($currentUrl, true);
+        if ($validated === false || empty($validated['ips'])) {
+            return false;
+        }
+
+        $ip = $validated['ips'][0];
+        $resolveEntry = $validated['host'] . ':' . $validated['port'] . ':' . (str_contains($ip, ':') ? '[' . $ip . ']' : $ip);
+
+        $ch = curl_init();
+        if ($ch === false) {
+            return false;
+        }
+
+        $body = '';
+        $overflow = false;
+        $location = '';
+
+        curl_setopt_array($ch, array(
+            CURLOPT_URL            => $validated['url'],
+            CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_RESOLVE        => array($resolveEntry),
+            CURLOPT_CONNECTTIMEOUT => $connectTimeout,
+            CURLOPT_TIMEOUT        => $timeout,
+            CURLOPT_USERAGENT      => $userAgent,
+            CURLOPT_SSL_VERIFYPEER => $verifySsl,
+            CURLOPT_SSL_VERIFYHOST => $verifySsl ? 2 : 0,
+            CURLOPT_NOBODY         => $headOnly,
+            CURLOPT_HEADERFUNCTION => function ($ch, $headerLine) use (&$location) {
+                if (stripos($headerLine, 'Location:') === 0) {
+                    $location = trim(substr($headerLine, 9));
+                }
+                return strlen($headerLine);
+            },
+            CURLOPT_WRITEFUNCTION  => function ($ch, $chunk) use (&$body, &$overflow, $maxBytes) {
+                $len = strlen($chunk);
+                if (strlen($body) + $len > $maxBytes) {
+                    $overflow = true;
+                    return 0;
+                }
+                $body .= $chunk;
+                return $len;
+            },
+        ));
+
+        $ok = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        unset($ch);
+
+        if ($overflow || $ok === false) {
+            return false;
+        }
+
+        if (in_array($status, array(301, 302, 303, 307, 308), true) && $location !== '') {
+            if (preg_match('#^https?://#i', $location)) {
+                $currentUrl = $location;
+            } elseif (str_starts_with($location, '//')) {
+                $currentUrl = $validated['scheme'] . ':' . $location;
+            } elseif (str_starts_with($location, '/')) {
+                $portPart = (($validated['scheme'] === 'http' && $validated['port'] === 80) || ($validated['scheme'] === 'https' && $validated['port'] === 443)) ? '' : ':' . $validated['port'];
+                $hostForUrl = str_contains($validated['host'], ':') ? '[' . $validated['host'] . ']' : $validated['host'];
+                $currentUrl = $validated['scheme'] . '://' . $hostForUrl . $portPart . $location;
+            } else {
+                return false;
+            }
+            continue;
+        }
+
+        if ($status >= 200 && $status < 300) {
+            return $body;
+        }
+
+        return false;
+    }
+
+    return false;
+}
+
+/**
+ * File-backed server-side sliding-window rate limiter stored in PHPWCMS_TEMP.
+ *
+ * Returns true when the bucket has reached or exceeded $maxAttempts within
+ * the last $windowSeconds. When $recordHit is true and the request is not
+ * yet limited, records the current timestamp atomically.
+ *
+ * @param string $bucket        Identifier (e.g. "login_ip:1.2.3.4")
+ * @param int    $maxAttempts   Maximum allowed attempts inside the window
+ * @param int    $windowSeconds Sliding window length in seconds
+ * @param bool   $recordHit     Whether to record a new attempt
+ *
+ * @return bool True if rate-limited, false if allowed
+ */
+function phpwcms_rate_limit(string $bucket, int $maxAttempts, int $windowSeconds, bool $recordHit = true): bool {
+    $dir = defined('PHPWCMS_TEMP') ? PHPWCMS_TEMP : sys_get_temp_dir() . '/';
+    if (!is_dir($dir) || !is_writable($dir)) {
+        return false;
+    }
+
+    $file = rtrim($dir, '/\\') . '/rl_' . hash('sha256', $bucket) . '.json';
+    $now  = time();
+    $fp   = @fopen($file, 'c+b');
+    if ($fp === false) {
+        return false;
+    }
+
+    $limited = false;
+    if (@flock($fp, LOCK_EX)) {
+        $raw = stream_get_contents($fp);
+        $hits = is_string($raw) && $raw !== '' ? json_decode($raw, true) : array();
+        if (!is_array($hits)) {
+            $hits = array();
+        }
+        $cutoff = $now - $windowSeconds;
+        $hits = array_values(array_filter($hits, static function ($ts) use ($cutoff): bool {
+            return is_int($ts) && $ts > $cutoff;
+        }));
+
+        if (count($hits) >= $maxAttempts) {
+            $limited = true;
+        } elseif ($recordHit) {
+            $hits[] = $now;
+        }
+
+        if ($recordHit || count($hits) > 0) {
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, (string)json_encode($hits));
+            fflush($fp);
+        }
+        flock($fp, LOCK_UN);
+    }
+    fclose($fp);
+
+    return $limited;
+}
+
+/**
+ * Clear a server-side rate-limit bucket (e.g. after successful login).
+ *
+ * @param string $bucket
+ *
+ * @return void
+ */
+function phpwcms_rate_limit_clear(string $bucket): void {
+    $dir = defined('PHPWCMS_TEMP') ? PHPWCMS_TEMP : sys_get_temp_dir() . '/';
+    $file = rtrim($dir, '/\\') . '/rl_' . hash('sha256', $bucket) . '.json';
+    if (is_file($file)) {
+        @unlink($file);
+    }
 }
 
 /**

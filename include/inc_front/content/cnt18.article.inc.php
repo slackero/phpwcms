@@ -43,8 +43,9 @@ $guestbook['cid']        = intval( empty($guestbook['aliasID']) ? $crow["aconten
 $guestbook['image_dir']  = PHPWCMS_ROOT.'/'.PHPWCMS_FILES.'guestbook_'.$guestbook['cid'];
 
 // getting guestbook template
-if(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/guestbook/'.$guestbook['template'])) {
-    $guestbook['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/guestbook/'.$guestbook['template']) );
+$gb_tmpl_path = !empty($guestbook['template']) ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/guestbook', $guestbook['template']) : null;
+if($gb_tmpl_path !== null) {
+    $guestbook['template'] = render_device( @file_get_contents($gb_tmpl_path) );
 } else {
     $guestbook['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/guestbook.tmpl') );
 }
@@ -205,28 +206,37 @@ if($guestbook['visible']) {
 
                 }
 
-            } elseif(!empty($_POST['guestbook_hiddenfile'])) { //same file was just uploaded
+            } elseif(!empty($_POST['guestbook_hiddenfile']) && is_string($_POST['guestbook_hiddenfile'])) { //same file was just uploaded
 
-                $guestbook['hidden'] = unserialize(base64_decode($_POST['guestbook_hiddenfile']), ['allowed_classes' => false]);
-
-                $guestbook['image']['name'] = $guestbook['hidden']['name'];
-                $guestbook['image']['hash'] = $guestbook['hidden']['hash'];
-                $guestbook['image']['file'] = $guestbook['hidden']['file'];
-                if(!file_exists($guestbook['image_dir'].'/'.$guestbook['image']['file'])) {
-
-                    $guestbook['image']['name'] = '';
-                    $guestbook['image']['hash'] = '';
-                    $guestbook['image']['file'] = '';
-
+                $gb_hmac_key = hash('sha256', ($phpwcms['db_pass'] ?? '') . '|' . PHPWCMS_ROOT . '|gb|' . $guestbook['cid']);
+                $gb_parts = explode('.', $_POST['guestbook_hiddenfile'], 2);
+                if (count($gb_parts) === 2 && hash_equals(hash_hmac('sha256', $gb_parts[1], $gb_hmac_key), $gb_parts[0])) {
+                    $gb_decoded = @json_decode((string)base64_decode($gb_parts[1], true), true);
+                    if (is_array($gb_decoded) && !empty($gb_decoded['file'])) {
+                        $gb_file = basename(str_replace('\\', '/', (string)$gb_decoded['file']));
+                        if ($gb_file !== '' && $gb_file !== '.' && $gb_file !== '..' && is_file($guestbook['image_dir'] . '/' . $gb_file)) {
+                            $guestbook['image']['name'] = (string)($gb_decoded['name'] ?? '');
+                            $guestbook['image']['hash'] = (string)($gb_decoded['hash'] ?? '');
+                            $guestbook['image']['file'] = $gb_file;
+                        }
+                    }
                 }
             }
 
             $guestbook['image_error_count'] = count($guestbook['error']['image']);
 
-            if(!$guestbook['image_error_count'] && isset($guestbook['image']['file']) && file_exists($guestbook['image_dir'].'/'.$guestbook['image']['file'])) {
+            if(!$guestbook['image_error_count'] && isset($guestbook['image']['file']) && file_exists($guestbook['image_dir'].'/'.basename($guestbook['image']['file']))) {
+
+                $gb_hmac_key = hash('sha256', ($phpwcms['db_pass'] ?? '') . '|' . PHPWCMS_ROOT . '|gb|' . $guestbook['cid']);
+                $gb_payload  = base64_encode((string)json_encode(array(
+                    'name' => $guestbook['image']['name'],
+                    'hash' => $guestbook['image']['hash'],
+                    'file' => basename($guestbook['image']['file']),
+                )));
+                $gb_signed = hash_hmac('sha256', $gb_payload, $gb_hmac_key) . '.' . $gb_payload;
 
                 $guestbook['hidden']  = '<input type="hidden" name="guestbook_hiddenfile" value="';
-                $guestbook['hidden'] .= base64_encode(serialize(array('name'=>$guestbook['image']['name'], 'hash'=>$guestbook['image']['hash'], 'file'=>$guestbook['image']['file'])));
+                $guestbook['hidden'] .= html($gb_signed);
                 $guestbook['hidden'] .= '" />';
 
             } else {
@@ -371,11 +381,9 @@ if($guestbook['visible']) {
             $guestbook['post']['url'] = preg_replace('/(mailto|http|https):{0,1}/i', '', $guestbook['post']['url']);
             list($guestbook['post']['url']) = explode('?', $guestbook['post']['url'], 2);
             $guestbook['post']['url'] = str_replace('//', '', trim($guestbook['post']['url']));
-            if($content["guestbook"]["gb_urlcheck"] && @ini_get('allow_url_fopen')) {
-                if($guestbook['fp'] = @fopen('http://'.$guestbook['post']['url'], 'r')) {
-                    @fclose($guestbook['fp']);
-                }
-                if(empty($guestbook['fp'])) {
+            if(!empty($content["guestbook"]["gb_urlcheck"])) {
+                $gb_check_url = 'http://' . $guestbook['post']['url'];
+                if (phpwcms_safe_http_get($gb_check_url, array('head_only' => true, 'timeout' => 5, 'max_redirects' => 2)) === false) {
                     $guestbook['error']['url'] = 'The given URL could not be verified.';
                 }
             }

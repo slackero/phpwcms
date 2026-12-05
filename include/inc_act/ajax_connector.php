@@ -19,10 +19,11 @@ require PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
-if(empty($_SESSION['wcs_user']) || empty($_SESSION['PHPWCMS_BROWSER_HASH']) || $_SESSION['PHPWCMS_BROWSER_HASH'] !== $GLOBALS['phpwcms']['USER_AGENT']['hash']) {
+if (!checkLogin('RETURN')) {
 	headerRedirect('', 401);
 	die('Sorry, access forbidden');
 }
+validate_csrf_tokens();
 
 if(isset($_POST['action'])) {
     $action		= $_POST['action'];
@@ -88,6 +89,10 @@ switch($action) {
 		break;
 
 	case 'flush_image_cache':
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			headerRedirect('', 405);
+			die();
+		}
 		if (!has_admin_permission('adm')) {
 			headerRedirect('', 401);
 			die();
@@ -120,6 +125,10 @@ switch($action) {
   //end
 
 	case 'set_theme':
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			headerRedirect('', 405);
+			die();
+		}
 		$theme = in_array($value, array('light', 'dark', 'auto'), true) ? $value : 'auto';
 		$_SESSION['wcs_user_theme'] = $theme;
 		set_theme_cookie($theme);

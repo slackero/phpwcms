@@ -24,17 +24,30 @@ if (is_file($cust_lang)) {
     include $cust_lang;
 }
 
-if (empty($_SESSION['wcs_user_id']) || !validate_csrf_get_token()) {
-    $errMsg = !empty($BL['CSRF_GET_FAILED']) ? clean_plain_utf8($BL['CSRF_GET_FAILED']) : 'Session or CSRF failure';
+if (!checkLogin('RETURN')) {
+    headerRedirect('', 401);
+    $errMsg = !empty($BL['CSRF_GET_FAILED']) ? clean_plain_utf8($BL['CSRF_GET_FAILED']) : 'Session expired';
     die(json_encode(['jquery-upload-file-error' => $errMsg]));
 }
 
-// Detect POST Content-Length overflow
+if (!has_admin_permission('fileupload')) {
+    headerRedirect('', 403);
+    die(json_encode(['jquery-upload-file-error' => 'Permission denied']));
+}
+
+// Detect POST Content-Length overflow before CSRF check (empty $_POST when exceeding post_max_size)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTENT_LENGTH'] > 0) {
     $max_post = ini_get('post_max_size');
     $errMsg = sprintf(clean_plain_utf8($BL['be_fprivup_err10'] ?? 'Server limit exceeded: %s'), $max_post);
     die(json_encode(['jquery-upload-file-error' => $errMsg]));
 }
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    headerRedirect('', 405);
+    die(json_encode(['jquery-upload-file-error' => 'Method not allowed']));
+}
+
+validate_csrf_tokens();
 
 if (@ini_get('post_max_size')) {
     $post_max_size = return_bytes(ini_get('post_max_size'));

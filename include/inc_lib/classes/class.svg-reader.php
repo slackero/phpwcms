@@ -63,11 +63,14 @@ class SVGMetadataExtractor {
             $sanitizer = new Sanitizer();
             $sanitizer->minify(true);
             $sanitizer->removeXMLTag(true);
+            $sanitizer->removeRemoteReferences(true);
             $cleanSVG = $sanitizer->sanitize($svgContent);
-            if ($cleanSVG) {
-                $svgContent = trim($cleanSVG);
-                file_put_contents($filename, $svgContent);
+            if ($cleanSVG === false || trim($cleanSVG) === '') {
+                @unlink($filename);
+                return false;
             }
+            $svgContent = trim($cleanSVG);
+            file_put_contents($filename, $svgContent);
         }
 
         // Suppress XML warnings and parse root <svg> tag with SimpleXML.

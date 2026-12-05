@@ -74,24 +74,39 @@ if(!empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/f
         $_loginData['login']        = slweg($_POST['feLogin']);
         $_loginData['password']     = slweg($_POST['fePassword']);
         $_loginData['remember']     = empty($_POST['feRemember']) ? 0 : 1;
-        $_loginData['query_result'] = _checkFrontendUserLogin($_loginData['login'], md5($_loginData['password']), $_loginData['validate_db']);
+        $_loginData['query_result'] = _checkFrontendUserLogin($_loginData['login'], $_loginData['password'], $_loginData['validate_db'], true);
 
         // ok, and now check if we got valid login data
         if($_loginData['query_result'] !== false && is_array($_loginData['query_result']) && count($_loginData['query_result'])) {
 
+            if (!headers_sent()) {
+                session_regenerate_id(true);
+            }
+            $_loginData['session_key'] = session_id();
+            $fe_userdata = _getFrontendUserBaseData($_loginData['query_result']);
+            $_SESSION['PHPWCMS_FE_LOGIN']                       = $_loginData['login'];
+            $_SESSION['PHPWCMS_FE_USERDATA']                    = $fe_userdata;
             $_SESSION[ $_loginData['session_key'] ]             = $_loginData['login'];
-            $_SESSION[ $_loginData['session_key'].'_userdata']  = _getFrontendUserBaseData($_loginData['query_result']);
+            $_SESSION[ $_loginData['session_key'].'_userdata']  = $fe_userdata;
 
             if($_loginData['remember'] && !empty($_loginData['felogin_cookie_expire'])) {
 
+                $remember_token = _createFeRememberToken(
+                    $fe_userdata['source'],
+                    (int)$fe_userdata['id'],
+                    (int)$_loginData['felogin_cookie_expire']
+                );
                 setcookie(
                     'phpwcmsFeLoginRemember',
-                    $_loginData['login'].'##-|-##'.md5($_loginData['password']).'##-|-##'.$_loginData['validate_db']['userdetail'].'##-|-##'.$_loginData['validate_db']['backenduser'],
-                    time() + $_loginData['felogin_cookie_expire'],
-                    '/',
-                    getCookieDomain(),
-                    PHPWCMS_SSL,
-                    true
+                    $remember_token,
+                    array(
+                        'expires'  => time() + (int)$_loginData['felogin_cookie_expire'],
+                        'path'     => '/',
+                        'domain'   => getCookieDomain(),
+                        'secure'   => PHPWCMS_SSL,
+                        'httponly' => true,
+                        'samesite' => 'Lax',
+                    )
                 );
 
             }
@@ -268,7 +283,7 @@ if(!empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/f
                 if($reset_data === false) {
                     $_loginData['reset_error'] = 'The reset link is invalid or has expired.';
                 } elseif($reset_data['scope'] === 'userdetail') {
-                    $password_saved = _dbUpdate('userdetail', array('detail_password' => md5($reset_password)), 'WHERE detail_id=' . (int)$reset_data['id']);
+                    $password_saved = _dbUpdate('userdetail', array('detail_password' => password_hash($reset_password, PASSWORD_DEFAULT)), 'WHERE detail_id=' . (int)$reset_data['id']);
                     if($password_saved) {
                         $_loginData['reset_done'] = true;
                     } else {
@@ -276,7 +291,7 @@ if(!empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/f
                         $_loginData['reset_error'] = 'The password could not be saved. Please try again.';
                     }
                 } else {
-                    $password_saved = _dbUpdate('user', array('usr_pass' => md5($reset_password)), 'WHERE usr_id=' . (int)$reset_data['id']);
+                    $password_saved = _dbUpdate('user', array('usr_pass' => password_hash($reset_password, PASSWORD_DEFAULT)), 'WHERE usr_id=' . (int)$reset_data['id']);
                     if($password_saved) {
                         $_loginData['reset_done'] = true;
                     } else {

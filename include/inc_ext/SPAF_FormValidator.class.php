@@ -88,9 +88,16 @@ class SPAF_FormValidator {
     public function tagUser(): bool {
         if ($this->no_session) {
             $tag    = $this->getRandomString($this->char_num);
-            $cookie = md5(microtime() . $_SERVER['REMOTE_ADDR']);
+            $cookie = bin2hex(random_bytes(16));
 
-            setcookie($this->tag_cookie, $cookie, 0, '/');
+            $is_https = !empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+            setcookie($this->tag_cookie, $cookie, array(
+                'expires'  => 0,
+                'path'     => '/',
+                'secure'   => $is_https,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ));
             $_COOKIE[$this->tag_cookie] = $cookie;
 
             $this->writeFile($this->work_dir . $cookie . '.' . $this->work_ext, $tag);

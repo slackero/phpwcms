@@ -470,10 +470,28 @@ function custom_field_sanitize_value($field_def, $raw_value) {
         return preg_match('/^#([a-f0-9]{3}|[a-f0-9]{6})$/i', $val) ? $val : '';
     } elseif ($type === 'date') {
         return clean_slweg((string)$raw_value, 20);
-    } elseif ($type === 'file') {
-        return is_array($raw_value) ? $raw_value : clean_slweg((string)$raw_value);
-    } elseif ($type === 'image') {
-        return is_array($raw_value) ? $raw_value : clean_slweg((string)$raw_value);
+    } elseif ($type === 'file' || $type === 'image') {
+        $uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+        $canAccessAll = phpwcms_file_binding_can_access_all();
+        if (is_array($raw_value)) {
+            foreach (array('file_id', 'image_id') as $id_key) {
+                if (isset($raw_value[$id_key]) && ctype_digit(trim((string)$raw_value[$id_key]))) {
+                    $file_id = (int)$raw_value[$id_key];
+                    if ($file_id > 0 && !phpwcms_is_file_binding_allowed($file_id, $uid, $canAccessAll)) {
+                        $raw_value[$id_key] = '';
+                    }
+                }
+            }
+            return $raw_value;
+        }
+        $clean = clean_slweg((string)$raw_value);
+        if ($clean !== '' && ctype_digit($clean)) {
+            $file_id = (int)$clean;
+            if ($file_id > 0 && !phpwcms_is_file_binding_allowed($file_id, $uid, $canAccessAll)) {
+                return '';
+            }
+        }
+        return $clean;
     } elseif (in_array($render, array('html', 'markdown', 'wysiwyg'))) {
         return slweg((string)$raw_value);
     } else {
@@ -643,7 +661,9 @@ function custom_field_file_url($value, $type = 'file') {
         return $resolved[$key];
     }
 
-    $sql  = 'SELECT f_hash, f_ext, f_name FROM ' . DB_PREPEND . 'file WHERE f_id=' . (int)$value . ' AND f_trash=0 AND f_aktiv=1';
+    $anonymous = !(defined('FEUSER_LOGIN_STATUS') && constant('FEUSER_LOGIN_STATUS'));
+    $sql  = 'SELECT f_hash, f_ext, f_name FROM ' . DB_PREPEND . 'file WHERE f_id=' . (int)$value . ' AND ';
+    $sql .= phpwcms_archive_visibility_sql($anonymous);
     $file = _dbQuery($sql, 'ROW');
     if ($file && !empty($file[0]) && !empty($file[1])) {
         $filename = empty($file[2]) ? ($file[0] . '.' . $file[1]) : $file[2];

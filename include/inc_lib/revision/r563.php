@@ -58,7 +58,8 @@ function phpwcms_revision_r563() {
         'exe', 'com', 'bat', 'cmd', 'msi', 'bin', 'dll', 'vbs', 'wsf', 'scr',
         'app', 'jar', 'java', 'js',
         'htaccess', 'htpasswd', 'ini', 'env', 'conf', 'bak', 'sql',
-        'shtml', 'shtm'
+        'shtml', 'shtm',
+        'html', 'htm', 'xhtml', 'xht', 'svg', 'svgz', 'xml', 'swf'
     );
 
     $quarantine_dir = PHPWCMS_ROOT . '/' . $content_path . 'tmp/.form-upload-quarantine/' . date('Ymd-His');
