@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.9] - 2026-12-07
 
 ### Added
 - **SWFObject Vendored:** `template/lib/swfobject/swfobject.js` (2.2) now ships locally for the legacy Flash content parts. The Google CDN fallback is pinned with a SHA-384 `integrity` attribute. No CDN request in a stock installation.

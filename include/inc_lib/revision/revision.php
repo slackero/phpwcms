@@ -8,6 +8,6 @@
  *
  **/
 
-const PHPWCMS_VERSION = '2.0.0-beta.8';
-const PHPWCMS_RELEASE_DATE = '2026/11/26';
+const PHPWCMS_VERSION = '2.0.0-beta.9';
+const PHPWCMS_RELEASE_DATE = '2026/12/07';
 const PHPWCMS_REVISION = '567';
