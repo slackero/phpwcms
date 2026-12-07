@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.12.10] - 2026-11-26
+## [1.12.11] - 2026-12-07
 
 ### Security
 - **CSRF Validation:** `validate_csrf_tokens()` now validates every `POST` request, even with an empty body, validates the GET token for `GET`, and rejects other HTTP methods. Posted token names are limited to the generated form token and the `csrf_<32 hex>` pattern instead of being used as arbitrary session keys, and all token comparisons use `hash_equals()`. The AJAX connector requires a backend login and a CSRF token for cache flushes; `act_guestbook.php` requires article ownership or administrator permission for the requested guestbook.
@@ -26,6 +26,11 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - **PHP Dependencies:** tinymce-i18n 26.11.2, SimplePie 1.9.0, PHPMailer 7.5.0, Textile 4.1.13, TinyMCE 8.11.1 and CommonMark 2.10.11; `composer audit` reports no advisories.
+
+## [1.12.10] - 2026-11-26
+
+### Security
+- **Inline JavaScript escaping in the backend:** article and content-part titles reached the article structure list through `js_singlequote()`, which only HTML-encodes quotes. The HTML parser decodes `&#39;` before the inline handler is compiled, so a backend user below administrator could store `X'+((document.title='…'),'')+'` as an article title, content-part title, subtitle or comment and run script in an administrator's session when the list was opened, a row was hovered, or a delete action was confirmed. Inline handler values now use `js_inline_string()`, `Tip()` tooltip values use `js_tooltip_string()` so tooltip markup is shown as text, and `js_string()` covers `<script>` blocks, where it also neutralises `</script>`, U+2028 and U+2029. The private file confirms, the file category, newsletter, subscriber, template, page layout, module (ads, calendar, feed import, glossary, shop) and front-end link handlers were converted in the same pass, and `js_singlequote()` is deprecated. A regression test in `tests/core/test-tooltip-escaping.php` now fails when a new output path uses it.
 
 ## [1.12.9] - 2026-11-25
 

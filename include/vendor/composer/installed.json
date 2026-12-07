@@ -356,6 +356,7 @@
                 "roave/security-advisories": "dev-latest"
             },
             "time": "2024-10-15T08:12:46+00:00",
+            "published-time": "2024-10-15T08:13:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -372,6 +373,7 @@
                 "issues": "https://github.com/greew/oauth2-azure-provider/issues",
                 "source": "https://github.com/greew/oauth2-azure-provider/tree/v2.0.0"
             },
+            "abandoned": "ipwsystems/oauth2-entraid-provider",
             "install-path": "../greew/oauth2-azure-provider"
         },
         {
@@ -1910,73 +1912,6 @@
             "install-path": "../phpoffice/wmf"
         },
         {
-            "name": "phpstan/phpstan",
-            "version": "2.4.0",
-            "version_normalized": "2.4.0.0",
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4|^8.0"
-            },
-            "conflict": {
-                "phpstan/phpstan-shim": "*"
-            },
-            "time": "2026-12-04T09:27:29+00:00",
-            "bin": [
-                "phpstan",
-                "phpstan.phar"
-            ],
-            "type": "library",
-            "installation-source": "dist",
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ondřej Mirtes"
-                },
-                {
-                    "name": "Markus Staab"
-                },
-                {
-                    "name": "Vincent Langlet"
-                }
-            ],
-            "description": "PHPStan - PHP Static Analysis Tool",
-            "keywords": [
-                "dev",
-                "static analysis"
-            ],
-            "support": {
-                "docs": "https://phpstan.org/user-guide/getting-started",
-                "forum": "https://github.com/phpstan/phpstan/discussions",
-                "issues": "https://github.com/phpstan/phpstan/issues",
-                "security": "https://github.com/phpstan/phpstan/security/policy",
-                "source": "https://github.com/phpstan/phpstan-src"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/ondrejmirtes",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/phpstan",
-                    "type": "github"
-                }
-            ],
-            "install-path": "../phpstan/phpstan"
-        },
-        {
             "name": "psr/event-dispatcher",
             "version": "1.0.0",
             "version_normalized": "1.0.0.0",
@@ -2773,8 +2708,6 @@
             "install-path": "../tinymce/tinymce"
         }
     ],
-    "dev": true,
-    "dev-package-names": [
-        "phpstan/phpstan"
-    ]
+    "dev": false,
+    "dev-package-names": []
 }
