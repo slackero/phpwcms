@@ -942,7 +942,7 @@ function parse_images($matches) {
         }
         if(isset($matches[3])) {
 
-            $title = html( preg_replace('/\s+/', ' ', clean_slweg( xss_clean( $matches[3] ) ) ) );
+            $title = html( preg_replace('/\s+/', ' ', clean_slweg( $matches[3] ) ) );
             if($title) {
                 $image .= ' title="'.$title.'"';
             }

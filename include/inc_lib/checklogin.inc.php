@@ -48,7 +48,7 @@ if (empty($_SESSION["wcs_user"])) {
 	@session_destroy();
 
     if (!empty($_SERVER['QUERY_STRING'])) {
-        $ref_url = '?ref=' . rawurlencode(PHPWCMS_URL . 'phpwcms.php?' . xss_clean($_SERVER['QUERY_STRING']));
+        $ref_url = '?ref=' . rawurlencode(PHPWCMS_URL . 'phpwcms.php?' . $_SERVER['QUERY_STRING']);
 	} else {
     	$ref_url = '';
 	}

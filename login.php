@@ -78,7 +78,7 @@ define('LOGIN_TOKEN', generate_get_token());
 
 // where user should be redirected too after login
 if(isset($_POST['ref_url']) || isset($_GET['ref'])) {
-    $ref_url = xss_clean(isset($_GET['ref']) ? rawurldecode($_GET['ref']) : $_POST['ref_url']);
+    $ref_url = clean_slweg(isset($_GET['ref']) ? rawurldecode((string)$_GET['ref']) : (string)$_POST['ref_url']);
     if (substr($ref_url, 0, strlen(PHPWCMS_URL)) !== PHPWCMS_URL) {
         $ref_url = '';
     }

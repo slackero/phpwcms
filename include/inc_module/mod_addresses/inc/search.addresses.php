@@ -12,10 +12,10 @@ function get_phone_link($number, $type='tel') {
 
 $dealer = array();
 
-$_continent_select  = isset($_POST['continent_filter']) ? xss_clean(clean_slweg($_POST['continent_filter'])) : ( isset($_GET['sar1']) ? xss_clean(clean_slweg($_GET['sar1'])) : 'EU' );
-$_country_select    = isset($_POST['country_filter']) ? xss_clean(clean_slweg($_POST['country_filter'])) : ( isset($_GET['sar2']) ? xss_clean(clean_slweg($_GET['sar2'])) : 'DE' );
-$_city_select       = isset($_POST['city_filter']) ? xss_clean(clean_slweg($_POST['city_filter'])) : '';
-$_filter            = isset($_POST['filter']) ? xss_clean(clean_slweg($_POST['filter'])) : '';
+$_continent_select  = isset($_POST['continent_filter']) ? clean_slweg($_POST['continent_filter']) : ( isset($_GET['sar1']) ? clean_slweg($_GET['sar1']) : 'EU' );
+$_country_select    = isset($_POST['country_filter']) ? clean_slweg($_POST['country_filter']) : ( isset($_GET['sar2']) ? clean_slweg($_GET['sar2']) : 'DE' );
+$_city_select       = isset($_POST['city_filter']) ? clean_slweg($_POST['city_filter']) : '';
+$_filter            = isset($_POST['filter']) ? clean_slweg($_POST['filter']) : '';
 $_filter_zip        = isset($_POST['filter_zip']) && $_POST['filter_zip'] !== '' ? clean_slweg($_POST['filter_zip']) : '';
 
 
