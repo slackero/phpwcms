@@ -292,7 +292,7 @@ if(!empty($step)) {
                         mysqli_real_escape_string($db, $phpwcms["admin_user"])."', '".
                         mysqli_real_escape_string($db, $phpwcms["admin_pass"])."', '".
                         mysqli_real_escape_string($db, $phpwcms["admin_email"])."', 1, 1, '".
-                        mysqli_real_escape_string($db, $phpwcms['SMTP_FROM_NAME'])."', 2, 2)";
+                        mysqli_real_escape_string($db, $phpwcms['SMTP_FROM_NAME'])."', 2, 0)";
 
                 mysqli_query($db, $sql) or $err = 1;
             }

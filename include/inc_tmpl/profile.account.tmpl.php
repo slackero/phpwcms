@@ -115,9 +115,15 @@ if (!defined('PHPWCMS_ROOT')) {
         }
         ?>
         <select class="v12 width250" name="form_wysiwyg" id="be_WYSIWYG">
-          <option value="0"<?php if(empty($_SESSION["WYSIWYG_EDITOR"]) || $_SESSION["WYSIWYG_EDITOR"] == 0): ?> selected="selected"<?php endif; ?>><?php echo $BL['be_off']; ?></option>
-          <option value="1"<?php if(isset($_SESSION["WYSIWYG_EDITOR"]) && $_SESSION["WYSIWYG_EDITOR"] == 1): ?> selected="selected"<?php endif; ?>>CKEditor (<?php echo $lbl_legacy; ?>)</option>
-          <option value="2"<?php if(isset($_SESSION["WYSIWYG_EDITOR"]) && $_SESSION["WYSIWYG_EDITOR"] == 2): ?> selected="selected"<?php endif; ?>>TinyMCE 8 (<?php echo $lbl_default; ?>)</option>
+          <?php
+          $wysiwyg_choice = isset($profile_wysiwyg_choice) ? (int)$profile_wysiwyg_choice : (isset($_SESSION['WYSIWYG_EDITOR_CHOICE']) ? (int)$_SESSION['WYSIWYG_EDITOR_CHOICE'] : 0);
+          $wysiwyg_default_editor = phpwcms_resolve_wysiwyg_editor(0);
+          $wysiwyg_default_name = $wysiwyg_default_editor === 2 ? 'TinyMCE 8' : ($wysiwyg_default_editor === 1 ? 'CKEditor' : '');
+          ?>
+          <option value="-1"<?php if($wysiwyg_choice === -1): ?> selected="selected"<?php endif; ?>><?php echo $BL['be_off']; ?></option>
+          <option value="0"<?php if($wysiwyg_choice === 0): ?> selected="selected"<?php endif; ?>><?php echo $lbl_default; ?><?php if($wysiwyg_default_name !== ''): ?> (<?php echo $wysiwyg_default_name; ?>)<?php endif; ?></option>
+          <option value="1"<?php if($wysiwyg_choice === 1): ?> selected="selected"<?php endif; ?>>CKEditor (<?php echo $lbl_legacy; ?>)</option>
+          <option value="2"<?php if($wysiwyg_choice === 2): ?> selected="selected"<?php endif; ?>>TinyMCE 8</option>
         </select>
         <input type="hidden" name="form_wysiwyg_toolbar" value="" />
 		</td>

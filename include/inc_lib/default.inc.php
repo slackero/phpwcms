@@ -1450,6 +1450,31 @@ function html_specialchars($string = '', $quote_mode = ENT_QUOTES, $charset = PH
     return $string;
 }
 
+/**
+ * Resolve a stored per-user WYSIWYG choice to the editor to use.
+ *
+ * `usr_wysiwyg` values: -1 = no editor, 0 = use the configured default
+ * (`$phpwcms['wysiwyg_editor']`), 1 = CKEditor, 2 = TinyMCE. Unknown values
+ * fall back to the configured default.
+ *
+ * @param mixed $choice Stored user choice
+ *
+ * @return int Resolved editor: 0 none, 1 CKEditor, 2 TinyMCE
+ */
+function phpwcms_resolve_wysiwyg_editor($choice) {
+    $choice = (int)$choice;
+    if ($choice === -1) {
+        return 0;
+    }
+    if ($choice === 1 || $choice === 2) {
+        return $choice;
+    }
+
+    $default = empty($GLOBALS['phpwcms']['wysiwyg_editor']) ? 0 : (int)$GLOBALS['phpwcms']['wysiwyg_editor'];
+
+    return ($default === 1 || $default === 2) ? $default : 0;
+}
+
 function getMicrotime() {
     list($usec, $sec) = explode(' ', microtime());
 

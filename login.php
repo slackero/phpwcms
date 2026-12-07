@@ -133,10 +133,13 @@ if(!empty($_SESSION['wcs_user_lang_custom'])) {
 }
 
 //WYSIWYG EDITOR:
-//0 = no wysiwyg editor (default)
+//-1 = editor off
+//0 = use configured default editor
 //1 = CKEditor
+//2 = TinyMCE
 $phpwcms['wysiwyg_editor'] = empty($phpwcms['wysiwyg_editor']) ? 0 : (int)$GLOBALS['phpwcms']['wysiwyg_editor'];
-$_SESSION['WYSIWYG_EDITOR'] = $phpwcms['wysiwyg_editor'];
+$_SESSION['WYSIWYG_EDITOR_CHOICE'] = 0;
+$_SESSION['WYSIWYG_EDITOR'] = phpwcms_resolve_wysiwyg_editor(0);
 
 destroyBackendSessionData();
 
@@ -236,8 +239,9 @@ if(isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'login' && $json_ch
                 $result[0]['usr_vars'] = [];
             }
 
-            // Fallback to CKeditor?
-            $_SESSION['WYSIWYG_EDITOR'] = (int)$result[0]['usr_wysiwyg'];
+            // Resolve the stored choice against the configured default
+            $_SESSION['WYSIWYG_EDITOR_CHOICE'] = isset($result[0]['usr_wysiwyg']) ? (int)$result[0]['usr_wysiwyg'] : 0;
+            $_SESSION['WYSIWYG_EDITOR'] = phpwcms_resolve_wysiwyg_editor($_SESSION['WYSIWYG_EDITOR_CHOICE']);
             $_SESSION['wcs_user_cp']    = isset($result[0]['usr_vars']['selected_cp']) && is_array($result[0]['usr_vars']['selected_cp']) ? $result[0]['usr_vars']['selected_cp'] : [];
             $_SESSION['wcs_allowed_cp'] = isset($result[0]['usr_vars']['allowed_cp']) && is_array($result[0]['usr_vars']['allowed_cp']) ? $result[0]['usr_vars']['allowed_cp'] : [];
 

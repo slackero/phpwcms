@@ -21,11 +21,21 @@ if($_SESSION["wcs_user"] != "guest") { //Prüfung für Gastzugang
 
     $err = '';
 
-    $user_var = array(
-        'template'  => '', //$_SESSION["WYSIWYG_TEMPLATE"]
-        'selected_cp' => $_SESSION["wcs_user_cp"],
-        'allowed_cp' => $_SESSION["wcs_allowed_cp"]
-    );
+    // Keep user variables owned by other features instead of replacing the
+    // whole serialized array.
+    $existing_user_vars = array();
+    $vars_result = _dbQuery('SELECT usr_vars FROM ' . DB_PREPEND . 'phpwcms_user WHERE usr_id=' . (int)$_SESSION["wcs_user_id"] . ' LIMIT 1');
+    if (isset($vars_result[0]['usr_vars'])) {
+        $existing_user_vars = @unserialize($vars_result[0]['usr_vars'], ['allowed_classes' => false]);
+        if (!is_array($existing_user_vars)) {
+            $existing_user_vars = array();
+        }
+    }
+
+    $user_var = $existing_user_vars;
+    $user_var['template'] = ''; //$_SESSION["WYSIWYG_TEMPLATE"]
+    $user_var['selected_cp'] = $_SESSION["wcs_user_cp"];
+    $user_var['allowed_cp'] = $_SESSION["wcs_allowed_cp"];
 
     $new_username = slweg($_POST["form_loginname"]);
     if($new_username != $_SESSION["wcs_user"]) {
@@ -51,7 +61,10 @@ if($_SESSION["wcs_user"] != "guest") { //Prüfung für Gastzugang
 
     $new_language = isset($_POST["form_lang"]) ? slweg(trim($_POST["form_lang"])) : $phpwcms["default_lang"];
 
-    $new_wysiwyg = empty($_POST['form_wysiwyg']) ? 0 : intval($_POST['form_wysiwyg']);
+    $new_wysiwyg = isset($_POST['form_wysiwyg']) ? (int)$_POST['form_wysiwyg'] : 0;
+    if (!in_array($new_wysiwyg, array(-1, 0, 1, 2), true)) {
+        $new_wysiwyg = 0;
+    }
     $user_var['template'] = empty($_POST['form_wysiwyg_template']) ? '' : clean_slweg($_POST['form_wysiwyg_template']);
 
     $user_var['selected_cp'] = array();
@@ -92,7 +105,8 @@ if($_SESSION["wcs_user"] != "guest") { //Prüfung für Gastzugang
             $_SESSION["wcs_user"]           = $new_username;
             $_SESSION["wcs_user_email"]     = $new_email;
             $_SESSION["wcs_user_lang"]      = $new_language;
-            $_SESSION["WYSIWYG_EDITOR"]     = $new_wysiwyg;
+            $_SESSION["WYSIWYG_EDITOR_CHOICE"] = $new_wysiwyg;
+            $_SESSION["WYSIWYG_EDITOR"]     = phpwcms_resolve_wysiwyg_editor($new_wysiwyg);
             $_SESSION["wcs_user_cp"]        = $user_var['selected_cp'];
 
             set_language_cookie($new_language);
