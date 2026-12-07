@@ -58,7 +58,7 @@ if(isset($_POST["form_aktion"]) && $_POST["form_aktion"] === "create_account") {
                 aporeplace($new_email)."', '".
                 $set_user_admin."', '".
                 $set_user_aktiv."', '".
-                aporeplace($new_name)."', 1, '".
+                aporeplace($new_name)."', 0, '".
                 $set_user_fe."')";
         $result = _dbQuery($sql, 'INSERT');
 

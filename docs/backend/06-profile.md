@@ -22,7 +22,7 @@ Saving requires the account not to be the `guest` login; changed values are writ
 | Email (`form_useremail`) | text | current email | Validated; on change a notification is sent to the old address, and a password change triggers a confirmation email to the account address, both rendered from the system email templates. |
 | Language (`form_lang`) | select | current backend language | Backend UI language, one entry per `include/inc_lang/backend/<lang>/lang.inc.php`; legacy directory aliases (`cz`, `se`, `vn`, `el`) are mapped to their ISO codes and an invalid value falls back to the default language or `en`. Also sets the `phpwcmsBELang` cookie. |
 | Theme (`form_theme`) | select | auto | Backend theme: auto (follows system scheme), light, dark. Writes the session value and the `phpwcmsBETheme` cookie; see [Backend overview](01-overview.md#theme-switching). |
-| WYSIWYG (`form_wysiwyg`) | select | inactive | 0 = textarea, 1 = CKEditor (labeled legacy), 2 = TinyMCE 8 (labeled default); see the [backend overview](01-overview.md#wysiwyg-editor-settings). |
+| WYSIWYG (`form_wysiwyg`) | select | default | `-1` = inactive, `0` = use the configured default (`$phpwcms['wysiwyg_editor']`, shown with the resolved editor), `1` = CKEditor (labeled legacy), `2` = TinyMCE 8; see the [backend overview](01-overview.md#wysiwyg-editor-settings). |
 | Content parts (`profile_account_cp[]`) | checkbox grid | all checked | Selects which content part types the editor offers when adding parts to an article (`wcs_user_cp`); types blocked by the account's `allowed_cp` list render disabled and cannot be checked. |
 
 ## Two-factor authentication card

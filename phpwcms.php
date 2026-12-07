@@ -527,6 +527,14 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
     switch ($do) {
 
         case 'profile':    //Profile
+              // The stored choice distinguishes "use configured default" (0)
+              // from an explicit editor selection (-1, 1, 2); the session only
+              // holds the resolved editor.
+              $profile_wysiwyg_choice = 0;
+              $profile_wysiwyg_result = _dbQuery('SELECT usr_wysiwyg FROM ' . DB_PREPEND . 'user WHERE usr_id=' . (int)$_SESSION['wcs_user_id'] . ' LIMIT 1');
+              if (isset($profile_wysiwyg_result[0]['usr_wysiwyg'])) {
+                  $profile_wysiwyg_choice = (int)$profile_wysiwyg_result[0]['usr_wysiwyg'];
+              }
               include PHPWCMS_ROOT.'/include/inc_tmpl/profile.account.tmpl.php';
               break;
 

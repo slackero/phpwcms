@@ -169,7 +169,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 
 | Key | Type | Default | Effect |
 | --- | ---- | ------- | ------ |
-| `wysiwyg_editor` | int | `2` | `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
+| `wysiwyg_editor` | int | `2` | Global default editor for backend users without an explicit profile choice: `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
 | `wysiwyg_template` | array | `[]` | Deprecated, unused. |
 | `FCK_FileBrowser` | bool | `1` | Use the phpwcms file browser inside FCKeditor instead of its built-in one. |
 | `js_lib` | array | `[]` | Extends the default template library settings. |

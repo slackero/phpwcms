@@ -242,12 +242,14 @@ if(!empty($_SESSION["wcs_user_lang_custom"])) {
 $BL = apply_brand_replacements($BL);
 
 //WYSIWYG EDITOR:
-//0 = no wysiwyg editor (default)
+//-1 = editor off
+//0 = use configured default editor
 //1 = CKEditor
 //2 = TinyMCE
 /** @phpstan-ignore-next-line */
 $phpwcms["wysiwyg_editor"] = empty($phpwcms["wysiwyg_editor"]) ? 0 : intval($phpwcms["wysiwyg_editor"]);
-$_SESSION["WYSIWYG_EDITOR"] = $phpwcms["wysiwyg_editor"];
+$_SESSION["WYSIWYG_EDITOR_CHOICE"] = 0;
+$_SESSION["WYSIWYG_EDITOR"] = phpwcms_resolve_wysiwyg_editor(0);
 
 destroyBackendSessionData();
 
@@ -343,7 +345,8 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                     $_SESSION['pklapp'] = [];
                 }
 
-                $_SESSION['WYSIWYG_EDITOR'] = empty($result[0]['usr_wysiwyg']) ? $phpwcms['wysiwyg_editor'] : intval($result[0]['usr_wysiwyg']);
+                $_SESSION['WYSIWYG_EDITOR_CHOICE'] = isset($result[0]['usr_wysiwyg']) ? (int)$result[0]['usr_wysiwyg'] : 0;
+                $_SESSION['WYSIWYG_EDITOR'] = phpwcms_resolve_wysiwyg_editor($_SESSION['WYSIWYG_EDITOR_CHOICE']);
                 $_SESSION['wcs_user_theme'] = isset($user_vars['theme']) && in_array($user_vars['theme'], ['auto', 'light', 'dark'], true) ? $user_vars['theme'] : (!empty($_COOKIE['phpwcmsBETheme']) && in_array($_COOKIE['phpwcmsBETheme'], ['auto', 'light', 'dark'], true) ? $_COOKIE['phpwcmsBETheme'] : 'auto');
                 set_theme_cookie($_SESSION['wcs_user_theme']);
                 $_SESSION['wcs_user_cp']    = isset($user_vars['selected_cp']) && is_array($user_vars['selected_cp']) ? $user_vars['selected_cp'] : [];
@@ -521,7 +524,8 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                     }
 
                     // Fallback to configured global editor
-                    $_SESSION['WYSIWYG_EDITOR'] = empty($result[0]['usr_wysiwyg']) ? $phpwcms['wysiwyg_editor'] : intval($result[0]['usr_wysiwyg']);
+                    $_SESSION['WYSIWYG_EDITOR_CHOICE'] = isset($result[0]['usr_wysiwyg']) ? (int)$result[0]['usr_wysiwyg'] : 0;
+                    $_SESSION['WYSIWYG_EDITOR'] = phpwcms_resolve_wysiwyg_editor($_SESSION['WYSIWYG_EDITOR_CHOICE']);
                     if (isset($_POST['form_theme']) && in_array($_POST['form_theme'], array('auto', 'light', 'dark'), true)) {
                         $_SESSION['wcs_user_theme'] = $_POST['form_theme'];
                         if (!isset($result[0]['usr_vars']['theme']) || $result[0]['usr_vars']['theme'] !== $_POST['form_theme']) {

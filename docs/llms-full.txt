@@ -712,7 +712,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 
 | Key | Type | Default | Effect |
 | --- | ---- | ------- | ------ |
-| `wysiwyg_editor` | int | `2` | `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
+| `wysiwyg_editor` | int | `2` | Global default editor for backend users without an explicit profile choice: `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
 | `wysiwyg_template` | array | `[]` | Deprecated, unused. |
 | `FCK_FileBrowser` | bool | `1` | Use the phpwcms file browser inside FCKeditor instead of its built-in one. |
 | `js_lib` | array | `[]` | Extends the default template library settings. |
@@ -1509,9 +1509,12 @@ The editor used for the [article summary](03-articles.md) and for content part r
 
 | Value | Editor |
 | ----- | ------ |
-| 0 | Plain textarea (editor off) |
+| -1 | Plain textarea (editor explicitly off) |
+| 0 | Configured default `$phpwcms['wysiwyg_editor']` (editor off when that is `0`) |
 | 1 | CKEditor 4 — loaded from `include/inc_ext/ckeditor/`; custom configuration in `template/config/ckeditor/ckeditor.config.js` (or `ckeditor.config-tabs.js` for tabbed forms) when present, otherwise a built-in toolbar |
 | 2 | TinyMCE 8 — loaded from `include/vendor/`, German and other UI languages via `include/vendor/mklkj/tinymce-i18n/` |
+
+Upgrading from phpwcms 1.12.10 or earlier: a stored `usr_wysiwyg = 0` previously meant the editor was off. It is now read as "use the configured default"; choose **Inactive** (`-1`) to keep the editor off.
 
 With `FCK_FileBrowser` enabled in the configuration, both editors get file/article browser pickers backed by `filebrowser.php` and `articlebrowser.php`.
 
@@ -1903,7 +1906,7 @@ Saving requires the account not to be the `guest` login; changed values are writ
 | Email (`form_useremail`) | text | current email | Validated; on change a notification is sent to the old address, and a password change triggers a confirmation email to the account address, both rendered from the system email templates. |
 | Language (`form_lang`) | select | current backend language | Backend UI language, one entry per `include/inc_lang/backend/<lang>/lang.inc.php`; legacy directory aliases (`cz`, `se`, `vn`, `el`) are mapped to their ISO codes and an invalid value falls back to the default language or `en`. Also sets the `phpwcmsBELang` cookie. |
 | Theme (`form_theme`) | select | auto | Backend theme: auto (follows system scheme), light, dark. Writes the session value and the `phpwcmsBETheme` cookie; see [Backend overview](01-overview.md#theme-switching). |
-| WYSIWYG (`form_wysiwyg`) | select | inactive | 0 = textarea, 1 = CKEditor (labeled legacy), 2 = TinyMCE 8 (labeled default); see the [backend overview](01-overview.md#wysiwyg-editor-settings). |
+| WYSIWYG (`form_wysiwyg`) | select | default | `-1` = inactive, `0` = use the configured default (`$phpwcms['wysiwyg_editor']`, shown with the resolved editor), `1` = CKEditor (labeled legacy), `2` = TinyMCE 8; see the [backend overview](01-overview.md#wysiwyg-editor-settings). |
 | Content parts (`profile_account_cp[]`) | checkbox grid | all checked | Selects which content part types the editor offers when adding parts to an article (`wcs_user_cp`); types blocked by the account's `allowed_cp` list render disabled and cannot be checked. |
 
 ## Two-factor authentication card
