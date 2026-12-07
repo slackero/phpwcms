@@ -3,6 +3,45 @@
 Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version.
 
 
+## 7.17.4 - 2026-12-07
+
+### Security
+
+- Prevent folded or malformed response header lines from being parsed as headers (GHSA-q8xj-qg45-4pvq)
+
+
+## 7.17.3 - 2026-12-07
+
+### Fixed
+
+- Stop the cURL handlers replaying requests when a response header block is cut off
+- Fix the stream handler ignoring the `crypto_method` minimum TLS version
+- Reject stream handler `crypto_method` above raw `stream_context` TLS versions
+- Reject stream handler `crypto_method` above TLS 1.0 through a proxy on PHP 7.2
+- Decode stream handler gzip and deflate bodies regardless of case
+- Stop the cURL handlers adding a stale `Content-Length` to decoded responses
+- Fix stream handler truncating decoded bodies on mixed-case `Content-Length`
+
+### Changed
+
+- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.7`
+
+
+## 7.17.2 - 2026-12-01
+
+### Fixed
+
+- Stop libcurl replaying `Expect: 100-continue` requests after a 417 response
+- Ignore `Name` and `Value` attributes when parsing `Set-Cookie` headers
+
+
+## 7.17.1 - 2026-12-01
+
+### Security
+
+- Prevent stream handler proxy credentials from reaching tunneled origins (GHSA-fhrc-5gm6-wm85)
+
+
 ## 7.17.0 - 2026-11-22
 
 ### Changed
