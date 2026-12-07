@@ -2343,6 +2343,79 @@ function phpwcms_archive_visibility_sql($anonymous = true) {
 }
 
 /**
+ * SQL fragment limiting archive file records to those a backend user may bind.
+ *
+ * @param int  $uid          Current backend user ID
+ * @param bool $canAccessAll Whether the user may bind every file record
+ *
+ * @return string SQL fragment, without a leading AND
+ */
+function phpwcms_file_binding_sql($uid, $canAccessAll) {
+    $sql = 'f_trash=0 AND f_aktiv=1';
+    if (!$canAccessAll) {
+        if ($uid > 0) {
+            $sql .= ' AND (f_public=1 OR f_uid=' . (int)$uid . ')';
+        } else {
+            $sql .= ' AND f_public=1';
+        }
+    }
+
+    return $sql;
+}
+
+/**
+ * Whether the current backend user may bind any file record.
+ *
+ * @return bool
+ */
+function phpwcms_file_binding_can_access_all() {
+    return !empty($_SESSION['wcs_user_admin']);
+}
+
+/**
+ * Check whether an archive file name has a publicly visible file record.
+ *
+ * In backend requests an authenticated backend user may also render files
+ * they own (or any file for superadmins).
+ *
+ * @param string $name              File name inside the private archive
+ * @param bool   $allowBackendOwner Allow backend owner/superadmin preview
+ *
+ * @return bool
+ */
+function phpwcms_archive_file_is_public($name, $allowBackendOwner = false) {
+    $name = (string)$name;
+    if ($name === '' || $name !== basename(str_replace('\\', '/', $name)) || str_contains($name, "\0")) {
+        return false;
+    }
+
+    if (!defined('PHPWCMS_DB_VERSION')) {
+        require_once PHPWCMS_ROOT . '/include/inc_lib/dbcon.inc.php';
+    }
+
+    $hash = _dbEscape(cut_ext($name));
+    $ext  = _dbEscape(which_ext($name));
+
+    if ($allowBackendOwner && !defined('FEUSER_LOGIN_STATUS') && !empty($_SESSION['wcs_user_id'])) {
+        $uid = (int)$_SESSION['wcs_user_id'];
+        $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'phpwcms_file WHERE f_hash=' . $hash . ' AND f_ext=' . $ext . ' AND f_trash=0';
+        if (!phpwcms_file_binding_can_access_all()) {
+            $sql .= ' AND ((f_public=1 AND f_aktiv=1) OR f_uid=' . $uid . ')';
+        }
+        $sql .= ' LIMIT 1';
+
+        return !empty(_dbQuery($sql));
+    }
+
+    $sql  = 'SELECT f_id FROM ' . DB_PREPEND . 'phpwcms_file WHERE ';
+    $sql .= 'f_hash=' . $hash . ' AND ';
+    $sql .= 'f_ext=' . $ext . ' AND ';
+    $sql .= phpwcms_archive_visibility_sql(true) . ' LIMIT 1';
+
+    return !empty(_dbQuery($sql));
+}
+
+/**
  * Resolve a template name below a template directory.
  *
  * The name is treated as an untrusted relative value: absolute paths, stream
