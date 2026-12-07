@@ -414,8 +414,8 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
     $login_passed       = 0;
     $wysiwyg_template   = '';
-    $wcs_user           = slweg($_POST['form_loginname']);
-    $wcs_pass           = slweg($_POST['md5pass']);
+    $wcs_user           = slweg($_POST['form_loginname'] ?? '');
+    $wcs_pass           = slweg($_POST['md5pass'] ?? '');
     $plain_pass         = isset($_POST['form_password']) ? slweg($_POST['form_password']) : '';
 
     $sql_query  = "SELECT * FROM " . DB_PREPEND . "user WHERE usr_login=" . _dbEscape($wcs_user) . " AND usr_aktiv=1 AND (usr_fe=1 OR usr_fe=2)";

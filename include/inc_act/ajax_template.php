@@ -63,7 +63,7 @@ if ($action == 'form') {
     $data = _dbQuery($sql);
     if(isset($data[0]['article_id'])) {
         foreach($data as $crow) {
-            echo '<a href="phpwcms.php?'.get_token_get_string().'&do=articles&p=2&s=1&aktion=2&id='.$crow[1].'&acid='.$crow[2].'" target=_blank>'.$crow[0].' <i class="fa-solid fa-pencil-alt text-primary ms-1"></i></a><br>';
+            echo '<a href="phpwcms.php?'.html(get_token_get_string()).'&amp;do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;id='.html($crow['article_id']).'&amp;acid='.html($crow['acontent_id']).'" target="_blank" rel="noopener noreferrer">'.html($crow['article_title']).' <i class="fa-solid fa-pencil-alt text-primary ms-1"></i></a><br />';
         }
     }
 
