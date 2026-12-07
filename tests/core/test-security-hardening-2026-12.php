@@ -247,6 +247,50 @@ check(
     'nginx.conf uses case-insensitive location ~* on all path deny rules'
 );
 
+// 7. Phase 6 dependency hardening
+$composer = json_decode((string)file_get_contents($root . '/composer.json'), true);
+check(isset($composer['require']['voku/anti-xss']), 'voku/anti-xss remains a Composer dependency');
+check(($composer['require']['mklkj/tinymce-i18n'] ?? '') === '^26.11', 'tinymce-i18n is pinned to a tagged release range');
+check(($composer['require']['simplepie/simplepie'] ?? '') === '^1.9', 'simplepie is pinned to a tagged release range');
+check((($composer['require']['phpmailer/phpmailer'] ?? '') === '^v7.5'), 'phpmailer constraint includes the 7.4+ security fixes');
+check((($composer['require']['netcarver/textile'] ?? '') === '^4.1.13'), 'textile constraint includes the 4.1.10+ security fix');
+
+check(is_dir($root . '/template/lib/cookieconsent2'), 'legacy cookieconsent2 assets are preserved');
+check(is_dir($root . '/phpwcms-extended/phpwcms-fancyBox'), 'fancyBox extension is preserved for compatibility');
+check(!is_file($root . '/template/lib/jquery/jquery-3.6.4.min.js'), 'intermediate jQuery builds are removed');
+check(
+    is_file($root . '/template/lib/jquery/jquery-1.12.4.min.js') && is_file($root . '/template/lib/jquery/jquery-2.2.4.min.js'),
+    'latest legacy jQuery lines are preserved'
+);
+check(
+    str_contains($default_src, "\$phpwcms['js_lib_deprecated']") && str_contains($default_src, 'enable_deprecated'),
+    'legacy jQuery is listed only through js_lib_deprecated'
+);
+
+$swfobject_file = $root . '/template/lib/swfobject/swfobject.js';
+check(is_file($swfobject_file), 'SWFObject is vendored locally');
+$js_inc_src = (string)file_get_contents($root . '/include/inc_front/js.inc.php');
+if (is_file($swfobject_file)) {
+    $swfobject_hash = 'sha384-' . base64_encode(hash('sha384', (string)file_get_contents($swfobject_file), true));
+    check(str_contains($js_inc_src, $swfobject_hash), 'SWFObject loader pins the vendored SRI hash');
+}
+check(
+    str_contains($js_inc_src, "\$phpwcms['js_lib_deprecated'][\$block['jslib']]"),
+    'stored legacy jslib resolves without enable_deprecated'
+);
+
+$js_default_src = (string)file_get_contents($root . '/include/inc_front/lib/js.jquery.default.php');
+check(
+    str_contains($js_default_src, 'phpwcms_jquery_cdn_link')
+        && str_contains($js_default_src, "'integrity' => \$hashes[\$file]")
+        && str_contains($js_default_src, "'crossorigin' => 'anonymous'"),
+    'jQuery CDN loader emits SRI and crossorigin attributes'
+);
+check(
+    str_contains($general_src, 'AntiXSS') && !str_contains($general_src, '@deprecated Use phpwcms_purify_html()'),
+    'xss_clean() uses the maintained voku/anti-xss cleaner'
+);
+
 if ($failures) {
     echo "\n$failures check(s) failed\n";
     exit(1);

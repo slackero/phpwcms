@@ -35,6 +35,12 @@ $block['jslib'] = preg_replace('/[^a-z0-9-.]/', '', $block['jslib']);
 // set if CDN can be used
 define('PHPWCMS_USE_CDN', !empty($block['use_cdn']) || !empty($block['googleapi']));
 
+// A stored legacy library stays loadable without enable_deprecated; the
+// flag only controls whether it is offered in the template editor.
+if (isset($phpwcms['js_lib_deprecated'][$block['jslib']])) {
+    $phpwcms['js_lib'][$block['jslib']] = $phpwcms['js_lib_deprecated'][$block['jslib']];
+}
+
 // Check if the selected JavaScript library exists; try the current jQuery
 // line in order so a partial or pruned installation still gets a library.
 $jslib_file = PHPWCMS_ROOT . '/include/inc_front/lib/js.' . $block['jslib'] . '.inc.php';
@@ -73,10 +79,20 @@ if(!empty($block['frontendjs'])) {
 
 function initSwfObject() {
     if(empty($GLOBALS['block']['custom_htmlhead']['swfobject.js'])) {
-        // To use a local copy, download swfobject and place it at template/lib/swfobject/swfobject.js
+        // Vendored SWFObject 2.2 (Flash content parts only); the CDN copy is a
+        // fallback for installations that removed template/lib/swfobject/.
         $swfobject_path = TEMPLATE_PATH.'lib/swfobject/swfobject.js';
-        $swf_src = (PHPWCMS_USE_CDN || !file_exists(PHPWCMS_ROOT . '/' . $swfobject_path)) ? PHPWCMS_HTTP_SCHEMA.'://ajax.googleapis.com/ajax/libs/swfobject/2.2/swfobject.js' : $swfobject_path;
-        $GLOBALS['block']['custom_htmlhead']['swfobject.js'] = getJavaScriptSourceLink($swf_src);
+        $swfobject_attributes = [];
+        if (is_file(PHPWCMS_ROOT . '/' . $swfobject_path)) {
+            $swf_src = $swfobject_path;
+        } else {
+            $swf_src = 'https://ajax.googleapis.com/ajax/libs/swfobject/2.2/swfobject.js';
+            $swfobject_attributes = [
+                'integrity' => 'sha384-JO4qIitDJfdsiD2P0i3fG6TmhkLKkiTfL4oVLkVFhGs5frz71Reviytvya4wIdDW',
+                'crossorigin' => 'anonymous',
+            ];
+        }
+        $GLOBALS['block']['custom_htmlhead']['swfobject.js'] = getJavaScriptSourceLink($swf_src, '  ', $swfobject_attributes);
     }
     return TRUE;
 }
@@ -93,6 +109,7 @@ function inlineJS($js='', $prefix=' ') {
 
 /**
  * render <!-- JS: PluginName|my.js //Whatever text -->
+ * remote script with SRI: <!-- JS: https://example.com/app.js|sha384-... -->
  */
 function renderHeadJS($js) {
 
@@ -108,6 +125,20 @@ function renderHeadJS($js) {
 
     // detect remote if `http://example.com`, `https://example.com` or `//example.com`
     $remote = str_starts_with($js, 'http') || str_starts_with($js, '//');
+
+    // optional SRI hash after a pipe on remote URLs only: url|sha384-...
+    $sri_attributes = [];
+    if($remote && str_contains($js, '|sha')) {
+        [$js_url, $js_sri] = explode('|', $js, 2);
+        $js_sri = trim($js_sri);
+        if(preg_match('/^sha(?:256|384|512)-[A-Za-z0-9+\/=]+$/', $js_sri)) {
+            $js = trim($js_url);
+            $sri_attributes = [
+                'integrity' => $js_sri,
+                'crossorigin' => 'anonymous',
+            ];
+        }
+    }
 
     if(!$remote && (str_contains($js, ';') || str_contains($js, '//') || str_contains($js, '/*'))) {
 
@@ -137,7 +168,7 @@ function renderHeadJS($js) {
 
             // replace {TEMPLATE}
             $js     = str_replace('{TEMPLATE}', TEMPLATE_PATH, $js);
-            $GLOBALS['block']['custom_htmlhead'][md5($js)] = getJavaScriptSourceLink(html($js));
+            $GLOBALS['block']['custom_htmlhead'][md5($js)] = getJavaScriptSourceLink(html($js), '  ', $sri_attributes);
 
     } else {
 
@@ -160,7 +191,7 @@ function initVideoJs() {
         if (is_file(PHPWCMS_TEMPLATE . 'lib/video-js/video.min.js')) {
             $GLOBALS['phpwcms']['video-js'] = TEMPLATE_PATH . 'lib/video-js/';
         } else {
-            $GLOBALS['phpwcms']['video-js'] = PHPWCMS_HTTP_SCHEMA.'://vjs.zencdn.net/8.24.2/';
+            $GLOBALS['phpwcms']['video-js'] = 'https://vjs.zencdn.net/8.24.2/';
         }
     } else {
         $GLOBALS['phpwcms']['video-js'] = rtrim($GLOBALS['phpwcms']['video-js'], '/') . '/';

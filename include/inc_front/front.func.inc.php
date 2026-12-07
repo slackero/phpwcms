@@ -4529,6 +4529,7 @@ function replace_level_id($match) {
  *
  * relative or absolute external css file
  * <!-- CSS: file.css -->
+ * external CSS with SRI: <!-- CSS: https://example.com/app.css|sha384-... -->
  *
  * put as inline CSS in separate <style> section in head
  * <!-- CSS: img {} -->
@@ -4545,6 +4546,18 @@ function renderHeadCSS($css) {
         return '';
     }
 
+    // optional SRI hash after a pipe on remote URLs only: url|sha384-...
+    $sri_attributes = '';
+    $remote = str_starts_with($css, 'http') || str_starts_with($css, '//');
+    if($remote && str_contains($css, '|sha')) {
+        [$css_url, $css_sri] = explode('|', $css, 2);
+        $css_sri = trim($css_sri);
+        if(preg_match('/^sha(?:256|384|512)-[A-Za-z0-9+\/=]+$/', $css_sri)) {
+            $css = trim($css_url);
+            $sri_attributes = ' integrity="' . $css_sri . '" crossorigin="anonymous"';
+        }
+    }
+
     // test for .css as file extension
     $ext = which_ext($css);
     $key = md5($css);
@@ -4555,7 +4568,7 @@ function renderHeadCSS($css) {
         $css = str_replace(' ', '%20', str_replace('{TEMPLATE}', TEMPLATE_PATH, html_specialchars($css)));
 
         if(str_contains($css, '/')) {
-            $GLOBALS['block']['custom_htmlhead'][$key] = '  <link rel="stylesheet" type="text/css" href="' . $css . '"'.HTML_TAG_CLOSE;
+            $GLOBALS['block']['custom_htmlhead'][$key] = '  <link rel="stylesheet" type="text/css" href="' . $css . '"' . $sri_attributes . HTML_TAG_CLOSE;
         } else {
             $GLOBALS['block']['css'][$css] = $css;
         }

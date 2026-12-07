@@ -1,8 +1,8 @@
 // jQuery is pinned through npm aliases: `jquery37` (3.7.1), `jquery38` (3.8.x)
 // and `jquery41` (4.1.x). Use the aliases here, never `require('jquery')`, so
-// backend and frontend copies stay on their intended lines. jQuery 3.5.1,
-// 3.6.4 and 4.0.0 in template/lib/jquery/ are frozen snapshots with no npm
-// source; they are not rebuilt.
+// backend and frontend copies stay on their intended lines. jQuery 4.0.0 in
+// template/lib/jquery/ is a frozen snapshot with no npm source; it is not
+// rebuilt.
 const fs = require('fs');
 const path = require('path');
 const terser = require('terser');

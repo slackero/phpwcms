@@ -732,6 +732,11 @@ if(!isset($_GET["s"])) {
                                 <div class="input-group input-group-sm">
                                     <select class="form-select" name="template_jslib" id="template_jslib">
                                         <?php
+                                        // Keep a stored legacy library selectable even without
+                                        // enable_deprecated, so re-saving the template keeps it.
+                                        if (!isset($phpwcms['js_lib'][$template['jslib']]) && isset($phpwcms['js_lib_deprecated'][$template['jslib']])) {
+                                            $phpwcms['js_lib'] = array_merge($phpwcms['js_lib'], $phpwcms['js_lib_deprecated']);
+                                        }
                                         $jslib_optgroup = false;
                                         $jslib_current_optgroup = '';
                                         foreach ($phpwcms['js_lib'] as $key => $value) {

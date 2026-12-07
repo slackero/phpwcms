@@ -20,8 +20,8 @@ function initJSLib()
     if (empty($GLOBALS['block']['custom_htmlhead']['jquery.js'])) {
         if (PHPWCMS_USE_CDN) {
             // use jQuery CDN
-            $GLOBALS['block']['custom_htmlhead']['jquery.js'] = getJavaScriptSourceLink(PHPWCMS_HTTP_SCHEMA . '://code.jquery.com/jquery-3.8.0.min.js');
-            $GLOBALS['block']['custom_htmlhead']['jquery-migrate.js'] = getJavaScriptSourceLink(PHPWCMS_HTTP_SCHEMA . '://code.jquery.com/jquery-migrate-3.6.0.min.js');
+            $GLOBALS['block']['custom_htmlhead']['jquery.js'] = phpwcms_jquery_cdn_link('jquery-3.8.0.min.js');
+            $GLOBALS['block']['custom_htmlhead']['jquery-migrate.js'] = phpwcms_jquery_cdn_link('jquery-migrate-3.6.0.min.js');
         } else {
             $GLOBALS['block']['custom_htmlhead']['jquery.js'] = getJavaScriptSourceLink(TEMPLATE_PATH . 'lib/jquery/jquery-3.8.0.min.js');
             $GLOBALS['block']['custom_htmlhead']['jquery-migrate.js'] = getJavaScriptSourceLink(TEMPLATE_PATH . 'lib/jquery/jquery-migrate-3.6.0.min.js');

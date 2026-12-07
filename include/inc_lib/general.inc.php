@@ -1566,8 +1566,12 @@ function getFileInformation($fileID) {
     return _dbQuery($sql);
 }
 
-function getJavaScriptSourceLink($src, $prefix = '  ') {
-    return ($src) ? $prefix . '<script' . SCRIPT_ATTRIBUTE_TYPE . ' src="' . $src . '"></script>' : '';
+function getJavaScriptSourceLink($src, $prefix = '  ', array $attributes = []) {
+    $attr = '';
+    foreach ($attributes as $name => $value) {
+        $attr .= ' ' . html($name) . '="' . html((string)$value) . '"';
+    }
+    return ($src) ? $prefix . '<script' . SCRIPT_ATTRIBUTE_TYPE . ' src="' . $src . '"' . $attr . '></script>' : '';
 }
 
 function getJavaScriptTranslations() {
@@ -2767,7 +2771,7 @@ function checkLogin($mode = 'REDIRECT') {
         $_SESSION = [];
         @session_destroy();
         if (!empty($_SERVER['QUERY_STRING'])) {
-            $ref_url = '?ref=' . rawurlencode(PHPWCMS_URL . 'phpwcms.php?' . xss_clean($_SERVER['QUERY_STRING']));
+            $ref_url = '?ref=' . rawurlencode(PHPWCMS_URL . 'phpwcms.php?' . $_SERVER['QUERY_STRING']);
         } else {
             $ref_url = '';
         }
@@ -2958,15 +2962,15 @@ function render_bbcode_url($text) {
 }
 
 function get_bbcode_ahref($match) {
-    $href = empty($match[1]) ? '#' : xss_clean($match[1]);
-    $target = trim($match[2]) == '' ? '' : ' target="' . trim($match[2]) . '"';
+    $href = empty($match[1]) ? '#' : html($match[1]);
+    $target = trim($match[2]) == '' ? '' : ' target="' . html(trim($match[2])) . '"';
     $text = empty($match[3]) ? $href : $match[3];
 
     return '<a href="' . $href . '"' . $target . '>' . $text . '</a>';
 }
 
 function get_link_ahref($match) {
-    $href = empty($match[2]) ? '#' : xss_clean($match[2]);
+    $href = empty($match[2]) ? '#' : html($match[2]);
     $text = empty($match[3]) ? $href : trim($match[3]);
 
     return '<a href="' . $match[1] . '://' . $href . '" target="_blank">' . $text . '</a>';

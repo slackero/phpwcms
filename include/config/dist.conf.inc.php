@@ -119,7 +119,7 @@ $phpwcms['i18n_parse']           = 1; // enable|disable browser based language p
 $phpwcms['i18n_complex']         = 0; // enable|disable the way browser language setting should be used, false = the easier way (always 2 chars "en"), true - "en-gb"...
 $phpwcms['i18n_lang_file_max_size'] = 1048576; // max size in bytes of a generated template_lang language file, 0 = unlimited
 $phpwcms['i18n_token_max_length'] = 1024; // max character length of a single @@Text@@ translation token, 0 = unlimited
-$phpwcms['FCK_FileBrowser']      = 1; // enable|disable phpwcms Filebrowser in FCKeditor instead of built-in FCK file bowser support
+$phpwcms['FCK_FileBrowser']      = 1; // enable|disable the phpwcms file and article browser in the WYSIWYG editor (legacy setting name)
 $phpwcms['feuser_regkey']        = 'FEUSER';
 $phpwcms['login.php']             = 'login.php';
 $phpwcms['js_lib']               = array(); // extends default lib settings
