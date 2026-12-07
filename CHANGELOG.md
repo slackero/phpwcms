@@ -3,7 +3,7 @@
 All notable changes to the phpwcms legacy line (PHP 7.4 and older installations) are documented in this file.
 New features land on the v1.10-dev branch instead.
 
-## [Unreleased]
+## [1.9.57] - 2026-12-07
 
 ### Security
 - **CSRF Validation:** `validate_csrf_tokens()` now validates every `POST` request, even with an empty body, validates the GET token for `GET`, and rejects other HTTP methods. Posted token names are limited to generated token names instead of being used as arbitrary session keys, and all token comparisons use `hash_equals()`. The AJAX connector requires a backend login and a CSRF token for cache flushes; `act_guestbook.php` requires article ownership or administrator permission for the requested guestbook.
