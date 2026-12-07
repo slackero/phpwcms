@@ -82,7 +82,7 @@ The editor used for the [article summary](03-articles.md) and for content part r
 | ----- | ------ |
 | -1 | Plain textarea (editor explicitly off) |
 | 0 | Configured default `$phpwcms['wysiwyg_editor']` (editor off when that is `0`) |
-| 1 | CKEditor 4 — loaded from `include/inc_ext/ckeditor/`; custom configuration in `template/config/ckeditor/ckeditor.config.js` (or `ckeditor.config-tabs.js` for tabbed forms) when present, otherwise a built-in toolbar |
+| 1 | CKEditor 4 — loaded from `include/inc_ext/ckeditor/` (4.22.1 with the CVE-2024-24815 CDATA parser hardening); custom configuration in `template/config/ckeditor/ckeditor.config.js` (or `ckeditor.config-tabs.js` for tabbed forms) when present, otherwise a built-in toolbar |
 | 2 | TinyMCE 8 — loaded from `include/vendor/`, German and other UI languages via `include/vendor/mklkj/tinymce-i18n/` |
 
 Upgrading from phpwcms 1.12.10 or earlier: a stored `usr_wysiwyg = 0` previously meant the editor was off. It is now read as "use the configured default"; choose **Inactive** (`-1`) to keep the editor off.

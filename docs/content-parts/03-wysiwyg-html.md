@@ -7,7 +7,7 @@ sidebar_position: 3
 
 > Source: `include/inc_lib/content/cnt14.readform.inc.php`, `include/inc_lib/content/cnt14.sql.inc.php`, `include/inc_tmpl/content/cnt14.inc.php`, `include/inc_front/content/cnt14.article.inc.php`
 
-The rich text block edited in the WYSIWYG editor configured per backend user — CKEditor by default, TinyMCE as an alternative, or a plain textarea. The editor produces HTML, stored and output as entered. On top of the editor you can activate freely defined custom fields per template — the mechanism that turns a text part into a small structured template.
+The rich text block edited in the WYSIWYG editor configured per backend user — TinyMCE 8 by default, CKEditor 4 as an optional legacy editor, or a plain textarea. The editor produces HTML, stored and output as entered. On top of the editor you can activate freely defined custom fields per template — the mechanism that turns a text part into a small structured template.
 
 ## Backend form
 

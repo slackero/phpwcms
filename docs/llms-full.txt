@@ -1511,7 +1511,7 @@ The editor used for the [article summary](03-articles.md) and for content part r
 | ----- | ------ |
 | -1 | Plain textarea (editor explicitly off) |
 | 0 | Configured default `$phpwcms['wysiwyg_editor']` (editor off when that is `0`) |
-| 1 | CKEditor 4 — loaded from `include/inc_ext/ckeditor/`; custom configuration in `template/config/ckeditor/ckeditor.config.js` (or `ckeditor.config-tabs.js` for tabbed forms) when present, otherwise a built-in toolbar |
+| 1 | CKEditor 4 — loaded from `include/inc_ext/ckeditor/` (4.22.1 with the CVE-2024-24815 CDATA parser hardening); custom configuration in `template/config/ckeditor/ckeditor.config.js` (or `ckeditor.config-tabs.js` for tabbed forms) when present, otherwise a built-in toolbar |
 | 2 | TinyMCE 8 — loaded from `include/vendor/`, German and other UI languages via `include/vendor/mklkj/tinymce-i18n/` |
 
 Upgrading from phpwcms 1.12.10 or earlier: a stored `usr_wysiwyg = 0` previously meant the editor was off. It is now read as "use the configured default"; choose **Inactive** (`-1`) to keep the editor off.
@@ -2035,7 +2035,7 @@ The assembled page then runs the replacements in exactly this order through `con
 29. Search highlight wrapper (`?highlight=` words over `<!--SEARCH_HIGHLIGHT_START//-->…<!--SEARCH_HIGHLIGHT_END//-->` sections)
 30. Content part pagination: `{CP_PAGINATE}`, `[CP_PAGINATE_PREV]/[NEXT]`, `[CP_PAGINATE_MENU]`, `link rel="prev"/"next"`
 31. `[NO_PRINT]` stripping in print mode, `[LOGGED_IN]/[LOGGED_OUT]` sections
-32. `[HTML]…[/HTML]` and `[HTML_SPECIAL]…[/HTML_SPECIAL]`, CKEditor resized image post-processing, XHTML Strict attribute cleanup
+32. `[HTML]…[/HTML]` and `[HTML_SPECIAL]…[/HTML_SPECIAL]`, resized editor image post-processing, XHTML Strict attribute cleanup
 33. Cookie consent v3 or v2 script injection, GA/GTM/Matomo tracking code, pixel-ratio detector
 34. `custom_htmlhead` flush into `<head>` (or shifted above `</body>` with `js_in_body`)
 35. `index.php?aid=/id=` links rewritten to their aliases where they exist
@@ -3659,7 +3659,7 @@ The error block understands the `[404]…[/404]` and `[404_ELSE]…[/404_ELSE]` 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | htmlhead | textarea | empty | Markup emitted into `<head>` verbatim (metas, links, scripts) |
-| JavaScript library | select | first of `$phpwcms['js_lib_default']` | Wrapper from `include/inc_front/lib/js.<name>.inc.php`; invalid values fall back to the `jquery-3.8-migrate` wrapper |
+| JavaScript library | select | first of `$phpwcms['js_lib_default']` | Wrapper from `include/inc_front/lib/js.<name>.inc.php`; invalid or unavailable values fall back to the `jquery-3.8-migrate` wrapper. A stored legacy `jquery-1.12`/`jquery-2.2` stays valid even when `enable_deprecated` is off, and is offered in this select while it is the stored value. |
 | Load library permanently | checkbox | off | `jslibload` — calls `initJSLib()` on every page |
 | Use CDN | checkbox | on | `googleapi`/`use_cdn` — sets `PHPWCMS_USE_CDN` |
 | onload | text | empty | Comma semicolon list of JS calls merged into the DomReady block |
@@ -3671,7 +3671,7 @@ Google Analytics (gtag.js), Google Tag Manager and Matomo/Piwik each carry an en
 
 ### Cookie consent
 
-Two variants, the 2.x v3 flavor (orestbida) wins when both are on:
+Two variants; the 3.x v3 flavor (orestbida) wins when both are on:
 
 | Group | Fields |
 | ----- | ------ |
@@ -3792,13 +3792,14 @@ Libraries a template's markup or settings pull in. Everything under `template/li
 | --------- | ------- | --------- |
 | `bootstrap5/` | Bootstrap CSS and bundle JS | `<!-- JS: … -->`/`<!-- CSS: … -->` comments or htmlhead markup |
 | `bootstrap-icons/` | Icon font CSS plus fonts | template markup |
-| `cookieconsent2/` | Silktide consent scripts and themes | Template setting *Cookie consent v2* — the theme field names a CSS file in this directory, loaded with CDN fallback to cdnjs 1.0.10 | 
+| `cookieconsent2/` | Silktide consent scripts and themes | Template setting *Cookie consent v2* — the theme field names a CSS file in this directory, loaded with CDN fallback to cdnjs 1.0.10 |
 | `cookieconsent3/` | orestbida `CookieConsent.run()` assets, components CSS and `lang/<lang>.json` translations | Template setting *Cookie consent v3*; CDN variant pulls jsdelivr 3.3.0 |
 | `glightbox/` | Lightbox | `initGlightbox()` (article summary and image lightboxes), options via `$phpwcms['glightbox_options']` |
-| `jquery/` | One minified jQuery per version, 1.3.2 through 4.1.0 plus migrate builds and `plugin/` | Selected by the template's JS library setting |
+| `jquery/` | One minified jQuery per supported line: 3.7.1, 3.8.0, 4.0.0, 4.1.0 plus migrate builds and `plugin/`. Legacy 1.12.4 and 2.2.4 are offered only when `enable_deprecated` is on | Selected by the template's JS library setting |
 | `jquery/plugin/` | Standalone jQuery plugins: cycle, dimensions, easing, fancybox, mousewheel, switchClass, zebra_accordion | `<!-- JS: <name> -->` for any `jquery.<name>.js` file |
 | `simplegmaps/` | Google Maps wrapper | Content part templates load it via a `<!-- JS:{TEMPLATE}lib/simplegmaps/simplegmaps.min.js -->` comment, e.g. `template/inc_cntpart/tabs/simplegmaps.tmpl` |
 | `splide/` | Slider | Content part templates reference it through `<!-- CSS: template/lib/splide/splide.min.css -->` and `<!-- JS: template/lib/splide/splide.min.js -->`, e.g. `template/inc_cntpart/images/Splide-Slider-Single-Image.tmpl` |
+| `swfobject/` | SWFObject 2.2 for legacy Flash content parts | `initSwfObject()` loads the local copy; the Google CDN fallback is pinned with SRI |
 | `video-js/` | video.js player | `initVideoJs()` for multimedia content parts; falls back to the CDN `vjs.zencdn.net/8.24.2/` unless `template/lib/video-js/video.min.js` exists or `$phpwcms['video-js']` sets a path |
 
 ## include/inc_js/
@@ -3826,18 +3827,20 @@ Core frontend scripts served from the include tree:
 | `initJSLib` | Loads only the selected base library |
 | `file.js` | External `<script>` from the template path; `{TEMPLATE}` inside the path is resolved first |
 | `https://…`, `//…` | External `<script>` from the remote URL |
+| `https://…|sha384-…` | External `<script>` with `integrity` and `crossorigin="anonymous"`, so the browser rejects unverified bytes |
 | `ready|<code>`, `domready|<code>`, `onload|<code>` | Inline script executed on DOM ready; jQuery wrapped when the code uses `$()` or `jQuery()` |
 | `<code>` | Inline script emitted once per unique code into `<head>` |
 | CSS argument ending `.css` | External stylesheet link, relative to the template path |
+| CSS argument ending `.css|sha384-…` | External stylesheet link with `integrity` and `crossorigin="anonymous"` |
 | CSS argument with a `.` but no `.css` or plain rule text | Inline `<style>` block, emitted once per unique code |
 
 All entries land in the shared array `$block['custom_htmlhead']` keyed by MD5, so repeated tags emit one tag only.
 
 ## JS library wrappers
 
-The template's JS library setting selects one wrapper file, loaded as `include/inc_front/lib/js.` + name + `.inc.php`. `$phpwcms['js_lib_default']` merged in `default.inc.php` defines jQuery 1.4 through 4.1.0, each with `-migrate`, `-migrate-1` and `-slim` variants; `$phpwcms['js_lib_deprecated']` extends the list when deprecated rendering is on. `js.jquery.inc.php` (a legacy alias) and `js.jquery.default.php` (shared plugin/loader functions, e.g. `initJSPlugin()` and the `initSlimbox()` alias for `initGlightbox()`) are included by every wrapper.
+The template's JS library setting selects one wrapper file, loaded as `include/inc_front/lib/js.` + name + `.inc.php`. `$phpwcms['js_lib_default']` merged in `default.inc.php` defines jQuery 3.7.1, 3.8.x and 4.x, each with `-migrate` and `-slim` variants. `$phpwcms['js_lib_deprecated']` holds the latest legacy lines, 1.12.4 and 2.2.4 with Migrate 1.4.1, offered in the template editor only when `$phpwcms['enable_deprecated']` is on; an already stored `jquery-1.12`/`jquery-2.2` keeps loading without the flag. Both predate the jQuery 3.5 XSS fixes, so use them only for templates that cannot move. `js.jquery.default.php` holds the shared plugin/loader functions, e.g. `initJSPlugin()` and the `initSlimbox()` alias for `initGlightbox()`.
 
-An invalid library name falls back to the `jquery-3.8-migrate` wrapper. `PHPWCMS_USE_CDN` (template checkbox plus `$block['jslib']` wrapper) switches local copies to jquery.com/googleapis URLs.
+An invalid library name falls back to the `jquery-3.8-migrate` wrapper. `PHPWCMS_USE_CDN` (template checkbox plus `$block['jslib']` wrapper) switches local copies to jquery.com URLs. CDN jQuery files are pinned with SRI hashes in `phpwcms_jquery_cdn_link()`, so an altered CDN copy is rejected by the browser.
 
 ## Build managed files
 
@@ -3855,10 +3858,10 @@ The backend WYSIWYG editors load per `$phpwcms['wysiwyg_editor']` from `include/
 | Value | Editor | Asset location |
 | ----- | ------ | -------------- |
 | 0 | none | textarea only |
-| 1 | CKEditor (legacy) | `include/inc_ext/ckeditor/` (CKEditor 4.22.1 LTS line), configs in `template/config/ckeditor/` |
+| 1 | CKEditor (legacy) | `include/inc_ext/ckeditor/` (CKEditor 4.22.1 LTS line with independent CVE-2024-24815 CDATA hardening), configs in `template/config/ckeditor/` |
 | 2 | TinyMCE 8 | `include/vendor/tinymce/tinymce/`, translations from `include/vendor/mklkj/tinymce-i18n/langs/` |
 
-They are backend-only; frontend pages never include them. The shipped server rules keep `include/inc_ext/` and `include/vendor/` private and except exactly these two asset paths, so both editors load straight from their package directories. Remove or narrow an exception and the editor silently falls back to a plain textarea. The legacy swfobject loader (`initSwfObject()`) still exists for old multimedia content parts and looks for `template/lib/swfobject/swfobject.js`.
+They are backend-only; frontend pages never include them. The shipped server rules keep `include/inc_ext/` and `include/vendor/` private and except exactly these two asset paths, so both editors load straight from their package directories. Remove or narrow an exception and the editor silently falls back to a plain textarea. The legacy swfobject loader (`initSwfObject()`) serves the remaining Flash content parts from the vendored `template/lib/swfobject/swfobject.js`; the Google CDN fallback is pinned with SRI.
 
 ## Related
 
@@ -4256,7 +4259,7 @@ Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else
 
 > Source: `include/inc_lib/content/cnt14.readform.inc.php`, `include/inc_lib/content/cnt14.sql.inc.php`, `include/inc_tmpl/content/cnt14.inc.php`, `include/inc_front/content/cnt14.article.inc.php`
 
-The rich text block edited in the WYSIWYG editor configured per backend user — CKEditor by default, TinyMCE as an alternative, or a plain textarea. The editor produces HTML, stored and output as entered. On top of the editor you can activate freely defined custom fields per template — the mechanism that turns a text part into a small structured template.
+The rich text block edited in the WYSIWYG editor configured per backend user — TinyMCE 8 by default, CKEditor 4 as an optional legacy editor, or a plain textarea. The editor produces HTML, stored and output as entered. On top of the editor you can activate freely defined custom fields per template — the mechanism that turns a text part into a small structured template.
 
 ## Backend form
 

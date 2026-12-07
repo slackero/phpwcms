@@ -62,7 +62,7 @@ The error block understands the `[404]…[/404]` and `[404_ELSE]…[/404_ELSE]` 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | htmlhead | textarea | empty | Markup emitted into `<head>` verbatim (metas, links, scripts) |
-| JavaScript library | select | first of `$phpwcms['js_lib_default']` | Wrapper from `include/inc_front/lib/js.<name>.inc.php`; invalid values fall back to the `jquery-3.8-migrate` wrapper |
+| JavaScript library | select | first of `$phpwcms['js_lib_default']` | Wrapper from `include/inc_front/lib/js.<name>.inc.php`; invalid or unavailable values fall back to the `jquery-3.8-migrate` wrapper. A stored legacy `jquery-1.12`/`jquery-2.2` stays valid even when `enable_deprecated` is off, and is offered in this select while it is the stored value. |
 | Load library permanently | checkbox | off | `jslibload` — calls `initJSLib()` on every page |
 | Use CDN | checkbox | on | `googleapi`/`use_cdn` — sets `PHPWCMS_USE_CDN` |
 | onload | text | empty | Comma semicolon list of JS calls merged into the DomReady block |
@@ -74,7 +74,7 @@ Google Analytics (gtag.js), Google Tag Manager and Matomo/Piwik each carry an en
 
 ### Cookie consent
 
-Two variants, the 2.x v3 flavor (orestbida) wins when both are on:
+Two variants; the 3.x v3 flavor (orestbida) wins when both are on:
 
 | Group | Fields |
 | ----- | ------ |

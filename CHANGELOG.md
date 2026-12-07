@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- **SWFObject Vendored:** `template/lib/swfobject/swfobject.js` (2.2) now ships locally for the legacy Flash content parts. The Google CDN fallback is pinned with a SHA-384 `integrity` attribute. No CDN request in a stock installation.
+- **Legacy jQuery Lines:** the latest 1.x and 2.x releases, jQuery 1.12.4 and 2.2.4 (with Migrate 1.4.1), are kept for old templates. They are listed in `$phpwcms['js_lib_deprecated']` and offered in the template editor only when `$phpwcms['enable_deprecated']` is on; an already stored `jquery-1.12`/`jquery-2.2` keeps loading without the flag. Both predate the jQuery 3.5 XSS fixes. Intermediate 1.x/2.x/3.0–3.6 builds and their wrappers are removed.
+
+### Changed
+- **Dependencies:** `mklkj/tinymce-i18n` 26.11.2 (tagged, was `dev-master`), `simplepie/simplepie` 1.9.0 (was `@dev`), `phpmailer/phpmailer` 7.5.0, `netcarver/textile` 4.1.13. `composer audit` is clean.
+- **CDN Integrity:** jQuery CDN loaders are pinned with SHA-384 SRI. `renderHeadJS()` and `renderHeadCSS()` accept `url|sha384-…` for remote assets. HTTPS is forced for jQuery CDN, the swfobject fallback and video.js.
+- **XSS Cleanup Call Sites:** login redirect, checklogin ref URL, BBCode hrefs, image titles and address search use context-specific `clean_slweg()`/`html()`. The public `xss_clean()` API keeps its `voku/anti-xss` implementation.
+
+### Security
+- **CKEditor 4.22.1 CVE-2024-24815 Hardening:** the vendored editor under `include/inc_ext/ckeditor/` remains on the last free release because 4.23+ is commercial LTS only and its patches are not open source. An independent fix is applied in `include/inc_ext/ckeditor/ckeditor.js`: CDATA bodies are emitted only when a raw-text end tag follows (`</script>`, `</script >`, `</script/>`, `</script foo>`), using HTML tag whitespace only, skipping quoted `>` inside end-tag attributes and honoring the script-data escaped/double-escaped comment states; unterminated CDATA is dropped instead of being re-parsed or serialized. CDATA lookup uses `Object.prototype.hasOwnProperty` so tags named `constructor`/`__proto__` are not treated as raw text. A regression test lives in `tests/core/test-ckeditor-cve-2024-24815.php`.
+
 ## [2.0.0-beta.8] - 2026-11-26
 
 ### Security

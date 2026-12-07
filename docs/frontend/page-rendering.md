@@ -104,7 +104,7 @@ The assembled page then runs the replacements in exactly this order through `con
 29. Search highlight wrapper (`?highlight=` words over `<!--SEARCH_HIGHLIGHT_START//-->…<!--SEARCH_HIGHLIGHT_END//-->` sections)
 30. Content part pagination: `{CP_PAGINATE}`, `[CP_PAGINATE_PREV]/[NEXT]`, `[CP_PAGINATE_MENU]`, `link rel="prev"/"next"`
 31. `[NO_PRINT]` stripping in print mode, `[LOGGED_IN]/[LOGGED_OUT]` sections
-32. `[HTML]…[/HTML]` and `[HTML_SPECIAL]…[/HTML_SPECIAL]`, CKEditor resized image post-processing, XHTML Strict attribute cleanup
+32. `[HTML]…[/HTML]` and `[HTML_SPECIAL]…[/HTML_SPECIAL]`, resized editor image post-processing, XHTML Strict attribute cleanup
 33. Cookie consent v3 or v2 script injection, GA/GTM/Matomo tracking code, pixel-ratio detector
 34. `custom_htmlhead` flush into `<head>` (or shifted above `</body>` with `js_in_body`)
 35. `index.php?aid=/id=` links rewritten to their aliases where they exist

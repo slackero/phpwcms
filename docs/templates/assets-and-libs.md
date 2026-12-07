@@ -15,13 +15,14 @@ Libraries a template's markup or settings pull in. Everything under `template/li
 | --------- | ------- | --------- |
 | `bootstrap5/` | Bootstrap CSS and bundle JS | `<!-- JS: … -->`/`<!-- CSS: … -->` comments or htmlhead markup |
 | `bootstrap-icons/` | Icon font CSS plus fonts | template markup |
-| `cookieconsent2/` | Silktide consent scripts and themes | Template setting *Cookie consent v2* — the theme field names a CSS file in this directory, loaded with CDN fallback to cdnjs 1.0.10 | 
+| `cookieconsent2/` | Silktide consent scripts and themes | Template setting *Cookie consent v2* — the theme field names a CSS file in this directory, loaded with CDN fallback to cdnjs 1.0.10 |
 | `cookieconsent3/` | orestbida `CookieConsent.run()` assets, components CSS and `lang/<lang>.json` translations | Template setting *Cookie consent v3*; CDN variant pulls jsdelivr 3.3.0 |
 | `glightbox/` | Lightbox | `initGlightbox()` (article summary and image lightboxes), options via `$phpwcms['glightbox_options']` |
-| `jquery/` | One minified jQuery per version, 1.3.2 through 4.1.0 plus migrate builds and `plugin/` | Selected by the template's JS library setting |
+| `jquery/` | One minified jQuery per supported line: 3.7.1, 3.8.0, 4.0.0, 4.1.0 plus migrate builds and `plugin/`. Legacy 1.12.4 and 2.2.4 are offered only when `enable_deprecated` is on | Selected by the template's JS library setting |
 | `jquery/plugin/` | Standalone jQuery plugins: cycle, dimensions, easing, fancybox, mousewheel, switchClass, zebra_accordion | `<!-- JS: <name> -->` for any `jquery.<name>.js` file |
 | `simplegmaps/` | Google Maps wrapper | Content part templates load it via a `<!-- JS:{TEMPLATE}lib/simplegmaps/simplegmaps.min.js -->` comment, e.g. `template/inc_cntpart/tabs/simplegmaps.tmpl` |
 | `splide/` | Slider | Content part templates reference it through `<!-- CSS: template/lib/splide/splide.min.css -->` and `<!-- JS: template/lib/splide/splide.min.js -->`, e.g. `template/inc_cntpart/images/Splide-Slider-Single-Image.tmpl` |
+| `swfobject/` | SWFObject 2.2 for legacy Flash content parts | `initSwfObject()` loads the local copy; the Google CDN fallback is pinned with SRI |
 | `video-js/` | video.js player | `initVideoJs()` for multimedia content parts; falls back to the CDN `vjs.zencdn.net/8.24.2/` unless `template/lib/video-js/video.min.js` exists or `$phpwcms['video-js']` sets a path |
 
 ## include/inc_js/
@@ -49,18 +50,20 @@ Core frontend scripts served from the include tree:
 | `initJSLib` | Loads only the selected base library |
 | `file.js` | External `<script>` from the template path; `{TEMPLATE}` inside the path is resolved first |
 | `https://…`, `//…` | External `<script>` from the remote URL |
+| `https://…|sha384-…` | External `<script>` with `integrity` and `crossorigin="anonymous"`, so the browser rejects unverified bytes |
 | `ready|<code>`, `domready|<code>`, `onload|<code>` | Inline script executed on DOM ready; jQuery wrapped when the code uses `$()` or `jQuery()` |
 | `<code>` | Inline script emitted once per unique code into `<head>` |
 | CSS argument ending `.css` | External stylesheet link, relative to the template path |
+| CSS argument ending `.css|sha384-…` | External stylesheet link with `integrity` and `crossorigin="anonymous"` |
 | CSS argument with a `.` but no `.css` or plain rule text | Inline `<style>` block, emitted once per unique code |
 
 All entries land in the shared array `$block['custom_htmlhead']` keyed by MD5, so repeated tags emit one tag only.
 
 ## JS library wrappers
 
-The template's JS library setting selects one wrapper file, loaded as `include/inc_front/lib/js.` + name + `.inc.php`. `$phpwcms['js_lib_default']` merged in `default.inc.php` defines jQuery 1.4 through 4.1.0, each with `-migrate`, `-migrate-1` and `-slim` variants; `$phpwcms['js_lib_deprecated']` extends the list when deprecated rendering is on. `js.jquery.inc.php` (a legacy alias) and `js.jquery.default.php` (shared plugin/loader functions, e.g. `initJSPlugin()` and the `initSlimbox()` alias for `initGlightbox()`) are included by every wrapper.
+The template's JS library setting selects one wrapper file, loaded as `include/inc_front/lib/js.` + name + `.inc.php`. `$phpwcms['js_lib_default']` merged in `default.inc.php` defines jQuery 3.7.1, 3.8.x and 4.x, each with `-migrate` and `-slim` variants. `$phpwcms['js_lib_deprecated']` holds the latest legacy lines, 1.12.4 and 2.2.4 with Migrate 1.4.1, offered in the template editor only when `$phpwcms['enable_deprecated']` is on; an already stored `jquery-1.12`/`jquery-2.2` keeps loading without the flag. Both predate the jQuery 3.5 XSS fixes, so use them only for templates that cannot move. `js.jquery.default.php` holds the shared plugin/loader functions, e.g. `initJSPlugin()` and the `initSlimbox()` alias for `initGlightbox()`.
 
-An invalid library name falls back to the `jquery-3.8-migrate` wrapper. `PHPWCMS_USE_CDN` (template checkbox plus `$block['jslib']` wrapper) switches local copies to jquery.com/googleapis URLs.
+An invalid library name falls back to the `jquery-3.8-migrate` wrapper. `PHPWCMS_USE_CDN` (template checkbox plus `$block['jslib']` wrapper) switches local copies to jquery.com URLs. CDN jQuery files are pinned with SRI hashes in `phpwcms_jquery_cdn_link()`, so an altered CDN copy is rejected by the browser.
 
 ## Build managed files
 
@@ -78,10 +81,10 @@ The backend WYSIWYG editors load per `$phpwcms['wysiwyg_editor']` from `include/
 | Value | Editor | Asset location |
 | ----- | ------ | -------------- |
 | 0 | none | textarea only |
-| 1 | CKEditor (legacy) | `include/inc_ext/ckeditor/` (CKEditor 4.22.1 LTS line), configs in `template/config/ckeditor/` |
+| 1 | CKEditor (legacy) | `include/inc_ext/ckeditor/` (CKEditor 4.22.1 LTS line with independent CVE-2024-24815 CDATA hardening), configs in `template/config/ckeditor/` |
 | 2 | TinyMCE 8 | `include/vendor/tinymce/tinymce/`, translations from `include/vendor/mklkj/tinymce-i18n/langs/` |
 
-They are backend-only; frontend pages never include them. The shipped server rules keep `include/inc_ext/` and `include/vendor/` private and except exactly these two asset paths, so both editors load straight from their package directories. Remove or narrow an exception and the editor silently falls back to a plain textarea. The legacy swfobject loader (`initSwfObject()`) still exists for old multimedia content parts and looks for `template/lib/swfobject/swfobject.js`.
+They are backend-only; frontend pages never include them. The shipped server rules keep `include/inc_ext/` and `include/vendor/` private and except exactly these two asset paths, so both editors load straight from their package directories. Remove or narrow an exception and the editor silently falls back to a plain textarea. The legacy swfobject loader (`initSwfObject()`) serves the remaining Flash content parts from the vendored `template/lib/swfobject/swfobject.js`; the Google CDN fallback is pinned with SRI.
 
 ## Related
 

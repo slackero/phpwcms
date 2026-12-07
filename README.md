@@ -358,7 +358,7 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Ace Editor](https://ace.c9.io/)**: High-performance in-browser code and template editor (BSD-3-Clause).
 * **[Bootstrap 5](https://getbootstrap.com/)**: Responsive HTML/CSS backend and template component framework (MIT).
 * **[Bootstrap Icons](https://icons.getbootstrap.com/)**: SVG icon set used by the backend and default templates (MIT).
-* **[CKEditor](https://ckeditor.com)**: WYSIWYG rich text editor (GPL / LGPL / MPL).
+* **[CKEditor](https://ckeditor.com/)**: WYSIWYG rich text editor (GPL / LGPL / MPL).
 * **[CookieConsent](https://cookieconsent.orestbida.com/)**: Modern cookie consent banner engine (MIT).
 * **[Day.js](https://day.js.org/)**: Fast 2kB alternative to Moment.js with internationalized date handling (MIT).
 * **[Dropzone](https://www.dropzone.dev/)**: Drag-and-drop file upload interface (MIT).
@@ -371,6 +371,7 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[SimpleGMaps](https://github.com/SubZane/simplegmaps)**: Google Maps integration (MIT).
 * **[SortableJS](https://sortablejs.github.io/Sortable/)**: Reorderable drag-and-drop lists (MIT).
 * **[Splide](https://splidejs.com/)**: Accessible, lightweight slider and carousel (MIT).
+* **[SWFObject](https://github.com/swfobject/swfobject)**: Flash embedding helper kept for legacy content parts (MIT).
 * **[TinyMCE](https://www.tiny.cloud/)**: Default rich-text WYSIWYG editor (MIT).
 * **[Tom Select](https://tom-select.js.org/)**: Versatile select UI control with autocomplete (Apache-2.0).
 * **[Video.js](https://videojs.com/)**: HTML5 web video player framework (Apache-2.0).
