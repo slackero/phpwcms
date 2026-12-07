@@ -110,33 +110,58 @@ class File implements Response
             }
             if (!$force_fsockopen && function_exists('curl_exec')) {
                 $this->method = \SimplePie\SimplePie::FILE_SOURCE_REMOTE | \SimplePie\SimplePie::FILE_SOURCE_CURL;
-                $fp = self::curlInit($url, $timeout, $headers, $useragent, $curl_options);
+                $fp = curl_init();
+                $headers2 = [];
+                foreach ($headers as $key => $value) {
+                    $headers2[] = "$key: $value";
+                }
+                if (isset($curl_options[CURLOPT_HTTPHEADER])) {
+                    if (is_array($curl_options[CURLOPT_HTTPHEADER])) {
+                        $headers2 = array_merge($headers2, $curl_options[CURLOPT_HTTPHEADER]);
+                    }
+                    unset($curl_options[CURLOPT_HTTPHEADER]);
+                }
+                if (version_compare(\SimplePie\Misc::get_curl_version(), '7.10.5', '>=')) {
+                    curl_setopt($fp, CURLOPT_ENCODING, '');
+                }
+                curl_setopt($fp, CURLOPT_URL, $url);
+                curl_setopt($fp, CURLOPT_HEADER, 1);
+                curl_setopt($fp, CURLOPT_RETURNTRANSFER, 1);
+                curl_setopt($fp, CURLOPT_FAILONERROR, 1);
+                curl_setopt($fp, CURLOPT_TIMEOUT, $timeout);
+                curl_setopt($fp, CURLOPT_CONNECTTIMEOUT, $timeout);
+                curl_setopt($fp, CURLOPT_REFERER, \SimplePie\Misc::url_remove_credentials($url));
+                curl_setopt($fp, CURLOPT_USERAGENT, $useragent);
+                curl_setopt($fp, CURLOPT_HTTPHEADER, $headers2);
+                foreach ($curl_options as $curl_param => $curl_value) {
+                    curl_setopt($fp, $curl_param, $curl_value);
+                }
+
                 $responseHeaders = curl_exec($fp);
                 if (curl_errno($fp) === CURLE_WRITE_ERROR || curl_errno($fp) === CURLE_BAD_CONTENT_ENCODING) {
-                    if (\PHP_VERSION_ID < 80000) {
-                        curl_close($fp);
-                    }
-                    $fp = self::curlInit($url, $timeout, $headers, $useragent, $curl_options, false);
+                    curl_setopt($fp, CURLOPT_ENCODING, 'none');
                     $responseHeaders = curl_exec($fp);
                 }
                 $this->status_code = curl_getinfo($fp, CURLINFO_HTTP_CODE);
-                if (curl_errno($fp) !== CURLE_OK) {
+                if (curl_errno($fp)) {
                     $this->error = 'cURL error ' . curl_errno($fp) . ': ' . curl_error($fp);
                     $this->success = false;
                 } else {
-                    // For PHPStan: `curl_exec` returns `false` only on error so the `is_string` check will always pass.
-                    \assert(is_string($responseHeaders));
-                    if (!\defined('CURLOPT_SUPPRESS_CONNECT_HEADERS') && curl_getinfo($fp, CURLINFO_HTTP_CONNECTCODE) !== 0) {
-                        // libcurl older than 7.54 has no CURLOPT_SUPPRESS_CONNECT_HEADERS.
-                        $responseHeaders = \SimplePie\HTTP\Parser::prepareHeaders($responseHeaders);
+                    // Use the updated url provided by curl_getinfo after any redirects.
+                    if ($info = curl_getinfo($fp)) {
+                        $this->url = $info['url'];
                     }
+                    // For PHPStan: We already checked that error did not occur.
+                    assert(is_array($info) && $info['redirect_count'] >= 0);
                     if (\PHP_VERSION_ID < 80000) {
                         curl_close($fp);
                     }
+                    $responseHeaders = \SimplePie\HTTP\Parser::prepareHeaders((string) $responseHeaders, $info['redirect_count'] + 1);
                     $parser = new \SimplePie\HTTP\Parser($responseHeaders, true);
                     if ($parser->parse()) {
                         $this->set_headers($parser->headers);
                         $this->body = $parser->body;
+                        $this->status_code = $parser->status_code;
                         if ((in_array($this->status_code, [300, 301, 302, 303, 307]) || $this->status_code > 307 && $this->status_code < 400) && ($locationHeader = $this->get_header_line('location')) !== '' && $this->redirects < $redirects) {
                             $this->redirects++;
                             $location = \SimplePie\Misc::absolutize_url($locationHeader, $url);
@@ -264,9 +289,14 @@ class File implements Response
             }
         } else {
             $this->method = \SimplePie\SimplePie::FILE_SOURCE_LOCAL | \SimplePie\SimplePie::FILE_SOURCE_FILE_GET_CONTENTS;
-            $this->body = '';
-            $this->error = sprintf('Fetching non-http(s) URI scheme not allowed, "%s" given.', $url);
-            $this->success = false;
+            if (empty($url) || !is_readable($url) ||  false === $filebody = file_get_contents($url)) {
+                $this->body = '';
+                $this->error = sprintf('file "%s" is not readable', $url);
+                $this->success = false;
+            } else {
+                $this->body = $filebody;
+                $this->status_code = 200;
+            }
         }
         if ($this->success) {
             assert($this->body !== null); // For PHPStan
@@ -391,8 +421,10 @@ class File implements Response
      */
     final public static function fromResponse(Response $response): self
     {
-        if ($response instanceof self) {
-            return $response;
+        $headers = [];
+
+        foreach ($response->get_headers() as $name => $header) {
+            $headers[$name] = implode(', ', $header);
         }
 
         /** @var File */
@@ -400,64 +432,12 @@ class File implements Response
 
         $file->url = $response->get_final_requested_uri();
         $file->useragent = null;
-        $file->set_headers($response->get_headers());
+        $file->headers = $headers;
         $file->body = $response->get_body_content();
         $file->status_code = $response->get_status_code();
         $file->permanent_url = $response->get_permanent_uri();
 
         return $file;
-    }
-
-    /**
-     * @param array<string, string> $headers
-     * @param array<int, mixed> $curl_options
-     * @return \CurlHandle
-     */
-    private static function curlInit(
-        string $url,
-        int $timeout,
-        array $headers,
-        string $useragent,
-        array $curl_options,
-        bool $setAcceptEncoding = true
-    ) {
-        $fp = curl_init();
-
-        $headers2 = [];
-        foreach ($headers as $key => $value) {
-            $headers2[] = "$key: $value";
-        }
-        if (isset($curl_options[CURLOPT_HTTPHEADER])) {
-            if (is_array($curl_options[CURLOPT_HTTPHEADER])) {
-                $headers2 = array_merge($headers2, $curl_options[CURLOPT_HTTPHEADER]);
-            }
-            unset($curl_options[CURLOPT_HTTPHEADER]);
-        }
-        if ($setAcceptEncoding) {
-            if (version_compare(\SimplePie\Misc::get_curl_version(), '7.21.6', '>=')) {
-                curl_setopt($fp, CURLOPT_ACCEPT_ENCODING, '');
-            } else {
-                curl_setopt($fp, CURLOPT_ENCODING, '');
-            }
-        }
-        /** @var non-empty-string $url */
-        curl_setopt($fp, CURLOPT_URL, $url);
-        curl_setopt($fp, CURLOPT_HEADER, true);
-        if (\defined('CURLOPT_SUPPRESS_CONNECT_HEADERS')) {
-            curl_setopt($fp, CURLOPT_SUPPRESS_CONNECT_HEADERS, true);
-        }
-        curl_setopt($fp, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($fp, CURLOPT_FAILONERROR, true);
-        curl_setopt($fp, CURLOPT_TIMEOUT, $timeout);
-        curl_setopt($fp, CURLOPT_CONNECTTIMEOUT, $timeout);
-        curl_setopt($fp, CURLOPT_REFERER, \SimplePie\Misc::url_remove_credentials($url));
-        curl_setopt($fp, CURLOPT_USERAGENT, $useragent);
-        curl_setopt($fp, CURLOPT_HTTPHEADER, $headers2);
-        foreach ($curl_options as $curl_param => $curl_value) {
-            curl_setopt($fp, $curl_param, $curl_value);
-        }
-
-        return $fp;
     }
 }
 

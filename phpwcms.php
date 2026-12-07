@@ -186,7 +186,7 @@ switch ($do) {
             $subnav .= subnavtext($BL['be_link'] . ' &amp; ' . $BL['be_redirect'], 'phpwcms.php?do=admin&amp;p=14', $p, "14", 0);
 
             $subnav .= '<tr><td colspan="2"><img src="img/leer.gif" height="5" width="1" alt="" /></td></tr>'."\n";
-            $subnav .= subnavtext($BL['be_flush_image_cache'], '#', 1, 0, 0, 'onclick="return flush_image_cache(this,\'include/inc_act/ajax_connector.php?action=flush_image_cache&value=1\');" ');
+            $subnav .= subnavtext($BL['be_flush_image_cache'], '#', 1, 0, 0, 'onclick="return flush_image_cache(this,\'include/inc_act/ajax_connector.php?action=flush_image_cache&'.CSRF_GET_TOKEN.'&value=1\');" ');
             $subnav .= subnavtext($BL['be_cnt_move_deleted'], 'include/inc_act/act_file.php?movedeletedfiles='. $_SESSION["wcs_user_id"], 1, 0, 0, 'onclick="return confirm(\''.$BL['be_cnt_move_deleted_msg'].'\');" ');
             $subnav .= '<tr><td colspan="2"><img src="img/leer.gif" height="5" width="1" alt="" /></td></tr>'."\n";
             $subnav .= subnavtextext('phpinfo()', 'include/inc_act/act_phpinfo.php', '_blank', 0);
@@ -322,6 +322,14 @@ if($BE['LANG'] == 'ar') {
             if ($p === 1) {
                 include PHPWCMS_ROOT . '/include/inc_tmpl/profile.data.tmpl.php';
             } else {
+                // The stored choice distinguishes "use configured default" (0)
+                // from an explicit editor selection (-1, 1, 2); the session only
+                // holds the resolved editor.
+                $profile_wysiwyg_choice = 0;
+                $profile_wysiwyg_result = _dbQuery('SELECT usr_wysiwyg FROM ' . DB_PREPEND . 'phpwcms_user WHERE usr_id=' . (int)$_SESSION['wcs_user_id'] . ' LIMIT 1');
+                if (isset($profile_wysiwyg_result[0]['usr_wysiwyg'])) {
+                    $profile_wysiwyg_choice = (int)$profile_wysiwyg_result[0]['usr_wysiwyg'];
+                }
                 include PHPWCMS_ROOT . '/include/inc_tmpl/profile.account.tmpl.php';
             }
             break;

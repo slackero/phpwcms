@@ -36,10 +36,14 @@ class SVGMetadataExtractor {
             $sanitizer = new Sanitizer();
             $sanitizer->minify(true);
             $sanitizer->removeXMLTag(true);
+            $sanitizer->removeRemoteReferences(true);
             $dirtySVG = file_get_contents( $filename );
-            if ($dirtySVG && ($cleanSVG = $sanitizer->sanitize( $dirtySVG ))) {
-                file_put_contents( $filename, trim($cleanSVG) );
+            $cleanSVG = $sanitizer->sanitize( $dirtySVG );
+            if ($cleanSVG === false || trim($cleanSVG) === '') {
+                @unlink( $filename );
+                return false;
             }
+            file_put_contents( $filename, trim($cleanSVG) );
         }
 
         $svg = new SVGReader( $filename );

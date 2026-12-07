@@ -39,39 +39,49 @@ if (!function_exists('feedimport_html_to_plain_text')) {
 	}
 }
 
-if(!empty($_getVar['feedimport'])) {
+if(!empty($_getVar['feedimport']) && is_string($_getVar['feedimport'])) {
 
 	// catch the Feed to be imported to article
-	$feedimport_source = $_getVar['feedimport'];
-	$feedimport_where  = "cnt_status=1 AND cnt_module='feedimport' AND ";
+	$feedimport_source = trim($_getVar['feedimport']);
+	$feedimport_where  = "cnt_status=1 AND cnt_module='feedimport'";
 
-	if(strlen($feedimport_source) > 32 && substr($feedimport_source, 32) == '-now') {
+	if(strlen($feedimport_source) > 32 && substr($feedimport_source, 32) === '-now') {
 		$feedimport_source = substr($feedimport_source, 0, 32);
 	} else {
-		$feedimport_where .= 'IF(cnt_prio=0, 1, '.now().'-cnt_sort>cnt_prio) AND ';
+		$feedimport_where .= ' AND IF(cnt_prio=0, 1, '.now().'-cnt_sort>cnt_prio)';
 	}
-
-	$feedimport_where .= 'MD5(CONCAT(cnt_id,cnt_text))='._dbEscape($feedimport_source);
-
 
 	unset($_getVar['feedimport']);
 
-	$feedimport_result = _dbGet('phpwcms_content', 'cnt_id,cnt_name,cnt_text,cnt_object', $feedimport_where);
-
-	if(isset($feedimport_result[0]['cnt_id'])) {
-
-		$feedimport_result = $feedimport_result[0];
-
-		$feedimport_result['cnt_object'] = @unserialize($feedimport_result['cnt_object'], ['allowed_classes' => false]);
-
+	$feedimport_result = array();
+	if (preg_match('/^[a-f0-9]{32}$/', $feedimport_source)) {
+		$feedimport_candidates = _dbGet('phpwcms_content', 'cnt_id,cnt_name,cnt_text,cnt_object', $feedimport_where);
+		if (is_array($feedimport_candidates)) {
+			foreach ($feedimport_candidates as $candidate) {
+				$obj = @unserialize($candidate['cnt_object'], ['allowed_classes' => false]);
+				if (is_array($obj) && !empty($obj['trigger_secret']) && is_string($obj['trigger_secret']) && hash_equals($obj['trigger_secret'], $feedimport_source)) {
+					$candidate['cnt_object'] = $obj;
+					$feedimport_result = $candidate;
+					break;
+				}
+			}
+		}
 	}
 
+	$feed_raw_xml = false;
 	if(isset($feedimport_result['cnt_object']['structure_level_id'])) {
+		$feed_raw_xml = phpwcms_safe_http_get((string)$feedimport_result['cnt_text'], array(
+			'timeout'   => 20,
+			'max_bytes' => 10 * 1024 * 1024,
+		));
+	}
+
+	if(is_string($feed_raw_xml) && $feed_raw_xml !== '') {
 
 		$rss_obj = new \SimplePie\SimplePie();
 
-		// Feed URL
-		$rss_obj->set_feed_url( $feedimport_result['cnt_text'] );
+		// Feed raw XML fetched via SSRF-safe HTTP client (prevents redirect-to-internal SSRF)
+		$rss_obj->set_raw_data($feed_raw_xml);
 
 		// Output Encoding Charset
 		$rss_obj->set_output_encoding( PHPWCMS_CHARSET );
@@ -251,7 +261,29 @@ if(!empty($_getVar['feedimport'])) {
                             $oldmask    = umask(0);
                             $insert     = false;
 
-							if($dir = @opendir(PHPWCMS_STORAGE) && copy($article_thumbnail, $article_thumbnail_store)) {
+							$article_thumbnail_bytes = phpwcms_safe_http_get($article_thumbnail, array(
+								'timeout'   => 15,
+								'max_bytes' => 10 * 1024 * 1024,
+							));
+							$article_thumbnail_valid = false;
+							if ($article_thumbnail_bytes !== false && ($dir = @opendir(PHPWCMS_STORAGE))) {
+								if (@file_put_contents($article_thumbnail_store, $article_thumbnail_bytes) !== false) {
+									$img_info = @getimagesize($article_thumbnail_store);
+									$detected_mime = '';
+									if (extension_loaded('fileinfo') && ($finfo = finfo_open(FILEINFO_MIME_TYPE))) {
+										$detected_mime = (string)finfo_file($finfo, $article_thumbnail_store);
+										unset($finfo);
+									}
+									$allowed_img_mimes = array('image/jpeg', 'image/png', 'image/gif');
+									if ($img_info !== false && ($detected_mime === '' || in_array($detected_mime, $allowed_img_mimes, true))) {
+										$article_thumbnail_valid = true;
+									} else {
+										@unlink($article_thumbnail_store);
+									}
+								}
+							}
+
+							if ($article_thumbnail_valid) {
 
 								if($article_thumbnail_size = filesize($article_thumbnail_store)) {
 
@@ -308,8 +340,12 @@ if(!empty($_getVar['feedimport'])) {
 					}
 				}
 
-				if($feedimport_result['cnt_object']['source_link_add'] && $rssvalue->get_permalink()) {
-					$article_content .= '<p><a href="'.$rssvalue->get_permalink().'" class="feed-permalink">' . (empty($feedimport_result['cnt_object']['source_link_text']) ? '@@Source@@' : $feedimport_result['cnt_object']['source_link_text']) . '</a></p>';
+				if($feedimport_result['cnt_object']['source_link_add'] && ($permalink = $rssvalue->get_permalink())) {
+					$permalink_scheme = strtolower((string)parse_url($permalink, PHP_URL_SCHEME));
+					if (in_array($permalink_scheme, array('http', 'https'), true)) {
+						$link_label = empty($feedimport_result['cnt_object']['source_link_text']) ? '@@Source@@' : html($feedimport_result['cnt_object']['source_link_text']);
+						$article_content .= '<p><a href="' . html($permalink) . '" class="feed-permalink" rel="noopener noreferrer">' . $link_label . '</a></p>';
+					}
 				}
 
 				// define article data

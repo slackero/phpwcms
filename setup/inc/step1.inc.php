@@ -331,7 +331,6 @@ if(!empty($_SESSION['admin_set'])) {
             $sql .= "usr_aktiv      = 1, ";
             $sql .= "usr_name       = '".mysqli_real_escape_string($db, $phpwcms['admin_name'])."', ";
             $sql .= "usr_lang       = '".mysqli_real_escape_string($db, $phpwcms['default_lang'])."', ";
-            $sql .= "usr_wysiwyg    = 2, ";
             $sql .= "usr_fe         = 2 ";
             $sql .= "WHERE usr_login='".mysqli_real_escape_string($db, $phpwcms['admin_user'])."' LIMIT 1";
 
@@ -355,7 +354,7 @@ if(!empty($_SESSION['admin_set'])) {
             $sql .= "'', ";
             $sql .= "'', ";
             $sql .= "'".mysqli_real_escape_string($db, $phpwcms['default_lang'])."', ";
-            $sql .= "2, 2, ''";
+            $sql .= "0, 2, ''";
             $sql .= ")";
 
             $create_user = _dbQuery($sql, 'INSERT');

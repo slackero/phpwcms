@@ -57,6 +57,7 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 
 /**
  * Whether the requester may export the results of a form.
@@ -96,6 +97,26 @@ if (
     headerRedirect('', 403, false);
     die();
 }
+
+/**
+ * Flatten a form result value for export. Multi-value fields are stored as
+ * arrays; named sub-values keep their key so uploaded-file metadata stays
+ * readable.
+ */
+$export_string_value = static function ($value) use (&$export_string_value) {
+    if (is_array($value)) {
+        $parts = array();
+        foreach ($value as $key => $item) {
+            $item = $export_string_value($item);
+            $parts[] = is_int($key) ? $item : $key . ': ' . $item;
+        }
+        return implode(', ', $parts);
+    }
+    if (is_bool($value)) {
+        return $value ? '1' : '0';
+    }
+    return $value === null ? '' : (string)$value;
+};
 
 // export form results
 if ($action === 'exportformresult' && $fid) {
@@ -147,16 +168,23 @@ if ($action === 'exportformresult' && $fid) {
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
 
-        // First row contains column names
+        // First row contains column names (explicit string to neutralize spreadsheet formulas)
         foreach($export[0] as $column_title => $column) {
-            $sheet->setCellValue([$column, 1], $column_title);
+            $sheet->getCell([$column, 1])->setValueExplicit((string)$column_title, DataType::TYPE_STRING);
         }
 
         for ($x = 1; $x < $row; $x++) {
             $current = $export[$x];
             foreach($export[0] as $column_title => $column) {
                 $column_value = $current[$column_title] ?? '';
-                $sheet->setCellValue([$column, $x+1], $column_value);
+                if (is_array($column_value)) {
+                    $column_value = $export_string_value($column_value);
+                }
+                if (is_string($column_value)) {
+                    $sheet->getCell([$column, $x+1])->setValueExplicit($column_value, DataType::TYPE_STRING);
+                } else {
+                    $sheet->setCellValue([$column, $x+1], $column_value);
+                }
             }
         }
 
@@ -274,6 +302,14 @@ if ($action === 'exportformresult' && $fid) {
     echo '</head>';
     echo '<body>';
 
+    $neutralize_formula = static function ($val) {
+        $str = (string)$val;
+        if ($str !== '' && strpbrk($str[0], "=+-@\t\r") !== false) {
+            return "'" . $str;
+        }
+        return $str;
+    };
+
     for ($x = 1; $x < $row; $x++) {
 
         echo '<p style="font-weight:bold">page ' . $x . ' of ' . ($row - 1) . '</p>';
@@ -282,21 +318,23 @@ if ($action === 'exportformresult' && $fid) {
         foreach ($export[0] as $key => $value) {
 
             echo '<tr>';
-            echo '<td valign="top" style="padding:0 5px 0 0;"><strong>' . ucfirst($key) . '</strong></td>';
+            echo '<td valign="top" style="padding:0 5px 0 0;"><strong>' . html($neutralize_formula(ucfirst($key))) . '</strong></td>';
             echo '<td valign="top" style="padding:0 0 3px 0;">';
             if (isset($export[$x][$key])) {
 
-                if (strpos($export[$x][$key], '/' . $phpwcms["content_path"] . 'form/')) {
+                $cell_value = $export_string_value($export[$x][$key]);
+                $cell_raw = trim($cell_value);
+                if (preg_match('#^(?:https?://[^\s"\'<>]+/|/)?formfile\.php\?t=#i', $cell_raw)) {
 
-                    $ext = which_ext($export[$x][$key]);
-                    $export[$x][$key] = html($export[$x][$key]);
+                    $ext = which_ext($cell_raw);
+                    $cell_escaped = html($cell_raw);
                     if ($ext == 'jpg' || $ext == 'gif' || $ext == 'png' || (PHPWCMS_WEBP && $ext == 'webp')) {
-                        echo '<img src="' . $export[$x][$key] . '" border="0" alt="" />';
+                        echo '<img src="' . $cell_escaped . '" border="0" alt="" />';
                     } else {
-                        echo '<a href="' . $export[$x][$key] . '">' . $export[$x][$key] . '</a>';
+                        echo '<a href="' . $cell_escaped . '" rel="noopener noreferrer">' . $cell_escaped . '</a>';
                     }
                 } else {
-                    echo html($export[$x][$key]);
+                    echo html($neutralize_formula($cell_value));
                 }
             }
 
@@ -373,13 +411,21 @@ if ($action === 'exportformresult' && $fid) {
 
         $_userInfo['channel'] = array();
 
+        $neutralize_formula = static function ($val) {
+            $str = (string)$val;
+            if ($str !== '' && strpbrk($str[0], "=+-@\t\r") !== false) {
+                return "'" . $str;
+            }
+            return $str;
+        };
+
         if ($_userInfo['subscriptions']) {
 
             $x = 0;
             foreach ($_userInfo['subscriptions'] as $value) {
 
                 // echo channel column name
-                echo '<th>' . html($value['subscription_name']) . '</th>';
+                echo '<th>' . html($neutralize_formula($value['subscription_name'])) . '</th>';
                 $_userInfo['channel'][$x] = $value['subscription_id'];
                 $x++;
             }
@@ -407,9 +453,9 @@ if ($action === 'exportformresult' && $fid) {
 
             echo '<tr>';
             echo '<td align="center">' . ($value['address_verified'] ? 'X' : '') . '</td>';
-            echo '<td>' . html($value['address_email']) . '</td>';
-            echo '<td>' . html($value['address_name']) . '</td>';
-            echo '<td>' . html($value['addate']) . '</td>';
+            echo '<td>' . html($neutralize_formula($value['address_email'])) . '</td>';
+            echo '<td>' . html($neutralize_formula($value['address_name'])) . '</td>';
+            echo '<td>' . html($neutralize_formula($value['addate'])) . '</td>';
             echo '<td align="center">' . $value['all'] . '</td>';
 
             // custom subscriptions

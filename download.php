@@ -93,47 +93,74 @@ if(!empty($hash) && strlen($hash) === 32) {
 // we hack in the stream.php here
 } elseif( ($file = isset($_GET['file']) ? clean_slweg($_GET['file'], 40) : '') ) {
 
+    // only hash-based storage names (32 hex chars + optional extension) may be
+    // accessed, and every request must pass archive visibility checks
     $filename   = basename($file);
     $file       = PHPWCMS_ROOT.'/'.PHPWCMS_FILES . $filename;
 
-    if(is_file($file)) {
+    if(is_file($file) && preg_match('/^([a-f0-9]{32})(?:\.([a-z0-9]{1,10}))?$/', $filename, $matches)) {
 
-        $extension   = which_ext($file);
-        $disposition = dl_file_disposition($extension);
+        require_once PHPWCMS_ROOT.'/include/inc_lib/functions.file.inc.php';
+        require_once PHPWCMS_ROOT.'/include/inc_front/front.func.inc.php';
 
-        // never honour a client supplied Content-Type for inline rendering
-        if($disposition === 'inline') {
-            $mime = get_mimetype_by_extension($extension);
-        } else {
-            $mime = empty($_GET['type']) ? '' : clean_slweg($_GET['type'], 100);
-            if(!is_mimetype_format($mime)) {
-                $mime = get_mimetype_by_extension($extension);
+        _checkFrontendUserAutoLogin();
+
+        $fileHash = $matches[1];
+        $fileExt  = isset($matches[2]) ? strtolower($matches[2]) : '';
+        $download = _getFileInfo($fileHash, 1);
+
+        if(is_array($download) && count($download)) {
+
+            $download = current($download);
+            $dbExt    = strtolower((string)($download['f_ext'] ?? ''));
+
+            if($fileExt === '' || $fileExt === $dbExt) {
+
+                $extension   = $dbExt !== '' ? $dbExt : which_ext($file);
+                $disposition = dl_file_disposition($extension);
+                $mime        = get_mimetype_by_extension($extension);
+
+                if($disposition === 'inline' && extension_loaded('fileinfo') && ($finfo = finfo_open(FILEINFO_MIME))) {
+                    $detected = finfo_file($finfo, $file);
+                    unset($finfo);
+                    if(empty($detected) || !is_inline_mimetype($detected)) {
+                        $disposition = 'attachment';
+                    } else {
+                        $mime = $detected;
+                    }
+                } elseif($disposition === 'inline' && !is_inline_mimetype($mime)) {
+                    $disposition = 'attachment';
+                }
+
+                header('Content-Type: ' . $mime);
+                header('X-Content-Type-Options: nosniff');
+
+                if(!isset($_GET['ios']) || $disposition !== 'inline') {
+                    $dl_name = !empty($download['f_name']) ? $download['f_name'] : $filename;
+                    if($phpwcms['sanitize_dlname']) {
+                        $dl_name = phpwcms_remove_accents($dl_name);
+                    }
+                    header('Content-Disposition: ' . $disposition . '; ' . phpwcms_content_disposition_filename($dl_name));
+                }
+
+                if(BROWSER_OS == 'iOS') {
+
+                    rangeDownload($file);
+
+                } else {
+
+                    header('Content-Transfer-Encoding: binary');
+                    header('Content-Length: ' . filesize($file));
+
+                    readfile($file);
+
+                }
+
+                $success = true;
+
             }
-        }
-
-        header('Content-Type: ' . $mime);
-        header('X-Content-Type-Options: nosniff');
-
-        if(!isset($_GET['ios'])) {
-            header('Content-Disposition: ' . $disposition . '; filename="'.($phpwcms['sanitize_dlname'] ? phpwcms_remove_accents($filename) : $filename).'"');
-        }
-
-        if(BROWSER_OS == 'iOS') {
-
-            require_once PHPWCMS_ROOT.'/include/inc_lib/functions.file.inc.php';
-
-            rangeDownload($file);
-
-        } else {
-
-            header('Content-Transfer-Encoding: binary');
-            header('Content-Length: ' . filesize($file));
-
-            readfile($file);
 
         }
-
-        $success = true;
 
     }
 

@@ -50,7 +50,11 @@ $content["ecard"]["form"] = preg_replace("'<form[^>]*?>(.*?)</form>'si", '$1', $
 
 if(is_array($content["ecard"]["list"]) && count($content["ecard"]["list"])) {
 
-    $img_sql    = "SELECT * FROM ".DB_PREPEND."phpwcms_file WHERE (";
+    $file_binding = phpwcms_file_binding_sql(
+        (int)($_SESSION['wcs_user_id'] ?? 0),
+        phpwcms_file_binding_can_access_all()
+    );
+    $img_sql    = 'SELECT * FROM ' . DB_PREPEND . 'phpwcms_file WHERE ' . $file_binding . ' AND (';
     $img_sort   = array();
 
     foreach($content["ecard"]["list"] as $key => $value) {

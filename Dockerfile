@@ -28,7 +28,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf \
     && { \
         echo '<Directory /var/www/html>'; \
-        echo '    Options Indexes FollowSymLinks'; \
+        echo '    Options -Indexes +FollowSymLinks'; \
         echo '    AllowOverride All'; \
         echo '    Require all granted'; \
         echo '</Directory>'; \

@@ -1,6 +1,18 @@
+# Disable directory browsing
+Options -Indexes
+
+# Baseline security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
 # Avoid accessing hidden files, IDE settings, system and development files
-RedirectMatch 404 /\.(?!well-known)
-RedirectMatch 404 /(composer\.(json|lock)|package(-lock)?\.json|Dockerfile|docker-compose\.ya?ml|Makefile|phpstan\.neon(\.default)?|stacklit\.json)$
+RedirectMatch 404 (?i)/\.(?!well-known)
+RedirectMatch 404 (?i)/(composer\.(json|lock)|package(-lock)?\.json|Dockerfile(\.fpm)?|docker-compose\.ya?ml|Makefile|_.htaccess|phpstan\.neon(\.default)?|stacklit\.(json|html))$
+RedirectMatch 404 (?i)/setup/setup\.conf\.inc\.php$
 
 # Block web access to private storage, internal paths and upload folders.
 # Content form uploads stay readable when linked by a form (attachment=0);
@@ -8,14 +20,21 @@ RedirectMatch 404 /(composer\.(json|lock)|package(-lock)?\.json|Dockerfile|docke
 # Patterns are not anchored to the document root, so they also apply to
 # installations in a subfolder.
 RedirectMatch 404 /content/(tmp|cache|log|backup)/
-RedirectMatch 404 /include/(config|vendor|inc_act|inc_front|inc_help|inc_lang|inc_lib|inc_module|inc_tmpl)/
+# Vendor stays private except TinyMCE and its language packs, which the
+# browser loads as editor assets straight from the vendor directory.
+RedirectMatch 404 /include/vendor/(?!tinymce/|mklkj/tinymce-i18n/)
+RedirectMatch 404 /include/(config|inc_act|inc_front|inc_help|inc_lang|inc_lib|inc_module|inc_tmpl)/
 RedirectMatch 404 /include/inc_ext/(?!ckeditor/)
 # upload/ is private. filearchive/ is controlled by its own .htaccess,
 # which also toggles the direct-download option of file list content parts.
-RedirectMatch 404 /upload/
-RedirectMatch 404 /tests/
-RedirectMatch 404 /(CHANGELOG|README|DEPENDENCIES|SECURITY|CODE_OF_CONDUCT|ANTIGRAVITY|CLAUDE)\.md$
-RedirectMatch 404 \.(sql|log|bak|dist)$
+RedirectMatch 404 (?i)/upload(?:/|$)
+RedirectMatch 404 (?i)/tests(?:/|$)
+RedirectMatch 404 (?i)/template/(inc_cntpart|inc_default|inc_script|inc_settings|template_lang)(?:/|$)
+# Never execute PHP (or alternate PHP extensions) from media, template or upload directories
+RedirectMatch 404 (?i)/(content|filearchive|upload|picture|template)/.*\.(php[0-9]?|phtml|pht|phar|phps)$
+RedirectMatch 404 (?i)/img/(?!(?:cmsimage|random_image|mapimage)\.php$).*\.(php[0-9]?|phtml|pht|phar|phps)$
+RedirectMatch 404 (?i)/(CHANGELOG|README|DEPENDENCIES|SECURITY|CODE_OF_CONDUCT|ANTIGRAVITY|CLAUDE)\.md$
+RedirectMatch 404 (?i)\.(sql|log|bak|dist)$
 
 # PHP: These settings are recommend - check phpinfo() before try these
 #   register_globals ON

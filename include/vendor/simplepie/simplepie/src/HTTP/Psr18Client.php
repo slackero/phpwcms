@@ -12,7 +12,7 @@ use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\UriFactoryInterface;
-use SimplePie\Misc;
+use Throwable;
 
 /**
  * HTTP Client based on PSR-18 and PSR-17 implementations
@@ -82,14 +82,11 @@ final class Psr18Client implements Client
             ), 1);
         }
 
-        if (!Misc::is_remote_uri($url)) {
-            throw new ClientException(sprintf(
-                'Fetching non-http(s) URI scheme not allowed, "%s" given.',
-                $url
-            ));
+        if (preg_match('/^http(s)?:\/\//i', $url)) {
+            return $this->requestUrl($method, $url, $headers);
         }
 
-        return $this->requestUrl($method, $url, $headers);
+        return $this->requestLocalFile($url);
     }
 
     /**
@@ -122,7 +119,7 @@ final class Psr18Client implements Client
             $statusCode = $response->getStatusCode();
 
             // If we have a redirect
-            if (in_array($statusCode, [300, 301, 302, 303, 307, 308]) && $response->hasHeader('Location')) {
+            if (in_array($statusCode, [300, 301, 302, 303, 307]) && $response->hasHeader('Location')) {
                 // Prevent infinity redirect loops
                 if ($remainingRedirects <= 0) {
                     break;
@@ -131,13 +128,9 @@ final class Psr18Client implements Client
                 $remainingRedirects--;
                 $followRedirect = true;
 
-                $location = $response->getHeaderLine('Location');
+                $requestedUrl = $response->getHeaderLine('Location');
 
-                // Resolve relative redirects against the current URL before
-                // forwarding, as RFC 9110 permits relative Location headers.
-                $requestedUrl = Misc::absolutize_url($location, $requestedUrl) ?: $location;
-
-                if ($statusCode === 301 || $statusCode === 308) {
+                if ($statusCode === 301) {
                     $permanentUrl = $requestedUrl;
                 }
 
@@ -146,5 +139,24 @@ final class Psr18Client implements Client
         } while ($followRedirect);
 
         return new Psr7Response($response, $permanentUrl, $requestedUrl);
+    }
+
+    private function requestLocalFile(string $path): Response
+    {
+        if (!is_readable($path)) {
+            throw new ClientException(sprintf('file "%s" is not readable', $path));
+        }
+
+        try {
+            $raw = file_get_contents($path);
+        } catch (Throwable $th) {
+            throw new ClientException($th->getMessage(), $th->getCode(), $th);
+        }
+
+        if ($raw === false) {
+            throw new ClientException('file_get_contents() could not read the file', 1);
+        }
+
+        return new RawTextResponse($raw, $path);
     }
 }

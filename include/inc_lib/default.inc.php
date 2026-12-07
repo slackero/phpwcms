@@ -938,9 +938,17 @@ function cleanupPOSTandGET() {
 function remove_unsecure_rptags($check) {
     // remove special replacement tags for security reasons
     // bc input fields can be used for code injection
-    $check = preg_replace(array('/\{PHP:(.*?)\}/i', '/\{PHPVAR:(.*?)\}/si', '/\[PHP\](.*?)\[\/PHP\]/si', '/\{URL:(.*?)\}/i'), '$1', $check);
+    if (!is_string($check)) {
+        return $check;
+    }
 
-    return str_replace(array('[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'), array('[ PHP ]', '[ /PHP ]', '{ PHP :', '{ PHPVAR :', '{ URL :'), $check);
+    do {
+        $before = $check;
+        $check = preg_replace(array('/\{PHP:.*?\}/i', '/\{PHPVAR:.*?\}[\r\n]*/si', '/\[PHP\].*?\[\/PHP\][\r\n]*/si', '/\{URL:.*?\}/i'), '', $check);
+        $check = str_ireplace(array('[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'), '', (string)$check);
+    } while ($check !== $before);
+
+    return $check;
 }
 
 /**
@@ -1448,6 +1456,31 @@ function html_specialchars($string = '', $quote_mode = ENT_QUOTES, $charset = PH
     $string = str_replace(array('<', '>', '"', "'", "\\"), array('&lt;', '&gt;', '&quot;', '&#039;', '&#92;'), $string);
 
     return $string;
+}
+
+/**
+ * Resolve a stored per-user WYSIWYG choice to the editor to use.
+ *
+ * `usr_wysiwyg` values: -1 = no editor, 0 = use the configured default
+ * (`$phpwcms['wysiwyg_editor']`), 1 = CKEditor, 2 = TinyMCE. Unknown values
+ * fall back to the configured default.
+ *
+ * @param mixed $choice Stored user choice
+ *
+ * @return int Resolved editor: 0 none, 1 CKEditor, 2 TinyMCE
+ */
+function phpwcms_resolve_wysiwyg_editor($choice) {
+    $choice = (int)$choice;
+    if ($choice === -1) {
+        return 0;
+    }
+    if ($choice === 1 || $choice === 2) {
+        return $choice;
+    }
+
+    $default = empty($GLOBALS['phpwcms']['wysiwyg_editor']) ? 0 : (int)$GLOBALS['phpwcms']['wysiwyg_editor'];
+
+    return ($default === 1 || $default === 2) ? $default : 0;
 }
 
 function getMicrotime() {
