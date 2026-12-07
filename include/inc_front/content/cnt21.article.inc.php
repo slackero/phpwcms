@@ -38,10 +38,14 @@ $content['page_file'] = @unserialize($crow['acontent_form'], ['allowed_classes' 
 if(!empty($content['page_file']['source'])) {
 	$CNT_TMP .= empty($content['page_file']['pfile']) ? '' : include_url($content['page_file']['pfile']);
 } elseif(!empty($content['page_file']['pfile'])) {
-    if (!empty($phpwcms['enable_inline_php'])) {
+    $pages_root = PHPWCMS_ROOT . '/' . CONTENT_PATH . 'pages';
+    $candidate_page = PHPWCMS_ROOT . '/' . ltrim(str_replace('\\', '/', (string)$content['page_file']['pfile']), '/');
+    if (!path_is_within($candidate_page, $pages_root)) {
+        $content['page_file']['pfile'] = '';
+    } elseif (!empty($phpwcms['enable_inline_php'])) {
         $content['page_file']['pfile'] = include_ext_php($content['page_file']['pfile'], 1);
-    } elseif (is_file(PHPWCMS_ROOT .'/' . $content['page_file']['pfile'])) {
-        $content['page_file']['pfile'] = file_get_contents(PHPWCMS_ROOT .'/' . $content['page_file']['pfile']);
+    } elseif (is_file($candidate_page)) {
+        $content['page_file']['pfile'] = file_get_contents($candidate_page);
     } else {
         $content['page_file']['pfile'] = '';
     }

@@ -76,6 +76,11 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
         $image_entry['freetext']    = slweg($_POST['cimage_freetext'][$key]);
         $image_entry['url']         = clean_slweg($_POST['cimage_url'][$key]);
 
+        $file_binding = phpwcms_file_binding_sql(
+            (int)($_SESSION['wcs_user_id'] ?? 0),
+            phpwcms_file_binding_can_access_all()
+        );
+
         if(!$image_entry['thumb_id']) {
             $image_entry['thumb_id']    = '';
             $image_entry['thumb_name']  = '';
@@ -83,12 +88,16 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
             $image_entry['thumb_ext']   = '';
         } else {
             $sql   = 'SELECT f_hash, f_ext FROM '.DB_PREPEND.'phpwcms_file WHERE ';
-            $sql  .= 'f_id='.$image_entry['thumb_id'].' AND ';
-            $sql  .= 'f_trash=0 AND f_aktiv=1 AND f_public=1';
+            $sql  .= 'f_id='.$image_entry['thumb_id'].' AND '.$file_binding;
             $image_data = _dbQuery($sql);
             if(isset($image_data[0]['f_hash'])) {
                 $image_entry['thumb_hash']  = $image_data[0]['f_hash'];
                 $image_entry['thumb_ext']   = $image_data[0]['f_ext'];
+            } else {
+                $image_entry['thumb_id']    = '';
+                $image_entry['thumb_name']  = '';
+                $image_entry['thumb_hash']  = '';
+                $image_entry['thumb_ext']   = '';
             }
         }
         if(!$image_entry['zoom_id']) {
@@ -98,13 +107,21 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
             $image_entry['zoom_ext']    = '';
         } else {
             $sql   = 'SELECT f_hash, f_ext FROM '.DB_PREPEND.'phpwcms_file WHERE ';
-            $sql  .= 'f_id='.$image_entry['zoom_id'].' AND ';
-            $sql  .= 'f_trash=0 AND f_aktiv=1 AND f_public=1';
+            $sql  .= 'f_id='.$image_entry['zoom_id'].' AND '.$file_binding;
             $image_data = _dbQuery($sql);
             if(isset($image_data[0]['f_hash'])) {
                 $image_entry['zoom_hash']   = $image_data[0]['f_hash'];
                 $image_entry['zoom_ext']    = $image_data[0]['f_ext'];
+            } else {
+                $image_entry['zoom_id']     = '';
+                $image_entry['zoom_name']   = '';
+                $image_entry['zoom_hash']   = '';
+                $image_entry['zoom_ext']    = '';
             }
+        }
+
+        if(!$image_entry['thumb_id'] && !$image_entry['zoom_id']) {
+            continue;
         }
 
         $image_entry['custom_fields'] = array();

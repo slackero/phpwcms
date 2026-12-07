@@ -239,15 +239,9 @@ function validate_session_token($unique_name, $token_value) {
 
 		return false;
 
-	} elseif($token === $token_value) {
-
-		$result = true;
-
-	} else {
-
-		$result = false;
-
 	}
+
+	$result = is_string($token) && is_string($token_value) && hash_equals($token, $token_value);
 
 	unset_session_var($unique_name);
 	unset_cached_token($unique_name);
@@ -446,19 +440,32 @@ function tokenize_urls($html) {
  */
 function validate_csrf_tokens($token_prefix='csrf_') {
 
-	if($_SERVER['REQUEST_METHOD'] === 'POST' && count($_POST)) {
+	$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+	if($method === 'POST') {
 
 		if(empty($_POST[$token_prefix.'token_name']) || empty($_POST[$token_prefix.'token_value'])) {
 			logout_user('csrf-post-invalid', 'danger');
 		}
 
-		if(!validate_session_token($_POST[$token_prefix.'token_name'], $_POST[$token_prefix.'token_value'])) {
+		// only known CSRF token names may be looked up in the session -
+		// never trust the posted name as an arbitrary session key
+		$posted_token_name = (string)$_POST[$token_prefix.'token_name'];
+		if($posted_token_name !== 'csrf_form_token' && !preg_match('/^csrf[a-f0-9]{13}\.[0-9]{8}$/', $posted_token_name)) {
+			logout_user('csrf-post-invalid', 'danger');
+		}
+
+		if(!validate_session_token($posted_token_name, (string)$_POST[$token_prefix.'token_value'])) {
 			logout_user('csrf-post-failed', 'danger');
 		}
 
-	} else {
+	} elseif($method === 'GET') {
 
 		validate_csrf_get_token();
+
+	} else {
+
+		logout_user('csrf-method-invalid', 'danger');
 
 	}
 
@@ -492,22 +499,21 @@ function validate_csrf_tokens($token_prefix='csrf_') {
  */
 function validate_csrf_get_token($token_name='csrftoken', $logout=true) {
 
-	if($_SERVER['REQUEST_METHOD'] === 'GET') {
+	$expected = get_token_get_value($token_name);
+	$provided = isset($_GET[$token_name]) && is_string($_GET[$token_name]) ? $_GET[$token_name] : '';
 
-		if(empty($_GET[$token_name])) {
-			if($logout) {
-				logout_user('csrf-get-invalid', 'danger');
-			}
-			return false;
+	if($provided === '' || !is_string($expected) || $expected === '') {
+		if($logout) {
+			logout_user('csrf-get-invalid', 'danger');
 		}
+		return false;
+	}
 
-		if($_GET[$token_name] !== get_token_get_value($token_name)) {
-			if($logout) {
-				logout_user('csrf-get-failed', 'danger');
-			}
-			return false;
+	if(!hash_equals($expected, $provided)) {
+		if($logout) {
+			logout_user('csrf-get-failed', 'danger');
 		}
-
+		return false;
 	}
 
 	return true;

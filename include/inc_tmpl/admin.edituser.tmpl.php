@@ -47,7 +47,8 @@ if(isset($_GET["u"]) && intval($_GET["u"])) {
         $new_email = clean_slweg($_POST["form_newemail"]);
         $new_name = clean_slweg($_POST["form_newrealname"]);
         $set_user_aktiv = isset($_POST["form_active"]) ? 1 : 0;
-        $set_user_admin = isset($_POST["form_admin"]) ? 1 : 0;
+        $is_superadmin  = !empty($_SESSION['wcs_user_admin']);
+        $set_user_admin = ($is_superadmin && isset($_POST["form_admin"])) ? 1 : 0;
         $set_user_fe = isset($_POST["form_feuser"]) ? intval($_POST["form_feuser"]) : 0;
         $set_allowed_cp = isset($_POST["allowed_cp"]) && is_array($_POST["allowed_cp"]) && count($_POST["allowed_cp"]) ? $_POST["allowed_cp"] : array();
         $set_allowed_cp_total = count($set_allowed_cp);
@@ -85,6 +86,12 @@ if(isset($_GET["u"]) && intval($_GET["u"])) {
         if(!is_valid_email($new_email)) {
             $user_err .= $BL['be_admin_usr_err4']."\n";
         }
+        if (!$is_superadmin) {
+            $target_row = _dbQuery('SELECT usr_admin FROM ' . DB_PREPEND . 'phpwcms_user WHERE usr_id=' . $new_user_id . ' LIMIT 1');
+            if (!empty($target_row[0]['usr_admin'])) {
+                $user_err .= ($BL['be_admin_usr_err_superadmin'] ?? 'Only superadmins may modify administrator accounts.') . "\n";
+            }
+        }
         if(empty($user_err)) { //Insert new User
 
             $sql =  "UPDATE ".DB_PREPEND."phpwcms_user SET usr_login='".aporeplace($new_login)."', ";
@@ -98,7 +105,7 @@ if(isset($_GET["u"]) && intval($_GET["u"])) {
             if(isset($set_user_var['allowed_cp'])) {
                 $sql .= "usr_vars="._dbEscape(serialize($set_user_var)).", ";
             }
-            $sql .= "usr_fe='".$set_user_fe."' WHERE usr_id=".$new_user_id;
+            $sql .= "usr_fe='".$set_user_fe."' WHERE usr_id=".$new_user_id . ($is_superadmin ? '' : ' AND usr_admin=0');
             $result = _dbQuery($sql, 'UPDATE');
             if(isset($result['AFFECTED_ROWS'])) {
                 $user_ok = 1;

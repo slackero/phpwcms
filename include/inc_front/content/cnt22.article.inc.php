@@ -27,10 +27,11 @@ if( !empty($crow["acontent_form"]) && is_string($crow["acontent_form"]) ) {
 // Feed
 if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 
-	if( empty($rssfeed['template']) || !is_file(PHPWCMS_TEMPLATE.'inc_cntpart/rssfeed/'.$rssfeed['template']) ) {
+	$rss_tmpl_path = !empty($rssfeed['template']) ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/rssfeed', $rssfeed['template']) : '';
+	if( $rss_tmpl_path === '' ) {
 		$rssfeed['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/rssfeed.tmpl') );
 	} else {
-		$rssfeed['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/rssfeed/'.$rssfeed['template']) );
+		$rssfeed['template'] = render_device( @file_get_contents($rss_tmpl_path) );
 	}
 	if(!$rssfeed['template']) {
 
@@ -48,9 +49,6 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 	$rss['template_RSSFEED']	= get_tmpl_section('RSSFEED',	$rssfeed['template']);
 
 	$rss_obj = new \SimplePie\SimplePie();
-
-	// Feed URL
-	$rss_obj->set_feed_url( $rssfeed['rssurl'] );
 
 	// Output Encoding Charset
 	$rss_obj->set_output_encoding( PHPWCMS_CHARSET );
@@ -70,17 +68,26 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 		$rssfeed["timeout"] = 0;
 	}
 
-	if($rssfeed["timeout"]) {
-
-		$rss_obj->enable_cache( true );
-		$rss_obj->set_cache_duration ( $rssfeed["timeout"] );
-		$rss_obj->set_cache_location ( PHPWCMS_RSS );
-
-	} else {
-
-		$rss_obj->enable_cache( false );
-
+	// Fetch RSS XML via SSRF-safe HTTP client (with optional file cache in PHPWCMS_RSS)
+	$rss_raw_xml = false;
+	$rss_cache_file = '';
+	if($rssfeed["timeout"] && defined('PHPWCMS_RSS') && is_dir(PHPWCMS_RSS) && is_writable(PHPWCMS_RSS)) {
+		$rss_cache_file = PHPWCMS_RSS . 'cp22_' . hash('sha256', (string)$rssfeed['rssurl']) . '.xml';
+		if(is_file($rss_cache_file) && (time() - (int)filemtime($rss_cache_file)) < (int)$rssfeed["timeout"]) {
+			$rss_raw_xml = @file_get_contents($rss_cache_file);
+		}
 	}
+	if(!is_string($rss_raw_xml) || $rss_raw_xml === '') {
+		$rss_raw_xml = phpwcms_safe_http_get((string)$rssfeed['rssurl'], array(
+			'timeout'   => 15,
+			'max_bytes' => 5 * 1024 * 1024,
+		));
+		if(is_string($rss_raw_xml) && $rss_raw_xml !== '' && $rss_cache_file !== '') {
+			@file_put_contents($rss_cache_file, $rss_raw_xml);
+		}
+	}
+
+	$rss_obj->enable_cache( false );
 
 	// Remove surrounding DIV
 	$rss_obj->remove_div( true );
@@ -93,8 +100,11 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 		$rss_obj->set_item_limit( $rssfeed["item"] );
 	}
 
-	// Init Feed
-	$rss_obj->init();
+	// Init Feed only when SSRF-safe fetch succeeded
+	if(is_string($rss_raw_xml) && $rss_raw_xml !== '') {
+		$rss_obj->set_raw_data( $rss_raw_xml );
+		$rss_obj->init();
+	}
 
 	if( $rss_obj->data ) {
 

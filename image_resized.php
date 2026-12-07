@@ -12,37 +12,43 @@
 // <img src="image_resized.php?format=jpg&w=100&h=200&q=85&imgfile=test.jpg" alt="" border="0">
 
 $img_target = isset($_GET['format']) ? strtolower(trim($_GET['format'])) : 'jpg';
-$img_file = isset($_GET['imgfile']) ? trim(urldecode($_GET['imgfile'])) : 'img/leer.gif';
-$img_width = isset($_GET['w']) ? (int)$_GET['w'] : 0;
-$img_height = isset($_GET['h']) ? (int)$_GET['h'] : 0;
-$img_quality = isset($_GET['q']) && (int)$_GET['q'] <= 100 && (int)$_GET['q'] ? (int)$_GET['q'] : 75;
+$img_file = isset($_GET['imgfile']) ? trim(rawurldecode($_GET['imgfile'])) : 'img/leer.gif';
+$img_width = isset($_GET['w']) ? max(0, min(2048, (int)$_GET['w'])) : 0;
+$img_height = isset($_GET['h']) ? max(0, min(2048, (int)$_GET['h'])) : 0;
+$img_quality = isset($_GET['q']) && (int)$_GET['q'] <= 100 && (int)$_GET['q'] > 0 ? (int)$_GET['q'] : 75;
 $result = false;
 
-// Ensure no protocol handlers (http://…) or something like C:\ or C:/ or ./ or ../ is part of the file name
+// Allow only public image directories (never filearchive/ or arbitrary repo paths)
+$allowed_dirs = array(
+    'picture',
+    'content/images',
+    'img',
+    'template/img',
+);
+$resolved_file = '';
 if (
-    $img_file
-    &&
-    (
-        $img_file[0] === '.'
-        ||
-        $img_file[0] === '/'
-        ||
-        $img_file[0] === '\\'
-        ||
-        strpos($img_file, ':/') !== false
-        ||
-        strpos($img_file, './') !== false
-        ||
-        strpos($img_file, ':\\') !== false
-        ||
-        strpos($img_file, '.\\') !== false
-    )
+    $img_file !== ''
+    && $img_file[0] !== '.'
+    && $img_file[0] !== '/'
+    && $img_file[0] !== '\\'
+    && !str_contains($img_file, "\0")
+    && !str_contains($img_file, ':/')
+    && !str_contains($img_file, './')
+    && !str_contains($img_file, ':\\')
+    && !str_contains($img_file, '.\\')
 ) {
-    $img_file = '';
-} else {
-    // Absolute path only related to the current directory
-    $img_file = __DIR__ . '/' . $img_file;
+    $candidate = realpath(__DIR__ . '/' . $img_file);
+    if ($candidate !== false && is_file($candidate)) {
+        foreach ($allowed_dirs as $allowed_dir) {
+            $base = realpath(__DIR__ . '/' . $allowed_dir);
+            if ($base !== false && str_starts_with($candidate, $base . DIRECTORY_SEPARATOR)) {
+                $resolved_file = $candidate;
+                break;
+            }
+        }
+    }
 }
+$img_file = $resolved_file;
 
 switch ($img_target) {
     case 'png':
@@ -94,8 +100,8 @@ if ($img_file !== '' && is_readable($img_file) && $img_info = getimagesize($img_
         $percent = $percent_width;
     }
 
-    $img_width = $img_info[0] * $percent;
-    $img_height = $img_info[1] * $percent;
+    $img_width = max(1, min(2048, (int)round($img_info[0] * $percent)));
+    $img_height = max(1, min(2048, (int)round($img_info[1] * $percent)));
 
     switch ($img_target) {
         case 'jpg':
@@ -131,6 +137,7 @@ if ($img_file !== '' && is_readable($img_file) && $img_info = getimagesize($img_
 
     if ($result) {
         header('Content-type: ' . $img_mimetype);
+        header('X-Content-Type-Options: nosniff');
 
         switch ($img_target) {
             case 'jpg':
@@ -148,8 +155,7 @@ if ($img_file !== '' && is_readable($img_file) && $img_info = getimagesize($img_
         }
     }
 
-    unset($new_img);
-    unset($img_source);
+    unset($new_img, $img_source);
 }
 
 // Error / no image

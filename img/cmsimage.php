@@ -10,9 +10,9 @@
  **/
 
 $phpwcms = array();
-$root = rtrim(str_replace('\\', '/', realpath(dirname(__FILE__).'/../') ), '/').'/';
-require_once $root.'/include/config/conf.inc.php';
-require_once $root.'/include/inc_lib/default.inc.php';
+$base_dir = dirname(__DIR__);
+require_once $base_dir . '/include/config/conf.inc.php';
+require_once $base_dir . '/include/inc_lib/default.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/imagick.convert.inc.php';
 
@@ -68,7 +68,7 @@ function cmsimage_file_public_clause() {
 
 // get segments: cmsimage.php/WIDTH[[[[xHEIGHT]xCROP]xQUALITY]xGS]/[[HASH|ID].EXT]
 // ...xGS will convert image to GrayScale
-$request_uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : $_SERVER['PHP_SELF'];
+$request_uri = $_SERVER['REQUEST_URI'] ?? $_SERVER['PHP_SELF'];
 
 // strip out PHPSESSNAME=...
 if(session_id() && session_name()) {
@@ -79,9 +79,9 @@ if(session_id() && session_name()) {
     }
 }
 
-if(strpos($request_uri, '/im/') !== false) {
+if(str_contains($request_uri, '/im/')) {
     $data = explode('/im/', $request_uri, 2);
-} elseif(strpos($request_uri, 'cmsimage.php?') === false) {
+} elseif(!str_contains($request_uri, 'cmsimage.php?')) {
     $data = explode('cmsimage.php/', $request_uri, 2);
 } else {
     $data = explode('cmsimage.php?', $request_uri, 2);
@@ -104,7 +104,7 @@ if(isset($data[1])) {
             $ext = which_ext($data[2]);
         }
 
-        if(substr($data[0], 0, 7) === 'convert') {
+        if(str_starts_with($data[0], 'convert')) {
             // get image convert function but limit to max of 5 chars
             $convert_function = substr(substr($data[0], 8), 0, 5);
 
@@ -182,7 +182,7 @@ if(isset($data[1])) {
 
             $sql   = 'SELECT f_hash, f_ext, f_svg, f_image_width, f_image_height, f_name FROM '.DB_PREPEND.'phpwcms_file WHERE ';
             $sql  .= 'f_id='.intval($hash)." AND ";
-            if(substr($phpwcms['image_library'], 0, 2) === 'gd') {
+            if(str_starts_with($phpwcms['image_library'], 'gd')) {
                 $sql .= "f_ext IN ('jpg','jpeg','png','gif','bmp', 'svg', 'webp') AND ";
             }
             $sql  .= 'f_trash=0 AND f_aktiv=1 AND '.$file_public;
@@ -203,7 +203,7 @@ if(isset($data[1])) {
                 $name = '';
             }
 
-        } elseif(strlen($hash) === 32 && (!$ext || !is_file(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$hash.'.'.$ext))) {
+        } elseif(strlen($hash) === 32) {
 
             $phpwcms['SESSION_START'] = true;
             require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
@@ -213,7 +213,7 @@ if(isset($data[1])) {
 
             $sql   = 'SELECT f_hash, f_ext, f_svg, f_image_width, f_image_height, f_name FROM '.DB_PREPEND.'phpwcms_file WHERE ';
             $sql  .= 'f_hash='._dbEscape($hash)." AND ";
-            if(substr($phpwcms['image_library'], 0, 2) === 'gd') {
+            if(str_starts_with($phpwcms['image_library'], 'gd')) {
                 $sql .= "f_ext IN ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp') AND ";
             }
             $sql  .= 'f_trash=0 AND f_aktiv=1 AND '.$file_public;
@@ -238,9 +238,9 @@ if(isset($data[1])) {
         if(strlen($hash) === 32 && $ext) {
 
             $attribute  = explode('x', $data[0]);
-            $width      = intval($attribute[0]);
-            $height     = isset($attribute[1]) ? intval($attribute[1]) : 0;
-            $crop       = isset($attribute[2]) ? $attribute[2] : 0;
+            $width      = max(0, min(4096, (int)$attribute[0]));
+            $height     = isset($attribute[1]) ? max(0, min(4096, (int)$attribute[1])) : 0;
+            $crop       = $attribute[2] ?? 0;
             $crop_pos   = ''; // the old behavior center,center | cc
             $grid       = 0;
             if($crop) {
@@ -274,8 +274,8 @@ if(isset($data[1])) {
                 $phpwcms['colorspace'] = 'GRAY';
             }
 
-            $value["max_width"]     = $width ? $width : '';
-            $value["max_height"]    = $height ? $height : '';
+            $value["max_width"]     = $width ?: '';
+            $value["max_height"]    = $height ?: '';
             $value['target_ext']    = $ext;
             $value['image_name']    = $hash . '.' . $ext;
             $value['thumb_name']    = md5($hash.$value["max_width"].$value["max_height"].$phpwcms['sharpen_level'].$crop.$crop_pos.$quality.$phpwcms['colorspace']);
@@ -325,20 +325,26 @@ if(isset($data[1])) {
                 if($svg_edit) {
 
                     $doc = new DOMDocument();
-                    $doc->load(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$value['image_name']);
-                    $svg_tag = $doc->getElementsByTagName('svg')->item(0);
-                    $svg_tag->setAttribute('width', round($value['max_width']) . 'px');
-                    $svg_tag->setAttribute('height', round($value['max_height']) . 'px');
-                    // Fix Affinity related SVG attribute error
-                    $svg_viewBox = $svg_tag->getAttribute('viewBox');
-                    if($svg_viewBox === '' && ($svg_viewbox = $svg_tag->getAttribute('viewbox')) !== '') {
-                        $svg_tag->setAttribute('viewBox', $svg_viewbox);
+                    if($doc->load(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$value['image_name'], LIBXML_NONET)) {
+                        $svg_tag = $doc->getElementsByTagName('svg')->item(0);
+                        if($svg_tag !== null) {
+                            $svg_tag->setAttribute('width', round($value['max_width']) . 'px');
+                            $svg_tag->setAttribute('height', round($value['max_height']) . 'px');
+                            // Fix Affinity related SVG attribute error
+                            $svg_viewBox = $svg_tag->getAttribute('viewBox');
+                            if($svg_viewBox === '' && ($svg_viewbox = $svg_tag->getAttribute('viewbox')) !== '') {
+                                $svg_tag->setAttribute('viewBox', $svg_viewbox);
+                            }
+                            if($svg_preserveAspectRatio) {
+                                $svg_tag->setAttribute('preserveAspectRatio', $svg_preserveAspectRatio);
+                            }
+                        }
+                        $svg = $doc->saveXML();
+                        $svg_length = strlen((string)$svg);
+                    } else {
+                        $svg = '';
+                        $svg_length = 0;
                     }
-                    if($svg_preserveAspectRatio) {
-                        $svg_tag->setAttribute('preserveAspectRatio', $svg_preserveAspectRatio);
-                    }
-                    $svg = $doc->saveXML();
-                    $svg_length = mb_strlen($svg, PHPWCMS_CHARSET);
 
                 } else {
 
@@ -352,8 +358,10 @@ if(isset($data[1])) {
                 }
 
                 header('Content-Type: image/svg+xml');
+                header("Content-Security-Policy: default-src 'none'; sandbox");
+                header('X-Content-Type-Options: nosniff');
                 header('Content-length: '.$svg_length);
-                header('Content-Disposition: inline; filename="'.rawurlencode($name).'"');
+                header('Content-Disposition: inline; ' . phpwcms_content_disposition_filename($name));
 
                 echo $svg;
                 exit();

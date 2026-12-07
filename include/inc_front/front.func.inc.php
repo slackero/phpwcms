@@ -1277,7 +1277,8 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
             // try to read the template files
             // 1. try to check if template was read
             if(!isset($tmpllist[ $article["article_image"]['tmpllist'] ])) {
-                $tmpllist[ $article["article_image"]['tmpllist'] ] = @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/list/'.$article["article_image"]['tmpllist']);
+                $tmpllist_path = phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/articlesummary/list', $article["article_image"]['tmpllist']);
+                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_path !== '' ? @file_get_contents($tmpllist_path) : false;
             }
             if($tmpllist[ $article["article_image"]['tmpllist'] ]) {
 
@@ -2664,9 +2665,11 @@ function include_url($url, $ignore_ssl=false) {
     $url            = $url[0];
     $cache_status   = 'MISSING';
 
-    // Fetch HTTP(S) pages only. Local stream wrappers such as file:// or
-    // php:// would turn this helper into a reader for arbitrary files.
-    if (!in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), array('http', 'https'), true)) {
+    // Fetch public HTTP(S) pages only via the shared SSRF guard.
+    if (!in_array(strtolower((string)parse_url($url, PHP_URL_SCHEME)), array('http', 'https'), true)) {
+        return '';
+    }
+    if (function_exists('phpwcms_assert_safe_url') && phpwcms_assert_safe_url($url, false) === false) {
         return '';
     }
 
@@ -2698,17 +2701,11 @@ function include_url($url, $ignore_ssl=false) {
             $include_urlparts['path'] = dirname($include_urlparts['path']);
             $include_urlparts['path'] = str_replace('\\', '/', $include_urlparts['path']);
         }
-        if($ignore_ssl && function_exists('stream_context_create')) {
-            $context = array(
-                'ssl' => array(
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                ),
-            );
-            $k = @file_get_contents($url, false, stream_context_create($context));
-        } else {
-            $k = @file_get_contents($url);
-        }
+        $k = phpwcms_safe_http_get($url, array(
+            'verify_ssl' => !$ignore_ssl,
+            'timeout'    => 10,
+            'max_bytes'  => 2 * 1024 * 1024,
+        ));
 
         if($k) {
             // now check against charset

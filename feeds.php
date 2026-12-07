@@ -59,12 +59,7 @@ $default = isset($feeds['default']) ? 'default' : key($feeds);
 $custom  = isset($_GET['feed']) ? strval(clean_slweg($_GET['feed'])) : $default;
 
 if(!isset($feeds[$custom])) {
-
-    if($custom != '') {
-        $feeds[$default]['structureID'] = $custom;
-    }
     $custom = $default;
-
 }
 
 $FEED                   = $feeds[$custom];
@@ -86,11 +81,6 @@ if(!empty($FEED['structureID'])) {
 
     if(count($FEED['structureID'])) {
         $FEED['structureID'] = implode(',', $FEED['structureID']);
-
-        if(isset($_GET['feed']) && $FEED['structureID'] != '') {
-            $FEED['filename'] = $FEED['structureID'].'.xml';
-        }
-
     } else {
         $FEED['structureID'] = '';
     }

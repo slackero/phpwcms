@@ -15,14 +15,10 @@
 $phpwcms = array();
 require_once '../../include/config/conf.inc.php';
 
-$url = $phpwcms["site"];
-$url = str_replace('http://', '', $url);
-$url = str_replace('https://', '', $url);
-$url = preg_replace('/\/$/', '', $url);
-$ref = $_SERVER['HTTP_REFERER'];
-$ref = str_replace('http://', '', $ref);
-$ref = str_replace('https://', '', $ref);
-if( strpos($ref, $url) === false) {
+$expected_host = strtolower((string)(parse_url($phpwcms['site'], PHP_URL_HOST) ?? ''));
+$ref = $_SERVER['HTTP_REFERER'] ?? '';
+$ref_host = strtolower((string)(parse_url($ref, PHP_URL_HOST) ?? ''));
+if ($expected_host === '' || $ref_host !== $expected_host) {
 	headerRedirect($phpwcms["site"].$phpwcms["root"]);
 }
 
@@ -92,13 +88,14 @@ if(isset($_POST["language"]) && strlen($_POST['language']) < 3) {
     unset($_POST["language"]);
 }
 
-//charset
+//charset — allowlist known safe charsets to prevent header injection
+$charset = 'utf-8';
 if(isset($_POST["charset"])) {
-	$charset = trim($_POST["charset"]);
-	$charset = urldecode($charset);
-	$charset = str_replace('..', '', $charset);
-	$charset = str_replace('/', '', $charset);
-	$charset = str_replace('/', '', $charset);
+	$candidate_charset = strtolower(trim((string)$_POST["charset"]));
+	$allowed_charsets = array('utf-8', 'iso-8859-1', 'iso-8859-2', 'iso-8859-15', 'windows-1252');
+	if (in_array($candidate_charset, $allowed_charsets, true)) {
+		$charset = $candidate_charset;
+	}
 	unset($_POST["charset"]);
 }
 if(empty($charset)) {
@@ -145,11 +142,9 @@ if(isset($_POST["label"])) {
 }
 
 //checking for base values
-//recipient, recipient name:
-if(isset($_POST["recipient"])) {
-	$recipient = cleanUpFormMailerPostValue($_POST["recipient"]);
-	unset($_POST["recipient"]);
-}
+// Never trust client-supplied $_POST['recipient']; only deliver to server-configured recipient
+unset($_POST["recipient"]);
+$recipient = '';
 //check if recipient's email address is defined in conf.inc.php
 if(	isset($phpwcms["formmailer_set"])
 	&& !empty($phpwcms["formmailer_set"]['global_recipient_email'])
