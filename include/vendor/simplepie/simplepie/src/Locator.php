@@ -26,9 +26,9 @@ use SimplePie\HTTP\Response;
 class Locator implements RegistryAware
 {
     /** @var ?string */
-    public $useragent;
+    public $useragent = null;
     /** @var int */
-    public $timeout;
+    public $timeout = 10;
     /** @var File */
     public $file;
     /** @var string[] */
@@ -46,11 +46,11 @@ class Locator implements RegistryAware
     /** @var int */
     public $checked_feeds = 0;
     /** @var int */
-    public $max_checked_feeds;
+    public $max_checked_feeds = 10;
     /** @var bool */
-    public $force_fsockopen;
+    public $force_fsockopen = false;
     /** @var array<int, mixed> */
-    public $curl_options;
+    public $curl_options = [];
     /** @var ?\DomDocument */
     public $dom;
     /** @var ?Registry */
@@ -112,7 +112,7 @@ class Locator implements RegistryAware
     }
 
     /**
-     * @param int-mask-of<SimplePie::LOCATOR_*> $type
+     * @param SimplePie::LOCATOR_* $type
      * @param array<Response>|null $working
      * @return Response|null
      */
@@ -167,8 +167,7 @@ class Locator implements RegistryAware
         assert($this->registry !== null);
 
         if (Misc::is_remote_uri($file->get_final_requested_uri())) {
-            $fileResponse = File::fromResponse($file);
-            $sniffer = $this->registry->create(Content\Type\Sniffer::class, [$fileResponse]);
+            $sniffer = $this->registry->create(Content\Type\Sniffer::class, [$file]);
             $sniffed = $sniffer->get_type();
             $mime_types = ['application/rss+xml', 'application/rdf+xml',
                                 'text/rdf', 'application/atom+xml', 'text/xml',
@@ -205,7 +204,7 @@ class Locator implements RegistryAware
                     continue;
                 }
                 $this->base = $base;
-                $this->base_location = $element->getLineNo();
+                $this->base_location = method_exists($element, 'getLineNo') ? $element->getLineNo() : 0;
                 break;
             }
         }
@@ -249,7 +248,7 @@ class Locator implements RegistryAware
             }
             if ($link->hasAttribute('href') && $link->hasAttribute('rel')) {
                 $rel = array_unique($this->registry->call(Misc::class, 'space_separated_tokens', [strtolower($link->getAttribute('rel'))]));
-                $line = $link->getLineNo();
+                $line = method_exists($link, 'getLineNo') ? $link->getLineNo() : 1;
 
                 if ($this->base_location < $line) {
                     $href = $this->registry->call(Misc::class, 'absolutize_url', [trim($link->getAttribute('href')), $this->base]);
@@ -300,7 +299,7 @@ class Locator implements RegistryAware
                 $href = trim($link->getAttribute('href'));
                 $parsed = $this->registry->call(Misc::class, 'parse_url', [$href]);
                 if ($parsed['scheme'] === '' || preg_match('/^(https?|feed)?$/i', $parsed['scheme'])) {
-                    if ($this->base_location < $link->getLineNo()) {
+                    if (method_exists($link, 'getLineNo') && $this->base_location < $link->getLineNo()) {
                         $href = $this->registry->call(Misc::class, 'absolutize_url', [trim($link->getAttribute('href')), $this->base]);
                     } else {
                         $href = $this->registry->call(Misc::class, 'absolutize_url', [trim($link->getAttribute('href')), $this->http_base]);
@@ -354,7 +353,8 @@ class Locator implements RegistryAware
             $parsed = $this->registry->call(Misc::class, 'parse_url', [$href]);
             if ($parsed['scheme'] === '' ||
                 preg_match('/^https?$/i', $parsed['scheme'])) {
-                if ($this->base_location < $link->getLineNo()) {
+                if (method_exists($link, 'getLineNo') &&
+                    $this->base_location < $link->getLineNo()) {
                     $href = $this->registry->call(
                         Misc::class,
                         'absolutize_url',

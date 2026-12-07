@@ -410,14 +410,18 @@ if(isset($result[0]['article_id'])) {
     }
 
     // check for custom full article summary template
-    if(!empty($row["article_image"]['tmplfull']) && $row["article_image"]['tmplfull']!='default' && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/article/'.$row["article_image"]['tmplfull'])) {
+    $article_tmpl_path = !empty($row["article_image"]['tmplfull']) ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/articlesummary/article', $row["article_image"]['tmplfull']) : '';
+    if($article_tmpl_path !== '' && $row["article_image"]['tmplfull'] != 'default') {
 
         // try to read the template files
 
-        if($_CpPaginate && $content['aId_CpPage'] > 1 && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/article/paginate/'.$row["article_image"]['tmplfull'])) { // check for default cp paginate template
-            $row["article_image"]['tmplfull'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/article/paginate/'.$row["article_image"]['tmplfull']);
+        $article_tmpl_paginate = ($_CpPaginate && $content['aId_CpPage'] > 1)
+            ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/articlesummary/article/paginate', $row["article_image"]['tmplfull'])
+            : '';
+        if($article_tmpl_paginate !== '') { // check for default cp paginate template
+            $row["article_image"]['tmplfull'] = file_get_contents($article_tmpl_paginate);
         } else {
-            $row["article_image"]['tmplfull'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/article/'.$row["article_image"]['tmplfull']);
+            $row["article_image"]['tmplfull'] = file_get_contents($article_tmpl_path);
         }
 
     } elseif(is_file(PHPWCMS_TEMPLATE.'inc_default/article_summary.tmpl')) {

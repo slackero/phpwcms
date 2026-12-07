@@ -34,11 +34,13 @@ if(($crow['attr_class_id'] = implode(' ', $crow['attr_class_id']))) {
 }
 
 $CNT_TMP .= headline($crow["acontent_title"], $crow["acontent_subtitle"], $template_default["article"]);
-$cform = explode("#:#", $crow["acontent_form"]);
+$cform = explode("#:#", (string)$crow["acontent_form"]);
+$cform = array_pad($cform, 5, '');
 if(trim($cform[0])) {
 	$form_name = "form_".generic_string(6);
 	$cform_fields	= explode("\n", base64_decode($cform[0]));
 	$form_hidden_field = '';
+	$cfield_required = array();
 
 	$CNT_TMP .= "<form action=\"include/inc_act/act_formmailer.php\" method=\"post\" name=\"";
 	$CNT_TMP .= $form_name."\" target=\"_self\" id=\"".$form_name;
@@ -50,7 +52,8 @@ if(trim($cform[0])) {
 
 	foreach($cform_fields as $key => $value) {
 		$cfield = explode("|", $value);
-		list($cfield_length, $cfield_max_height) = explode(",", $cfield[4]);
+		$cfield = array_pad($cfield, 7, '');
+		list($cfield_length, $cfield_max_height) = array_pad(explode(",", $cfield[4]), 2, '');
 		$cfield_length = intval($cfield_length); $cfield_max_height = intval($cfield_max_height);
 		$cfield[6] = intval($cfield[6]);
 		if($cfield[2]) $cfield_required[] = $cfield[1]; //Required Fields

@@ -150,7 +150,7 @@ initJsCalendar();
             echo $content['article']['acat_struct'], '&amp;cat=', $content['article']['acat_id'];
         }
 
-        ?>" onclick="return confirm('<?php echo js_inline_string($BL['be_dialog_warn_nosave']);
+        ?>" onclick="return confirm('<?php echo html_js_confirm($BL['be_dialog_warn_nosave']);
         ?>');"><?php echo $BL['be_article_cat'];
 
         ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
@@ -162,7 +162,7 @@ initJsCalendar();
         <td align="right" class="chatlist nowrap" nowrap="nowrap"><a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=1&amp;id=<?php
 
         echo $content["aid"];
-        ?>" onclick="return confirm('<?php echo js_inline_string($BL['be_dialog_warn_nosave']);
+        ?>" onclick="return confirm('<?php echo html_js_confirm($BL['be_dialog_warn_nosave']);
         ?>');"><?php echo $BL['be_article_atitle'];
 
         ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
@@ -195,7 +195,7 @@ initJsCalendar();
             <td><select name="target_ctype" id="target_ctype" onchange="if(confirm('<?php
 
     // echo Message for JS dialog
-    echo js_inline_string($BL['be_func_switch_contentpart']);
+    echo html_js_confirm($BL['be_func_switch_contentpart']);
 
     // Menü mit Content Typen erstellen
     // build select box options and remember the "old" value for javascript

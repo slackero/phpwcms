@@ -338,7 +338,7 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         if($article[$akey]["article_uid"] == $_SESSION["wcs_user_id"] || $_SESSION["wcs_user_admin"]) {
             $a .= "<a href=\"include/inc_act/act_articlecontent.php?do=1,".$article[$akey]["article_id"];
             $a .= "\" title=\"".$BL['be_func_struct_del_article']." \n[".$at."]\" ";
-            $a .= "onclick=\"return confirm('".js_inline_string($BL['be_func_struct_del_jsmsg'])." \\n[".js_inline_string($article[$akey]["article_title"])."] ');\">";
+            $a .= "onclick=\"return confirm('".html_js_confirm($BL['be_func_struct_del_jsmsg'])." \\n[".js_inline_string($article[$akey]["article_title"])."] ');\">";
             $a .= "<img src=\"img/button/del_11x11.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         } else {
             $a .= "<img src=\"img/button/del_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";

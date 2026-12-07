@@ -100,8 +100,8 @@ if(isset($_POST['cnt_name'])) {
 	} else {
         // Remove all illegal characters from a url
         $plugin['data']['cnt_text'] = filter_var($plugin['data']['cnt_text'], FILTER_SANITIZE_URL);
-        // Validate the url
-        if(!filter_var($plugin['data']['cnt_text'], FILTER_VALIDATE_URL)) {
+        // Validate the url against SSRF rules
+        if(!filter_var($plugin['data']['cnt_text'], FILTER_VALIDATE_URL) || phpwcms_assert_safe_url($plugin['data']['cnt_text'], true) === false) {
             $plugin['error']['cnt_text'] =  $BLM['error_url_notvalid'];
         } elseif(!is_feed_available($plugin['data']['cnt_text'])) {
             $plugin['error']['cnt_text'] = $BLM['error_url_notvalid'];
@@ -143,6 +143,26 @@ if(isset($_POST['cnt_name'])) {
 			}
 
 		}
+
+		// Preserve existing per-feed trigger secret or generate a fresh CSPRNG secret
+		$trigger_secret = '';
+		if (!empty($plugin['data']['id'])) {
+			$existing_feed = _dbGet('phpwcms_content', 'cnt_object', 'cnt_id=' . (int)$plugin['data']['id'] . ' AND cnt_module=' . _dbEscape(MODULE_KEY), '', '', 1);
+			if (!empty($existing_feed[0]['cnt_object'])) {
+				$existing_obj = @unserialize($existing_feed[0]['cnt_object'], ['allowed_classes' => false]);
+				if (is_array($existing_obj) && !empty($existing_obj['trigger_secret']) && is_string($existing_obj['trigger_secret'])) {
+					$trigger_secret = $existing_obj['trigger_secret'];
+				}
+			}
+		}
+		if ($trigger_secret === '') {
+			$trigger_secret = bin2hex(random_bytes(16));
+		}
+		if (!isset($data['cnt_object']) || !is_array($data['cnt_object'])) {
+			$data['cnt_object'] = array();
+		}
+		$data['cnt_object']['trigger_secret'] = $trigger_secret;
+		$data_serialize['cnt_object'] = 'cnt_object';
 
 		if(count($data_serialize)) {
 			foreach($data_serialize as $value) {
@@ -196,8 +216,16 @@ if($plugin['id'] && !isset($plugin['error'])) {
 			}
 		}
 
+		if(empty($plugin['data']['cnt_object']['trigger_secret']) || !is_string($plugin['data']['cnt_object']['trigger_secret'])) {
+			$plugin['data']['cnt_object']['trigger_secret'] = bin2hex(random_bytes(16));
+			_dbUpdate(
+				'phpwcms_content',
+				array('cnt_object' => serialize($plugin['data']['cnt_object'])),
+				'cnt_id=' . (int)$plugin['data']['cnt_id'] . ' AND cnt_module=' . _dbEscape(MODULE_KEY)
+			);
+		}
 		$plugin['fields']['cnt_object-feed_import_trigger_url']	= 'TEXTAREA-DISABLED';
-		$plugin['data']['cnt_object-feed_import_trigger_url']	= PHPWCMS_URL . 'index.php?feedimport='.md5($plugin['data']['cnt_id'].$plugin['data']['cnt_text']);
+		$plugin['data']['cnt_object-feed_import_trigger_url']	= PHPWCMS_URL . 'index.php?feedimport='.$plugin['data']['cnt_object']['trigger_secret'];
 
 
 	} else {

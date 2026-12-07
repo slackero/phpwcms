@@ -2431,10 +2431,13 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
                     if(!empty($form_newletter_setting['double_optin'])) {
 
                         if(empty($cnt_form['verifyemail'])) {
-                            if(empty($form_newletter_setting['optin_template']) || !is_file(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/'.trim($form_newletter_setting['optin_template']))) {
+                            $optin_tmpl_path = !empty($form_newletter_setting['optin_template'])
+                                ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/newsletter/email', trim($form_newletter_setting['optin_template']))
+                                : '';
+                            if($optin_tmpl_path === '') {
                                 $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
                             } else {
-                                $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/'.trim($form_newletter_setting['optin_template']));
+                                $cnt_form['verifyemail'] = file_get_contents($optin_tmpl_path);
                                 if(trim($cnt_form['verifyemail']) === '') {
                                     $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
                                 }

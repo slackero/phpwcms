@@ -348,7 +348,10 @@ function imagelisttable($imagelist, $rand="0:0:0:0", $align=0, $type=0) {
     }
     $col_rand = ($rand[2] && $rand[3]) ? 2 : (($rand[2] || $rand[3]) ? 1 : 0 );
 
-    if(($count_images = count($imagelist['images']))) {
+    $table = '';
+    $count_images = (isset($imagelist['images']) && is_array($imagelist['images'])) ? count($imagelist['images']) : 0;
+
+    if($count_images) {
 
         // randomize image
         if(!empty($imagelist['random'])) {

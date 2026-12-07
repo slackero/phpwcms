@@ -20,6 +20,37 @@ checkLogin();
 validate_csrf_tokens();
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
+/**
+ * Verify the current backend user owns the guestbook's parent article or has
+ * administrator permission.
+ */
+function act_guestbook_can_manage($cid) {
+    $cid = (int)$cid;
+    if ($cid <= 0) {
+        return false;
+    }
+    if (!empty($_SESSION['wcs_user_admin'])) {
+        return true;
+    }
+    $uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+    if ($uid <= 0) {
+        return false;
+    }
+    $row = _dbGet(
+        'phpwcms_articlecontent',
+        'acontent_aid',
+        'acontent_id=' . $cid . ' AND acontent_aid IN (SELECT article_id FROM ' . DB_PREPEND . 'phpwcms_article WHERE article_uid=' . $uid . ')'
+    );
+    return !empty($row[0]['acontent_aid']);
+}
+
+foreach (array('cid' => $_GET['cid'] ?? null, 'gbcid' => $_POST['gbcid'] ?? null) as $gb_scope => $gb_cid) {
+    if ($gb_cid !== null && !act_guestbook_can_manage($gb_cid)) {
+        headerRedirect('', 401);
+        die();
+    }
+}
+
 if(isset($_GET['del']) && intval($_GET['del'])) {
 
     $sql  = "UPDATE ".DB_PREPEND."phpwcms_guestbook SET guestbook_trashed=9 WHERE guestbook_cid=";

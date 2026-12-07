@@ -11,6 +11,11 @@
 
 $base_path = dirname(__FILE__);
 
+// Never hand out the generated config once phpwcms has been installed
+if(is_file(dirname($base_path).'/include/config/conf.inc.php')) {
+	exit();
+}
+
 if(is_file($base_path.'/setup.conf.inc.php')) {
 
 	require_once($base_path.'/inc/setup.func.inc.php');

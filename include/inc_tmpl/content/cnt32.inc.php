@@ -575,7 +575,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
 <?php endif; ?>
 
 	function deleteTab(e) {
-		if(confirm('<?php echo js_string($BL['be_tab_delete_js']) ?>')) {
+		if(confirm('<?php echo js_confirm_message($BL['be_tab_delete_js']) ?>')) {
 			$(e).remove();
 		}
 		return false;
@@ -589,7 +589,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
 		return false;
 	}
 	function toggleTabsTemplate(e) {
-		if(confirm('<?php echo correct_charset($BL['be_tab_template_toggle_warning'], true); ?>')) {
+		if(confirm('<?php echo js_confirm_message($BL['be_tab_template_toggle_warning']); ?>')) {
 			e.form.submit();
 			return true;
 		}

@@ -20,7 +20,7 @@ require PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
-if(empty($_SESSION['wcs_user']) || empty($_SESSION['PHPWCMS_BROWSER_HASH']) || $_SESSION['PHPWCMS_BROWSER_HASH'] !== $GLOBALS['phpwcms']['USER_AGENT']['hash']) {
+if(!checkLogin('RETURN')) {
     headerRedirect('', 401);
     die();
 }
@@ -83,6 +83,7 @@ switch($action) {
         break;
 
     case 'flush_image_cache':
+        validate_csrf_get_token();
         if (empty($_SESSION['wcs_user_admin'])) {
             headerRedirect('', 401);
             die();
