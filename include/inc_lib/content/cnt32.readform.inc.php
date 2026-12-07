@@ -84,6 +84,13 @@ if(isset($_POST['tabtitle']) && is_array($_POST['tabtitle']) && count($_POST['ta
                     if(!empty($custom_field_value['id']) && ($custom_field_value['id'] = intval($custom_field_value['id']))) {
                        $content["tabs"][$x]['custom_fields'][$custom_field]['id'] = $custom_field_value['id'];
                     }
+                    if($content["tabs"][$x]['custom_fields'][$custom_field]['id'] && !phpwcms_is_file_binding_allowed(
+                        $content["tabs"][$x]['custom_fields'][$custom_field]['id'],
+                        (int)($_SESSION['wcs_user_id'] ?? 0),
+                        phpwcms_file_binding_can_access_all()
+                    )) {
+                        $content["tabs"][$x]['custom_fields'][$custom_field]['id'] = '';
+                    }
                     if(!empty($custom_field_value['name']) && $content["tabs"][$x]['custom_fields'][$custom_field]['id']) {
                         $content["tabs"][$x]['custom_fields'][$custom_field]['name'] = clean_slweg($custom_field_value['name']);
                     }

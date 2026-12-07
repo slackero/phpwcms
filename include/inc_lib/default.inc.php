@@ -938,9 +938,17 @@ function cleanupPOSTandGET() {
 function remove_unsecure_rptags($check) {
     // remove special replacement tags for security reasons
     // bc input fields can be used for code injection
-    $check = preg_replace(array('/\{PHP:(.*?)\}/i', '/\{PHPVAR:(.*?)\}/si', '/\[PHP\](.*?)\[\/PHP\]/si', '/\{URL:(.*?)\}/i'), '$1', $check);
+    if (!is_string($check)) {
+        return $check;
+    }
 
-    return str_replace(array('[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'), array('[ PHP ]', '[ /PHP ]', '{ PHP :', '{ PHPVAR :', '{ URL :'), $check);
+    do {
+        $before = $check;
+        $check = preg_replace(array('/\{PHP:.*?\}/i', '/\{PHPVAR:.*?\}[\r\n]*/si', '/\[PHP\].*?\[\/PHP\][\r\n]*/si', '/\{URL:.*?\}/i'), '', $check);
+        $check = str_ireplace(array('[PHP]', '[/PHP]', '{PHP:', '{PHPVAR:', '{URL:'), '', (string)$check);
+    } while ($check !== $before);
+
+    return $check;
 }
 
 /**

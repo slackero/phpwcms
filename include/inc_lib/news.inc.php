@@ -792,11 +792,23 @@ class phpwcmsNews {
         $post['cnt_lang']           = isset($_POST['cnt_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['cnt_lang'])) : '';
         $post['cnt_opengraph']      = empty($_POST['cnt_opengraph']) ? 0 : 1;
 
+        $file_binding_uid = (int)($_SESSION['wcs_user_id'] ?? 0);
+        $file_binding_all = phpwcms_file_binding_can_access_all();
+        $news_image_id    = isset($_POST['cnt_image_id']) ? (int)$_POST['cnt_image_id'] : '';
+        $news_image_name  = isset($_POST['cnt_image_name']) ? clean_slweg($_POST['cnt_image_name']) : '';
+        if ($news_image_id && !phpwcms_is_file_binding_allowed((int)$news_image_id, $file_binding_uid, $file_binding_all)) {
+            $news_image_id   = '';
+            $news_image_name = '';
+        }
+        $news_file_ids = isset($_POST['cnt_files']) && is_array($_POST['cnt_files']) && count($_POST['cnt_files'])
+            ? phpwcms_filter_accessible_file_ids($_POST['cnt_files'], $file_binding_uid, $file_binding_all)
+            : array();
+
         $post['cnt_object']         = array(
 
             'cnt_image' => array(
-                'id'        => isset($_POST['cnt_image_id']) ? intval($_POST['cnt_image_id']) : '',
-                'name'      => isset($_POST['cnt_image_name']) ? clean_slweg($_POST['cnt_image_name']) : '',
+                'id'        => $news_image_id,
+                'name'      => $news_image_name,
                 'zoom'      => empty($_POST['cnt_image_zoom']) ? 0 : 1,
                 'lightbox'  => empty($_POST['cnt_image_lightbox']) ? 0 : 1,
                 'caption'   => isset($_POST['cnt_image_caption']) ? clean_slweg($_POST['cnt_image_caption']) : '',
@@ -804,7 +816,7 @@ class phpwcmsNews {
             ),
 
             'cnt_files' => array(
-                'id'                => isset($_POST['cnt_files']) && is_array($_POST['cnt_files']) && count($_POST['cnt_files']) ? $_POST['cnt_files'] : array(),
+                'id'                => $news_file_ids,
                 'caption'           => isset($_POST['cnt_file_caption']) ? clean_slweg($_POST['cnt_file_caption'], 0, false) : '',
                 'gallery'           => empty($_POST['cnt_file_gallery']) ? 0 : 1,
                 'gallery_download'  => empty($_POST['cnt_file_gallery_download']) ? 0 : 1

@@ -42,7 +42,11 @@ $imgx = 0;
 if(is_array($content["image_list"]) && sizeof($content["image_list"])) {
 
     // zuweisen der passenden ImageID und Neuvergabe des Arrays
-    $img_sql = "SELECT * FROM " . DB_PREPEND . "phpwcms_file WHERE (";
+    $file_binding = phpwcms_file_binding_sql(
+        (int)($_SESSION['wcs_user_id'] ?? 0),
+        phpwcms_file_binding_can_access_all()
+    );
+    $img_sql = 'SELECT * FROM ' . DB_PREPEND . 'phpwcms_file WHERE ' . $file_binding . ' AND (';
     $img_sort = array();
 
     foreach($content["image_list"] as $key => $value) {

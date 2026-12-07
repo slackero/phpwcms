@@ -285,8 +285,8 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         //End Check Date
 
         $article['image'] = array(
-            'tmpllist' => slweg($_POST["article_tmpllist"]),
-            'tmplfull' => slweg($_POST["article_tmplfull"]),
+            'tmpllist' => sanitize_template_name(slweg($_POST["article_tmpllist"])),
+            'tmplfull' => sanitize_template_name(slweg($_POST["article_tmplfull"])),
 
         	// get summary image info for article detail
             'name' => clean_slweg($_POST["cimage_name"]),

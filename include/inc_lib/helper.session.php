@@ -232,7 +232,7 @@ function validate_session_token($unique_name, $token_value) {
 		unset_cached_token($unique_name);
 	}
 
-	return $token === $token_value;
+	return is_string($token) && is_string($token_value) && hash_equals($token, $token_value);
 
 }
 
@@ -429,19 +429,32 @@ function tokenize_urls($html) {
  */
 function validate_csrf_tokens($token_prefix='csrf_') {
 
-	if($_SERVER['REQUEST_METHOD'] === 'POST' && count($_POST)) {
+	$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+	if($method === 'POST') {
 
 		if(empty($_POST[$token_prefix.'token_name']) || empty($_POST[$token_prefix.'token_value'])) {
 			handle_csrf_error('csrf-post-invalid');
 		}
 
-		if(!validate_session_token($_POST[$token_prefix.'token_name'], $_POST[$token_prefix.'token_value'])) {
+		// only known CSRF token names may be looked up in the session —
+		// never trust the posted name as an arbitrary session key
+		$posted_token_name = (string)$_POST[$token_prefix.'token_name'];
+		if($posted_token_name !== 'csrf_form_token' && !preg_match('/^csrf_[a-f0-9]{32}$/', $posted_token_name)) {
+			handle_csrf_error('csrf-post-invalid');
+		}
+
+		if(!validate_session_token($posted_token_name, (string)$_POST[$token_prefix.'token_value'])) {
 			handle_csrf_error('csrf-post-failed');
 		}
 
-	} else {
+	} elseif($method === 'GET') {
 
 		validate_csrf_get_token();
+
+	} else {
+
+		handle_csrf_error('csrf-method-invalid');
 
 	}
 
@@ -475,22 +488,21 @@ function validate_csrf_tokens($token_prefix='csrf_') {
  */
 function validate_csrf_get_token($token_name='csrftoken', $logout=true) {
 
-	if($_SERVER['REQUEST_METHOD'] === 'GET') {
+	$expected = get_token_get_value($token_name);
+	$provided = isset($_GET[$token_name]) && is_string($_GET[$token_name]) ? $_GET[$token_name] : '';
 
-		if(empty($_GET[$token_name])) {
-			if($logout) {
-				handle_csrf_error('csrf-get-invalid');
-			}
-			return false;
+	if($provided === '' || !is_string($expected) || $expected === '') {
+		if($logout) {
+			handle_csrf_error('csrf-get-invalid');
 		}
+		return false;
+	}
 
-		if($_GET[$token_name] !== get_token_get_value($token_name)) {
-			if($logout) {
-				handle_csrf_error('csrf-get-failed');
-			}
-			return false;
+	if(!hash_equals($expected, $provided)) {
+		if($logout) {
+			handle_csrf_error('csrf-get-failed');
 		}
-
+		return false;
 	}
 
 	return true;

@@ -58,7 +58,7 @@ if(!empty($step)) {
         $phpwcms["db_user"]    = slweg($_POST["db_user"]);
         $phpwcms["db_pass"]    = slweg($_POST["db_pass"]);
         $phpwcms["db_table"]   = slweg($_POST["db_table"]);
-        $phpwcms["db_prepend"] = slweg($_POST["db_prepend"]);
+        $phpwcms["db_prepend"] = preg_replace('/[^a-zA-Z0-9_]/', '', slweg($_POST["db_prepend"]));
         $phpwcms["db_pers"]    = empty($_POST["db_pers"]) ? 0 : 1;
 
         $phpwcms["charset"]         = 'utf-8'; // Fixed

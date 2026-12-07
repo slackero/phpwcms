@@ -1377,7 +1377,8 @@ function encode_SpecialHtmlEntities($string = '', $mode = 'ALL') {
 }
 
 function cleanUpFormMailerPostValue($string = '') {
-    if (str_contains("\n", $string)) {
+    $string = (string)$string;
+    if (str_contains($string, "\n") || str_contains($string, "\r")) {
         return '';
     }
     return cleanUpSpecialHtmlEntities(clean_slweg($string));
@@ -2370,6 +2371,344 @@ function phpwcms_file_binding_sql($uid, $canAccessAll) {
  */
 function phpwcms_file_binding_can_access_all() {
     return !empty($_SESSION['wcs_user_admin']);
+}
+
+/**
+ * Keep only file IDs the given user may bind, preserving order and deduplicating.
+ *
+ * @param array $ids
+ * @param int   $uid
+ * @param bool  $canAccessAll
+ *
+ * @return array
+ */
+function phpwcms_filter_accessible_file_ids($ids, $uid, $canAccessAll) {
+    $clean = array();
+    foreach ($ids as $id) {
+        $intId = (int)$id;
+        if ($intId > 0) {
+            $clean[] = $intId;
+        }
+    }
+    if (!$clean) {
+        return array();
+    }
+
+    $unique = array_values(array_unique($clean));
+    $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'phpwcms_file WHERE f_id IN (' . implode(',', $unique) . ') AND ' . phpwcms_file_binding_sql($uid, $canAccessAll);
+    $rows = _dbQuery($sql);
+    if (!is_array($rows) || !$rows) {
+        return array();
+    }
+
+    $allowed = array();
+    foreach ($rows as $row) {
+        $allowed[(int)$row['f_id']] = true;
+    }
+
+    $filtered = array();
+    foreach ($clean as $intId) {
+        if (isset($allowed[$intId])) {
+            $filtered[] = $intId;
+        }
+    }
+
+    return $filtered;
+}
+
+/**
+ * Check whether a single archive file ID may be bound by the given user.
+ *
+ * @param int  $fileId
+ * @param int  $uid
+ * @param bool $canAccessAll
+ *
+ * @return bool
+ */
+function phpwcms_is_file_binding_allowed($fileId, $uid, $canAccessAll) {
+    if ($fileId <= 0) {
+        return false;
+    }
+
+    $sql = 'SELECT f_id FROM ' . DB_PREPEND . 'phpwcms_file WHERE f_id=' . (int)$fileId . ' AND ' . phpwcms_file_binding_sql($uid, $canAccessAll) . ' LIMIT 1';
+    return !empty(_dbQuery($sql));
+}
+
+/**
+ * Format a safe Content-Disposition filename parameter pair
+ * (`filename="..."` ASCII fallback + RFC 5987 `filename*=UTF-8''...`).
+ *
+ * Strips path components, control characters (including CR/LF), and quotes
+ * so attacker-controlled filenames cannot inject headers.
+ *
+ * @param string $filename Raw filename
+ *
+ * @return string Parameter fragment (`filename="..."; filename*=UTF-8''...`)
+ */
+function phpwcms_content_disposition_filename($filename) {
+    $clean = basename(str_replace('\\', '/', (string)$filename));
+    $clean = preg_replace('/[\x00-\x1F\x7F]/u', '', $clean);
+    if ($clean === null || $clean === '') {
+        $clean = 'download';
+    }
+    $ascii = preg_replace('/[^A-Za-z0-9._\- ]/', '_', $clean);
+    if ($ascii === null || trim($ascii) === '') {
+        $ascii = 'download';
+    }
+    $ascii = str_replace(array('"', '\\'), '_', $ascii);
+
+    return 'filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($clean);
+}
+
+/**
+ * Check whether an IPv4 or IPv6 address is publicly routable (not loopback,
+ * RFC1918 private, link-local, CGNAT, multicast, or reserved).
+ *
+ * @param string $ip
+ *
+ * @return bool
+ */
+function phpwcms_is_safe_ip($ip) {
+    $ip = trim((string)$ip, '[]');
+    if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+        return false;
+    }
+
+    // Reject IPv4-mapped IPv6 addresses unless the embedded IPv4 is safe
+    if (str_contains($ip, ':')) {
+        $packed = @inet_pton($ip);
+        if ($packed === false || strlen($packed) !== 16) {
+            return false;
+        }
+        // ::ffff:0:0/96
+        if (substr($packed, 0, 12) === "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff") {
+            $ipv4 = @inet_ntop(substr($packed, 12, 4));
+            return is_string($ipv4) && phpwcms_is_safe_ip($ipv4);
+        }
+        // Reject unspecified (::), loopback (::1), multicast (ff00::/8),
+        // link-local (fe80::/10), unique local (fc00::/7), and 6to4 (2002::/16) with non-public IPv4
+        $first = ord($packed[0]);
+        $second = ord($packed[1]);
+        if ($first === 0x20 && $second === 0x02) {
+            $ipv4 = @inet_ntop(substr($packed, 2, 4));
+            if (!is_string($ipv4) || !phpwcms_is_safe_ip($ipv4)) {
+                return false;
+            }
+        }
+        if ($first === 0xff || ($first === 0xfe && ($second & 0xc0) === 0x80) || ($first & 0xfe) === 0xfc) {
+            return false;
+        }
+    } else {
+        $long = ip2long($ip);
+        if ($long === false) {
+            return false;
+        }
+        // Explicitly reject CGNAT 100.64.0.0/10, 0.0.0.0/8, 127.0.0.0/8,
+        // 169.254.0.0/16, benchmarking 198.18.0.0/15, multicast/reserved >= 224.0.0.0
+        $u = (int)sprintf('%u', $long);
+        if (
+            ($u & 0xff000000) === 0x00000000 ||
+            ($u & 0xff000000) === 0x7f000000 ||
+            ($u & 0xffc00000) === 0x64400000 ||
+            ($u & 0xffff0000) === 0xa9fe0000 ||
+            ($u & 0xfffe0000) === 0xc6120000 ||
+            ($u & 0xe0000000) === 0xe0000000
+        ) {
+            return false;
+        }
+    }
+
+    return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+}
+
+/**
+ * Validate an outbound HTTP(S) URL against SSRF targets.
+ *
+ * Enforces http/https schemes only, rejects credentials in URL, resolves DNS
+ * records when requested, and verifies that every resolved IP is publicly
+ * routable.
+ *
+ * @param string $url        URL to validate
+ * @param bool   $resolveDns Whether to resolve hostnames via DNS
+ *
+ * @return array|false
+ */
+function phpwcms_assert_safe_url($url, $resolveDns = true) {
+    $url = trim((string)$url);
+    if ($url === '' || preg_match('/[\x00-\x1F\x7F]/', $url)) {
+        return false;
+    }
+
+    $parts = @parse_url($url);
+    if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+        return false;
+    }
+
+    $scheme = strtolower($parts['scheme']);
+    if ($scheme !== 'http' && $scheme !== 'https') {
+        return false;
+    }
+
+    if (isset($parts['user']) || isset($parts['pass'])) {
+        return false;
+    }
+
+    $host = trim($parts['host'], '[]');
+    if ($host === '' || str_contains($host, ' ')) {
+        return false;
+    }
+
+    $port = isset($parts['port']) ? (int)$parts['port'] : ($scheme === 'https' ? 443 : 80);
+    if ($port < 1 || $port > 65535) {
+        return false;
+    }
+
+    $ips = array();
+    if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
+        if (!phpwcms_is_safe_ip($host)) {
+            return false;
+        }
+        $ips[] = $host;
+    } elseif ($resolveDns) {
+        if (function_exists('dns_get_record')) {
+            $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+            if (is_array($records)) {
+                foreach ($records as $record) {
+                    if (!empty($record['ip'])) {
+                        $ips[] = $record['ip'];
+                    } elseif (!empty($record['ipv6'])) {
+                        $ips[] = $record['ipv6'];
+                    }
+                }
+            }
+        }
+        if (!$ips) {
+            $fallback = @gethostbynamel($host);
+            if (is_array($fallback)) {
+                $ips = $fallback;
+            }
+        }
+        if (!$ips) {
+            return false;
+        }
+        foreach ($ips as $ip) {
+            if (!phpwcms_is_safe_ip($ip)) {
+                return false;
+            }
+        }
+    }
+
+    return array(
+        'url'    => $url,
+        'scheme' => $scheme,
+        'host'   => $host,
+        'port'   => $port,
+        'ips'    => array_values(array_unique($ips)),
+    );
+}
+
+/**
+ * Perform an SSRF-safe outbound HTTP(S) GET request with pinned IP resolution,
+ * manual redirect re-validation, strict timeouts, and a maximum response size.
+ *
+ * @param string $url
+ * @param array  $options
+ *
+ * @return string|false
+ */
+function phpwcms_safe_http_get($url, $options = array()) {
+    if (!function_exists('curl_init')) {
+        return false;
+    }
+
+    $timeout        = max(1, (int)($options['timeout'] ?? 10));
+    $connectTimeout = max(1, (int)($options['connect_timeout'] ?? 5));
+    $maxBytes       = max(1024, (int)($options['max_bytes'] ?? (5 * 1024 * 1024)));
+    $maxRedirects   = max(0, min(5, (int)($options['max_redirects'] ?? 3)));
+    $verifySsl      = array_key_exists('verify_ssl', $options) ? (bool)$options['verify_ssl'] : true;
+    $userAgent      = (string)($options['user_agent'] ?? ('phpwcms/' . (defined('PHPWCMS_VERSION') ? PHPWCMS_VERSION : '1.10')));
+    $headOnly       = !empty($options['head_only']);
+
+    $currentUrl = $url;
+
+    for ($hop = 0; $hop <= $maxRedirects; $hop++) {
+        $validated = phpwcms_assert_safe_url($currentUrl, true);
+        if ($validated === false || empty($validated['ips'])) {
+            return false;
+        }
+
+        $ip = $validated['ips'][0];
+        $resolveEntry = $validated['host'] . ':' . $validated['port'] . ':' . (str_contains($ip, ':') ? '[' . $ip . ']' : $ip);
+
+        $ch = curl_init();
+        if ($ch === false) {
+            return false;
+        }
+
+        $body = '';
+        $overflow = false;
+        $location = '';
+
+        curl_setopt_array($ch, array(
+            CURLOPT_URL             => $validated['url'],
+            CURLOPT_PROTOCOLS       => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_FOLLOWLOCATION  => false,
+            CURLOPT_RESOLVE         => array($resolveEntry),
+            CURLOPT_CONNECTTIMEOUT  => $connectTimeout,
+            CURLOPT_TIMEOUT         => $timeout,
+            CURLOPT_USERAGENT       => $userAgent,
+            CURLOPT_SSL_VERIFYPEER  => $verifySsl,
+            CURLOPT_SSL_VERIFYHOST  => $verifySsl ? 2 : 0,
+            CURLOPT_NOBODY          => $headOnly,
+            CURLOPT_HEADERFUNCTION  => function ($ch, $headerLine) use (&$location) {
+                if (stripos($headerLine, 'Location:') === 0) {
+                    $location = trim(substr($headerLine, 9));
+                }
+                return strlen($headerLine);
+            },
+            CURLOPT_WRITEFUNCTION   => function ($ch, $chunk) use (&$body, &$overflow, $maxBytes) {
+                $len = strlen($chunk);
+                if (strlen($body) + $len > $maxBytes) {
+                    $overflow = true;
+                    return 0;
+                }
+                $body .= $chunk;
+                return $len;
+            },
+        ));
+
+        $ok = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        unset($ch);
+
+        if ($overflow || $ok === false) {
+            return false;
+        }
+
+        if (in_array($status, array(301, 302, 303, 307, 308), true) && $location !== '') {
+            if (preg_match('#^https?://#i', $location)) {
+                $currentUrl = $location;
+            } elseif (str_starts_with($location, '//')) {
+                $currentUrl = $validated['scheme'] . ':' . $location;
+            } elseif (str_starts_with($location, '/')) {
+                $portPart = (($validated['scheme'] === 'http' && $validated['port'] === 80) || ($validated['scheme'] === 'https' && $validated['port'] === 443)) ? '' : ':' . $validated['port'];
+                $hostForUrl = str_contains($validated['host'], ':') ? '[' . $validated['host'] . ']' : $validated['host'];
+                $currentUrl = $validated['scheme'] . '://' . $hostForUrl . $portPart . $location;
+            } else {
+                return false;
+            }
+            continue;
+        }
+
+        if ($status >= 200 && $status < 300) {
+            return $body;
+        }
+
+        return false;
+    }
+
+    return false;
 }
 
 /**

@@ -37,13 +37,21 @@ if((is_array($content['alink']['alink_id']) && count($content['alink']['alink_id
 
     $crow['acontent_template_listmode'] = !empty($crow['acontent_template_listmode']);
 
-    if($crow['acontent_template_listmode'] && !empty($content['alink']['alink_template']) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/teaser/list.'.$content['alink']['alink_template'])) {
+    $alink_tmpl_name = !empty($content['alink']['alink_template']) ? $content['alink']['alink_template'] : '';
+    $alink_list_path = ($crow['acontent_template_listmode'] && $alink_tmpl_name !== '')
+        ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/teaser', 'list.' . $alink_tmpl_name)
+        : '';
+    $alink_tmpl_path = $alink_tmpl_name !== ''
+        ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/teaser', $alink_tmpl_name)
+        : '';
 
-        $content['alink']['alink_template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/teaser/list.'.$content['alink']['alink_template']) );
+    if($crow['acontent_template_listmode'] && $alink_list_path !== '') {
 
-    } elseif(!empty($content['alink']['alink_template']) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/teaser/'.$content['alink']['alink_template'])) {
+        $content['alink']['alink_template'] = render_device( @file_get_contents($alink_list_path) );
 
-        $content['alink']['alink_template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/teaser/'.$content['alink']['alink_template']) );
+    } elseif($alink_tmpl_path !== '') {
+
+        $content['alink']['alink_template'] = render_device( @file_get_contents($alink_tmpl_path) );
 
     } elseif($crow['acontent_template_listmode'] && is_file(PHPWCMS_TEMPLATE.'inc_default/list.teaser.tmpl')) {
 
