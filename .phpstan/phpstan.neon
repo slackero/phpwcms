@@ -11,6 +11,7 @@ parameters:
         - ../node_modules/*
         - ../.phpstan/*
         - ../tests/*
+        - ../release/*
     bootstrapFiles:
         - phpstan-bootstrap.php
     tmpDir: cache
