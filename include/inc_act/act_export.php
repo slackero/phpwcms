@@ -101,6 +101,26 @@ if (
     die();
 }
 
+/**
+ * Flatten a form result value for export. Multi-value fields are stored as
+ * arrays; named sub-values keep their key so uploaded-file metadata stays
+ * readable.
+ */
+$export_string_value = static function ($value) use (&$export_string_value): string {
+    if (is_array($value)) {
+        $parts = [];
+        foreach ($value as $key => $item) {
+            $item = $export_string_value($item);
+            $parts[] = is_int($key) ? $item : $key . ': ' . $item;
+        }
+        return implode(', ', $parts);
+    }
+    if (is_bool($value)) {
+        return $value ? '1' : '0';
+    }
+    return $value === null ? '' : (string)$value;
+};
+
 // export form results
 if ($action === 'exportformresult' && $fid) {
     $data = _dbQuery("SELECT *, DATE_FORMAT(formresult_createdate, '%Y-%m-%d %H:%i:%s') AS formresult_date  FROM " . DB_PREPEND . 'formresult WHERE formresult_pid=' . $fid);
@@ -157,6 +177,9 @@ if ($action === 'exportformresult' && $fid) {
         $current = $export[$x];
         foreach ($export[0] as $column_title => $column) {
             $column_value = $current[$column_title] ?? '';
+            if (is_array($column_value)) {
+                $column_value = $export_string_value($column_value);
+            }
             if (is_string($column_value)) {
                 $sheet->getCell([$column, $x + 1])->setValueExplicit($column_value, DataType::TYPE_STRING);
             } else {
@@ -250,7 +273,8 @@ if ($action === 'exportformresultdetail' && $fid) {
             echo '<td valign="top" style="padding:0 0 3px 0;">';
             if (isset($export[$x][$key])) {
 
-                $cell_raw = trim((string)$export[$x][$key]);
+                $cell_value = $export_string_value($export[$x][$key]);
+                $cell_raw = trim($cell_value);
                 if (preg_match('#^(?:https?://[^\s"\'<>]+/|/)?formfile\.php\?t=#i', $cell_raw)) {
 
                     $ext = which_ext($cell_raw);
@@ -261,7 +285,7 @@ if ($action === 'exportformresultdetail' && $fid) {
                         echo '<a href="' . $cell_escaped . '" rel="noopener noreferrer">' . $cell_escaped . '</a>';
                     }
                 } else {
-                    echo html($neutralize_formula($export[$x][$key]));
+                    echo html($neutralize_formula($cell_value));
                 }
             }
 
