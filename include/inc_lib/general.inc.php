@@ -2384,9 +2384,16 @@ function phpwcms_file_binding_can_access_all() {
  * @return bool
  */
 function phpwcms_archive_file_is_public($name, $allowBackendOwner = false) {
+    static $cache = array();
+
     $name = (string)$name;
     if ($name === '' || $name !== basename(str_replace('\\', '/', $name)) || str_contains($name, "\0")) {
         return false;
+    }
+
+    $cache_key = ($allowBackendOwner ? '1' : '0') . ':' . strtolower($name);
+    if (isset($cache[$cache_key])) {
+        return $cache[$cache_key];
     }
 
     if (!defined('PHPWCMS_DB_VERSION')) {
@@ -2404,7 +2411,7 @@ function phpwcms_archive_file_is_public($name, $allowBackendOwner = false) {
         }
         $sql .= ' LIMIT 1';
 
-        return !empty(_dbQuery($sql));
+        return $cache[$cache_key] = !empty(_dbQuery($sql));
     }
 
     $sql  = 'SELECT f_id FROM ' . DB_PREPEND . 'phpwcms_file WHERE ';
@@ -2412,7 +2419,7 @@ function phpwcms_archive_file_is_public($name, $allowBackendOwner = false) {
     $sql .= 'f_ext=' . $ext . ' AND ';
     $sql .= phpwcms_archive_visibility_sql(true) . ' LIMIT 1';
 
-    return !empty(_dbQuery($sql));
+    return $cache[$cache_key] = !empty(_dbQuery($sql));
 }
 
 /**

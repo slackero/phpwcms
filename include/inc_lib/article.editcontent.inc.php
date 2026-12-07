@@ -319,10 +319,13 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
             $article['image']['list_width'] = $phpwcms["content_width"];
         }
 
-        $file_binding = phpwcms_file_binding_sql(
-            (int)($_SESSION['wcs_user_id'] ?? 0),
-            phpwcms_file_binding_can_access_all()
-        );
+        $file_binding = '';
+        if (!empty($article['image']['id']) || !empty($article['image']['list_id'])) {
+            $file_binding = phpwcms_file_binding_sql(
+                (int)($_SESSION['wcs_user_id'] ?? 0),
+                phpwcms_file_binding_can_access_all()
+            );
+        }
 
         if($article['image']['id']) {
             // check for image information and get alle infos from file
