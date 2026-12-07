@@ -3,7 +3,7 @@
   "version": "1",
   "schema_version": 1,
   "stacklit_version": "dev",
-  "merkle_hash": "26136c95e909127dc476a9f4326dfc7e10713781f4660f3ece76c77a80c05894",
+  "merkle_hash": "ca6e950a73bf47bbb2e4f7c47401607e22f1aa06bea5fdc62db0011f03e3d6ce",
   "project": {
     "name": "phpwcms-dev",
     "root": ".",
@@ -17,8 +17,8 @@
         "lines": 114
       },
       "javascript": {
-        "files": 492,
-        "lines": 18959
+        "files": 474,
+        "lines": 18786
       },
       "json": {
         "files": 59,
@@ -29,8 +29,8 @@
         "lines": 106
       },
       "php": {
-        "files": 1172,
-        "lines": 245892
+        "files": 1142,
+        "lines": 249160
       },
       "powershell": {
         "files": 1,
@@ -59,8 +59,8 @@
   },
   "structure": {
     "entrypoints": null,
-    "total_files": 1735,
-    "total_lines": 270531
+    "total_files": 1687,
+    "total_lines": 273626
   },
   "modules": {
     ".github/codeql": {
@@ -105,7 +105,7 @@
       "purpose": "Img",
       "language": "php",
       "files": 5,
-      "lines": 756,
+      "lines": 772,
       "file_list": [
         "cmsimage.php",
         "mapimage.php",
@@ -124,7 +124,7 @@
       "purpose": "Configuration management",
       "language": "php",
       "files": 6,
-      "lines": 1547,
+      "lines": 1549,
       "file_list": [
         "dist.sitemap.custom.php",
         "dist.conf.inc.php",
@@ -141,14 +141,16 @@
     "include/inc_act": {
       "purpose": "Inc Act",
       "language": "php",
-      "files": 23,
-      "lines": 4237,
+      "files": 24,
+      "lines": 4646,
       "file_list": [
         "act_structure.php",
         "act_formmailer.php",
         "act_sendnewsletter.php",
         "ajax_changer.php",
         "act_export.php",
+        "act_guestbook.php",
+        "act_aliasrecalc.php",
         "act_articlecontent.php",
         "act_articlesort.php",
         "act_download.php",
@@ -156,7 +158,6 @@
         "act_filecat.php",
         "act_frontendsetup.php",
         "act_ftptakeover.php",
-        "act_guestbook.php",
         "act_message.php",
         "act_multiupload-list.php",
         "act_multiupload.php",
@@ -186,7 +187,7 @@
       "purpose": "Inc Ext",
       "language": "php",
       "files": 2,
-      "lines": 406,
+      "lines": 413,
       "file_list": [
         "php_calendar.php",
         "SPAF_FormValidator.class.php"
@@ -205,7 +206,7 @@
       "purpose": "Ckeditor",
       "language": "javascript",
       "files": 5,
-      "lines": 1847,
+      "lines": 1846,
       "file_list": [
         "bender-runner.config.json",
         "build-config.js",
@@ -573,7 +574,7 @@
       "purpose": "Inc Front",
       "language": "php",
       "files": 10,
-      "lines": 10752,
+      "lines": 10905,
       "file_list": [
         "ext.func.inc.php",
         "deprecated.inc.php",
@@ -604,7 +605,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 37,
-      "lines": 12250,
+      "lines": 12310,
       "file_list": [
         "cnt0.article.inc.php",
         "cnt1.article.inc.php",
@@ -667,41 +668,29 @@
     "include/inc_front/lib": {
       "purpose": "Shared library code",
       "language": "php",
-      "files": 55,
-      "lines": 1717,
+      "files": 17,
+      "lines": 645,
       "file_list": [
         "js.jquery.default.php",
-        "js.jquery-1.10-migrate.inc.php",
-        "js.jquery-1.10.inc.php",
-        "js.jquery-1.11-migrate.inc.php",
-        "js.jquery-1.11.inc.php",
         "js.jquery-1.12-migrate.inc.php",
         "js.jquery-1.12.inc.php",
-        "js.jquery-1.4.inc.php",
-        "js.jquery-1.5.inc.php",
-        "js.jquery-1.6.inc.php",
-        "js.jquery-1.7.inc.php",
-        "js.jquery-1.8.inc.php",
-        "js.jquery-1.9-migrate.inc.php",
-        "js.jquery-1.9.inc.php",
-        "js.jquery-2.0-migrate.inc.php",
-        "js.jquery-2.0.inc.php",
-        "js.jquery-2.1-migrate.inc.php",
-        "js.jquery-2.1.inc.php",
         "js.jquery-2.2-migrate.inc.php",
         "js.jquery-2.2.inc.php",
-        "js.jquery-3.0-migrate-1.inc.php",
-        "js.jquery-3.0-migrate.inc.php",
-        "js.jquery-3.0.inc.php",
-        "js.jquery-3.1-migrate-1.inc.php",
-        "js.jquery-3.1-migrate.inc.php",
-        "js.jquery-3.1.inc.php",
-        "js.jquery-3.2-migrate-1.inc.php",
-        "js.jquery-3.2-migrate.inc.php",
-        "js.jquery-3.2.inc.php",
-        "js.jquery-3.3-migrate-1.inc.php"
+        "js.jquery-3.7-migrate.inc.php",
+        "js.jquery-3.7-slim.inc.php",
+        "js.jquery-3.7.inc.php",
+        "js.jquery-3.8-migrate.inc.php",
+        "js.jquery-3.8-slim.inc.php",
+        "js.jquery-3.8.inc.php",
+        "js.jquery-4.0-migrate.inc.php",
+        "js.jquery-4.0-slim.inc.php",
+        "js.jquery-4.0.inc.php",
+        "js.jquery-4.1-migrate.inc.php",
+        "js.jquery-4.1-slim.inc.php",
+        "js.jquery-4.1.inc.php"
       ],
       "exports": [
+        "phpwcms_jquery_cdn_link($file)",
         "initGlightbox()",
         "initSlimbox()",
         "init_frontend_edit_js()",
@@ -716,7 +705,7 @@
       "purpose": "Inc Js",
       "language": "javascript",
       "files": 7,
-      "lines": 1803,
+      "lines": 1887,
       "file_list": [
         "bootstrap.bundle.min.js",
         "dayjs.min.js",
@@ -832,7 +821,7 @@
       "purpose": "Ar",
       "language": "php",
       "files": 1,
-      "lines": 1851,
+      "lines": 1866,
       "file_list": [
         "lang.inc.php"
       ],
@@ -842,7 +831,7 @@
       "purpose": "Bg",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -852,7 +841,7 @@
       "purpose": "Bn",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -862,7 +851,7 @@
       "purpose": "Bs",
       "language": "php",
       "files": 1,
-      "lines": 1832,
+      "lines": 1847,
       "file_list": [
         "lang.inc.php"
       ],
@@ -872,7 +861,7 @@
       "purpose": "Ca",
       "language": "php",
       "files": 1,
-      "lines": 1863,
+      "lines": 1878,
       "file_list": [
         "lang.inc.php"
       ],
@@ -882,7 +871,7 @@
       "purpose": "Cs",
       "language": "php",
       "files": 1,
-      "lines": 1844,
+      "lines": 1859,
       "file_list": [
         "lang.inc.php"
       ],
@@ -892,7 +881,7 @@
       "purpose": "Da",
       "language": "php",
       "files": 1,
-      "lines": 1862,
+      "lines": 1877,
       "file_list": [
         "lang.inc.php"
       ],
@@ -902,7 +891,7 @@
       "purpose": "De",
       "language": "php",
       "files": 1,
-      "lines": 1824,
+      "lines": 1839,
       "file_list": [
         "lang.inc.php"
       ],
@@ -912,7 +901,7 @@
       "purpose": "De-at",
       "language": "php",
       "files": 1,
-      "lines": 1826,
+      "lines": 1841,
       "file_list": [
         "lang.inc.php"
       ],
@@ -922,7 +911,7 @@
       "purpose": "De-ch",
       "language": "php",
       "files": 1,
-      "lines": 1826,
+      "lines": 1841,
       "file_list": [
         "lang.inc.php"
       ],
@@ -932,7 +921,7 @@
       "purpose": "En",
       "language": "php",
       "files": 1,
-      "lines": 1823,
+      "lines": 1838,
       "file_list": [
         "lang.inc.php"
       ],
@@ -942,7 +931,7 @@
       "purpose": "Es",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -952,7 +941,7 @@
       "purpose": "Et",
       "language": "php",
       "files": 1,
-      "lines": 1862,
+      "lines": 1877,
       "file_list": [
         "lang.inc.php"
       ],
@@ -962,7 +951,7 @@
       "purpose": "Eu",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -972,7 +961,7 @@
       "purpose": "Fi",
       "language": "php",
       "files": 1,
-      "lines": 1856,
+      "lines": 1871,
       "file_list": [
         "lang.inc.php"
       ],
@@ -982,7 +971,7 @@
       "purpose": "Fr",
       "language": "php",
       "files": 1,
-      "lines": 1826,
+      "lines": 1841,
       "file_list": [
         "lang.inc.php"
       ],
@@ -992,7 +981,7 @@
       "purpose": "Gl",
       "language": "php",
       "files": 1,
-      "lines": 1850,
+      "lines": 1865,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1002,7 +991,7 @@
       "purpose": "Gr",
       "language": "php",
       "files": 1,
-      "lines": 1842,
+      "lines": 1857,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1012,7 +1001,7 @@
       "purpose": "Hi",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1022,7 +1011,7 @@
       "purpose": "Hr",
       "language": "php",
       "files": 1,
-      "lines": 1831,
+      "lines": 1846,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1032,7 +1021,7 @@
       "purpose": "Hu",
       "language": "php",
       "files": 1,
-      "lines": 1863,
+      "lines": 1878,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1042,7 +1031,7 @@
       "purpose": "Id",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1052,7 +1041,7 @@
       "purpose": "Is",
       "language": "php",
       "files": 1,
-      "lines": 1852,
+      "lines": 1867,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1062,7 +1051,7 @@
       "purpose": "It",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1072,7 +1061,7 @@
       "purpose": "Ja",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1082,7 +1071,7 @@
       "purpose": "Lt",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1092,7 +1081,7 @@
       "purpose": "Lv",
       "language": "php",
       "files": 1,
-      "lines": 1851,
+      "lines": 1866,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1102,7 +1091,7 @@
       "purpose": "Mk",
       "language": "php",
       "files": 1,
-      "lines": 1851,
+      "lines": 1866,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1112,7 +1101,7 @@
       "purpose": "Ms",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1122,7 +1111,7 @@
       "purpose": "Nl",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1132,7 +1121,7 @@
       "purpose": "No",
       "language": "php",
       "files": 1,
-      "lines": 1853,
+      "lines": 1868,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1142,7 +1131,7 @@
       "purpose": "Pa",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1152,7 +1141,7 @@
       "purpose": "Pl",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1162,7 +1151,7 @@
       "purpose": "Pt",
       "language": "php",
       "files": 1,
-      "lines": 1860,
+      "lines": 1875,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1172,7 +1161,7 @@
       "purpose": "Ro",
       "language": "php",
       "files": 1,
-      "lines": 1852,
+      "lines": 1867,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1182,7 +1171,7 @@
       "purpose": "Ru",
       "language": "php",
       "files": 1,
-      "lines": 1860,
+      "lines": 1875,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1192,7 +1181,7 @@
       "purpose": "Sk",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1202,7 +1191,7 @@
       "purpose": "Sl",
       "language": "php",
       "files": 1,
-      "lines": 1835,
+      "lines": 1850,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1212,7 +1201,7 @@
       "purpose": "Sq",
       "language": "php",
       "files": 1,
-      "lines": 1825,
+      "lines": 1840,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1222,7 +1211,7 @@
       "purpose": "Sr",
       "language": "php",
       "files": 1,
-      "lines": 1831,
+      "lines": 1846,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1232,7 +1221,7 @@
       "purpose": "Sv",
       "language": "php",
       "files": 1,
-      "lines": 1862,
+      "lines": 1877,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1242,7 +1231,7 @@
       "purpose": "Ta",
       "language": "php",
       "files": 1,
-      "lines": 1871,
+      "lines": 1886,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1252,7 +1241,7 @@
       "purpose": "Tr",
       "language": "php",
       "files": 1,
-      "lines": 1834,
+      "lines": 1849,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1262,7 +1251,7 @@
       "purpose": "Ua",
       "language": "php",
       "files": 1,
-      "lines": 1860,
+      "lines": 1875,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1272,7 +1261,7 @@
       "purpose": "Ur",
       "language": "php",
       "files": 1,
-      "lines": 1851,
+      "lines": 1866,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1282,7 +1271,7 @@
       "purpose": "Vi",
       "language": "php",
       "files": 1,
-      "lines": 1918,
+      "lines": 1933,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1292,7 +1281,7 @@
       "purpose": "Zh-cn",
       "language": "php",
       "files": 1,
-      "lines": 1861,
+      "lines": 1876,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1415,10 +1404,11 @@
       "purpose": "Inc Lib",
       "language": "php",
       "files": 54,
-      "lines": 22829,
+      "lines": 24069,
       "file_list": [
         "general.inc.php",
         "backend.functions.inc.php",
+        "default.inc.php",
         "dbcon.inc.php",
         "helper.session.php",
         "custom_fields.inc.php",
@@ -1445,8 +1435,7 @@
         "imagegallery.inc.php",
         "news.inc.php",
         "structure.inc.php",
-        "admin.structure.inc.php",
-        "article.contenttype.inc.php"
+        "admin.structure.inc.php"
       ],
       "exports": [
         "str_empty($string)",
@@ -1471,7 +1460,7 @@
       "purpose": "Classes",
       "language": "php",
       "files": 5,
-      "lines": 1423,
+      "lines": 1426,
       "file_list": [
         "PhpwcmsMailer.php",
         "PhpwcmsTwoFactor.php",
@@ -1499,7 +1488,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 111,
-      "lines": 5105,
+      "lines": 5198,
       "file_list": [
         "cnt21.readform.inc.php",
         "cnt0.readform.inc.php",
@@ -1541,7 +1530,7 @@
       "purpose": "Revision",
       "language": "php",
       "files": 52,
-      "lines": 4503,
+      "lines": 4504,
       "file_list": [
         "r566.php",
         "r563.php",
@@ -1866,7 +1855,7 @@
       "purpose": "Mod Feedimport",
       "language": "php",
       "files": 5,
-      "lines": 992,
+      "lines": 1053,
       "file_list": [
         "backend.default.php",
         "backend.editform.php",
@@ -1880,7 +1869,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 2,
-      "lines": 393,
+      "lines": 413,
       "file_list": [
         "functions.inc.php",
         "processing.inc.php"
@@ -2094,7 +2083,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 26,
-      "lines": 4544,
+      "lines": 4552,
       "file_list": [
         "functions.backend.inc.php",
         "frontend.search.inc.php",
@@ -2251,7 +2240,7 @@
       "purpose": "Inc Tmpl",
       "language": "php",
       "files": 50,
-      "lines": 17859,
+      "lines": 17985,
       "file_list": [
         "admin.update.tmpl.php",
         "about.tmpl.php",
@@ -2293,7 +2282,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 75,
-      "lines": 11885,
+      "lines": 11883,
       "file_list": [
         "cnt21.inc.php",
         "cnt51.map.php",
@@ -2377,7 +2366,7 @@
       "purpose": "Root package",
       "language": "php",
       "files": 21,
-      "lines": 5414,
+      "lines": 5526,
       "file_list": [
         "Makefile",
         "package.json",
@@ -2430,7 +2419,7 @@
       "purpose": "Setup",
       "language": "php",
       "files": 4,
-      "lines": 3916,
+      "lines": 4048,
       "file_list": [
         "get_conf_file.php",
         "index.php",
@@ -2454,7 +2443,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 10,
-      "lines": 3637,
+      "lines": 3660,
       "file_list": [
         "session.inc.php",
         "setup.check.inc.php",
@@ -2679,29 +2668,11 @@
     "template/lib/jquery": {
       "purpose": "Jquery",
       "language": "javascript",
-      "files": 32,
-      "lines": 291,
+      "files": 13,
+      "lines": 31,
       "file_list": [
-        "jquery-1.10.2.min.js",
-        "jquery-1.11.3.min.js",
         "jquery-1.12.4.min.js",
-        "jquery-1.3.2.min.js",
-        "jquery-1.4.4.min.js",
-        "jquery-1.5.2.min.js",
-        "jquery-1.6.4.min.js",
-        "jquery-1.7.2.min.js",
-        "jquery-1.8.3.min.js",
-        "jquery-1.9.1.min.js",
-        "jquery-2.0.3.min.js",
-        "jquery-2.1.4.min.js",
         "jquery-2.2.4.min.js",
-        "jquery-3.0.0.min.js",
-        "jquery-3.1.1.min.js",
-        "jquery-3.2.1.min.js",
-        "jquery-3.3.1.min.js",
-        "jquery-3.4.1.min.js",
-        "jquery-3.5.1.min.js",
-        "jquery-3.6.4.min.js",
         "jquery-3.7.1.min.js",
         "jquery-3.7.1.slim.min.js",
         "jquery-3.8.0.min.js",
@@ -2710,8 +2681,9 @@
         "jquery-4.0.0.slim.min.js",
         "jquery-4.1.0.min.js",
         "jquery-4.1.0.slim.min.js",
-        "jquery-migrate-1.2.1.min.js",
-        "jquery-migrate-1.4.1.min.js"
+        "jquery-migrate-1.4.1.min.js",
+        "jquery-migrate-3.6.0.min.js",
+        "jquery-migrate-4.0.2.min.js"
       ],
       "activity": "low"
     },
@@ -2750,6 +2722,16 @@
       "file_list": [
         "splide.js",
         "splide.min.js"
+      ],
+      "activity": "low"
+    },
+    "template/lib/swfobject": {
+      "purpose": "Swfobject",
+      "language": "javascript",
+      "files": 1,
+      "lines": 4,
+      "file_list": [
+        "swfobject.js"
       ],
       "activity": "low"
     },
@@ -2930,6 +2912,7 @@
       "template/lib/jquery/plugin",
       "template/lib/simplegmaps",
       "template/lib/splide",
+      "template/lib/swfobject",
       "template/lib/video-js"
     ]
   },
@@ -3102,10 +3085,12 @@
       "include/inc_lang/backend/fr/lang.inc.php (large)",
       "include/inc_lang/backend/gr/lang.inc.php (large)",
       "include/inc_lang/backend/hi/lang.inc.php (large)",
+      "include/inc_lang/backend/hu/lang.inc.php (large)",
       "include/inc_lang/backend/id/lang.inc.php (timeout)",
       "include/inc_lang/backend/ja/lang.inc.php (large)",
       "include/inc_lang/backend/mk/lang.inc.php (large)",
       "include/inc_lang/backend/ms/lang.inc.php (timeout)",
+      "include/inc_lang/backend/no/lang.inc.php (timeout)",
       "include/inc_lang/backend/pa/lang.inc.php (large)",
       "include/inc_lang/backend/pl/lang.inc.php (large)",
       "include/inc_lang/backend/ru/lang.inc.php (large)",
@@ -3114,7 +3099,6 @@
       "include/inc_lang/backend/ur/lang.inc.php (large)",
       "include/inc_lang/backend/vi/lang.inc.php (large)",
       "include/inc_lang/backend/zh-cn/lang.inc.php (timeout)",
-      "include/inc_lib/default.inc.php (timeout)",
       "include/inc_lib/revision/r557.php (timeout)",
       "include/inc_tmpl/about.tmpl.php (timeout)",
       "phpwcms-extended/phpwcms-fancyBox/template/lib/fancybox/jquery.fancybox.pack.js (minified)",
@@ -3128,26 +3112,8 @@
       "template/lib/cookieconsent3/cookieconsent.umd.js (minified)",
       "template/lib/cookieconsent3/core/cookieconsent-core.umd.js (minified)",
       "template/lib/glightbox/glightbox.min.js (generated)",
-      "template/lib/jquery/jquery-1.10.2.min.js (generated)",
-      "template/lib/jquery/jquery-1.11.3.min.js (generated)",
       "template/lib/jquery/jquery-1.12.4.min.js (generated)",
-      "template/lib/jquery/jquery-1.3.2.min.js (generated)",
-      "template/lib/jquery/jquery-1.4.4.min.js (generated)",
-      "template/lib/jquery/jquery-1.5.2.min.js (generated)",
-      "template/lib/jquery/jquery-1.6.4.min.js (generated)",
-      "template/lib/jquery/jquery-1.7.2.min.js (generated)",
-      "template/lib/jquery/jquery-1.8.3.min.js (generated)",
-      "template/lib/jquery/jquery-1.9.1.min.js (generated)",
-      "template/lib/jquery/jquery-2.0.3.min.js (generated)",
-      "template/lib/jquery/jquery-2.1.4.min.js (generated)",
       "template/lib/jquery/jquery-2.2.4.min.js (generated)",
-      "template/lib/jquery/jquery-3.0.0.min.js (generated)",
-      "template/lib/jquery/jquery-3.1.1.min.js (generated)",
-      "template/lib/jquery/jquery-3.2.1.min.js (generated)",
-      "template/lib/jquery/jquery-3.3.1.min.js (generated)",
-      "template/lib/jquery/jquery-3.4.1.min.js (generated)",
-      "template/lib/jquery/jquery-3.5.1.min.js (generated)",
-      "template/lib/jquery/jquery-3.6.4.min.js (generated)",
       "template/lib/jquery/jquery-3.7.1.min.js (generated)",
       "template/lib/jquery/jquery-3.7.1.slim.min.js (generated)",
       "template/lib/jquery/jquery-3.8.0.min.js (generated)",
@@ -3156,7 +3122,6 @@
       "template/lib/jquery/jquery-4.0.0.slim.min.js (generated)",
       "template/lib/jquery/jquery-4.1.0.min.js (generated)",
       "template/lib/jquery/jquery-4.1.0.slim.min.js (generated)",
-      "template/lib/jquery/jquery-migrate-1.2.1.min.js (generated)",
       "template/lib/jquery/jquery-migrate-1.4.1.min.js (generated)",
       "template/lib/jquery/jquery-migrate-3.6.0.min.js (generated)",
       "template/lib/jquery/jquery-migrate-4.0.2.min.js (generated)",
@@ -3166,6 +3131,7 @@
       "template/lib/jquery/plugin/jquery.zebra_accordion.min.js (generated)",
       "template/lib/simplegmaps/simplegmaps.min.js (generated)",
       "template/lib/splide/splide.min.js (generated)",
+      "template/lib/swfobject/swfobject.js (minified)",
       "template/lib/video-js/video.min.js (large)"
     ]
   }

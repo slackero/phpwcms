@@ -15,7 +15,7 @@
 # regenerate: stacklit derive --inject <target>
 #
 ```
-phpwcms-dev | php | 151 modules | 270,531 lines | Docker
+phpwcms-dev | php | 152 modules | 273,626 lines | Docker
 test: npm test | env: "1026, "8026, "8081, MP_MAX_MESSAGES, MYSQL_DATABASE, MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD, MYSQL_USER, PMA_HOST, PMA_PORT, container_name, db, db_data, depends_on, image, mailpit, phpmyadmin, ports, restart, volumes
 
 modules:
@@ -169,6 +169,7 @@ modules:
   template/lib/jquery/plugin
   template/lib/simplegmaps
   template/lib/splide
+  template/lib/swfobject
   template/lib/video-js
 do-not-touch: .github/
 ```
