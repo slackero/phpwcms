@@ -24,7 +24,6 @@ use SimplePie\HTTP\Client;
 use SimplePie\HTTP\ClientException;
 use SimplePie\HTTP\FileClient;
 use SimplePie\HTTP\Psr18Client;
-use SimplePie\HTTP\RawTextResponse;
 use SimplePie\HTTP\Response;
 
 /**
@@ -546,7 +545,7 @@ class SimplePie
     public $input_encoding = false;
 
     /**
-     * @var int-mask-of<self::LOCATOR_*> Feed Autodiscovery Level
+     * @var self::LOCATOR_* Feed Autodiscovery Level
      * @see SimplePie::set_autodiscovery_level()
      * @access private
      */
@@ -671,8 +670,8 @@ class SimplePie
      */
     public function __construct()
     {
-        if (version_compare(PHP_VERSION, '7.4', '<')) {
-            exit('Please upgrade to PHP 7.4 or newer.');
+        if (version_compare(PHP_VERSION, '7.2', '<')) {
+            exit('Please upgrade to PHP 7.2 or newer.');
         }
 
         $this->set_useragent();
@@ -1086,7 +1085,7 @@ class SimplePie
      * @see self::LOCATOR_REMOTE_EXTENSION
      * @see self::LOCATOR_REMOTE_BODY
      * @see self::LOCATOR_ALL
-     * @param int-mask-of<self::LOCATOR_*> $level Feed Autodiscovery Level (level can be a combination of the above constants, see bitwise OR operator)
+     * @param self::LOCATOR_* $level Feed Autodiscovery Level (level can be a combination of the above constants, see bitwise OR operator)
      * @return void
      */
     public function set_autodiscovery_level(int $level = self::LOCATOR_ALL)
@@ -1615,8 +1614,6 @@ class SimplePie
     /**
      * Set the limit for items returned per-feed with multifeeds
      *
-     * @deprecated since SimplePie 1.10.0, this does nothing outside multifeeds.
-     *
      * @param int $limit The maximum number of items to return.
      * @return void
      */
@@ -1710,8 +1707,7 @@ class SimplePie
                 $single_success = $this->multifeed_objects[$i]->init();
                 $success |= $single_success;
                 if (!$single_success) {
-                    $error = $this->multifeed_objects[$i]->error() ?? '';
-                    $this->error[$i] = is_string($error) ? $error : implode('; ', $error);
+                    $this->error[$i] = $this->multifeed_objects[$i]->error();
                 }
                 $i++;
             }
@@ -1729,15 +1725,8 @@ class SimplePie
         if ($this->feed_url !== null) {
             $parsed_feed_url = $this->registry->call(Misc::class, 'parse_url', [$this->feed_url]);
 
-            $scheme = $parsed_feed_url['scheme'];
-            if (!Misc::is_remote_uri($this->feed_url)) {
-                $source = $scheme === '' ? 'local feeds' : "feeds from $scheme";
-                $this->error = "Fetching $source not supported";
-                return false;
-            }
-
             // Decide whether to enable caching
-            if ($this->enable_cache && $scheme !== '') {
+            if ($this->enable_cache && $parsed_feed_url['scheme'] !== '') {
                 $cache = $this->get_cache($this->feed_url);
             }
 
@@ -1821,7 +1810,7 @@ class SimplePie
                     // Cache the file if caching is enabled
                     $this->data['cache_expiration_time'] = $this->cache_duration + time();
 
-                    if ($cache instanceof DataCache && !$cache->set_data($this->get_cache_filename($this->feed_url), $this->data, $this->cache_duration)) {
+                    if ($cache && !$cache->set_data($this->get_cache_filename($this->feed_url), $this->data, $this->cache_duration)) {
                         trigger_error("$this->cache_location is not writable. Make sure you've set the correct relative or absolute path, and that the location is server-writable.", E_USER_WARNING);
                     }
                     return true;
@@ -1862,7 +1851,7 @@ class SimplePie
      *
      * If the data is already cached, attempt to fetch it from there instead
      *
-     * @param Base|DataCache|false $cache Cache handler (when handling a non-local file), or false to not load from the cache
+     * @param Base|DataCache|false $cache Cache handler, or false to not load from the cache
      * @return array{array<string, string>, string}|bool Returns true if the data was loaded from the cache, or an array of HTTP headers and sniffed type
      */
     protected function fetch_data(&$cache)
@@ -2105,8 +2094,7 @@ class SimplePie
             $headers[$key] = implode(', ', $values);
         }
 
-        $fileResponse = File::fromResponse($file);
-        $sniffer = $this->registry->create(Sniffer::class, [$fileResponse]);
+        $sniffer = $this->registry->create(Sniffer::class, [&$file]);
         $sniffed = $sniffer->get_type();
 
         return [$headers, $sniffed];
@@ -2708,7 +2696,7 @@ class SimplePie
      * Get a contributor for the feed
      *
      * @since 1.1
-     * @param int $key The contributor that you want to return. Remember that arrays begin with 0, not 1
+     * @param int $key The contrbutor that you want to return. Remember that arrays begin with 0, not 1
      * @return Author|null
      */
     public function get_contributor(int $key = 0)
@@ -2872,7 +2860,7 @@ class SimplePie
             }
             // https://datatracker.ietf.org/doc/html/rfc8288
             if (is_string($link_headers) &&
-                preg_match_all('/<(?P<uri>[^>]+)>\s*;\s*rel\s*=\s*(?P<quote>"?)' . preg_quote($rel, '/') . '(?P=quote)\s*(?=,|$)/i', $link_headers, $matches)) {
+                preg_match_all('/<(?P<uri>[^>]+)>\s*;\s*rel\s*=\s*(?P<quote>"?)' . preg_quote($rel) . '(?P=quote)\s*(?=,|$)/i', $link_headers, $matches)) {
                 return $matches['uri'];
             }
         }
@@ -3029,28 +3017,6 @@ class SimplePie
     }
 
     /**
-     * Get the feed icon's URL
-     *
-     * Returns favicon-like feed artwork only.
-     *
-     * Uses `<atom:icon>`, or RSS 2.0 `<image><url>` (only if square).
-     *
-     * @return string|null
-     */
-    public function get_icon_url()
-    {
-        if ($return = $this->get_channel_tags(self::NAMESPACE_ATOM_10, 'icon')) {
-            return $this->sanitize($return[0]['data'], self::CONSTRUCT_IRI, $this->get_base($return[0]));
-        } elseif (($return = $this->get_image_tags(self::NAMESPACE_RSS_20, 'url')) &&
-            ($this->get_image_width() ?? -2) === ($this->get_image_height() ?? -3)) {
-            // Use only if the image is square, otherwise it is likely a banner and not an icon
-            return $this->sanitize($return[0]['data'], self::CONSTRUCT_IRI, $this->get_base($return[0]));
-        }
-
-        return null;
-    }
-
-    /**
      * Get the feed logo's title
      *
      * RSS 0.9.0, 1.0 and 2.0 feeds are allowed to have a "feed logo" title.
@@ -3105,6 +3071,7 @@ class SimplePie
 
         return null;
     }
+
 
     /**
      * Get the feed logo's link

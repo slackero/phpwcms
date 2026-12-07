@@ -1384,8 +1384,8 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
+            "version": "26.11.2",
+            "version_normalized": "26.11.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
@@ -1398,7 +1398,6 @@
                 "shasum": ""
             },
             "time": "2026-11-02T22:20:26+00:00",
-            "default-branch": true,
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -1420,23 +1419,23 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/master"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.11.2"
             },
             "install-path": "../mklkj/tinymce-i18n"
         },
         {
             "name": "netcarver/textile",
-            "version": "v4.1.9",
-            "version_normalized": "4.1.9.0",
+            "version": "v4.1.13",
+            "version_normalized": "4.1.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/textile/php-textile.git",
-                "reference": "6e23a83d26e7b238066b446f882db880e9193b94"
+                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/textile/php-textile/zipball/6e23a83d26e7b238066b446f882db880e9193b94",
-                "reference": "6e23a83d26e7b238066b446f882db880e9193b94",
+                "url": "https://api.github.com/repos/textile/php-textile/zipball/9afc297da60577c8215f2e1d90676dc16d3c5fa7",
+                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7",
                 "shasum": ""
             },
             "require": {
@@ -1445,11 +1444,11 @@
             "require-dev": {
                 "phpstan/phpstan": "1.12.11",
                 "phpunit/phpunit": "^9.5.20",
-                "psy/psysh": "^0.12.4",
+                "psy/psysh": "dev-main#b0d75ae4d3e2384770ce3dd0ad8e171ddd79ba86@dev",
                 "squizlabs/php_codesniffer": "3.*",
                 "symfony/yaml": "^5.4.40"
             },
-            "time": "2026-11-13T13:41:39+00:00",
+            "time": "2026-12-04T14:09:14+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1839,17 +1838,17 @@
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v7.2.0",
-            "version_normalized": "7.2.0.0",
+            "version": "v7.5.0",
+            "version_normalized": "7.5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "f5eb50148734d03bbbb81825c722c1889636d51a"
+                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/f5eb50148734d03bbbb81825c722c1889636d51a",
-                "reference": "f5eb50148734d03bbbb81825c722c1889636d51a",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
+                "reference": "1e4667f4341d9c084a5ab1f1cb8399f99f5a6741",
                 "shasum": ""
             },
             "require": {
@@ -1860,7 +1859,7 @@
             },
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "doctrine/annotations": "^1.2.6 || ^1.13.3",
+                "doctrine/annotations": "^1.2.6",
                 "php-parallel-lint/php-console-highlighter": "^1.0.0",
                 "php-parallel-lint/php-parallel-lint": "^1.3.2",
                 "phpcompatibility/php-compatibility": "^10.0.0@dev",
@@ -1873,14 +1872,14 @@
                 "ext-imap": "Needed to support advanced email address parsing according to RFC822",
                 "ext-mbstring": "Needed to send email in multibyte encoding charset or decode encoded addresses",
                 "ext-openssl": "Needed for secure SMTP sending and DKIM signing",
-                "greew/oauth2-azure-provider": "Needed for Microsoft Azure XOAUTH2 authentication",
                 "hayageek/oauth2-yahoo": "Needed for Yahoo XOAUTH2 authentication",
+                "ipwsystems/oauth2-entraid-provider": "Needed for Microsoft Azure (Entra ID) XOAUTH2 authentication",
                 "league/oauth2-google": "Needed for Google XOAUTH2 authentication",
                 "psr/log": "For optional PSR-3 debug logging",
                 "symfony/polyfill-mbstring": "To support UTF-8 if the Mbstring PHP extension is not enabled (^1.2)",
                 "thenetworg/oauth2-azure": "Needed for Microsoft XOAUTH2 authentication"
             },
-            "time": "2026-11-07T15:15:17+00:00",
+            "time": "2026-12-07T09:11:57+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1912,7 +1911,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.2.0"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.0"
             },
             "funding": [
                 {
@@ -2552,24 +2551,24 @@
         },
         {
             "name": "simplepie/simplepie",
-            "version": "dev-master",
-            "version_normalized": "dev-master",
+            "version": "1.9.0",
+            "version_normalized": "1.9.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/simplepie/simplepie.git",
-                "reference": "631a17f873fb915cb002f3baeaad2401532e5b59"
+                "reference": "76cccb1b2c5dcaf44f304c925ab30c0f48643992"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/simplepie/simplepie/zipball/631a17f873fb915cb002f3baeaad2401532e5b59",
-                "reference": "631a17f873fb915cb002f3baeaad2401532e5b59",
+                "url": "https://api.github.com/repos/simplepie/simplepie/zipball/76cccb1b2c5dcaf44f304c925ab30c0f48643992",
+                "reference": "76cccb1b2c5dcaf44f304c925ab30c0f48643992",
                 "shasum": ""
             },
             "require": {
                 "ext-pcre": "*",
                 "ext-xml": "*",
                 "ext-xmlreader": "*",
-                "php": ">=7.4.0"
+                "php": ">=7.2.0"
             },
             "require-dev": {
                 "donatj/mock-webserver": "^2.7",
@@ -2588,8 +2587,7 @@
                 "ext-mbstring": "",
                 "mf2/mf2": "Microformat module that allows for parsing HTML for microformats"
             },
-            "time": "2026-11-09T13:07:44+00:00",
-            "default-branch": true,
+            "time": "2025-09-12T06:34:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2631,7 +2629,7 @@
             ],
             "support": {
                 "issues": "https://github.com/simplepie/simplepie/issues",
-                "source": "https://github.com/simplepie/simplepie/tree/master"
+                "source": "https://github.com/simplepie/simplepie/tree/1.9.0"
             },
             "install-path": "../simplepie/simplepie"
         },
