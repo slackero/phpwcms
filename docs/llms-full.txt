@@ -292,7 +292,7 @@ The wizard's final step displays the required warning itself: **delete or secure
 
 - Remove the whole `/setup/` directory, or block access to it at the web server level. Re-adding it later only for upgrades is the documented workflow — `setup/upgrade.php` is downloaded separately per [Updating](updating.md).
 - If automated writing of `include/config/conf.inc.php` failed during setup, the wizard links `setup/get_conf_file.php`, which downloads `conf.inc.php` as an attachment; place it into `include/config/conf.inc.php`. Downloading the file once appends `$NO_ACCESS = true;` to `setup/setup.conf.inc.php`, which blocks further wizard access until the line is removed.
-- Verify `include/config/conf.inc.php` is not served as plain text — the `_.htaccess` and shipped server configs block `include/` and dot-prefixed files, with these browser-facing exceptions only: `include/inc_act/` (action endpoints), `include/inc_ext/ckeditor/`, `include/inc_module/*/template/` plus `api.shop.php`, `include/vendor/tinymce/`, `include/vendor/mklkj/tinymce-i18n/` and `include/inc_tmpl/content/cnt51.open.php`. Keep those rules in place; dropping them either exposes internals or breaks the editor and the backend actions.
+- Verify `include/config/conf.inc.php` is not served as plain text — the `_.htaccess` and shipped server configs block `include/`, dot-prefixed files, private `template/` subdirectories, non-entry PHP under `img/`, and PHP or alternate PHP extensions under `content/`, `upload/`, `filearchive/`, `picture/` and `template/`, with these browser-facing exceptions only: `include/inc_act/` (action endpoints), `include/inc_ext/ckeditor/`, `include/inc_module/*/template/` plus `api.shop.php`, `include/vendor/tinymce/`, `include/vendor/mklkj/tinymce-i18n/`, `img/cmsimage.php`, `img/random_image.php`, `img/mapimage.php` and `include/inc_tmpl/content/cnt51.open.php`. Keep those rules in place; dropping them either exposes internals or breaks the editor and the backend actions.
 - Check `<storage_path>/cache/`, `<storage_path>/backup/` (created later by the updater with a deny-all `.htaccess`) and `filearchive/` listing behavior; deny direct directory listing for storage folders.
 - Log into `login.php` with the admin account created in the wizard and change defaults as needed: [Users and usergroups](../administration/users-usergroups.md), [Cache and performance](../administration/cache-performance.md).
 - Keep `template/` and `content/` under your own backup routine; the built-in [update engine](updating.md#in-app-system-update) backs up only on updates.
@@ -340,7 +340,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | `include/config/conf.inc.php` | Copy of the state file; written in step 6 with write → copy → rename fallbacks. Only written when absent. Falls back to the `setup/get_conf_file.php` manual download when all writes fail. |
 | Installation config files | After `conf.inc.php` was written for the first time, step 6 copies `conf.indexpage.inc.php`, `conf.template_default.inc.php`, `feeds.ini.php`, `sitemap.custom.ini` and `sitemap.custom.php` from their `dist.*` templates. Existing copies are never overwritten, and a re-run on a live installation seeds nothing. `iptc.inc.php` stays optional and is not seeded. |
 | `.htaccess` (document root) | Created from `_.htaccess` when missing; inside a subdirectory the wizard rewrites `RewriteBase /` to the subfolder path. Existing `.htaccess` files are left untouched. |
-| `setup/.htaccess` | Written with `Deny from all` as a baseline block of the setup directory. |
+| `setup/.htaccess` | Written with a `setup.conf.inc.php` deny block using Apache 2.4 `Require all denied` and an Apache 2.2 `Deny from all` fallback. |
 | Database tables | From `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`, executed with `CREATE TABLE IF NOT EXISTS` / `INSERT IGNORE` guards on submit; existing tables with a different prefix are reported so you can change the prefix. |
 | Admin account | Inserted into or updated in `phpwcms_user` with `usr_admin = 1`, hashed password, backend language, TinyMCE default. The *Edit Account* link reopens the form. |
 
@@ -2078,7 +2078,7 @@ Two hook directories let you run own PHP inside every page render without touchi
 | `template/inc_script/frontend_init/` | early — after template and page layout load, before article rendering | `$phpwcms['allow_ext_init']` (default 1) |
 | `template/inc_script/frontend_render/` | after the replacement cascade, before the final `render_device()` pass | `$phpwcms['allow_ext_render']` (default 1) |
 
-Both loops use `get_tmpl_files()` to collect all `*.php` files in the directory and `include_once` them in alphabetical order. Subdirectories are ignored, which is why the shipped examples live in a `disabled/` folder — move a sample up one level to activate it. Each directory carries an `.htaccess` (`Deny from all`) to block direct HTTP access.
+Both loops use `get_tmpl_files()` to collect all `*.php` files in the directory and `include_once` them in alphabetical order. Subdirectories are ignored, which is why the shipped examples live in a `disabled/` folder — move a sample up one level to activate it. Each directory carries an `.htaccess` with Apache 2.4 `Require all denied` and an Apache 2.2 `Deny from all` fallback to block direct HTTP access.
 
 ## What init scripts can do
 
@@ -5038,7 +5038,7 @@ A single media player with per-format sources (H.264, WebM, Ogg/MP3), rendered a
 | Background color / Foreground color (HEX) | text | 000000 / FFFFFF | Flash control bar colors (`controlBackColor`, `controlColor`, `bgcolor`). |
 | Watermark (URL) | text | — | Flash-only `indentImageURL` logo overlay. |
 
-Internal media plays through `download.php?file=<hash>[.<ext>]&type=<mime>`; on iOS an `&ios=/` parameter is appended. Files with image extensions (`jpeg, jpg, png, gif, swf`) cancel the poster image.
+Internal media plays through `download.php?file=<hash>[.<ext>]`; the MIME type is derived server-side and a client-supplied `type` is ignored. Non-inline types are delivered as attachments. On iOS an `&ios=/` parameter is appended. Files with image extensions (`jpeg, jpg, png, gif, swf`) cancel the poster image.
 
 ## Rendering
 
@@ -6060,7 +6060,7 @@ Fields as in the dialog, top to bottom (`include/inc_tmpl/content/cnt10.inc.php`
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | Subject | text, max 250 | `Online webform email message` | Mail subject. |
-| Recipient | text | — | Single, address-validated recipient. Empty or invalid blocks the save with a backend error message. |
+| Recipient | text | — | Stored address. Delivery always uses `$phpwcms['formmailer_set']['global_recipient_email']`; the posted `recipient` value is ignored. Without a valid global recipient the endpoint rejects the post. |
 | Button text | text, max 35 | `Send` | Submit button label. |
 | Send as | radio | Text | `Text` or `HTML` mail type; posted as the hidden field `type`. |
 | Form fields | textarea, one field per line | — | Field codes, see table below. |
@@ -6087,11 +6087,11 @@ A `required` value of 1 adds the field name to the hidden `required` list posted
 
 ## Rendering
 
-A hard-coded table inside `<form action="include/inc_act/act_formmailer.php" method="post">`; labels get `class="formLabel"` and a filled-marker for required fields, controls get `inputText`, `formTextArea`, `selectMenu`, `selectList`, `formButton` classes. The renderer appends the hidden fields `subject`, `recipient`, `type`, the `required` list, and the form tracking token from `getFormTrackingValue()`.
+A hard-coded table inside `<form action="include/inc_act/act_formmailer.php" method="post">`; labels get `class="formLabel"` and a filled-marker for required fields, controls get `inputText`, `formTextArea`, `selectMenu`, `selectList`, `formButton` classes. The renderer appends the hidden fields `subject`, `recipient`, `type`, the `required` list, and the form tracking token from `getFormTrackingValue()`. The posted `recipient` is not trusted; the endpoint delivers only to the configured global recipient.
 
 ### Formmailer endpoint behavior
 
-`include/inc_act/act_formmailer.php` accepts the CP post plus optional hidden fields you may add manually to the field codes: `language` (2-letter formmailer language, default `EN`), `charset` (default `utf-8`), `recipient_name`, `label` (`name|label` pairs for error messages), `redirect`, `redirect_template`, `redirect_error`, `redirect_error_template`, and `send_copy` (honored only when `$phpwcms['formmailer_set']['allow_send_copy']` is on; the recipient is overridden by `$phpwcms['formmailer_set']['global_recipient_email']` when configured). The endpoint checks the HTTP referrer, enforces 10 posts per 60 seconds per IP file-based, verifies the form tracking value, validates captcha and required fields and answers failures with the translated error page from `include/inc_lang/formmailer/` or your error redirect. A valid post is mailed as plain text table to the recipient.
+`include/inc_act/act_formmailer.php` accepts the CP post plus optional hidden fields you may add manually to the field codes: `language` (2-letter formmailer language, default `EN`), `charset` (default `utf-8`), `recipient_name`, `label` (`name|label` pairs for error messages), `redirect`, `redirect_template`, `redirect_error`, `redirect_error_template`, and `send_copy` (honored only when `$phpwcms['formmailer_set']['allow_send_copy']` is on; the recipient is overridden by `$phpwcms['formmailer_set']['global_recipient_email']` when configured). The endpoint checks the referrer host, enforces 10 posts per 60 seconds per IP file-based, verifies the form tracking value, validates captcha and required fields and answers failures with the translated error page from `include/inc_lang/formmailer/` or your error redirect. A valid post is mailed as plain text table to `$phpwcms['formmailer_set']['global_recipient_email']`.
 
 ## Storage
 

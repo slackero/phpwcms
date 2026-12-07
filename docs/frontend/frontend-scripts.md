@@ -14,7 +14,7 @@ Two hook directories let you run own PHP inside every page render without touchi
 | `template/inc_script/frontend_init/` | early — after template and page layout load, before article rendering | `$phpwcms['allow_ext_init']` (default 1) |
 | `template/inc_script/frontend_render/` | after the replacement cascade, before the final `render_device()` pass | `$phpwcms['allow_ext_render']` (default 1) |
 
-Both loops use `get_tmpl_files()` to collect all `*.php` files in the directory and `include_once` them in alphabetical order. Subdirectories are ignored, which is why the shipped examples live in a `disabled/` folder — move a sample up one level to activate it. Each directory carries an `.htaccess` (`Deny from all`) to block direct HTTP access.
+Both loops use `get_tmpl_files()` to collect all `*.php` files in the directory and `include_once` them in alphabetical order. Subdirectories are ignored, which is why the shipped examples live in a `disabled/` folder — move a sample up one level to activate it. Each directory carries an `.htaccess` with Apache 2.4 `Require all denied` and an Apache 2.2 `Deny from all` fallback to block direct HTTP access.
 
 ## What init scripts can do
 

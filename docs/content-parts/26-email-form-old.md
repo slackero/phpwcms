@@ -20,7 +20,7 @@ Fields as in the dialog, top to bottom (`include/inc_tmpl/content/cnt10.inc.php`
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | Subject | text, max 250 | `Online webform email message` | Mail subject. |
-| Recipient | text | — | Single, address-validated recipient. Empty or invalid blocks the save with a backend error message. |
+| Recipient | text | — | Stored address. Delivery always uses `$phpwcms['formmailer_set']['global_recipient_email']`; the posted `recipient` value is ignored. Without a valid global recipient the endpoint rejects the post. |
 | Button text | text, max 35 | `Send` | Submit button label. |
 | Send as | radio | Text | `Text` or `HTML` mail type; posted as the hidden field `type`. |
 | Form fields | textarea, one field per line | — | Field codes, see table below. |
@@ -47,11 +47,11 @@ A `required` value of 1 adds the field name to the hidden `required` list posted
 
 ## Rendering
 
-A hard-coded table inside `<form action="include/inc_act/act_formmailer.php" method="post">`; labels get `class="formLabel"` and a filled-marker for required fields, controls get `inputText`, `formTextArea`, `selectMenu`, `selectList`, `formButton` classes. The renderer appends the hidden fields `subject`, `recipient`, `type`, the `required` list, and the form tracking token from `getFormTrackingValue()`.
+A hard-coded table inside `<form action="include/inc_act/act_formmailer.php" method="post">`; labels get `class="formLabel"` and a filled-marker for required fields, controls get `inputText`, `formTextArea`, `selectMenu`, `selectList`, `formButton` classes. The renderer appends the hidden fields `subject`, `recipient`, `type`, the `required` list, and the form tracking token from `getFormTrackingValue()`. The posted `recipient` is not trusted; the endpoint delivers only to the configured global recipient.
 
 ### Formmailer endpoint behavior
 
-`include/inc_act/act_formmailer.php` accepts the CP post plus optional hidden fields you may add manually to the field codes: `language` (2-letter formmailer language, default `EN`), `charset` (default `utf-8`), `recipient_name`, `label` (`name|label` pairs for error messages), `redirect`, `redirect_template`, `redirect_error`, `redirect_error_template`, and `send_copy` (honored only when `$phpwcms['formmailer_set']['allow_send_copy']` is on; the recipient is overridden by `$phpwcms['formmailer_set']['global_recipient_email']` when configured). The endpoint checks the HTTP referrer, enforces 10 posts per 60 seconds per IP file-based, verifies the form tracking value, validates captcha and required fields and answers failures with the translated error page from `include/inc_lang/formmailer/` or your error redirect. A valid post is mailed as plain text table to the recipient.
+`include/inc_act/act_formmailer.php` accepts the CP post plus optional hidden fields you may add manually to the field codes: `language` (2-letter formmailer language, default `EN`), `charset` (default `utf-8`), `recipient_name`, `label` (`name|label` pairs for error messages), `redirect`, `redirect_template`, `redirect_error`, `redirect_error_template`, and `send_copy` (honored only when `$phpwcms['formmailer_set']['allow_send_copy']` is on; the recipient is overridden by `$phpwcms['formmailer_set']['global_recipient_email']` when configured). The endpoint checks the referrer host, enforces 10 posts per 60 seconds per IP file-based, verifies the form tracking value, validates captcha and required fields and answers failures with the translated error page from `include/inc_lang/formmailer/` or your error redirect. A valid post is mailed as plain text table to `$phpwcms['formmailer_set']['global_recipient_email']`.
 
 ## Storage
 

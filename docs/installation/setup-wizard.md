@@ -31,7 +31,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | `include/config/conf.inc.php` | Copy of the state file; written in step 6 with write → copy → rename fallbacks. Only written when absent. Falls back to the `setup/get_conf_file.php` manual download when all writes fail. |
 | Installation config files | After `conf.inc.php` was written for the first time, step 6 copies `conf.indexpage.inc.php`, `conf.template_default.inc.php`, `feeds.ini.php`, `sitemap.custom.ini` and `sitemap.custom.php` from their `dist.*` templates. Existing copies are never overwritten, and a re-run on a live installation seeds nothing. `iptc.inc.php` stays optional and is not seeded. |
 | `.htaccess` (document root) | Created from `_.htaccess` when missing; inside a subdirectory the wizard rewrites `RewriteBase /` to the subfolder path. Existing `.htaccess` files are left untouched. |
-| `setup/.htaccess` | Written with `Deny from all` as a baseline block of the setup directory. |
+| `setup/.htaccess` | Written with a `setup.conf.inc.php` deny block using Apache 2.4 `Require all denied` and an Apache 2.2 `Deny from all` fallback. |
 | Database tables | From `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`, executed with `CREATE TABLE IF NOT EXISTS` / `INSERT IGNORE` guards on submit; existing tables with a different prefix are reported so you can change the prefix. |
 | Admin account | Inserted into or updated in `phpwcms_user` with `usr_admin = 1`, hashed password, backend language, TinyMCE default. The *Edit Account* link reopens the form. |
 

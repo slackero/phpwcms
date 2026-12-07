@@ -35,7 +35,7 @@ A single media player with per-format sources (H.264, WebM, Ogg/MP3), rendered a
 | Background color / Foreground color (HEX) | text | 000000 / FFFFFF | Flash control bar colors (`controlBackColor`, `controlColor`, `bgcolor`). |
 | Watermark (URL) | text | — | Flash-only `indentImageURL` logo overlay. |
 
-Internal media plays through `download.php?file=<hash>[.<ext>]&type=<mime>`; on iOS an `&ios=/` parameter is appended. Files with image extensions (`jpeg, jpg, png, gif, swf`) cancel the poster image.
+Internal media plays through `download.php?file=<hash>[.<ext>]`; the MIME type is derived server-side and a client-supplied `type` is ignored. Non-inline types are delivered as attachments. On iOS an `&ios=/` parameter is appended. Files with image extensions (`jpeg, jpg, png, gif, swf`) cancel the poster image.
 
 ## Rendering
 
