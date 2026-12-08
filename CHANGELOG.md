@@ -4,7 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.10] - 2026-12-08
+
+### Added
+- **Delete all stored form results:** the result tab of the form content part (CP 25) gains an administrator-only Delete button that removes every stored row for the form after confirmation. `include/inc_act/act_formresults.php` is POST-only, validates the form's CSRF token, requires an administrator session and an existing non-trashed form, repeats the scope inside the `DELETE`, and enforces a 10-second cooldown.
 
 ### Fixed
 - **Browser paths in the web server rules:** the Apache content PHP rule answered 404 for `include/inc_tmpl/content/cnt51.open.php`, and the single-file exemptions blocked its map renderer `cnt51.map.php` on Apache, nginx and IIS. Both `cnt51` files stay reachable, matching `include/inc_act/` and the shop API. The `api.shop.php` exemption now requires exactly one directory between `include/inc_module/` and the file, so a nested `api.shop.php` remains blocked. `tests/web/path-protection.sh` covers the map renderer, module template assets and a nested shop API, and removes the fixture directories it creates.
