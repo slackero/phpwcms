@@ -72,10 +72,16 @@ REACH=(
 )
 
 CREATED=()
+CREATED_DIRS=()
 cleanup() {
     for f in "${CREATED[@]}"; do
         rm -rf "$f"
     done
+    if [ ${#CREATED_DIRS[@]} -gt 0 ]; then
+        for d in "${CREATED_DIRS[@]}"; do
+            rmdir "$d" 2>/dev/null || true
+        done
+    fi
     rmdir .hidden 2>/dev/null || true
 }
 trap cleanup EXIT
@@ -84,6 +90,11 @@ for f in "${FIXTURES[@]}"; do
     # Never overwrite files that belong to the repository (Makefile,
     # CHANGELOG.md); they are probed with their real content.
     if [ ! -e "$f" ]; then
+        dir=$(dirname "$f")
+        while [ -n "$dir" ] && [ "$dir" != "." ] && [ "$dir" != "/" ] && [ ! -d "$dir" ]; do
+            CREATED_DIRS+=("$dir")
+            dir=$(dirname "$dir")
+        done
         mkdir -p "$(dirname "$f")"
         printf 'probe\n' > "$f"
         CREATED+=("$f")
