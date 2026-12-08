@@ -67,6 +67,7 @@ ALLOW=(
 REACH=(
     include/inc_act/probe.php
     include/inc_tmpl/content/cnt51.open.php
+    include/inc_tmpl/content/cnt51.map.php
     include/inc_module/mod_shop/api.shop.php
 )
 
