@@ -39,7 +39,7 @@ RedirectMatch 404 (?i)/include/inc_ext/(?!ckeditor/)
 RedirectMatch 404 (?i)/upload(?:/|$)
 RedirectMatch 404 (?i)/tests(?:/|$)
 # Never execute PHP (or alternate PHP extensions) from media, template or upload directories
-RedirectMatch 404 (?i)/(content|filearchive|upload|picture|template)/.*\.(php[0-9]?|phtml|pht|phar|phps)$
+RedirectMatch 404 (?i)^(?!.*/include/inc_tmpl/content/cnt51\.open\.php$).*/(content|filearchive|upload|picture|template)/.*\.(php[0-9]?|phtml|pht|phar|phps)$
 RedirectMatch 404 (?i)/img/(?!(?:cmsimage|random_image|mapimage)\.php$).*\.(php[0-9]?|phtml|pht|phar|phps)$
 RedirectMatch 404 (?i)/(CHANGELOG|README|DEPENDENCIES|SECURITY|CODE_OF_CONDUCT|ANTIGRAVITY|CLAUDE)\.md$
 RedirectMatch 404 (?i)\.(sql|log|bak|dist)$
