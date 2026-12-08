@@ -20,6 +20,8 @@ FIXTURES=(
     include/inc_ext/ckeditor/probe.txt
     include/inc_act/probe.php
     include/inc_module/probe.php
+    include/inc_module/other/nested/api.shop.php
+    include/inc_module/mod_ads/template/probe.js
     include/inc_tmpl/probe.php
     tests/probe.txt
     upload/probe.txt
@@ -39,6 +41,7 @@ DENY=(
     include/vendor/probe.txt
     include/inc_lib/probe.php
     include/inc_module/probe.php
+    include/inc_module/other/nested/api.shop.php
     include/inc_tmpl/probe.php
     tests/probe.txt
     upload/probe.txt
@@ -52,6 +55,7 @@ ALLOW=(
     content/images/probe.txt
     include/inc_css/probe.css
     include/inc_ext/ckeditor/probe.txt
+    include/inc_module/mod_ads/template/probe.js
     template/probe.txt
     img/probe.txt
 )
