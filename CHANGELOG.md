@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- **Web server hardening browser paths:** Apache, nginx and IIS denied `include/inc_act/`, so backend actions posted to `include/inc_act/act_structure.php` and other action endpoints answered 404. `include/inc_act/` stays reachable again, while the private engine directories remain blocked. The `cnt51` file-list popup, its map renderer `cnt51.map.php`, module template assets and the shop `api.shop.php` are reachable; the shop API exemption is limited to one module directory, so a nested `api.shop.php` stays blocked. The shipped `_.htaccess` also denies PHP and alternate PHP extensions in `content/`, `upload/`, `filearchive/`, `picture/` and `template/`, matching `.htaccess`.
+
 ---
 
 ## CDN-Replaced Libraries (How to host locally)
