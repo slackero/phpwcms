@@ -25,8 +25,8 @@ RedirectMatch 404 (?i)/include/(config|inc_front|inc_help|inc_lang|inc_lib)(?:/|
 RedirectMatch 404 (?i)/template/(inc_cntpart|inc_default|inc_script|inc_settings|template_lang)(?:/|$)
 RedirectMatch 404 (?i)/(phpwcms-storage|bin|scripts|build|docker|release|phpwcms-extended|docs|doc|node_modules)(?:/|$)
 # include/inc_act hosts the browser-invoked action endpoints, so it stays
-# reachable. include/inc_tmpl opens one popup only; include/inc_module serves
-# its template assets and the shop API only.
+# reachable. include/inc_tmpl opens the file-list popup and map renderer
+# only; include/inc_module serves its template assets and the shop API only.
 RedirectMatch 404 (?i)/include/inc_tmpl/(?!content/cnt51\.(?:open|map)\.php$)
 RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$
 RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.(php[0-9]|phtml|pht|phar|phps)$
