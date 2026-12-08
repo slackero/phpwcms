@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-phpwcms-legacy',
         'version' => 'dev-phpwcms-legacy',
-        'reference' => 'd44211e1bc88d27b2daaad78dbd3e716a550624f',
+        'reference' => 'ff1aeddb0d3a348d7e9c136127af37bb59aead2a',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-phpwcms-legacy',
             'version' => 'dev-phpwcms-legacy',
-            'reference' => 'd44211e1bc88d27b2daaad78dbd3e716a550624f',
+            'reference' => 'ff1aeddb0d3a348d7e9c136127af37bb59aead2a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../../',
             'aliases' => array(),
