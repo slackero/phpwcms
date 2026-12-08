@@ -1410,11 +1410,74 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
                 $entries = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'formresult WHERE formresult_pid='.$content['id'], 'COUNT');
                 if($entries > 0):
                     ?>
-                    <button class="btn btn-success text-nowrap" onclick="window.open('<?php echo $result_download_link; ?>', '_new');" class="p-3">
+                    <button id="cform_result_download" class="btn btn-success text-nowrap" onclick="window.open('<?php echo $result_download_link; ?>', '_new');" class="p-3">
                         <i class="fa-solid fa-file-excel text-light"></i>
                         <?php echo $BL['be_cnt_download']; ?>
                         <span class="badge rounded-pill bg-light"><?php echo $entries; ?></span>
                     </button>
+                    <?php if(!empty($_SESSION['wcs_user_admin'])): ?>
+                    <button id="cform_result_delete" class="btn btn-danger text-nowrap" type="button" data-form-id="<?php echo (int)$content['id']; ?>" onclick="deleteCurrentFormResults(this);">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                        <?php echo $BL['be_cnt_form_delete_results']; ?>
+                    </button>
+                    <script type="text/javascript">
+                    if (typeof window.deleteCurrentFormResults !== 'function') {
+                        window.deleteCurrentFormResults = function(button) {
+                            if (!button.form) {
+                                return;
+                            }
+                            var fid = button.dataset.formId;
+                            bsConfirmDanger('<?php echo js_confirm_message(decode_entities(sprintf($BL['be_cnt_form_delete_results_confirm'], (int)$content['id']))); ?>', function() {
+                                var data = new FormData();
+                                data.append('fid', fid);
+                                data.append('confirm', 'delete-form-results');
+                                ['csrf_token_name', 'csrf_token_value'].forEach(function(name) {
+                                    var token = button.form.elements.namedItem(name);
+                                    if (token) {
+                                        data.append(name, token.value);
+                                    }
+                                });
+                                button.disabled = true;
+                                fetch('include/inc_act/act_formresults.php', {
+                                    method: 'POST',
+                                    credentials: 'same-origin',
+                                    body: data
+                                }).then(function(response) {
+                                    var type = response.headers.get('content-type') || '';
+                                    if (type.indexOf('application/json') === -1) {
+                                        throw new Error(response.statusText || 'Request failed');
+                                    }
+                                    return response.json().then(function(result) {
+                                        if (!response.ok) {
+                                            throw new Error(result.message);
+                                        }
+                                        return result;
+                                    });
+                                }).then(function(result) {
+                                    var container = button.parentNode;
+                                    ['cform_result_download', 'cform_result_delete'].forEach(function(id) {
+                                        var item = document.getElementById(id);
+                                        if (item) {
+                                            item.remove();
+                                        }
+                                    });
+                                    var status = document.createElement('span');
+                                    status.setAttribute('role', 'status');
+                                    status.textContent = result.message;
+                                    container.appendChild(status);
+                                }).catch(function(error) {
+                                    if (typeof bsAlert === 'function') {
+                                        bsAlert(error.message);
+                                    } else {
+                                        window.alert(error.message);
+                                    }
+                                    button.disabled = false;
+                                });
+                            });
+                        };
+                    }
+                    </script>
+                    <?php endif; ?>
                     <?php
                 endif;
             endif;

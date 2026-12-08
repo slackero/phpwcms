@@ -71,9 +71,10 @@ Type-specific notes verifiable in code:
 | Store in profile | checkbox | off | Enables per-field "Store in profile" selects for frontend user data. |
 | Disable form tracking | checkbox | off | Omits the form tracking token; recommended for "send a friend" forms. |
 | Download button | button | — | Shown when results exist; opens `include/inc_act/act_export.php?…action=exportformresult&fid=<CP id>` with a CSRF token and prints the stored row count. |
+| Delete button | button, administrators only | — | Shown when results exist; asks for confirmation and deletes all stored results of this form via `include/inc_act/act_formresults.php` (POST, CSRF token, admin-only). |
 | Direct download | checkbox + 16-char key + reset/copy | off | Public export URL with `apikey` parameter; the key is regenerated server-side whenever it does not match `^[a-zA-Z0-9]{16}$`. |
 
-> Source: result tab and `include/inc_act/act_export.php`.
+> Source: result tab, `include/inc_act/act_export.php` and `include/inc_act/act_formresults.php`.
 
 The default form settings (`subject`, `label_wrap` = `|:`, `error_class` = `error`, required mark `*`, `template_equal` = 1) come from the defaults block in `include/inc_tmpl/content/cnt23.inc.php`.
 
