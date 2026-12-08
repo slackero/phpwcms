@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Fixed
+- **Browser paths in the web server rules:** the Apache content PHP rule answered 404 for `include/inc_tmpl/content/cnt51.open.php`, and the single-file exemptions blocked its map renderer `cnt51.map.php` on Apache, nginx and IIS. Both `cnt51` files stay reachable, matching `include/inc_act/` and the shop API. The `api.shop.php` exemption now requires exactly one directory between `include/inc_module/` and the file, so a nested `api.shop.php` remains blocked. `tests/web/path-protection.sh` covers the map renderer, module template assets and a nested shop API, and removes the fixture directories it creates.
+
 ## [2.0.0-beta.9] - 2026-12-07
 
 ### Added
