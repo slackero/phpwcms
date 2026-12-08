@@ -28,9 +28,9 @@ RedirectMatch 404 (?i)/(phpwcms-storage|bin|scripts|build|docker|release|phpwcms
 # reachable. include/inc_tmpl opens one popup only; include/inc_module serves
 # its template assets and the shop API only.
 RedirectMatch 404 (?i)/include/inc_tmpl/(?!content/cnt51\.open\.php$)
-RedirectMatch 404 (?i)/include/inc_module/(?!.*/api\.shop\.php$).*\.php$
-RedirectMatch 404 (?i)/include/inc_module/(?!.*/api\.shop\.php$).*\.(php[0-9]|phtml|pht|phar|phps)$
-RedirectMatch 404 (?i)/include/inc_module/(?!.*/template/)(?!.*/api\.shop\.php$)
+RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$
+RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.(php[0-9]|phtml|pht|phar|phps)$
+RedirectMatch 404 (?i)/include/inc_module/(?!.*/template/)(?![^/]+/api\.shop\.php$)
 RedirectMatch 404 (?i)/include/build(?:/|$)
 # Vendor stays private except TinyMCE and its language packs, which the
 # browser loads as editor assets straight from the vendor directory.
