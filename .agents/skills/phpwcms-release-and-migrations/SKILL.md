@@ -1,6 +1,6 @@
 ---
 name: phpwcms-release-and-migrations
-description: Branch lineage, database revision engine (rNNN.php), composer.json caret-range policy, release branch merge workflow, and self-update manifest packaging for phpwcms. Use when creating DB revisions, updating composer dependencies, merging to master/phpwcms-legacy, or building release packages.
+description: Branch lineage, database revision engine (rNNN.php), composer.json caret-range policy, release branch merge workflow, self-update manifest packaging and GitHub release publishing for phpwcms. Use when creating DB revisions, updating composer dependencies, merging to master/phpwcms-legacy, building release packages, or publishing a release with gh.
 ---
 
 # phpwcms Releases, Composer & Database Revisions Skill
@@ -53,3 +53,29 @@ Use this skill when adding database revision scripts (`rNNN.php`), running `comp
 
   Upload it with `gh release upload` and describe it in the notes. It is a manual-update archive, not an engine package: `buildPlan()` treats every file missing from the new manifest as deleted, so never feed a diff manifest to the updater.
 - GitHub release upload note: `gh release upload` renames leading-dot files (`.update-manifest` becomes `default.update-manifest`), so upload standalone manifests under an explicit name like `phpwcms-<tag>.update-manifest`.
+
+## 6. Publish the GitHub Release
+A pushed tag is not a release. The tag must be published as a GitHub release with the built assets attached — downloads, the in-app updater and the release links all use the release assets, not the tag.
+
+1. Write the release notes to `build/release/notes-<version>.md` and create the release in one call:
+
+   ```bash
+   gh release create <tag> <assets...> \
+       --title "phpwcms <tag>" \
+       --notes-file build/release/notes-<version>.md
+   ```
+
+2. Assets per line:
+   - 1.9.x / 1.12.x: full archive `phpwcms-<version>.zip` + `phpwcms-<tag>-changes-from-<previous-tag>.zip`
+   - 2.0.x: full archive `phpwcms-<tag>.zip` + `phpwcms-<tag>.update-manifest` + incremental archive
+3. Flags:
+   - `--prerelease` for `2.0.0-beta.x` (the updater skips prereleases).
+   - `--latest=false` on the legacy 1.9.x release; `--latest=true` on the stable 1.12.x release, so "Latest" stays on the stable line.
+4. Verify afterwards:
+
+   ```bash
+   gh release list --limit 4                       # Latest / Pre-release columns
+   gh release view <tag> --json assets             # every asset uploaded
+   ```
+
+   For a 2.0 package, also check that the standalone manifest path count matches the zip contents before uploading (see `buildPlan()` rules in section 5).
