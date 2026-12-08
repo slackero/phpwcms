@@ -28,8 +28,8 @@ RedirectMatch 404 /include/(config|inc_front|inc_help|inc_lang|inc_lib)/
 # reachable. include/inc_tmpl opens one popup only; include/inc_module serves
 # its template assets and the shop API only.
 RedirectMatch 404 /include/inc_tmpl/(?!content/cnt51\.open\.php$)
-RedirectMatch 404 /include/inc_module/(?!.*/api\.shop\.php$).*\.php$
-RedirectMatch 404 /include/inc_module/(?!.*/template/)(?!.*/api\.shop\.php$)
+RedirectMatch 404 /include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$
+RedirectMatch 404 /include/inc_module/(?!.*/template/)(?![^/]+/api\.shop\.php$)
 RedirectMatch 404 /include/inc_ext/(?!ckeditor/)
 # upload/ is private. filearchive/ is controlled by its own .htaccess,
 # which also toggles the direct-download option of file list content parts.
