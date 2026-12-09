@@ -183,9 +183,14 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU GPL</a>
     </li>
     <li>
-        <a href="https://github.com/thephpleague/oauth2-client" target="_blank" rel="noopener noreferrer"><strong>OAuth2 Client &amp; Providers (Google, Azure)</strong></a>,
-        Copyright &copy; The League of Extraordinary Packages / greew,
-        <a href="https://github.com/thephpleague/oauth2-client/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT / GPL-3.0 License</a>
+        <a href="https://github.com/thephpleague/oauth2-client" target="_blank" rel="noopener noreferrer"><strong>OAuth2 Client &amp; Google Provider</strong></a>,
+        Copyright &copy; The League of Extraordinary Packages,
+        <a href="https://github.com/thephpleague/oauth2-client/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </li>
+    <li>
+        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider" target="_blank" rel="noopener noreferrer"><strong>Microsoft Entra ID Provider</strong></a>,
+        Copyright &copy; ipwsystems,
+        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider/src/2.0.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
         <strong>PHP Calendar</strong>,

@@ -1,44 +1,43 @@
 <?php
 
-namespace Greew\OAuth2\Client\Provider;
+namespace IpwSystems\OAuth2\Client\Provider;
 
-use GuzzleHttp\Psr7\Uri;
 use League\OAuth2\Client\Provider\AbstractProvider;
 use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 use League\OAuth2\Client\Token\AccessToken;
+use League\OAuth2\Client\Tool\BearerAuthorizationTrait;
 use Psr\Http\Message\ResponseInterface;
 
-class Azure extends AbstractProvider
+class EntraID extends AbstractProvider
 {
-    /** @var string */
-    protected $tenantId = '';
+    use BearerAuthorizationTrait;
+
+    protected string $tenantId = '';
 
     /**
      * Default scopes
-     *
-     * @var array
      */
-    public $defaultScopes = [
+    public array $defaultScopes = [
         'https://outlook.office.com/SMTP.Send',
         'offline_access',
     ];
 
     /**
      * Base url for authorization.
-     *
-     * @var string
      */
-    protected $urlAuthorize;
-
-    /** @var string */
-    protected $urlResourceOwnerDetails;
+    protected string $urlAuthorize;
 
     /**
-     * @param array $options
-     * @param array $collaborators
-     * @param string $urlAuthorize Base url for authorization.
-     * @param string $urlResourceOwnerDetails
+     * Base url for resource owner details.
      */
+    protected string $urlResourceOwnerDetails;
+
+    /**
+     * PKCE method for the authorization code flow. Pass 'pkceMethod' => null
+     * in the options to disable PKCE.
+     */
+    protected ?string $pkceMethod = self::PKCE_METHOD_S256;
+
     public function __construct(
         array $options = [],
         array $collaborators = [],
@@ -52,29 +51,24 @@ class Azure extends AbstractProvider
 
     /**
      * Get authorization url to begin OAuth flow
-     *
-     * @return string
      */
-    public function getBaseAuthorizationUrl()
+    public function getBaseAuthorizationUrl(): string
     {
         return $this->urlAuthorize . '/' . $this->tenantId . '/oauth2/v2.0/authorize';
     }
 
     /**
      * Get access token url to retrieve token
-     *
-     * @return string
      */
-    public function getBaseAccessTokenUrl(array $params)
+    public function getBaseAccessTokenUrl(array $params): string
     {
         return $this->urlAuthorize . '/' . $this->tenantId . '/oauth2/v2.0/token';
     }
 
     /**
-     * @param array $options
-     * @return array|string[]
+     * @return array<string, string|int>
      */
-    protected function getAuthorizationParameters(array $options)
+    protected function getAuthorizationParameters(array $options): array
     {
         $options += [
             'response_mode' => 'query',
@@ -82,12 +76,15 @@ class Azure extends AbstractProvider
         return parent::getAuthorizationParameters($options);
     }
 
+    protected function getPkceMethod(): ?string
+    {
+        return $this->pkceMethod;
+    }
+
     /**
      * Get default scopes
-     *
-     * @return array
      */
-    protected function getDefaultScopes()
+    protected function getDefaultScopes(): array
     {
         return $this->defaultScopes;
     }
@@ -95,16 +92,13 @@ class Azure extends AbstractProvider
     /**
      * Check a provider response for errors.
      *
-     * @param ResponseInterface $response
-     * @param $data
-     * @return void
      * @throws IdentityProviderException
      */
-    protected function checkResponse(ResponseInterface $response, $data)
+    protected function checkResponse(ResponseInterface $response, $data): void
     {
         if (isset($data['error'])) {
             throw new IdentityProviderException(
-                (isset($data['error_description']) ? $data['error_description'] : $response->getReasonPhrase()),
+                ($data['error_description'] ?? $response->getReasonPhrase()),
                 $response->getStatusCode(),
                 (string) $response->getBody(),
             );
@@ -113,31 +107,25 @@ class Azure extends AbstractProvider
 
     /**
      * Generate a user object from a successful user details request.
-     *
-     * @param array $response
-     * @param AccessToken $token
-     * @return AzureResourceOwner
      */
-    protected function createResourceOwner(array $response, AccessToken $token)
+    protected function createResourceOwner(array $response, AccessToken $token): EntraIDResourceOwner
     {
-        return new AzureResourceOwner($response);
+        return new EntraIDResourceOwner($response);
     }
 
     /**
      * Get provider url to fetch user details
-     *
-     * @param AccessToken $token
-     *
-     * @return string
      */
-    public function getResourceOwnerDetailsUrl(AccessToken $token)
+    public function getResourceOwnerDetailsUrl(AccessToken $token): string
     {
-        $uri = new Uri($this->urlResourceOwnerDetails);
-
-        return (string) Uri::withQueryValue($uri, 'access_token', (string) $token);
+        // The token is sent in the Authorization header, never in the URL.
+        return $this->urlResourceOwnerDetails;
     }
 
-    protected function getScopeSeparator()
+    /**
+     * Get the scope separator.
+     */
+    protected function getScopeSeparator(): string
     {
         return ' ';
     }

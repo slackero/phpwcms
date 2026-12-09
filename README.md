@@ -34,7 +34,7 @@ Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
   * 👥 **Address Manager**: Store and query contacts/locations efficiently.
   * 📊 **Statistics & SEO Loggers**: Trace page traffic and organic search patterns natively.
 * **Comprehensive Localization**: 100% translation parity across 35 European, regional, and Asian language packs with language-specific typographic formatting.
-* **Enterprise-Ready Emailing**: Standardized on **PHPMailer 7.1+** supporting modern secure transports including OAuth2 (Google & Microsoft Azure).
+* **Enterprise-Ready Emailing**: Standardized on **PHPMailer 7.1+** supporting modern secure transports including OAuth2 (Google & Microsoft Entra ID).
 * **AI & LLM Integration**: Built-in standard `ai.txt` (AI bot crawling rules and EU TDM Article 4(3) reservation) and `llms.txt` (structured project context for AI models).
 * **Complete Reference Documentation**: 94-page documentation set in `docs/` covering concepts, installation, administration, backend, frontend, templates, all 37 content part types and every shipped module — plus agent-ready `docs/llms.txt` (curated index) and `docs/llms-full.txt` (full content in one file).
 * **Docker Ready**: Complete local development environment with PHP 8.4, MariaDB 10.11, phpMyAdmin, Mailpit email capture, and image processing tools.
@@ -309,8 +309,8 @@ make changed-archive FROM=v2.0.0-beta.5  # Archive files changed between a tag/c
 
 ## FAQ ❓
 
-### How to set up SMTP with Microsoft Azure and XOAUTH2?
-You can find the complete step-by-step setup guide for Microsoft Azure and XOAUTH2 integration in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide). To easily generate the required refresh token, run `php bin/get-oauth-token.php --provider=azure`.
+### How to set up SMTP with Microsoft Entra ID (Azure) and XOAUTH2?
+Register an application in Microsoft Entra ID with the delegated `https://outlook.office.com/SMTP.Send` permission and a client secret. The [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide) covers the portal steps. To easily generate the required refresh token, run `php bin/get-oauth-token.php --provider=azure`. Both `'Azure'` and `'Microsoft'` are accepted as `SMTP_XOAUTH_PROVIDER`; see the [configuration reference](docs/installation/config-file.md#xoauth2-with-microsoft-entra-id).
 
 ### How to set up SMTP with Google and XOAUTH2?
 You can find the setup guide for Google accounts and XOAUTH2 authentication in the [Using Gmail with XOAUTH2 PHPMailer Wiki](https://github.com/PHPMailer/PHPMailer/wiki/Using-Gmail-with-XOAUTH2). To easily generate the required refresh token, run `php bin/get-oauth-token.php --provider=google`.
@@ -347,7 +347,7 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Html2Text](https://github.com/mtibben/html2text)**: Converts HTML into clean, formatted plain text (GPL-2.0+).
 * **[IDNA Convert](https://github.com/algo26-matthias/idna-convert)**: Internationalized domain name (IDN) encoder/decoder (LGPL-2.1+).
 * **[MediaWiki Components](https://www.mediawiki.org)**: IPTC and SVG Reader classes (GPL-2.0).
-* **[OAuth2 Client](https://github.com/thephpleague/oauth2-client)**: OAuth 2.0 client framework with providers for Google & Microsoft Azure (MIT / GPL-3.0).
+* **[OAuth2 Client](https://github.com/thephpleague/oauth2-client)**: OAuth 2.0 client framework with providers for Google & Microsoft Entra ID (MIT).
 * **[PHPMailer](https://github.com/PHPMailer/PHPMailer)**: Full-featured email creation and transport library with XOAUTH2 support (LGPL-2.1).
 * **[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)**: Reading and writing spreadsheet files (MIT).
 * **[Portable UTF-8](https://github.com/voku/portable-utf8)**: Charset conversion, UTF-8 validation and slug generation (MIT / Apache-2.0).

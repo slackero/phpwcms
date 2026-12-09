@@ -249,7 +249,7 @@ Image tooling beyond GD: ImageMagick and GhostScript extend supported input form
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Azure).
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
 
 The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
@@ -820,12 +820,22 @@ See [SEO settings](../administration/seo-settings.md).
 | `SMTP_SECURE` | string | `''` | `''`, `'ssl'` or `'tls'`. |
 | `SMTP_AUTH` | bool | `0` | Enable SMTP authentication. |
 | `SMTP_AUTH_TYPE` | string | `''` | `CRAM-MD5`, `LOGIN`, `PLAIN` or `XOAUTH2`. |
-| `SMTP_XOAUTH_PROVIDER` | string | `''` | OAuth2 provider: `'Google'`, `'Microsoft'` or `'Azure'`. |
+| `SMTP_XOAUTH_PROVIDER` | string | `''` | OAuth2 provider: `'Google'`, `'Microsoft'` or `'Azure'`; the last two both select Microsoft Entra ID. |
 | `SMTP_CLIENT_ID` | string | `''` | OAuth2 client ID. |
 | `SMTP_CLIENT_SECRET` | string | `''` | OAuth2 client secret. |
-| `SMTP_TENANT_ID` | string | `''` | Microsoft OAuth2 tenant ID. |
+| `SMTP_TENANT_ID` | string | `''` | Microsoft Entra ID tenant ID; required with the `'Microsoft'` and `'Azure'` providers. |
 | `SMTP_REFRESH_TOKEN` | string | `''` | OAuth2 refresh token; obtain via `bin/get-oauth-token.php`. |
 | `SMTP_DEBUG` | int | `0` | SMTP debug level 0–4. |
+
+### XOAUTH2 with Microsoft Entra ID
+
+Register an application in the Microsoft Entra admin center, grant the delegated `https://outlook.office.com/SMTP.Send` permission and create a client secret. Generate the refresh token on the server:
+
+```bash
+php bin/get-oauth-token.php --provider=azure --client-id=<id> --client-secret=<secret> --tenant-id=<tenant>
+```
+
+The generator opens the Microsoft consent page and prints the `$phpwcms` lines for `SMTP_AUTH_TYPE`, `SMTP_XOAUTH_PROVIDER`, `SMTP_CLIENT_ID`, `SMTP_CLIENT_SECRET`, `SMTP_TENANT_ID` and `SMTP_REFRESH_TOKEN`. With an empty `SMTP_HOST`, `SMTP_PORT` or `SMTP_SECURE`, Microsoft providers default to `smtp.office365.com`, port `587` and STARTTLS. The [PHPMailer wiki setup guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide) covers the portal steps in detail.
 
 ## Support block
 

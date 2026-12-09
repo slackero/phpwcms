@@ -269,12 +269,22 @@ See [SEO settings](../administration/seo-settings.md).
 | `SMTP_SECURE` | string | `''` | `''`, `'ssl'` or `'tls'`. |
 | `SMTP_AUTH` | bool | `0` | Enable SMTP authentication. |
 | `SMTP_AUTH_TYPE` | string | `''` | `CRAM-MD5`, `LOGIN`, `PLAIN` or `XOAUTH2`. |
-| `SMTP_XOAUTH_PROVIDER` | string | `''` | OAuth2 provider: `'Google'`, `'Microsoft'` or `'Azure'`. |
+| `SMTP_XOAUTH_PROVIDER` | string | `''` | OAuth2 provider: `'Google'`, `'Microsoft'` or `'Azure'`; the last two both select Microsoft Entra ID. |
 | `SMTP_CLIENT_ID` | string | `''` | OAuth2 client ID. |
 | `SMTP_CLIENT_SECRET` | string | `''` | OAuth2 client secret. |
-| `SMTP_TENANT_ID` | string | `''` | Microsoft OAuth2 tenant ID. |
+| `SMTP_TENANT_ID` | string | `''` | Microsoft Entra ID tenant ID; required with the `'Microsoft'` and `'Azure'` providers. |
 | `SMTP_REFRESH_TOKEN` | string | `''` | OAuth2 refresh token; obtain via `bin/get-oauth-token.php`. |
 | `SMTP_DEBUG` | int | `0` | SMTP debug level 0–4. |
+
+### XOAUTH2 with Microsoft Entra ID
+
+Register an application in the Microsoft Entra admin center, grant the delegated `https://outlook.office.com/SMTP.Send` permission and create a client secret. Generate the refresh token on the server:
+
+```bash
+php bin/get-oauth-token.php --provider=azure --client-id=<id> --client-secret=<secret> --tenant-id=<tenant>
+```
+
+The generator opens the Microsoft consent page and prints the `$phpwcms` lines for `SMTP_AUTH_TYPE`, `SMTP_XOAUTH_PROVIDER`, `SMTP_CLIENT_ID`, `SMTP_CLIENT_SECRET`, `SMTP_TENANT_ID` and `SMTP_REFRESH_TOKEN`. With an empty `SMTP_HOST`, `SMTP_PORT` or `SMTP_SECURE`, Microsoft providers default to `smtp.office365.com`, port `587` and STARTTLS. The [PHPMailer wiki setup guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide) covers the portal steps in detail.
 
 ## Support block
 

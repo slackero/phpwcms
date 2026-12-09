@@ -19,7 +19,7 @@ if (!file_exists($autoload_file)) {
 }
 require_once $autoload_file;
 
-use Greew\OAuth2\Client\Provider\Azure;
+use IpwSystems\OAuth2\Client\Provider\EntraID;
 use League\OAuth2\Client\Provider\Google;
 
 function prompt(string $message, string $default = ''): string {
@@ -114,7 +114,10 @@ if ($provider_name === 'google') {
         'prompt'      => 'consent',
     ];
 } else {
-    $provider = new Azure([
+    // PKCE stays enabled: getAuthorizationUrl() stores the code verifier on
+    // this provider instance and the token exchange below runs in the same
+    // process, so no session hand-off is needed.
+    $provider = new EntraID([
         'clientId'     => $client_id,
         'clientSecret' => $client_secret,
         'redirectUri'  => $redirect_uri,

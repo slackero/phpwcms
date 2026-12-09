@@ -12,7 +12,7 @@
         "tinymce/tinymce": "^8.11.1",
         "mklkj/tinymce-i18n": "^26.12.7",
         "enshrined/svg-sanitize": "^1.1.1",
-        "greew/oauth2-azure-provider": "^2.0.0",
+        "ipwsystems/oauth2-entraid-provider": "^2.0.0",
         "netcarver/textile": "^4.1.13",
         "league/commonmark": "^2.10.11",
         "league/oauth2-google": "^5.0.0",

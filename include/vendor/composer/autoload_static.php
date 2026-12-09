@@ -72,6 +72,10 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
             'League\\Config\\' => 14,
             'League\\CommonMark\\' => 18,
         ),
+        'I' => 
+        array (
+            'IpwSystems\\OAuth2\\Client\\Provider\\' => 34,
+        ),
         'H' => 
         array (
             'Html2Text\\' => 10,
@@ -81,7 +85,6 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
-            'Greew\\OAuth2\\Client\\Provider\\' => 29,
         ),
         'D' => 
         array (
@@ -208,6 +211,10 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
         array (
             0 => __DIR__ . '/..' . '/league/commonmark/src',
         ),
+        'IpwSystems\\OAuth2\\Client\\Provider\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/ipwsystems/oauth2-entraid-provider/src/Provider',
+        ),
         'Html2Text\\' => 
         array (
             0 => __DIR__ . '/..' . '/html2text/html2text/src',
@@ -223,10 +230,6 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
         'GuzzleHttp\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
-        ),
-        'Greew\\OAuth2\\Client\\Provider\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/greew/oauth2-azure-provider/src/Provider',
         ),
         'Dflydev\\DotAccessData\\' => 
         array (
