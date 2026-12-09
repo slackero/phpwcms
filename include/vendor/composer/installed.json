@@ -356,6 +356,7 @@
                 "roave/security-advisories": "dev-latest"
             },
             "time": "2024-10-15T08:12:46+00:00",
+            "published-time": "2024-10-15T08:13:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -372,6 +373,7 @@
                 "issues": "https://github.com/greew/oauth2-azure-provider/issues",
                 "source": "https://github.com/greew/oauth2-azure-provider/tree/v2.0.0"
             },
+            "abandoned": "ipwsystems/oauth2-entraid-provider",
             "install-path": "../greew/oauth2-azure-provider"
         },
         {
@@ -1273,20 +1275,21 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "26.11.2",
-            "version_normalized": "26.11.2.0",
+            "version": "26.12.7",
+            "version_normalized": "26.12.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
-                "reference": "5081dc30a30a8597441ee692a690043d4d40f09f"
+                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/5081dc30a30a8597441ee692a690043d4d40f09f",
-                "reference": "5081dc30a30a8597441ee692a690043d4d40f09f",
+                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/228cac1c64aef41653b2ff54b1acc25300f4fd5c",
+                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c",
                 "shasum": ""
             },
-            "time": "2026-11-02T22:20:26+00:00",
+            "time": "2026-12-08T09:19:01+00:00",
+            "published-time": "2026-12-08T09:20:06+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -1308,7 +1311,7 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.11.2"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.7"
             },
             "install-path": "../mklkj/tinymce-i18n"
         },
