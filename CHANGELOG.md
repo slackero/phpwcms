@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **PHP 8.6 Analysis Target:** `make phpstan-analyse-86`, `composer phpstan:8.6` and `.phpstan/phpstan-php86.neon` analyse the codebase against PHP 8.6. PHP 8.6 adds `partitioned` to the `session_get_cookie_params()` stub shape, so the PHP 8.5 `samesite` finding now reports a different offset message; it is covered by the shared PHP 8.5+ baseline and the Lax default stays. Do not run the analysis under the PHP 8.6 runtime: PHPStan's `phpstan_turbo` extension does not load there.
+
 ### Changed
 - **Database table prefix is configuration-only:** `$phpwcms['db_prepend']` now holds the full table prefix (for example `cmsgo` or `foo_phpwcms`) and `DB_PREPEND` is simply `<db_prepend>_`. The whitelabel-only `brand_table_prefix` key is retired: a license key no longer controls the schema, so an expired, invalid or missing key — or a server without the `sodium` extension — can no longer point the installation at nonexistent tables. The setup wizard exposes one *Table Prefix* field instead of the separate brand prefix. Custom prefixes from earlier releases are migrated by the standalone updater, which combines the legacy `db_prepend` namespace and `brand_table_prefix` value into one full prefix, persists it to `db_prepend`, and removes the legacy line; the default empty pair resolves to `phpwcms` and needs no rewrite. Until that migration runs, `dbcon.inc.php` still resolves the legacy pair, so in-app updates keep working; the CLI updater now detects the table prefix before authentication so legacy `cmsgo` tables can be found without manually editing `conf.inc.php` first. A license payload's legacy `brand_table_prefix` field is ignored.
+
+### Fixed
+- **PHPStan local release trees:** `.phpstan/phpstan.neon` excludes `../build/release/*`, so the gitignored release output trees no longer add thousands of false errors to every analysis profile.
 
 ### Security
 - **Vendor backports for CVE-2026-111234 and CVE-2026-142188:** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.

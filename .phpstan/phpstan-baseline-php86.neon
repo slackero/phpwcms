@@ -1,0 +1,3 @@
+# PHP 8.6 findings not already covered by the shared PHP 8.5+ baseline.
+parameters:
+	ignoreErrors: []

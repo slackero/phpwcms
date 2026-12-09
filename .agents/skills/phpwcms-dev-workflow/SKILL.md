@@ -29,6 +29,9 @@ Always use the PHP command matching the active branch (plain `php` may point to 
   # On v2-dev (PHP 8.5 config):
   php85 include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php85.neon --memory-limit=2G --no-progress
 
+  # On v2-dev (PHP 8.6 config; runs under the php85 binary):
+  php85 include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php86.neon --memory-limit=2G --no-progress
+
   # On v1.10-dev / master:
   php82 include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon --memory-limit=2G --no-progress
   ```

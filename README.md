@@ -283,6 +283,8 @@ make phpstan-analyse  # Run PHPStan Level 5 static analysis (100% passing)
 make phpstan-update   # Regenerate PHPStan baseline file
 make phpstan-analyse-85 # Run PHPStan analysis against PHP 8.5
 make phpstan-update-85  # Regenerate the PHP 8.5 PHPStan baseline file
+make phpstan-analyse-86 # Run PHPStan analysis against PHP 8.6
+make phpstan-update-86  # Regenerate the PHP 8.6 PHPStan baseline file
 make minify           # Compile and minify CSS and JS frontend/backend bundles
 make sync             # Synchronize local repository changes to test server
 make docker-up        # Start containerized development environment

@@ -1,0 +1,8 @@
+includes:
+	- phpstan.neon
+	# PHP 8.5+ stub findings apply to later versions as well.
+	- phpstan-baseline-php85.neon
+	- phpstan-baseline-php86.neon
+
+parameters:
+	phpVersion: 80600

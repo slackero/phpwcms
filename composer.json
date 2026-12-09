@@ -51,7 +51,8 @@
         "ext-sodium": "Enables verification of signed whitelabel license keys"
     },
     "scripts": {
-        "phpstan": "phpstan analyse -c .phpstan/phpstan.neon",
-        "phpstan:8.5": "phpstan analyse -c .phpstan/phpstan-php85.neon"
+        "phpstan": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon",
+        "phpstan:8.5": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php85.neon",
+        "phpstan:8.6": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php86.neon"
     }
 }
