@@ -87,8 +87,8 @@ node_modules/
 !/bin/get-oauth-token.php
 /release
 
-# local output of bin/build-release-package.php
-/build/release/
+# local build output and scratch artifacts (release package, previews, extracted assets)
+/build/
 
 # private storage (host-side path used by docker/manual installs)
 /phpwcms-storage/
