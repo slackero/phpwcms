@@ -30,12 +30,20 @@ Required for all features:
 - `xmlreader`, `libxml`, `dom`, `simplexml` — feeds, sitemaps, XML processing
 - `openssl` — secure SMTP, crypto, API transport
 - `curl`, `bcmath` — external HTTP APIs, payment calculations
+- `zip`, `zlib` — spreadsheet/archive handling, compressed HTTP responses
+- `ctype` — string classification
+
+Optional:
+
+- `sodium` — signing/verification of whitelabel license keys. Without it the installation runs normally with standard phpwcms branding; whitelabel license entry and validation are disabled.
 
 Image tooling beyond GD: ImageMagick and GhostScript extend supported input formats (EPS/AI/PS/PDF conversion, sharpening, colorspace control) when configured; see [Image processing](../administration/image-processing.md).
 
 ## Composer dependencies
 
 Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Azure).
+
+The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
 ## Client
 

@@ -62,7 +62,11 @@ To support all features, the following PHP extensions must be enabled in your en
 * `xmlreader`, `libxml`, `dom`, `simplexml` (XML/HTML parsing feeds & sitemaps)
 * `openssl` (Secure SMTP, cryptographic operations, & external API handshakes)
 * `zip` (Archive extraction, backup generation, & asset updates)
+* `zlib` (Gzip-compressed HTTP responses & spreadsheet handling)
+* `ctype` (String classification)
 * `curl` & `bcmath` (External API requests & payment computations)
+
+Optional: `sodium` (verification of whitelabel license keys; without it phpwcms runs with standard branding).
 
 ---
 

@@ -12,7 +12,7 @@ Confirm the [system requirements](../requirements/index.md) first — PHP 8.4+, 
 
 ## Install steps
 
-1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.4.
+1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.4; see [system requirements](../requirements/index.md) for the local vendor security backports that a vendor replacement removes.
 2. **Configure the web server**: use the shipped templates — rename `_.htaccess` to `.htaccess` for Apache (the setup wizard offers to do this), adapt `nginx.conf` or `web.config`. Rewritten URLs need `mod_rewrite`/matching server rules; see [SEO settings](../administration/seo-settings.md).
 3. **Set write permissions** for the web server user on:
    - `content/images/`, `content/rss/` and `content/pages/` (public assets)

@@ -249,10 +249,16 @@ check(
 
 // 7. Phase 6 dependency hardening
 $composer = json_decode((string)file_get_contents($root . '/composer.json'), true);
+$isTaggedCaret = static function ($constraint): bool {
+    return is_string($constraint) && preg_match('/^\^v?\d+\.\d+\.\d+$/', $constraint) === 1;
+};
+$floorAtLeast = static function ($constraint, string $minimum): bool {
+    return is_string($constraint) && version_compare(ltrim($constraint, '^v'), $minimum, '>=');
+};
 check(isset($composer['require']['voku/anti-xss']), 'voku/anti-xss remains a Composer dependency');
-check(($composer['require']['mklkj/tinymce-i18n'] ?? '') === '^26.11', 'tinymce-i18n is pinned to a tagged release range');
-check(($composer['require']['simplepie/simplepie'] ?? '') === '^1.9', 'simplepie is pinned to a tagged release range');
-check((($composer['require']['phpmailer/phpmailer'] ?? '') === '^v7.5'), 'phpmailer constraint includes the 7.4+ security fixes');
+check($isTaggedCaret($composer['require']['mklkj/tinymce-i18n'] ?? ''), 'tinymce-i18n is pinned to a tagged release range');
+check($isTaggedCaret($composer['require']['simplepie/simplepie'] ?? '') && $floorAtLeast($composer['require']['simplepie/simplepie'] ?? '', '1.9.0'), 'simplepie is pinned to a tagged release range');
+check($isTaggedCaret($composer['require']['phpmailer/phpmailer'] ?? '') && $floorAtLeast($composer['require']['phpmailer/phpmailer'] ?? '', '7.5.0'), 'phpmailer constraint includes the 7.4+ security fixes');
 check((($composer['require']['netcarver/textile'] ?? '') === '^4.1.13'), 'textile constraint includes the 4.1.10+ security fix');
 
 check(is_dir($root . '/template/lib/cookieconsent2'), 'legacy cookieconsent2 assets are preserved');

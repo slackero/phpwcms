@@ -11,7 +11,7 @@ sidebar_position: 7
 Whitelabel mode replaces the phpwcms identity in the backend with your own brand. It requires a valid signature — the feature is config-driven but cryptographically secured against arbitrary rebranding:
 
 - The key is a single string: `<base64url(payload JSON)>.<base64url(Ed25519 signature)>`.
-- Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. Without the `sodium` extension, whitelabel never activates.
+- Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. The `sodium` extension is optional; without it whitelabel never activates and the installation keeps standard phpwcms branding.
 - The payload carries licensee, domain pattern, brand name and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel. A legacy `brand_table_prefix` field inside an existing key is ignored — the database prefix is configuration-only.
 - The domain pattern matches the current `HTTP_HOST`: `*` for any host, exact domain, or `*.domain.com` wildcard.
 

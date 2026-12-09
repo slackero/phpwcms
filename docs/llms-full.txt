@@ -238,12 +238,20 @@ Required for all features:
 - `xmlreader`, `libxml`, `dom`, `simplexml` — feeds, sitemaps, XML processing
 - `openssl` — secure SMTP, crypto, API transport
 - `curl`, `bcmath` — external HTTP APIs, payment calculations
+- `zip`, `zlib` — spreadsheet/archive handling, compressed HTTP responses
+- `ctype` — string classification
+
+Optional:
+
+- `sodium` — signing/verification of whitelabel license keys. Without it the installation runs normally with standard phpwcms branding; whitelabel license entry and validation are disabled.
 
 Image tooling beyond GD: ImageMagick and GhostScript extend supported input formats (EPS/AI/PS/PDF conversion, sharpening, colorspace control) when configured; see [Image processing](../administration/image-processing.md).
 
 ## Composer dependencies
 
 Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Azure).
+
+The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
 ## Client
 
@@ -270,7 +278,7 @@ Confirm the [system requirements](../requirements/index.md) first — PHP 8.4+, 
 
 ## Install steps
 
-1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.4.
+1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.4; see [system requirements](../requirements/index.md) for the local vendor security backports that a vendor replacement removes.
 2. **Configure the web server**: use the shipped templates — rename `_.htaccess` to `.htaccess` for Apache (the setup wizard offers to do this), adapt `nginx.conf` or `web.config`. Rewritten URLs need `mod_rewrite`/matching server rules; see [SEO settings](../administration/seo-settings.md).
 3. **Set write permissions** for the web server user on:
    - `content/images/`, `content/rss/` and `content/pages/` (public assets)
@@ -324,7 +332,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | Page | Title | Content |
 | ---- | ----- | ------- |
 | `setup/index.php` | Licence | GNU GPL-2.0 text in a scrollable box; the *I Agree* checkbox unlocks only after scrolling to the end. |
-| `setup.php?step=0` | System requirements & environment check | Web server, PHP version (8.4+ required), MySQLi extension and client driver, sodium availability. Detects image tools (Imagick, ImageMagick CLI, GraphicsMagick CLI, GD, Ghostscript, NetPBM) with supported formats, plus recommended extensions (curl, mbstring, intl, openssl, zip, fileinfo) and PHP directives (memory limit, post/upload sizes). Blocks on an unwritable `setup/setup.conf.inc.php` (offers `chmod 666`); warns when recommendations are unmet. |
+| `setup.php?step=0` | System requirements & environment check | Web server, PHP version (8.4+ required), MySQLi extension and client driver, sodium availability (optional; only whitelabel license keys need it). Detects image tools (Imagick, ImageMagick CLI, GraphicsMagick CLI, GD, Ghostscript, NetPBM) with supported formats, plus recommended extensions (curl, mbstring, intl, openssl, zip, fileinfo) and PHP directives (memory limit, post/upload sizes). Blocks on an unwritable `setup/setup.conf.inc.php` (offers `chmod 666`); warns when recommendations are unmet. |
 | `step=1` | Edition & whitelabel license | Standard GPL edition (leave the key empty) or Whitelabel edition: paste a signed license key, validated live via libsodium with licensee, domain and expiry shown. |
 | `step=2` | Database server connection | Host, port (auto-detected), user, password, database name (created automatically when missing, utf8mb4), full table prefix (default `phpwcms`), persistent connection. After connecting: MySQL version, default/allowed language selection with browser-language detection, collation choice (utf8mb4 variants), *Create initial phpwcms database tables* checkbox, then the superuser form (name, username, password + repeat, email) writing the `usr_admin` account. |
 | `step=3` | Site URL & email transport | Detected site basis URL, timezone select, sender email/name, mail transport (`mail()`, SMTP, unix sendmail), host/port, encryption (none/STARTTLS/SMTPS), SMTP authentication and credentials; whitelabel licenses additionally expose brand name, website URL and copyright. |
@@ -1362,7 +1370,7 @@ Admin → Image aliases (`p=12`) manages the `f_alias` column of the `phpwcms_fi
 Whitelabel mode replaces the phpwcms identity in the backend with your own brand. It requires a valid signature — the feature is config-driven but cryptographically secured against arbitrary rebranding:
 
 - The key is a single string: `<base64url(payload JSON)>.<base64url(Ed25519 signature)>`.
-- Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. Without the `sodium` extension, whitelabel never activates.
+- Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. The `sodium` extension is optional; without it whitelabel never activates and the installation keeps standard phpwcms branding.
 - The payload carries licensee, domain pattern, brand name and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel. A legacy `brand_table_prefix` field inside an existing key is ignored — the database prefix is configuration-only.
 - The domain pattern matches the current `HTTP_HOST`: `*` for any host, exact domain, or `*.domain.com` wildcard.
 
