@@ -489,7 +489,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                         if ($entries > 0):
                     ?>
                             <button onclick="window.open('<?php echo $result_download_link; ?>', '_new');">
-                                <img src="img/icons/small_icon_xls.gif" alt="Excel Sheet" style="position:relative;top:1px;" class="tdright5"><?php echo $BL['be_cnt_download'] . ' (' . $entries . ')'; ?>
+                                <img src="img/icons/small_icon_xls.svg" alt="Excel Sheet" style="position:relative;top:1px;" class="tdright5"><?php echo $BL['be_cnt_download'] . ' (' . $entries . ')'; ?>
                             </button>
                     <?php
                         endif;
@@ -770,16 +770,16 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                             }
                             ?>
                             <td><input type="radio" name="cform_labelpos" id="cform_labelpos3" value="3"<?php echo is_checked(3, $content['form']["labelpos"], 0, 1) ?> /></td>
-                            <td><label for="cform_labelpos3"><img src="img/symbole/label_3.gif" width="72" height="22" alt=""/></label></td>
+                            <td><label for="cform_labelpos3"><img src="img/symbole/label_3.svg" width="72" height="22" alt=""/></label></td>
                             <td>&nbsp;&nbsp;</td>
                             <td><input type="radio" name="cform_labelpos" id="cform_labelpos0" value="0"<?php echo is_checked(0, $content['form']["labelpos"], 0, 1) ?> /></td>
-                            <td><label for="cform_labelpos0"><img src="img/symbole/label_0.gif" width="70" height="22" alt=""/></label></td>
+                            <td><label for="cform_labelpos0"><img src="img/symbole/label_0.svg" width="70" height="22" alt=""/></label></td>
                             <td>&nbsp;&nbsp;</td>
                             <td><input type="radio" name="cform_labelpos" id="cform_labelpos1" value="1"<?php echo is_checked(1, $content['form']["labelpos"], 0, 1) ?> /></td>
-                            <td><label for="cform_labelpos1"><img src="img/symbole/label_1.gif" width="60" height="22" alt=""/></label></td>
+                            <td><label for="cform_labelpos1"><img src="img/symbole/label_1.svg" width="60" height="22" alt=""/></label></td>
                             <td>&nbsp;&nbsp;</td>
                             <td><input type="radio" name="cform_labelpos" id="cform_labelpos2" value="2"<?php echo is_checked(2, $content['form']["labelpos"], 0, 1) ?> /></td>
-                            <td><label for="cform_labelpos2"><img src="img/symbole/label_2.gif" width="60" height="22" alt=""/></label></td>
+                            <td><label for="cform_labelpos2"><img src="img/symbole/label_2.svg" width="60" height="22" alt=""/></label></td>
                         </tr>
                     </table>
                 </td>

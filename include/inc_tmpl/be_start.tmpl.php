@@ -110,7 +110,7 @@ $_last10_article = _dbQuery($_asql_1);
 
 			echo '<tr'.( ($row_count % 2) ? ' bgcolor="#F3F5F8"' : '' ).' class="listrow" style="cursor:pointer" ';
 			echo 'onclick="document.location.href=\'phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id='.$value['article_id'].'\'" title="'.$BL['be_func_struct_edit'].'">'.LF;
-			echo '	<td style="width:11px;padding:1px 4px 1px 2px;"><img src="img/symbole/text_1.gif" alt="" /></td>'.LF;
+			echo '	<td style="width:11px;padding:1px 4px 1px 2px;"><img src="img/symbole/text_1.svg" alt="" /></td>'.LF;
 			echo '	<td class="overflow-ellipsis home-article">'.html($value['article_title']);
 			if($value['article_subtitle']) {
 				echo ' / ' . html($value['article_subtitle']);
@@ -188,7 +188,7 @@ $_last10_article = _dbQuery($_asql_1);
 			echo 'onclick="document.location.href=\'phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;';
 			echo 'id='.$value['acontent_aid'].'&amp;acid='.$value['acontent_id'].'\'" title="'.$BL['be_func_content_edit'].'">'.LF;
 
-			echo '	<td style="padding:1px 4px 1px 2px;width:11px;"><img src="img/symbole/add_content.gif" alt="" /></td>'.LF;
+			echo '	<td style="padding:1px 4px 1px 2px;width:11px;"><img src="img/symbole/add_content.svg" alt="" /></td>'.LF;
 
 			echo '	<td class="overflow-ellipsis home-type">'.$wcs_content_type[$value["acontent_type"]];
 			if($value["acontent_type"] == 30) {

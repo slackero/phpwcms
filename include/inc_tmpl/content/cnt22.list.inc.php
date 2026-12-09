@@ -36,6 +36,6 @@ if($cinfo["result"]) { //Zeige Inhaltinfo
 $rssfeed = unserialize($row['acontent_form'], ['allowed_classes' => false]);
 if($rssfeed['rssurl']) {
 	echo ' <a href="'.html($rssfeed['rssurl']).'" target="_blank">';
-	echo '<img src="img/symbole/xml.gif" width="36" height="14" border="0" style="vertical-align:middle;"></a>';
+	echo '<img src="img/symbole/xml.svg" width="36" height="14" border="0" style="vertical-align:middle;"></a>';
 }
 echo "</td><td>&nbsp;</td></tr>";

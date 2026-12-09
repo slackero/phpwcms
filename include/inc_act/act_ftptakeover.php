@@ -189,7 +189,7 @@ if(!$ftp["error"]) {
         }
     }
 
-?><p><img src="../../img/symbole/rotation.gif" alt="" width="15" height="15"><strong class="title">&nbsp;Selected files will be taken over!</strong></p><?php
+?><p><img src="../../img/symbole/rotation.svg" alt="" width="15" height="15"><strong class="title">&nbsp;Selected files will be taken over!</strong></p><?php
 
     echo '<p class="v10">';
     flush();

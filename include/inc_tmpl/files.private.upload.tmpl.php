@@ -405,7 +405,7 @@ document.getElementById("file").onchange = function(e) {
         <td class="incell-tabs">
 
             <a href="#" rel="<?php echo $phpwcms['default_lang'] ?>" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" class="active">
-                <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.png" /> <?php echo $BL['be_admin_tmpl_default'] ?>
+                <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.svg" /> <?php echo $BL['be_admin_tmpl_default'] ?>
             </a>
 
             <?php foreach($phpwcms['allowed_lang'] as $lang):
@@ -419,7 +419,7 @@ document.getElementById("file").onchange = function(e) {
             ?>
 
             <a href="#" rel="<?php echo $lang ?>" title="<?php echo get_language_name($lang) ?>">
-                <img src="img/famfamfam/lang/<?php echo $lang ?>.png" /> <?php echo strtoupper($lang) ?>
+                <img src="img/famfamfam/lang/<?php echo $lang ?>.svg" /> <?php echo strtoupper($lang) ?>
             </a>
 
             <?php   endforeach; ?>
@@ -516,7 +516,7 @@ document.getElementById("file").onchange = function(e) {
             if(get_filecat_childcount($row["fcat_id"])) {
 
                 $k .= "<tr><td class=\"f10b\">";
-                $k .= isset($file_error["keywords"][$row["fcat_id"]]) ? '<img src="img/symbole/error.gif" width="8" height="9" alt="" />&nbsp;' : '';
+                $k .= isset($file_error["keywords"][$row["fcat_id"]]) ? '<img src="img/symbole/error.svg" width="8" height="9" alt="" />&nbsp;' : '';
                 $k .= html($row["fcat_name"]).":&nbsp;</td>";
                 $k .= "<td><select name=\"file_keywords[".$row["fcat_id"]."]\" class=\"width300\">";
                 $k .= "<option value=\"".(($row["fcat_needed"])?"0_".$row["fcat_needed"]."\">".$BL['be_ftptakeover_needed']:'0">'.$BL['be_ftptakeover_optional'])."</option>";

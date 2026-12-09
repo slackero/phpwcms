@@ -1290,7 +1290,7 @@ function backend_language_parser() {
         $replace[$lang] = '$1';
         $lang_html      = preg_replace($regexp['search'], $replace, $html);
 
-        $BE['HEADER']['be_parse_lang'] .= ' #be_lang a.be-lang-'.$lang.' {background-image:url(img/famfamfam/lang/'.$lang.'.png);}'.LF;
+        $BE['HEADER']['be_parse_lang'] .= ' #be_lang a.be-lang-'.$lang.' {background-image:url(img/famfamfam/lang/'.$lang.'.svg);}'.LF;
 
 
         $menu_item      = '<li><a href="#" class="be-lang be-lang-'.$lang;

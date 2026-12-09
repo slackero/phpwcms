@@ -22,7 +22,7 @@ $sql = "SELECT COUNT(*) FROM ".DB_PREPEND."phpwcms_message WHERE msg_uid=".intva
 if(($check = _dbQuery($sql, 'COUNT'))) {
 
     $wcsnav["navspace1"]  = '<a href="phpwcms.php?do=messages" title="'.$check.' new messages waiting!">'.
-    $wcsnav["navspace1"] .= '<img src="img/symbole/new_mail.gif" border="0" alt="" /></a>';
+    $wcsnav["navspace1"] .= '<img src="img/symbole/new_mail.svg" border="0" alt="" /></a>';
     $new_mail_waiting = 1;
 
 }

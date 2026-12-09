@@ -129,7 +129,7 @@ initJsAutocompleter();
 						echo ' checked="checked"';
 					}
 				?> />
-				<img src="img/famfamfam/lang/all.png" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>&nbsp;
+				<img src="img/famfamfam/lang/all.svg" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>&nbsp;
 			</label>
 
 			<?php foreach($phpwcms['allowed_lang'] as $key => $lang):
@@ -139,7 +139,7 @@ initJsAutocompleter();
 			?>
 			<label title="<?php echo get_language_name($lang) ?>">
 				<input type="checkbox" name="news_lang[]" class="allowedLang" value="<?php echo $lang ?>"<?php if(in_array($lang, $content['news']['news_lang'])): ?> checked="checked"<?php endif; ?> class="lang-opt" />
-				<img src="img/famfamfam/lang/<?php echo $lang ?>.png" />&nbsp;
+				<img src="img/famfamfam/lang/<?php echo $lang ?>.svg" />&nbsp;
 			</label>
 
 			<?php endforeach; ?>

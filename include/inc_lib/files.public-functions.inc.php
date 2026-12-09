@@ -50,7 +50,7 @@ function list_public($pid, $vor, $zieldatei, $userID, $phpwcms) {
         echo "<tr bgcolor=\"#EBF2F4\"><td colspan=\"2\"><img src=\"img/leer.gif\" height=\"1\" width=\"1\"></td></tr>\n"; //Abstand vor
         echo "<tr bgcolor=\"#EBF2F4\">\n"; //Einleitung Tabellenzeile
         echo "<td width=\"488\" class='msglist'>"; //Einleiten der Tabellenzelle
-        echo $count."<img src=\"img/leer.gif\" height=\"1\" width=\"".($vor+6)."\" border=\"0\"><img src=\"img/icons/folder_zu.gif\" border=\"0\">"; //Zellinhalt 1. Spalte
+        echo $count."<img src=\"img/leer.gif\" height=\"1\" width=\"".($vor+6)."\" border=\"0\"><img src=\"img/icons/folder_zu.svg\" border=\"0\">"; //Zellinhalt 1. Spalte
         echo "<img src=\"img/leer.gif\" height=\"1\" width=\"5\"><strong>".$dirname; //Zellinhalt 1. Spalte Fortsetzung
         echo "</strong></td>\n"; //Schließen Zelle 1. Spalte
         //Zelle 2. Spalte - vorgesehen für Buttons/Tasten Edit etc.

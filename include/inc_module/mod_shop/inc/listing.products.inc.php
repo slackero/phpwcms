@@ -214,7 +214,7 @@ if($data) {
         echo '<td class="dir">';
         if(SHOP_FELANG_SUPPORT) {
             $row['shopprod_lang'] = html_specialchars(strtolower($row['shopprod_lang']));
-            echo '<img src="img/famfamfam/lang/'.($row['shopprod_lang'] ?: 'all').'.png" alt="'.$row['shopprod_lang'].'" />';
+            echo '<img src="img/famfamfam/lang/'.($row['shopprod_lang'] ?: 'all').'.svg" alt="'.$row['shopprod_lang'].'" />';
         }
         echo '&nbsp;' . html_specialchars($row['shopprod_ordernumber']) . "</td>\n";
         echo '<td class="dir">&nbsp;'.html_specialchars($row['shopprod_model'])."</td>\n";

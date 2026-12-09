@@ -406,13 +406,13 @@ if(!isset($_GET["s"])) {
                   <tr>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="7" height="50"></td>
                     <td valign="top"><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_align_0"><img src="img/symbole/layout_left.gif" alt="<?php echo $BL['be_admin_page_align_left'] ?>" width="56" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_align_0"><img src="img/symbole/layout_left.svg" alt="<?php echo $BL['be_admin_page_align_left'] ?>" width="56" height="44" border="0"></label></td>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="15" height="1"></td>
                     <td valign="top"><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_align_1"><img src="img/symbole/layout_center.gif" alt="<?php echo $BL['be_admin_page_align_center'] ?>" width="56" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_align_1"><img src="img/symbole/layout_center.svg" alt="<?php echo $BL['be_admin_page_align_center'] ?>" width="56" height="44" border="0"></label></td>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="15" height="1"></td>
                     <td><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_align_2"><img src="img/symbole/layout_right.gif" alt="<?php echo $BL['be_admin_page_align_right'] ?>" width="56" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_align_2"><img src="img/symbole/layout_right.svg" alt="<?php echo $BL['be_admin_page_align_right'] ?>" width="56" height="44" border="0"></label></td>
                   </tr>
                   <tr>
                     <td align="center" valign="top"><input name="layout_align" type="radio" id="layout_align_0" value="0" <?php is_checked(0, $pagelayout["layout_align"]); ?>></td>
@@ -489,16 +489,16 @@ if(!isset($_GET["s"])) {
                   <tr>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="7" height="50"></td>
                     <td valign="top"><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_type_0"><img src="img/symbole/3_column_layout.gif" alt="<?php echo $BL['be_admin_page_col1'] ?>" width="39" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_type_0"><img src="img/symbole/3_column_layout.svg" alt="<?php echo $BL['be_admin_page_col1'] ?>" width="39" height="44" border="0"></label></td>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="32" height="1"></td>
                     <td valign="top"><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_type_1"><img src="img/symbole/2_column_layout.gif" alt="<?php echo $BL['be_admin_page_col2'] ?>" width="39" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_type_1"><img src="img/symbole/2_column_layout.svg" alt="<?php echo $BL['be_admin_page_col2'] ?>" width="39" height="44" border="0"></label></td>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="32" height="1"></td>
                     <td><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_type_2"><img src="img/symbole/4_column_layout.gif" alt="<?php echo $BL['be_admin_page_col3'] ?>" width="39" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_type_2"><img src="img/symbole/4_column_layout.svg" alt="<?php echo $BL['be_admin_page_col3'] ?>" width="39" height="44" border="0"></label></td>
                     <td rowspan="2"><img src="img/leer.gif" alt="" width="32" height="1"></td>
                     <td valign="top"><img src="img/leer.gif" alt="" width="25" height="1"></td>
-                    <td rowspan="2" valign="top"><label for="layout_type_3"><img src="img/symbole/1_column_layout.gif" alt="<?php echo $BL['be_admin_page_col4'] ?>" width="39" height="44" border="0"></label></td>
+                    <td rowspan="2" valign="top"><label for="layout_type_3"><img src="img/symbole/1_column_layout.svg" alt="<?php echo $BL['be_admin_page_col4'] ?>" width="39" height="44" border="0"></label></td>
                   </tr>
                   <tr>
                     <td align="center" valign="top"><input name="layout_type" type="radio" id="layout_type_0" value="0" <?php is_checked(0, $pagelayout["layout_type"]); ?>></td>

@@ -1853,7 +1853,7 @@ div.tab .tab-delete {
 }
 
 div.tab .toggle-item {
-    background: transparent url(../../img/symbole/plus_close.gif) no-repeat center center;
+    background: transparent url(../../img/symbole/plus_close.svg) no-repeat center center;
     display: inline-block;
     height: 9px;
     position: relative;
@@ -1886,7 +1886,7 @@ div.tab.tab-collapsed .tab-collapsable-row {
 }
 
 div.tab.tab-collapsed .toggle-item {
-    background-image: url(../../img/symbole/plus_open.gif);
+    background-image: url(../../img/symbole/plus_open.svg);
 }
 
 div.tab:hover {
@@ -1932,7 +1932,7 @@ table.listing {
 }
 
 table.listing .sort-asc:after {
-    background: url(../../img/symbole/content_space_after.gif) no-repeat -3px 0;
+    background: url(../../img/symbole/content_space_after.svg) no-repeat -3px 0;
     content: '';
     display: inline-block;
     height: 6px;
@@ -1942,7 +1942,7 @@ table.listing .sort-asc:after {
 }
 
 table.listing .sort-desc:after {
-    background: url(../../img/symbole/content_space_before.gif) no-repeat -3px 0;
+    background: url(../../img/symbole/content_space_before.svg) no-repeat -3px 0;
     content: '';
     display: inline-block;
     height: 6px;

@@ -97,7 +97,7 @@ if(isset($_POST["file_search"])) {
 <table width="538" border="0" cellpadding="0" cellspacing="0" bgcolor='#EBF2F4' summary="">
     <tr><td colspan="2" valign="top"><img src="img/leer.gif" alt="" width="1" height="5" /></td></tr>
     <tr>
-    <td width="67" rowspan="3" align="right" valign="top"><img src="img/leer.gif" alt="" width="10" height="1" /><img src="img/symbole/lupe_suche.gif" alt="" width="23" height="21" /><img src="img/leer.gif" alt="" width="10" height="1" /></td>
+    <td width="67" rowspan="3" align="right" valign="top"><img src="img/leer.gif" alt="" width="10" height="1" /><img src="img/symbole/lupe_suche.svg" alt="" width="23" height="21" /><img src="img/leer.gif" alt="" width="10" height="1" /></td>
     <td width="471" class="title"><?php echo $BL['be_fsearch_title'] ?></td>
     </tr>
     <tr><td valign="top"><img src="img/leer.gif" alt="" width="1" height="4" /></td></tr>

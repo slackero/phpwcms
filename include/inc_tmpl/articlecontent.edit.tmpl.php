@@ -153,7 +153,7 @@ initJsCalendar();
         ?>" onclick="return confirm('<?php echo html_js_confirm($BL['be_dialog_warn_nosave']);
         ?>');"><?php echo $BL['be_article_cat'];
 
-        ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
+        ?><img src="img/symbole/redirect.svg" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
         <td><strong><?php echo html($content["article"]['acat_name']).' [ID:'.$content['article']['acat_id'].']' ?></strong></td>
     </tr>
     <tr bgcolor="#D9DEE3"><td colspan="2"><img src="img/leer.gif" alt="" width="1" height="2" /></td>
@@ -165,7 +165,7 @@ initJsCalendar();
         ?>" onclick="return confirm('<?php echo html_js_confirm($BL['be_dialog_warn_nosave']);
         ?>');"><?php echo $BL['be_article_atitle'];
 
-        ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
+        ?><img src="img/symbole/redirect.svg" alt="" border="0" style="margin:0 0 0 2px;position:relative;top:1px;" /></a>:&nbsp;</td>
         <td onclick="showEditArticleID(this);" onmouseover="this.ttOffsetY=0;Tip('<?php echo js_tooltip_string($BL['be_change_articleID'].'<br />'.$BL['be_cnt_default'].': '.$content["aid"]) ?>')" class="linkcursor"><strong><?php echo html($content["article"]['article_title']) ?></strong></td>
     </tr>
 

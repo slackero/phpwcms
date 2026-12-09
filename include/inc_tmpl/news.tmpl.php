@@ -390,7 +390,7 @@ $(function(){
 
             <label title="<?php echo $BL['be_admin_tmpl_default'] ?>">
                 <input type="radio" name="cnt_lang" class="lang-default" value=""<?php if(empty($news->data['cnt_lang'])): ?> checked="checked"<?php endif; ?> />
-                <img src="img/famfamfam/lang/all.png" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>
+                <img src="img/famfamfam/lang/all.svg" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>
             </label>
 
 <?php   foreach($phpwcms['allowed_lang'] as $key => $lang):
@@ -399,7 +399,7 @@ $(function(){
 ?>
             <label title="<?php echo get_language_name($lang) ?>">
                 <input type="radio" name="cnt_lang" value="<?php echo $lang ?>"<?php is_checked($lang, $news->data['cnt_lang']) ?> class="lang-opt" />
-                <img src="img/famfamfam/lang/<?php echo $lang ?>.png" />
+                <img src="img/famfamfam/lang/<?php echo $lang ?>.svg" />
             </label>
 
 <?php       endforeach; ?>

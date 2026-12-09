@@ -65,5 +65,8 @@ had to change the file extension from `.gif`/`.png` to `.svg`.
 | `vcard_add.svg` | Vcard add |
 | `vcard_delete.svg` | Vcard delete |
 
-The `lang/` subdirectory still contains the original FamFamFam flag icons
-(public domain); they are not part of the SVG icon set.
+The `lang/` subdirectory contains SVG flags from the
+[flag-icons](https://github.com/lipis/flag-icons) set used by phpwcms 2
+(MIT, see `lang/LICENSE-flag-icons.txt`). Language codes follow the
+existing phpwcms names; `en` uses the `gb` flag and `zh` uses the `cn`
+flag. `all.svg` is a phpwcms-specific drawing.

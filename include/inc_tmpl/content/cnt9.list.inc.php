@@ -33,10 +33,10 @@ switch($media["media_type"]) {
 	case 2: $media["media_type"]="FLASH"; break;
 }
 switch($media["media_player"]) {
-	case 0: $media["media_player"]="quicktime_player.gif"; break;
-	case 1: $media["media_player"]="real_player.gif"; break;
-	case 2: $media["media_player"]="windowsmedia_player.gif"; break;
-	case 3: $media["media_player"]="flash_player.gif"; break;
+	case 0: $media["media_player"]="quicktime_player.svg"; break;
+	case 1: $media["media_player"]="real_player.svg"; break;
+	case 2: $media["media_player"]="windowsmedia_player.svg"; break;
+	case 3: $media["media_player"]="flash_player.svg"; break;
 }
 $media["media_src"] =  $media["media_id"] ? "INTERNAL SOURCE" : "EXTERNAL SOURCE";
 if($media["media_cnt"]) {

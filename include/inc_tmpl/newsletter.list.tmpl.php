@@ -184,7 +184,7 @@ if($_newsletter['pages_total'] > 1) {
 
 			echo '<td nowrap="nowrap" class="v10 nowrap" align="center">'.$count_recipient.'/'.$count_queue.'/'.$count_sent;
 			if($count_sent && !$count_queue && $row["newsletter_active"]) {
-				echo '<img src="img/symbole/valid.gif" border="0" alt="valid" style="margin: 0 0 0 3px" />';
+				echo '<img src="img/symbole/valid.svg" border="0" alt="valid" style="margin: 0 0 0 3px" />';
 			}
 			echo '&nbsp;</td>';
 

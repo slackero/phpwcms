@@ -81,7 +81,7 @@ if($count_user_files) { //Wenn überhaupt Public-Dateien vorhanden, dann Listing
             echo "<tr bgcolor=\"#D8E4E9\"><td colspan=\"2\"><img src=\"img/leer.gif\" height=\"2\" width=\"1\"></td></tr>\n"; //Abstand vor
             echo "<tr bgcolor=\"#D8E4E9\">\n"; //Einleitung Tabellenzeile
             echo "<td width=\"488\" class=\"msglist\">"; //Einleiten der Tabellenzelle
-            echo $count."<img src=\"img/leer.gif\" height=\"1\" width=\"".($vor+6)."\" border=\"0\"><img src=\"img/icons/user_zu.gif\" border=\"0\">";
+            echo $count."<img src=\"img/leer.gif\" height=\"1\" width=\"".($vor+6)."\" border=\"0\"><img src=\"img/icons/user_zu.svg\" border=\"0\">";
             echo "<img src=\"img/leer.gif\" height=\"1\" width=\"5\"><strong>".$user_naming."</strong></td>\n"; //Schließen Zelle 1. Spalte
             echo "<td width=\"50\" align=\"right\" class=\"msglist\">"; //Zelle 2. Spalte - vorgesehen für Buttons/Tasten Edit etc.
             echo "<img src=\"img/leer.gif\" width=\"50\" height=\"1\">"; //Spacer

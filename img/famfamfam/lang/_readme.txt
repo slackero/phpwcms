@@ -1,12 +1,14 @@
-Flag icons - http://www.famfamfam.com
+Language flags
+==============
 
-These icons are public domain, and as such are free for any use (attribution appreciated but not required).
+SVG flags from the flag-icons set used by phpwcms 2:
+https://github.com/lipis/flag-icons
 
-Note that these flags are named using the ISO3166-1 alpha-2 country codes where appropriate. A list of codes can be found at http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
+The MIT license is in LICENSE-flag-icons.txt.
 
-If you find these icons useful, please donate via paypal to mjames@gmail.com (or click the donate button available at http://www.famfamfam.com/lab/icons/silk)
-
-Contact: mjames@gmail.com
+The files keep the language codes used by phpwcms. `en.svg` uses the
+British flag (`gb`) and `zh.svg` uses the Chinese flag (`cn`). `all.svg`
+marks entries that apply to every language and is specific to phpwcms.
 
 Info for phpwcms users:
 =======================

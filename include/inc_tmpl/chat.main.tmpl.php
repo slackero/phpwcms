@@ -22,6 +22,6 @@ if (!defined('PHPWCMS_ROOT')) {
 <tr><td><img src="img/leer.gif" alt="" width="1" height="6"></td></tr>
 <tr valign="top"><td width="538"><?php echo $BL['be_chat_info'] ?></td></tr>
 <tr><td><img src="img/leer.gif" alt="" width="1" height="6"></td></tr>
-<tr><td><a href="phpwcms.php?do=chat&p=1"><img src="img/symbole/link_grau.gif" alt="" width="13" height="9" border="0"><strong><?php echo $BL['be_chat_start'] ?></strong></a></td></tr>
+<tr><td><a href="phpwcms.php?do=chat&p=1"><img src="img/symbole/link_grau.svg" alt="" width="13" height="9" border="0"><strong><?php echo $BL['be_chat_start'] ?></strong></a></td></tr>
 <tr><td><img src="img/leer.gif" alt="" width="1" height="6"></td></tr>
 </table>

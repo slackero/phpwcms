@@ -55,11 +55,11 @@ foreach($result as $key => $data) {
 	if($data["type"] === 'article') {
 		echo $BL['be_cnt_articles'];
 		$data['link'] = 'articles&amp;p=2&amp;s=1&amp;aktion=1&amp;id='.$data["id"];
-		$data['icon'] = empty($data["hidden"]) ? 'page_6.gif' : 'page_3.gif';
+		$data['icon'] = empty($data["hidden"]) ? 'page_6.svg' : 'page_3.svg';
 	} else { // category
 		echo $BL['be_cnt_sitelevel'];
 		$data['link'] = 'admin&amp;p=6&amp;struct='.$data["struct"].'&amp;cat='.$data["id"];
-		$data['icon'] = empty($data["hidden"]) ? 'page_1.gif' : 'page_7.gif';
+		$data['icon'] = empty($data["hidden"]) ? 'page_1.svg' : 'page_7.svg';
 	}
 	echo ': ', html($data["title"]), ' [ID:', $data["id"], ']">';
    	echo '<td width="80%" class="colfirst" style="background-image:url(img/symbole/', $data['icon'], ')">';
