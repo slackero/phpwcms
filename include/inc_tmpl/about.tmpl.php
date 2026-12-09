@@ -126,9 +126,14 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="http://www.opensource.org/licenses/mit-license.php">MIT License</a>
     </li>
     <li>
-        <a href="https://github.com/thephpleague/oauth2-client" target="_blank"><strong>OAuth2 Client &amp; Providers (Google, Azure)</strong></a>,
-        Copyright &copy; The League of Extraordinary Packages / greew,
+        <a href="https://github.com/thephpleague/oauth2-client" target="_blank"><strong>OAuth2 Client &amp; Google Provider</strong></a>,
+        Copyright &copy; The League of Extraordinary Packages,
         <a href="https://github.com/thephpleague/oauth2-client/blob/master/LICENSE" target="_blank">MIT License</a>
+    </li>
+    <li>
+        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider" target="_blank"><strong>Microsoft Entra ID Provider</strong></a>,
+        Copyright &copy; ipwsystems,
+        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider/src/2.0.0/LICENSE" target="_blank">MIT License</a>
     </li>
     <li>
         <a href="https://github.com/PHPMailer/PHPMailer" target="_blank"><strong>PHPMailer</strong></a>,

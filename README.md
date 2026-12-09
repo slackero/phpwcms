@@ -194,8 +194,8 @@ make stacklit-update
 
 ## FAQ ❓
 
-### How to set up SMTP with Microsoft Azure and XOAUTH2?
-You can find the complete step-by-step setup guide for Microsoft Azure and XOAUTH2 integration in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide).
+### How to set up SMTP with Microsoft Entra ID (Azure) and XOAUTH2?
+You can find the complete step-by-step setup guide for Microsoft Entra ID and XOAUTH2 integration in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide). Both `'Azure'` and `'Microsoft'` are accepted as `SMTP_XOAUTH_PROVIDER`.
 
 ### How to set up SMTP with Google and XOAUTH2?
 You can find the complete step-by-step setup guide for Google and XOAUTH2 in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Using-Gmail-with-XOAUTH2).
