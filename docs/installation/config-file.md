@@ -29,7 +29,7 @@ Because these files are not replaced by an update, defaults added to a `dist.*` 
 | `db_user` | string | `''` | Database user name. |
 | `db_pass` | string | `''` | Database password; also seeds `USER_KEY`, the `form_salt` fallback and, together with `db_user`, the form-link token fallback. |
 | `db_table` | string | `''` | Database name. |
-| `db_prepend` | string | `''` | Optional namespace in front of the table prefix; final prefix is `[<db_prepend>_]<brand_table_prefix>_` (see [Whitelabel branding](../administration/whitelabel.md)). |
+| `db_prepend` | string | `'phpwcms'` | Full database table prefix without the trailing underscore; final prefix is `<db_prepend>_`. Empty falls back to `phpwcms`. Legacy configs that split a namespace and the retired `brand_table_prefix` key are migrated by the updater. |
 | `db_pers` | bool | `0` | Use a persistent (non-closing) mysqli connection. |
 | `db_charset` | string | `'utf8mb4'` | Default charset for new tables and connections. |
 | `db_collation` | string | `'utf8mb4_unicode_ci'` | Default collation for new tables. |
@@ -300,7 +300,6 @@ Full mechanics in [Whitelabel branding](../administration/whitelabel.md).
 | `brand_support_url` | string | `''` | Support/documentation URL. |
 | `brand_url` | string | `''` | Product website URL. |
 | `brand_copyright` | string | `''` | Copyright text. |
-| `brand_table_prefix` | string | `''` | Database table prefix in whitelabel mode (default `phpwcms`). |
 
 ## Related
 

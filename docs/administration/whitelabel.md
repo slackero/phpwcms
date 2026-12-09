@@ -12,7 +12,7 @@ Whitelabel mode replaces the phpwcms identity in the backend with your own brand
 
 - The key is a single string: `<base64url(payload JSON)>.<base64url(Ed25519 signature)>`.
 - Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. Without the `sodium` extension, whitelabel never activates.
-- The payload carries licensee, domain pattern, brand name, table prefix and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel.
+- The payload carries licensee, domain pattern, brand name and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel. A legacy `brand_table_prefix` field inside an existing key is ignored — the database prefix is configuration-only.
 - The domain pattern matches the current `HTTP_HOST`: `*` for any host, exact domain, or `*.domain.com` wildcard.
 
 The setup wizard validates a pasted key live and shows licensee, domain and expiry (see [Setup wizard](../installation/setup-wizard.md)); a CLI checker/inspector exists in the maintainer toolchain (`bin/whitelabel-license.php --verify="<key>"`).
@@ -32,7 +32,6 @@ The setup wizard validates a pasted key live and shows licensee, domain and expi
 | `brand_support_url` | string | `''` | Custom support/documentation URL. |
 | `brand_url` | string | `''` | Product website URL used in the footer; falls back to `brand_support_url`. |
 | `brand_copyright` | string | `''` | Footer copyright text, prefixed with `Copyright © <year>` unless it already contains a copyright notice; falls back to the license payload's copyright, then licensee. |
-| `brand_table_prefix` | string | `''` | Non-`phpwcms` database table prefix in whitelabel mode (see below). |
 
 Configuration values always win over license payload values when both are set.
 
@@ -48,13 +47,13 @@ Without an active license the standard branding (footer linking github.com/slack
 
 ## Database table prefix
 
-The effective table prefix is assembled in `include/inc_lib/dbcon.inc.php`:
+The database table prefix is independent of the whitelabel license. It is the full prefix in `$phpwcms['db_prepend']` and resolves in `include/inc_lib/dbcon.inc.php`:
 
 ```
-DB_PREPEND = [<db_prepend>_]<brand_table_prefix>_
+DB_PREPEND = <db_prepend>_
 ```
 
-`brand_table_prefix` defaults to `phpwcms`, so standard installs keep `phpwcms_` table names. In whitelabel mode the prefix becomes `<brand_prefix>_` (e.g. `cmsgo_phpwcms_article`) — set it before the first install since it decides every table name; changing it later would leave the schema orphaned. The setup wizard exposes a *Brand Table Prefix* field on the database step when a valid license key is present (`[a-zA-Z0-9_]` only), and the standalone updater can repair it in existing installs ([Updating](../installation/updating.md)). `db_prepend` still works as an optional additional namespace in front of it.
+`db_prepend` defaults to `phpwcms`, so standard installs keep `phpwcms_` table names. A custom full prefix (for example `cmsgo` or `foo_phpwcms`) is set in `conf.inc.php` or in the setup wizard's database step; changing it later would leave the schema orphaned. Legacy configs that still split the prefix into `db_prepend` plus the retired `brand_table_prefix` key are handled by the standalone updater: when the combined value differs from the configured `db_prepend`, it writes the combined value to `db_prepend` and removes the legacy line; the default empty pair resolves to `phpwcms` and needs no rewrite ([Updating](../installation/updating.md)). A license key never changes the DB prefix, so an expired or missing key cannot disconnect the database.
 
 ## Example configuration
 
@@ -67,7 +66,12 @@ $phpwcms['brand_custom_css']  = 'template/inc_css/brand.css';
 $phpwcms['brand_support_url'] = 'https://www.example.com/support';
 $phpwcms['brand_url']         = 'https://www.example.com';
 $phpwcms['brand_copyright']   = 'Example Dev Team';
-$phpwcms['brand_table_prefix']= 'example';
+```
+
+The table prefix is configured separately:
+
+```php
+$phpwcms['db_prepend']        = 'example'; // full prefix, tables example_*
 ```
 
 ## Related

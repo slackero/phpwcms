@@ -123,6 +123,19 @@ function clean_slweg($string_wo_slashes_weg, $string_laenge = 0, $trim = true) {
     return $string_wo_slashes_weg;
 }
 
+/**
+ * Resolve the full database table prefix used during setup.
+ *
+ * Only letters, digits and underscores are kept; empty or invalid values
+ * fall back to phpwcms.
+ */
+function setup_normalize_table_prefix(string $prefix): string
+{
+    $prefix = rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', trim($prefix)), '_');
+
+    return $prefix !== '' ? $prefix : 'phpwcms';
+}
+
 function write_conf_file($val) {
     $conf_file = '<?' . "php\n\n";
     $conf_file .= "// database values\n";
@@ -131,7 +144,7 @@ function write_conf_file($val) {
     $conf_file .= "\$phpwcms['db_user'] = " . var_export((string)($val['db_user'] ?? ''), true) . ";\n";
     $conf_file .= "\$phpwcms['db_pass'] = " . var_export((string)($val['db_pass'] ?? ''), true) . ";\n";
     $conf_file .= "\$phpwcms['db_table'] = " . var_export((string)($val['db_table'] ?? ''), true) . ";\n";
-    $conf_file .= "\$phpwcms['db_prepend'] = " . var_export((string)($val['db_prepend'] ?? ''), true) . ";\n";
+    $conf_file .= "\$phpwcms['db_prepend'] = " . var_export(setup_normalize_table_prefix((string)($val['db_prepend'] ?? '')), true) . "; // Full database table prefix (without trailing underscore)\n";
     $conf_file .= "\$phpwcms['db_pers'] = " . (int)($val['db_pers'] ?? 0) . ";\n";
     $conf_file .= "\$phpwcms['db_charset'] = " . var_export((string)($val['db_charset'] ?? 'utf8mb4'), true) . ";\n";
     $conf_file .= "\$phpwcms['db_collation'] = " . var_export((string)($val['db_collation'] ?? 'utf8mb4_unicode_ci'), true) . ";\n";
@@ -366,7 +379,6 @@ function write_conf_file($val) {
     $conf_file .= "\$phpwcms['brand_support_url'] = " . var_export((string)($val['brand_support_url'] ?? ''), true) . "; // Custom support / documentation URL\n";
     $conf_file .= "\$phpwcms['brand_url']         = " . var_export((string)($val['brand_url'] ?? ''), true) . "; // Custom website URL (defaults to brand_support_url if empty)\n";
     $conf_file .= "\$phpwcms['brand_copyright']   = " . var_export((string)($val['brand_copyright'] ?? ''), true) . "; // Custom copyright text (defaults to licensee if empty)\n";
-    $conf_file .= "\$phpwcms['brand_table_prefix'] = " . var_export((string)($val['brand_table_prefix'] ?? ''), true) . "; // Custom database table prefix in whitelabel mode (default: phpwcms)\n";
 
     $conf_file .= "\ndefine('PHPWCMS_INCLUDE_CHECK', true);\n";
 

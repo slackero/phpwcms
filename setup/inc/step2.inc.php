@@ -102,35 +102,10 @@ $display_db_port = (!empty($phpwcms['db_port']) && (int)$phpwcms['db_port'] !== 
             <div class="form-group row">
                 <label for="db_prepend" class="col-sm-3 col-form-label fw-bold">Table Prefix</label>
                 <div class="col-sm-6">
-                    <input name="db_prepend" type="text" class="form-control" id="db_prepend" value="<?php echo html_specialchars($phpwcms['db_prepend']) ?>" placeholder="optional" maxlength="10" />
+                    <input name="db_prepend" type="text" class="form-control" id="db_prepend" value="<?php echo html_specialchars(($phpwcms['db_prepend'] ?? '') ?: 'phpwcms') ?>" placeholder="phpwcms" maxlength="64" pattern="[a-zA-Z0-9_]*" />
                 </div>
-                <div class="col-sm-3 form-text text-muted small align-self-center">Table prefix (e.g. <code>my_</code>)</div>
+                <div class="col-sm-3 form-text text-muted small align-self-center">Full prefix for all database tables. Only <code>a-z A-Z 0-9 _</code> allowed.</div>
             </div>
-
-            <?php
-            $_wl_key = !empty($phpwcms['whitelabel_key']) ? $phpwcms['whitelabel_key'] : (!empty($_SESSION['whitelabel_key']) ? $_SESSION['whitelabel_key'] : '');
-            $_wl_payload = !empty($_wl_key) ? setup_validate_whitelabel_key($_wl_key) : false;
-            if ($_wl_payload !== false):
-                $_brand_prefix_val = (!empty($phpwcms['brand_table_prefix']) && $phpwcms['brand_table_prefix'] !== 'phpwcms')
-                    ? $phpwcms['brand_table_prefix']
-                    : (!empty($_SESSION['brand_table_prefix']) && $_SESSION['brand_table_prefix'] !== 'phpwcms'
-                        ? $_SESSION['brand_table_prefix']
-                        : (!empty($_wl_payload['brand_table_prefix']) && $_wl_payload['brand_table_prefix'] !== 'phpwcms' ? $_wl_payload['brand_table_prefix'] : ''));
-            ?>
-            <div class="form-group row">
-                <label for="brand_table_prefix" class="col-sm-3 col-form-label fw-bold">Brand Table Prefix</label>
-                <div class="col-sm-6">
-                    <input name="brand_table_prefix" type="text" class="form-control" id="brand_table_prefix" value="<?php echo html_specialchars($_brand_prefix_val) ?>" placeholder="phpwcms" maxlength="64" pattern="[a-zA-Z0-9_]*" />
-                </div>
-                <div class="col-sm-3 form-text text-muted small align-self-center">
-                    Replaces <code>phpwcms</code> in all DB table names.
-                    <?php if (!empty($_wl_payload['brand_table_prefix'])): ?>
-                        License suggests: <code><?php echo html_specialchars($_wl_payload['brand_table_prefix']) ?></code>
-                    <?php endif; ?>
-                    Only <code>a-z A-Z 0-9 _</code> allowed.
-                </div>
-            </div>
-            <?php endif; ?>
 
             <div class="form-group row mb-0">
                 <label for="db_pers" class="col-sm-3 col-form-label fw-bold">Persistent Connection</label>
@@ -350,12 +325,8 @@ $display_db_port = (!empty($phpwcms['db_port']) && (int)$phpwcms['db_port'] !== 
                 </div>
             <?php else: ?>
                 <?php
-                $_brand_prefix = !empty($phpwcms['brand_table_prefix']) ? preg_replace('/[^a-zA-Z0-9_]/', '', $phpwcms['brand_table_prefix']) : 'phpwcms';
-                if ($_brand_prefix === '') {
-                    $_brand_prefix = 'phpwcms';
-                }
-                $_clean_db_prepend = rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', (string)$phpwcms['db_prepend']), '_');
-                $_db_prepend = ($_clean_db_prepend !== '' ? $_clean_db_prepend . '_' : '') . $_brand_prefix . '_';
+                $_db_prefix = setup_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''));
+                $_db_prepend = $_db_prefix . '_';
                 $create_user = false;
                 $update_user = false;
                 try {

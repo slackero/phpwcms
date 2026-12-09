@@ -59,11 +59,10 @@ $_has_sodium       = function_exists('sodium_crypto_sign_verify_detached');
                     <span class="badge text-bg-primary">Commercial</span>
                 </div>
                 <div class="card-body">
-                    <p class="card-text text-muted small">For agencies and businesses requiring custom backend branding, proprietary table prefixes, and copyright replacement.</p>
+                    <p class="card-text text-muted small">For agencies and businesses requiring custom backend branding and copyright replacement.</p>
                     <ul class="list-unstyled small mb-0">
                         <li class="mb-1"><i class="fa fa-check text-primary me-1"></i> Custom brand name and logo</li>
                         <li class="mb-1"><i class="fa fa-check text-primary me-1"></i> Custom copyright and URLs</li>
-                        <li class="mb-1"><i class="fa fa-check text-primary me-1"></i> Custom database table prefix</li>
                         <li><i class="fa fa-key text-primary me-1"></i> Requires cryptographically signed key</li>
                     </ul>
                 </div>

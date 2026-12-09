@@ -17,6 +17,37 @@ if (!defined('PHPWCMS_ROOT')) {
 
 require_once PHPWCMS_ROOT . '/include/inc_lib/whitelabel.inc.php';
 
+/**
+ * Resolve the full database table prefix.
+ *
+ * $phpwcms['db_prepend'] holds the complete prefix (without the trailing
+ * underscore). Empty or invalid values fall back to phpwcms so standard
+ * installations keep phpwcms_* table names.
+ *
+ * Configs written before the brand_table_prefix retirement split the prefix
+ * into a db_prepend namespace and a brand table stem. The legacy pair is
+ * honoured until the standalone updater rewrites db_prepend.
+ */
+if (!function_exists('phpwcms_table_prefix')) {
+    function phpwcms_table_prefix(): string
+    {
+        $sanitize = static function (mixed $value): string {
+            return rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', trim((string)$value)), '_');
+        };
+        $prepend = $sanitize($GLOBALS['phpwcms']['db_prepend'] ?? '');
+
+        if (array_key_exists('brand_table_prefix', (array)($GLOBALS['phpwcms'] ?? []))) {
+            $brand = $sanitize($GLOBALS['phpwcms']['brand_table_prefix']);
+            $brand = $brand !== '' ? $brand : 'phpwcms';
+            $prefix = trim($prepend . '_' . $brand, '_');
+
+            return $prefix !== '' ? $prefix : 'phpwcms';
+        }
+
+        return $prepend !== '' ? $prepend : 'phpwcms';
+    }
+}
+
 define('DB_LOG_ERRORS', !empty($GLOBALS['phpwcms']['db_errorlog']));
 
 // open the connection to MySQL database
@@ -47,16 +78,14 @@ if ($is_mysql_error === false) {
     // for compatibility issues try to check for MySQL version and charset
     $GLOBALS['phpwcms']['db_version'] = _dbInitialize();
     define('PHPWCMS_DB_VERSION', $GLOBALS['phpwcms']['db_version']);
-    $brand_table_prefix = get_brand_table_prefix();
-    $db_prepend = empty($GLOBALS['phpwcms']['db_prepend']) ? '' : mysqli_real_escape_string($GLOBALS['db'], $GLOBALS['phpwcms']['db_prepend']) . '_';
-    define('DB_PREPEND', $db_prepend . $brand_table_prefix . '_');
+    $table_prefix = phpwcms_table_prefix();
+    define('DB_PREPEND', mysqli_real_escape_string($GLOBALS['db'], $table_prefix) . '_');
 } elseif ($is_mysql_error !== 'dbdown.php') {
     headerRedirect(PHPWCMS_URL . 'dbdown.php', 503, false); // keep session
 } else {
     define('PHPWCMS_DB_VERSION', $GLOBALS['phpwcms']['db_version']);
-    $brand_table_prefix = get_brand_table_prefix();
-    $db_prepend = empty($GLOBALS['phpwcms']['db_prepend']) ? '' : _dbEscape($GLOBALS['phpwcms']['db_prepend'], false) . '_';
-    define('DB_PREPEND', $db_prepend . $brand_table_prefix . '_');
+    $table_prefix = phpwcms_table_prefix();
+    define('DB_PREPEND', _dbEscape($table_prefix, false) . '_');
 }
 
 /**
@@ -195,11 +224,6 @@ function _dbNormalizeTable($table = '', $prefix = null)
         $table = substr($table, strlen(DB_PREPEND));
     } elseif (str_starts_with($table, 'phpwcms_')) {
         $table = substr($table, 8);
-    } else {
-        $brand_prefix = get_brand_table_prefix() . '_';
-        if ($brand_prefix !== 'phpwcms_' && str_starts_with($table, $brand_prefix)) {
-            $table = substr($table, strlen($brand_prefix));
-        }
     }
     return $table;
 }

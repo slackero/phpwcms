@@ -54,7 +54,7 @@ Behavior:
 
 - Requires PHP 8.4+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
-- Detects the actual database table prefix (including whitelabel/`cmsgo` brand prefixes) and repairs missing whitelabel config lines in `conf.inc.php` when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
+- Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
 - Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r567 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
@@ -86,7 +86,7 @@ This is the riskiest update path — legacy schema, version jumps, PHP changes. 
 - **PHP baseline moved to 8.4.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.4 or newer — upgrade PHP first.
 - **GD 1.x support removed**; pick a modern engine from the setup ([Image processing](../administration/image-processing.md)).
 - The revision system starts at r401: upgrading from a 1.x state without revisions uses `setup/upgrade.php` (possibly with `--allow-unverified`) or the manual path; the in-app engine remains locked at versions 2.0.0 and below.
-- Table prefixes: legacy `cmsgo`-style installs are detected and migrated automatically by the standalone script.
+- Table prefixes: the standalone script migrates a legacy `cmsgo`-style prefix into `db_prepend`. The CLI updater detects the real tables before login; the browser updater requires the configured prefix to match, so run the CLI once for an install whose `db_prepend` does not resolve.
 - Breaking changes and new features per release are listed in `CHANGELOG.md`; check it before updating production installs.
 
 ### Recommended workflow: upgrade locally, swap folders live

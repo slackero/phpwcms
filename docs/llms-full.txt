@@ -115,7 +115,7 @@ Modules are optional functional units (shop, calendar, glossary, newsletter, ads
 | Backend users / groups | `phpwcms_user`, `phpwcms_usergroup` |
 | Module data | one set per module (e.g. `phpwcms_shop`, `phpwcms_calendar`, `phpwcms_glossary`) |
 
-Table prefixes (`db_prepend`, brand prefix) are set in the admin panel during setup; [Installation](../installation/setup-wizard.md) explains.
+The table prefix (`db_prepend`) is set in the setup wizard's database step; [Installation](../installation/setup-wizard.md) explains.
 
 ---
 
@@ -326,7 +326,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | `setup/index.php` | Licence | GNU GPL-2.0 text in a scrollable box; the *I Agree* checkbox unlocks only after scrolling to the end. |
 | `setup.php?step=0` | System requirements & environment check | Web server, PHP version (8.4+ required), MySQLi extension and client driver, sodium availability. Detects image tools (Imagick, ImageMagick CLI, GraphicsMagick CLI, GD, Ghostscript, NetPBM) with supported formats, plus recommended extensions (curl, mbstring, intl, openssl, zip, fileinfo) and PHP directives (memory limit, post/upload sizes). Blocks on an unwritable `setup/setup.conf.inc.php` (offers `chmod 666`); warns when recommendations are unmet. |
 | `step=1` | Edition & whitelabel license | Standard GPL edition (leave the key empty) or Whitelabel edition: paste a signed license key, validated live via libsodium with licensee, domain and expiry shown. |
-| `step=2` | Database server connection | Host, port (auto-detected), user, password, database name (created automatically when missing, utf8mb4), table prefix, persistent connection; with a whitelabel key a *Brand Table Prefix* field appears. After connecting: MySQL version, default/allowed language selection with browser-language detection, collation choice (utf8mb4 variants), *Create initial phpwcms database tables* checkbox, then the superuser form (name, username, password + repeat, email) writing the `usr_admin` account. |
+| `step=2` | Database server connection | Host, port (auto-detected), user, password, database name (created automatically when missing, utf8mb4), full table prefix (default `phpwcms`), persistent connection. After connecting: MySQL version, default/allowed language selection with browser-language detection, collation choice (utf8mb4 variants), *Create initial phpwcms database tables* checkbox, then the superuser form (name, username, password + repeat, email) writing the `usr_admin` account. |
 | `step=3` | Site URL & email transport | Detected site basis URL, timezone select, sender email/name, mail transport (`mail()`, SMTP, unix sendmail), host/port, encryption (none/STARTTLS/SMTPS), SMTP authentication and credentials; whitelabel licenses additionally expose brand name, website URL and copyright. |
 | `step=4` | Internal paths & storage | Document root, subdirectory (`root`), filestorage, template and FTP upload directory names, optional CDN image URL, and the private storage directory (`storage_path`, default `../phpwcms-storage`). Path names must not start or end with a slash. The wizard resolves `storage_path` against the document root, creates the `tmp`, `cache`, `log`, `backup` and `form` tree and blocks the step when it cannot be created or is not writable; when the PHP user differs from the document-root owner it creates the tree with `0770` and `chgrp`s it to the owner group. |
 | `step=5` | Content & media defaults | Max upload size (bytes), content column width, thumbnail and preview sizes, session timeout, graphics engine select (priority Imagick > ImageMagick > GraphicsMagick > GD2 > NetPBM with installed/badges), CLI library path, JPEG/WebP quality, sharpen level. |
@@ -475,7 +475,7 @@ Behavior:
 
 - Requires PHP 8.4+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
-- Detects the actual database table prefix (including whitelabel/`cmsgo` brand prefixes) and repairs missing whitelabel config lines in `conf.inc.php` when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
+- Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
 - Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r567 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
@@ -507,7 +507,7 @@ This is the riskiest update path — legacy schema, version jumps, PHP changes. 
 - **PHP baseline moved to 8.4.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.4 or newer — upgrade PHP first.
 - **GD 1.x support removed**; pick a modern engine from the setup ([Image processing](../administration/image-processing.md)).
 - The revision system starts at r401: upgrading from a 1.x state without revisions uses `setup/upgrade.php` (possibly with `--allow-unverified`) or the manual path; the in-app engine remains locked at versions 2.0.0 and below.
-- Table prefixes: legacy `cmsgo`-style installs are detected and migrated automatically by the standalone script.
+- Table prefixes: the standalone script migrates a legacy `cmsgo`-style prefix into `db_prepend`. The CLI updater detects the real tables before login; the browser updater requires the configured prefix to match, so run the CLI once for an install whose `db_prepend` does not resolve.
 - Breaking changes and new features per release are listed in `CHANGELOG.md`; check it before updating production installs.
 
 ### Recommended workflow: upgrade locally, swap folders live
@@ -572,7 +572,7 @@ Because these files are not replaced by an update, defaults added to a `dist.*` 
 | `db_user` | string | `''` | Database user name. |
 | `db_pass` | string | `''` | Database password; also seeds `USER_KEY`, the `form_salt` fallback and, together with `db_user`, the form-link token fallback. |
 | `db_table` | string | `''` | Database name. |
-| `db_prepend` | string | `''` | Optional namespace in front of the table prefix; final prefix is `[<db_prepend>_]<brand_table_prefix>_` (see [Whitelabel branding](../administration/whitelabel.md)). |
+| `db_prepend` | string | `'phpwcms'` | Full database table prefix without the trailing underscore; final prefix is `<db_prepend>_`. Empty falls back to `phpwcms`. Legacy configs that split a namespace and the retired `brand_table_prefix` key are migrated by the updater. |
 | `db_pers` | bool | `0` | Use a persistent (non-closing) mysqli connection. |
 | `db_charset` | string | `'utf8mb4'` | Default charset for new tables and connections. |
 | `db_collation` | string | `'utf8mb4_unicode_ci'` | Default collation for new tables. |
@@ -843,7 +843,6 @@ Full mechanics in [Whitelabel branding](../administration/whitelabel.md).
 | `brand_support_url` | string | `''` | Support/documentation URL. |
 | `brand_url` | string | `''` | Product website URL. |
 | `brand_copyright` | string | `''` | Copyright text. |
-| `brand_table_prefix` | string | `''` | Database table prefix in whitelabel mode (default `phpwcms`). |
 
 ## Related
 
@@ -1364,7 +1363,7 @@ Whitelabel mode replaces the phpwcms identity in the backend with your own brand
 
 - The key is a single string: `<base64url(payload JSON)>.<base64url(Ed25519 signature)>`.
 - Verification uses libsodium (`sodium_crypto_sign_verify_detached`) against the embedded master public key in `whitelabel.inc.php`. Without the `sodium` extension, whitelabel never activates.
-- The payload carries licensee, domain pattern, brand name, table prefix and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel.
+- The payload carries licensee, domain pattern, brand name and optional expiry (`valid_until` as Unix timestamp); an expired key deactivates whitelabel. A legacy `brand_table_prefix` field inside an existing key is ignored — the database prefix is configuration-only.
 - The domain pattern matches the current `HTTP_HOST`: `*` for any host, exact domain, or `*.domain.com` wildcard.
 
 The setup wizard validates a pasted key live and shows licensee, domain and expiry (see [Setup wizard](../installation/setup-wizard.md)); a CLI checker/inspector exists in the maintainer toolchain (`bin/whitelabel-license.php --verify="<key>"`).
@@ -1384,7 +1383,6 @@ The setup wizard validates a pasted key live and shows licensee, domain and expi
 | `brand_support_url` | string | `''` | Custom support/documentation URL. |
 | `brand_url` | string | `''` | Product website URL used in the footer; falls back to `brand_support_url`. |
 | `brand_copyright` | string | `''` | Footer copyright text, prefixed with `Copyright © <year>` unless it already contains a copyright notice; falls back to the license payload's copyright, then licensee. |
-| `brand_table_prefix` | string | `''` | Non-`phpwcms` database table prefix in whitelabel mode (see below). |
 
 Configuration values always win over license payload values when both are set.
 
@@ -1400,13 +1398,13 @@ Without an active license the standard branding (footer linking github.com/slack
 
 ## Database table prefix
 
-The effective table prefix is assembled in `include/inc_lib/dbcon.inc.php`:
+The database table prefix is independent of the whitelabel license. It is the full prefix in `$phpwcms['db_prepend']` and resolves in `include/inc_lib/dbcon.inc.php`:
 
 ```
-DB_PREPEND = [<db_prepend>_]<brand_table_prefix>_
+DB_PREPEND = <db_prepend>_
 ```
 
-`brand_table_prefix` defaults to `phpwcms`, so standard installs keep `phpwcms_` table names. In whitelabel mode the prefix becomes `<brand_prefix>_` (e.g. `cmsgo_phpwcms_article`) — set it before the first install since it decides every table name; changing it later would leave the schema orphaned. The setup wizard exposes a *Brand Table Prefix* field on the database step when a valid license key is present (`[a-zA-Z0-9_]` only), and the standalone updater can repair it in existing installs ([Updating](../installation/updating.md)). `db_prepend` still works as an optional additional namespace in front of it.
+`db_prepend` defaults to `phpwcms`, so standard installs keep `phpwcms_` table names. A custom full prefix (for example `cmsgo` or `foo_phpwcms`) is set in `conf.inc.php` or in the setup wizard's database step; changing it later would leave the schema orphaned. Legacy configs that still split the prefix into `db_prepend` plus the retired `brand_table_prefix` key are handled by the standalone updater: when the combined value differs from the configured `db_prepend`, it writes the combined value to `db_prepend` and removes the legacy line; the default empty pair resolves to `phpwcms` and needs no rewrite ([Updating](../installation/updating.md)). A license key never changes the DB prefix, so an expired or missing key cannot disconnect the database.
 
 ## Example configuration
 
@@ -1419,7 +1417,12 @@ $phpwcms['brand_custom_css']  = 'template/inc_css/brand.css';
 $phpwcms['brand_support_url'] = 'https://www.example.com/support';
 $phpwcms['brand_url']         = 'https://www.example.com';
 $phpwcms['brand_copyright']   = 'Example Dev Team';
-$phpwcms['brand_table_prefix']= 'example';
+```
+
+The table prefix is configured separately:
+
+```php
+$phpwcms['db_prepend']        = 'example'; // full prefix, tables example_*
 ```
 
 ## Related

@@ -99,7 +99,7 @@ function upgrade_css(): string
     }
     body {
         background-color: #f4f6f8;
-        font-family: var(--font-sans);
+        font-family: var(--font-sans),sans-serif;
         color: #1e293b;
         line-height: 1.5;
         margin: 0;
@@ -145,7 +145,7 @@ function upgrade_css(): string
     .log-terminal {
         background: #1e1e1e;
         color: #e0e0e0;
-        font-family: var(--font-mono);
+        font-family: var(--font-mono),monospace;
         font-size: 13px;
         border-radius: 6px;
         padding: 15px;
@@ -155,7 +155,7 @@ function upgrade_css(): string
         line-height: 1.6;
     }
     code {
-        font-family: var(--font-mono);
+        font-family: var(--font-mono),monospace;
         background: #f1f5f9;
         padding: 2px 6px;
         border-radius: 4px;
@@ -453,12 +453,12 @@ if (!$canExtract || !$canArchive) {
 // Required PHP extensions — mirrors the ext-* requirements of composer.json
 // (mysqli included: the upgrade executes revisions against the DB). Keep in
 // sync with the required-extension check in setup/inc/step0.inc.php.
-$requiredExtensions = array(
+$requiredExtensions = [
     'curl', 'mbstring', 'intl', 'openssl', 'zip', 'fileinfo',
     'gd', 'iconv', 'dom', 'xmlreader', 'simplexml', 'libxml',
     'ctype', 'bcmath', 'mysqli'
-);
-$missingExtensions = array();
+];
+$missingExtensions = [];
 foreach ($requiredExtensions as $ext) {
     if (!extension_loaded($ext)) {
         $missingExtensions[] = $ext;
@@ -578,21 +578,19 @@ function normalize_version_tag(string $tag): string
 }
 
 /**
- * Detect the install flavour of a doc root: 'cmsgo' when the installation
+ * Detect the install flavor of a doc root: 'cmsgo' when the installation
  * defines CMSGO_* constants (cmsGo! whitelabel fork with its own version
  * schema), otherwise 'phpwcms'.
  */
 function get_install_flavour(string $docRoot): string
 {
     $cmsgoPattern = '/(?:const|define\s*\(\s*[\'\"])\s*CMSGO_VERSION/i';
-    foreach ([
+    if (array_any([
         $docRoot . '/include/inc_lib/revision/revision.php',
         $docRoot . '/setup/inc/setup.func.inc.php',
         $docRoot . '/include/inc_lib/default.inc.php',
-    ] as $candidate) {
-        if (is_file($candidate) && preg_match($cmsgoPattern, (string)@file_get_contents($candidate))) {
-            return 'cmsgo';
-        }
+    ], fn($candidate) => is_file($candidate) && preg_match($cmsgoPattern, (string)@file_get_contents($candidate)))) {
+        return 'cmsgo';
     }
     return 'phpwcms';
 }
@@ -1063,10 +1061,10 @@ function get_upgrade_user_table(mysqli $mysqli, string $prepend): string
         $res2->free();
     }
 
-    // Last fallback: scan all *_user tables. A whitelabel installation may use a
-    // brand prefix other than phpwcms (e.g. {db_prepend}cmsgo_user) while
-    // conf.inc.php still carries the default. Pick the table whose prefix
-    // matches the $prepend without the trailing default brand part.
+    // Last fallback: scan all *_user tables. A legacy whitelabel installation
+    // may use a custom prefix (e.g. {db_prepend}cmsgo_user) while conf.inc.php
+    // still carries the default. Pick the table whose prefix matches the
+    // $prepend without the trailing default phpwcms part.
     $dbPart = $p;
     if (str_ends_with($dbPart, 'phpwcms_')) {
         $dbPart = substr($dbPart, 0, -strlen('phpwcms_'));
@@ -1076,7 +1074,7 @@ function get_upgrade_user_table(mysqli $mysqli, string $prepend): string
         $fallback = '';
         while ($row = $res3->fetch_row()) {
             $tbl = (string)$row[0];
-            if (!str_ends_with($tbl, '_user') || $tbl === $candidate || $tbl === $candidate2) {
+            if ($tbl === $candidate || $tbl === $candidate2 || !str_ends_with($tbl, '_user')) {
                 continue;
             }
             $tblPrefix = substr($tbl, 0, -strlen('_user') - 1) . '_';
@@ -1099,6 +1097,20 @@ function get_upgrade_user_table(mysqli $mysqli, string $prepend): string
     }
 
     return $candidate;
+}
+
+/**
+ * Check whether the table list contains the expected prefix's user table.
+ *
+ * A plain str_starts_with() match is not enough: a legacy namespace prefix
+ * such as 'foo_' also prefixes 'foo_phpwcms_user', which belongs to a
+ * different installation prefix.
+ *
+ * @param string[] $tables
+ */
+function upgrade_prepend_matches_tables(string $expectedPrepend, array $tables): bool
+{
+    return $expectedPrepend === '' || in_array($expectedPrepend . 'user', $tables, true);
 }
 
 /**
@@ -1132,14 +1144,8 @@ function detect_actual_db_prepend(mysqli $mysqli, string $expectedPrepend): arra
     }
     $res->free();
 
-    // Check if expected prefix matches any table
-    $matchesExpected = false;
-    foreach ($result['all_tables'] as $tbl) {
-        if ($expectedPrepend === '' || str_starts_with($tbl, $expectedPrepend)) {
-            $matchesExpected = true;
-            break;
-        }
-    }
+    // Check whether the expected prefix has its user table.
+    $matchesExpected = upgrade_prepend_matches_tables($expectedPrepend, $result['all_tables']);
 
     if ($matchesExpected) {
         // Expected prefix is found — no mismatch
@@ -1189,72 +1195,164 @@ function detect_actual_db_prepend(mysqli $mysqli, string $expectedPrepend): arra
 }
 
 /**
- * Derive the brand_table_prefix value from a full detected table prefix.
+ * Resolve the full database table prefix.
  *
- * Strips the trailing '_' and, when a separate db_prepend part exists,
- * removes that part so only the brand segment remains.
+ * Mirrors phpwcms_table_prefix() in include/inc_lib/dbcon.inc.php: the
+ * updater runs independently and cannot load that file before the core
+ * release is in place.
  */
-function derive_brand_prefix_from_detected(string $detectedPrepend, string $dbPrependPart): string
+function upgrade_normalize_table_prefix(string $prefix): string
 {
-    $brand = rtrim($detectedPrepend, '_');
-    if ($dbPrependPart !== '' && str_starts_with($brand, rtrim($dbPrependPart, '_') . '_')) {
-        $brand = substr($brand, strlen(rtrim($dbPrependPart, '_') . '_'));
-    }
-    return $brand;
+    $prefix = rtrim(preg_replace('/[^a-zA-Z0-9_]/', '', trim($prefix)), '_');
+
+    return $prefix !== '' ? $prefix : 'phpwcms';
 }
 
 /**
- * Persist $phpwcms['brand_table_prefix'] to conf.inc.php.
+ * Resolve the effective prefix from a pre-retirement config.
  *
- * Updates the existing brand_table_prefix line. Legacy configs (cmsgo and
- * older forks) have no such line — in that case the line is appended right
- * after the db_prepend line, or at the end of the file when that too is absent.
- *
- * Returns false when the file is not writable or unreadable.
+ * Returns null when the config has no brand_table_prefix line; otherwise the
+ * combined db_prepend + brand prefix used by the previous release.
  */
-function persist_brand_table_prefix(string $configFile, string $brandPrefix, array $phpwcmsValues = []): bool
+function upgrade_legacy_table_prefix(array $config): ?string
 {
-    if ($brandPrefix === '' || !is_writable($configFile)) {
+    if (!array_key_exists('brand_table_prefix', $config)) {
+        return null;
+    }
+    $sanitize = static function (mixed $value): string {
+        return rtrim(preg_replace('/[^a-zA-Z0-9_]/', '', trim((string)$value)), '_');
+    };
+    $prepend = $sanitize($config['db_prepend'] ?? '');
+    $brand = $sanitize($config['brand_table_prefix'] ?? '');
+    if ($brand === '') {
+        $brand = 'phpwcms';
+    }
+    $prefix = trim($prepend . '_' . $brand, '_');
+
+    return $prefix !== '' ? $prefix : 'phpwcms';
+}
+
+/**
+ * Escape a value for a single- or double-quoted PHP string literal.
+ */
+function upgrade_escape_config_string(string $value, string $quote): string
+{
+    $value = str_replace(['\\', $quote], ['\\\\', '\\' . $quote], $value);
+    if ($quote === '"') {
+        $value = str_replace('$', '\\$', $value);
+    }
+
+    return $value;
+}
+
+/**
+ * Replace the value of a $phpwcms['<key>'] line in a conf.inc.php source,
+ * preserving the existing quote style.
+ *
+ * Anchored to the line start so commented-out settings are not touched.
+ * $replacements receives the number of patched lines.
+ */
+function upgrade_patch_config_setting(string $conf, string $key, string $value, ?int &$replacements = null): string
+{
+    $pattern = "/^(\\\$phpwcms\['" . preg_quote($key, '/') . "'\]\s*=\s*)(['\"])([^'\"\n]*)\\2([ \t]*;)(?=[ \t]*(?:(?:\/\/|#|\/\*).*)?$)/m";
+
+    return (string)preg_replace_callback(
+        $pattern,
+        static function (array $matches) use ($value): string {
+            return $matches[1] . $matches[2] . upgrade_escape_config_string($value, $matches[2]) . $matches[2] . $matches[4];
+        },
+        $conf,
+        -1,
+        $replacements
+    );
+}
+
+/**
+ * Strip the retired $phpwcms['brand_table_prefix'] line from a conf.inc.php source.
+ *
+ * Returns the (possibly modified) config source.
+ */
+function remove_legacy_brand_table_prefix(string $conf): string
+{
+    return (string)preg_replace(
+        "/^\\\$phpwcms\['brand_table_prefix'\]\s*=\s*(['\"])([^'\"\n]*)\\1[ \t]*;[^\n]*\n?/m",
+        '',
+        $conf
+    );
+}
+
+/**
+ * Remove the retired $phpwcms['brand_table_prefix'] line from a conf.inc.php
+ * file without changing the configured table prefix.
+ */
+function remove_legacy_brand_table_prefix_from_file(string $configFile): bool
+{
+    if (!is_writable($configFile)) {
         return false;
     }
     $conf = file_get_contents($configFile);
     if ($conf === false) {
         return false;
     }
-    $conf = preg_replace(
-        "/(\\\$phpwcms\['brand_table_prefix'\]\s*=\s*')[^']*(')/",
-        '${1}' . $brandPrefix . '${2}',
-        $conf,
-        -1,
-        $replacements
-    );
+    $stripped = remove_legacy_brand_table_prefix($conf);
+    if (preg_match("/^[ \t]*\\\$phpwcms\s*\[\s*['\"]brand_table_prefix['\"]\s*\]\s*=/m", $stripped)) {
+        return false;
+    }
+    if ($stripped === $conf) {
+        return true;
+    }
+
+    return file_put_contents($configFile, $stripped, LOCK_EX) !== false;
+}
+
+/**
+ * Persist the full table prefix to $phpwcms['db_prepend'] in conf.inc.php.
+ *
+ * Also removes the retired brand_table_prefix line and seeds a missing
+ * whitelabel_key line. Returns false when the file is not writable or
+ * unreadable.
+ */
+function persist_db_prepend(string $configFile, string $prefix, array $phpwcmsValues = []): bool
+{
+    $prefix = upgrade_normalize_table_prefix($prefix);
+    if (!is_writable($configFile)) {
+        return false;
+    }
+    $conf = file_get_contents($configFile);
+    if ($conf === false) {
+        return false;
+    }
+    $replacements = 0;
+    $conf = upgrade_patch_config_setting($conf, 'db_prepend', $prefix, $replacements);
     if ($replacements === 0) {
         // Line missing (legacy config) — insert it after db_prepend, falling
         // back to just before the closing PHP tag or at the end of the file.
-        $conf = insert_missing_config_setting($conf, 'brand_table_prefix', $brandPrefix);
+        $conf = insert_missing_config_setting($conf, 'db_prepend', $prefix);
     }
+    $conf = remove_legacy_brand_table_prefix($conf);
+    $phpwcmsValues['db_prepend'] = $prefix;
+
     // Seed any remaining missing whitelabel lines so later saves cannot fail
     return file_put_contents($configFile, ensure_whitelabel_config_lines($conf, $phpwcmsValues), LOCK_EX) !== false;
 }
 
 /**
  * Insert a $phpwcms[$key] = 'value'; line into a conf.inc.php source string
- * when it does not exist yet. Legacy configs (cmsgo and older forks) lack
- * the whitelabel_key / brand_table_prefix lines — the value is appended
- * right after the db_prepend line, or at the end of the file when that
- * is absent too.
+ * when it does not exist yet. Used for db_prepend and whitelabel_key in
+ * legacy configs (cmsgo and older forks). The value is appended right after
+ * the db_prepend line, or at the end of the file when that is absent too.
  *
  * Returns the (possibly modified) config source.
  */
 function insert_missing_config_setting(string $conf, string $key, string $value): string
 {
     $escaped = str_replace(['\\', "'"], ['\\\\', "\\'"], $value);
-    if (preg_match("/^\\\$phpwcms\['" . preg_quote($key, '/') . "'\]\s*=\s*'[^']*';/m", $conf)) {
+    if (preg_match("/^\\\$phpwcms\['" . preg_quote($key, '/') . "'\]\s*=\s*(['\"])[^'\"\n]*\\1\s*;/m", $conf)) {
         // Line already exists — persist via preg_replace by the caller is expected
         // to have handled it; append nothing.
         return $conf;
     }
-    $line = "\$phpwcms['{$key}'] = '{$escaped}';\n";
+    $line = "\$phpwcms['$key'] = '$escaped';\n";
     if (preg_match("/^\\\$phpwcms\['db_prepend'\][^\n]*\n/m", $conf, $m, PREG_OFFSET_CAPTURE)) {
         $insertAt = $m[0][1] + strlen($m[0][0]);
         return substr($conf, 0, $insertAt) . $line . substr($conf, $insertAt);
@@ -1267,17 +1365,17 @@ function insert_missing_config_setting(string $conf, string $key, string $value)
 }
 
 /**
- * Ensure all whitelabel-related config lines exist in a conf.inc.php source
- * string, seeding them from the current in-memory values (or empty defaults)
- * when the lines are missing. Keeps legacy configs (cmsgo and older forks)
- * writable by the upgrade's whitelabel handling without failing later.
+ * Ensure the whitelabel_key config line exists in a conf.inc.php source
+ * string, seeding it from the current in-memory value (or an empty default)
+ * when missing. Keeps legacy configs (cmsgo and older forks) writable by the
+ * upgrade's whitelabel handling without failing later.
  *
  * Returns the (possibly modified) config source.
  */
 function ensure_whitelabel_config_lines(string $conf, array $phpwcmsValues): string
 {
-    foreach (['whitelabel_key', 'brand_table_prefix'] as $key) {
-        if (preg_match("/^\\\$phpwcms\['" . preg_quote($key, '/') . "'\]\s*=\s*'[^']*';/m", $conf)) {
+    foreach (['whitelabel_key'] as $key) {
+        if (preg_match("/^\\\$phpwcms\['" . preg_quote($key, '/') . "'\]\s*=\s*(['\"])[^'\"\n]*\\1\s*;/m", $conf)) {
             continue;
         }
         $conf = insert_missing_config_setting($conf, $key, (string)($phpwcmsValues[$key] ?? ''));
@@ -1951,7 +2049,7 @@ function apply_release_zip(
             }
 
             // When a verified .update-manifest is present, copy ONLY files listed in it
-            if ($manifestVerified && !$item->isDir() && !isset($manifest[$relNormalized])) {
+            if ($manifestVerified && !isset($manifest[$relNormalized]) && !$item->isDir()) {
                 continue;
             }
 
@@ -2016,8 +2114,8 @@ function execute_post_upgrade_revisions(string $docRoot, ?callable $logger = nul
         // the revision engine writes lock and marker files there; point it at
         // the private storage root so r565 does not delete it mid-run
         $tmpDir = rtrim(upgrade_storage_path((string)($GLOBALS['phpwcms']['storage_path'] ?? ''), $docRoot), '/') . '/tmp';
-        if (!is_dir($tmpDir)) {
-            @mkdir($tmpDir, 0700, true);
+        if (!is_dir($tmpDir) && !mkdir($tmpDir, 0700, true) && !is_dir($tmpDir)) {
+            throw new RuntimeException(sprintf('Directory "%s" was not created', $tmpDir));
         }
         // The revision engine writes its lock and marker files there; a missing
         // or unwritable directory would fail every revision after the DB write.
@@ -2223,11 +2321,7 @@ if (empty($phpwcms['db_table']) || empty($phpwcms['db_user'])) {
     exit(1);
 }
 
-$_brand_prefix = !empty($phpwcms['brand_table_prefix']) ? preg_replace('/[^a-zA-Z0-9_]/', '', (string)$phpwcms['brand_table_prefix']) : 'phpwcms';
-if ($_brand_prefix === '') {
-    $_brand_prefix = 'phpwcms';
-}
-$dbPrepend = (!empty($phpwcms['db_prepend']) ? rtrim((string)$phpwcms['db_prepend'], '_') . '_' : '') . $_brand_prefix . '_';
+$dbPrepend = (upgrade_legacy_table_prefix($phpwcms) ?? upgrade_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''))) . '_';
 $installedVersion = get_installed_phpwcms_version($docRoot);
 $installedRevision = get_installed_phpwcms_revision($docRoot);
 // cmsGo! installs use their own version schema — only the revision is
@@ -2253,6 +2347,18 @@ if ($isCli) {
 
     cli_print("Detected phpwcms root: $docRoot\n", 'green');
     cli_print("Database connected: {$phpwcms['db_table']} (prefix: '$dbPrepend')\n\n");
+
+    // Resolve the real table prefix before authentication: legacy cmsgo and
+    // namespaced installations may still have a config value that does not
+    // match the tables. The detected prefix is only used for lookups here and
+    // is persisted after a successful login.
+    $cli_detected_prefix = '';
+    $cli_prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
+    if ($cli_prepend_check['mismatch'] && $cli_prepend_check['detected'] !== null) {
+        $cli_detected_prefix = upgrade_normalize_table_prefix((string)$cli_prepend_check['detected']);
+        $dbPrepend = $cli_detected_prefix . '_';
+        cli_print("Configured table prefix does not match the database. Using detected prefix '$dbPrepend' for authentication.\n\n", 'yellow');
+    }
 
     // 1. Admin Authentication
     cli_print("Authentication required (admin credentials of this installation):\n");
@@ -2290,13 +2396,13 @@ if ($isCli) {
         }
 
         cli_print("Authentication failed. Invalid username or password.\n", 'red');
-        // If the user table was resolved via fallback (whitelabel prefix),
-        // hint at the brand_table_prefix that likely needs to be configured.
+        // If the user table was resolved via fallback (custom table prefix),
+        // hint at the db_prepend value that likely needs to be configured.
         $cli_hint_table = get_upgrade_user_table($mysqli, $dbPrepend);
         if ($cli_hint_table !== $dbPrepend . 'user' && $cli_hint_table !== $dbPrepend . 'phpwcms_user') {
             $cli_hint_prefix = rtrim(substr($cli_hint_table, 0, -strlen('_user')), '_');
-            cli_print("Note: user accounts were found in '$cli_hint_table' — this looks like a whitelabel installation.\n");
-            cli_print("Set brand_table_prefix to '$cli_hint_prefix' in conf.inc.php and re-run.\n\n", 'yellow');
+            cli_print("Note: user accounts were found in '$cli_hint_table'.\n");
+            cli_print("Set db_prepend to '$cli_hint_prefix' in conf.inc.php and re-run.\n\n", 'yellow');
         }
     }
 
@@ -2305,9 +2411,7 @@ if ($isCli) {
         exit(1);
     }
 
-    // 2. Whitelabel License — asked BEFORE the DB table prefix verification,
-    // so a whitelabel license (and its brand_table_prefix) can be entered
-    // before the prefix mismatch check runs.
+    // 2. Whitelabel License
     cli_print("---------------------------------------------------------\n", 'blue');
     cli_print(" Whitelabel License\n", 'bold');
     cli_print("---------------------------------------------------------\n", 'blue');
@@ -2320,13 +2424,12 @@ if ($isCli) {
         $cli_validate_wl_key = 'setup_validate_whitelabel_key';
 
         $cli_current_key    = trim($phpwcms['whitelabel_key'] ?? '');
-        $cli_current_prefix = $phpwcms['brand_table_prefix'] ?? '';
         $cli_current_payload = $cli_current_key !== '' ? $cli_validate_wl_key($cli_current_key) : false;
 
         if ($cli_current_key === '') {
             cli_print("No whitelabel license configured (standard open-source mode).\n");
         } elseif ($cli_current_payload !== false) {
-            cli_print("Current license: VALID", 'green');
+            cli_print('Current license: VALID', 'green');
             $cli_wl_info = [];
             if (!empty($cli_current_payload['licensee'])) {
                 $cli_wl_info[] = 'Licensee: ' . $cli_current_payload['licensee'];
@@ -2337,14 +2440,10 @@ if ($isCli) {
             if (!empty($cli_current_payload['valid_until']) && (int)$cli_current_payload['valid_until'] > 0) {
                 $cli_wl_info[] = 'Expires: ' . date('Y-m-d', (int)$cli_current_payload['valid_until']);
             }
-            if (!empty($cli_current_payload['brand_table_prefix'])) {
-                $cli_wl_info[] = 'Prefix: ' . $cli_current_payload['brand_table_prefix'];
-            }
             if ($cli_wl_info) {
                 cli_print(' — ' . implode(' | ', $cli_wl_info));
             }
             cli_print("\n");
-            cli_print('Configured brand_table_prefix: ' . ($cli_current_prefix !== '' ? $cli_current_prefix : '(empty, defaults to phpwcms)') . "\n");
         } else {
             cli_print("Current license: INVALID or expired\n", 'red');
         }
@@ -2373,131 +2472,89 @@ if ($isCli) {
 
             if ($cli_key_attempts >= 3 && $cli_new_key !== '' && $cli_new_payload === false) {
                 cli_print("Whitelabel license update skipped after too many failed attempts.\n\n", 'yellow');
-            } else {
-                $cli_new_prefix = null;
-                if ($cli_new_payload !== false) {
-                    // Empty prefix falls back to phpwcms. Suggest a non-default value
-                    // from existing config or the license payload.
-                    $cli_prefix_suggestion = '';
-                    if ($cli_current_prefix !== '' && $cli_current_prefix !== 'phpwcms') {
-                        $cli_prefix_suggestion = $cli_current_prefix;
-                    } elseif (!empty($cli_new_payload['brand_table_prefix']) && $cli_new_payload['brand_table_prefix'] !== 'phpwcms') {
-                        $cli_prefix_suggestion = $cli_new_payload['brand_table_prefix'];
+            } elseif (is_writable($configFile)) {
+                // Write to conf.inc.php. The table prefix is config-only and
+                // is never changed by a license save.
+                $cli_conf = file_get_contents($configFile);
+                if ($cli_conf !== false) {
+                    $cli_key_replacements = 0;
+                    $cli_conf = upgrade_patch_config_setting($cli_conf, 'whitelabel_key', $cli_new_key, $cli_key_replacements);
+                    // Legacy configs lack the whitelabel_key line — insert it.
+                    if ($cli_key_replacements === 0) {
+                        $cli_conf = insert_missing_config_setting($cli_conf, 'whitelabel_key', $cli_new_key);
                     }
-                    $cli_prefix_input = cli_prompt('Brand Table Prefix (leave blank for default phpwcms' . ($cli_prefix_suggestion !== '' ? ", suggestion: $cli_prefix_suggestion" : '') . ')');
-                    $cli_new_prefix = preg_replace('/[^a-zA-Z0-9_]/', '', trim($cli_prefix_input));
-                    // 'phpwcms' is the default anyway — store empty instead
-                    if ($cli_new_prefix === 'phpwcms') {
-                        $cli_new_prefix = '';
-                    }
-                }
-
-                // Write to conf.inc.php. Clearing the license key leaves the
-                // configured brand_table_prefix untouched (no silent wipe).
-                if (is_writable($configFile)) {
-                    $cli_conf = file_get_contents($configFile);
-                    if ($cli_conf !== false) {
-                        $cli_esc_key = str_replace(['\\', "'"], ['\\\\', "\\'"], $cli_new_key);
-                        $cli_conf = preg_replace(
-                            "/(\\\$phpwcms\['whitelabel_key'\]\s*=\s*')[^']*(')/",
-                            '${1}' . $cli_esc_key . '${2}',
-                            $cli_conf,
-                            -1,
-                            $cli_key_replacements
-                        );
-                        $cli_prefix_replacements = 0;
-                        if ($cli_new_prefix !== null) {
-                            $cli_conf = preg_replace(
-                                "/(\\\$phpwcms\['brand_table_prefix'\]\s*=\s*')[^']*(')/",
-                                '${1}' . $cli_new_prefix . '${2}',
-                                $cli_conf,
-                                -1,
-                                $cli_prefix_replacements
-                            );
-                        }
-                        // Legacy configs lack the whitelabel_key / brand_table_prefix
-                        // lines — insert them instead of failing.
-                        if ($cli_key_replacements === 0) {
-                            $cli_conf = insert_missing_config_setting($cli_conf, 'whitelabel_key', $cli_new_key);
-                        }
-                        if ($cli_new_prefix !== null && $cli_prefix_replacements === 0) {
-                            $cli_conf = insert_missing_config_setting($cli_conf, 'brand_table_prefix', $cli_new_prefix);
-                        }
-                        if (file_put_contents($configFile, $cli_conf, LOCK_EX) !== false) {
-                            $phpwcms['whitelabel_key'] = $cli_new_key;
-                            if ($cli_new_prefix !== null) {
-                                $phpwcms['brand_table_prefix'] = $cli_new_prefix;
-                            }
-                            // Recompute $dbPrepend with updated values
-                            $cli_active_prefix = ($phpwcms['brand_table_prefix'] ?? '') !== '' ? $phpwcms['brand_table_prefix'] : 'phpwcms';
-                            $dbPrepend = (!empty($phpwcms['db_prepend']) ? rtrim((string)$phpwcms['db_prepend'], '_') . '_' : '') . $cli_active_prefix . '_';
-                            cli_print("Whitelabel license settings saved to $configFile\n", 'green');
-                            cli_print("Active brand_table_prefix: $cli_active_prefix\n\n");
-                        } else {
-                            cli_print("Error: Could not write to $configFile\n\n", 'red');
-                        }
+                    if (file_put_contents($configFile, $cli_conf, LOCK_EX) !== false) {
+                        $phpwcms['whitelabel_key'] = $cli_new_key;
+                        cli_print("Whitelabel license settings saved to $configFile\n\n", 'green');
                     } else {
-                        cli_print("Error: Could not read $configFile\n\n", 'red');
+                        cli_print("Error: Could not write to $configFile\n\n", 'red');
                     }
                 } else {
-                    cli_print("Error: $configFile is not writable. Settings not saved.\n\n", 'red');
+                    cli_print("Error: Could not read $configFile\n\n", 'red');
                 }
+            } else {
+                cli_print("Error: $configFile is not writable. Settings not saved.\n\n", 'red');
             }
         } else {
             cli_print("\n");
         }
     }
 
-    // 3. DB Table Prefix Verification
-    $cli_prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
+    // 3. DB Table Prefix Migration
+    $cli_config_prefix = upgrade_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''));
+    $cli_legacy_prefix = upgrade_legacy_table_prefix($phpwcms);
+    $cli_migrate_prefix = $cli_detected_prefix;
+    if ($cli_migrate_prefix === '' && $cli_legacy_prefix !== null && $cli_legacy_prefix !== $cli_config_prefix) {
+        $cli_migrate_prefix = $cli_legacy_prefix;
+    }
+    if ($cli_migrate_prefix !== '') {
+        cli_print("---------------------------------------------------------\n", 'blue');
+        cli_print(" DB Table Prefix Migration\n", 'bold');
+        cli_print("---------------------------------------------------------\n", 'blue');
+        if ($cli_detected_prefix !== '') {
+            cli_print("Detected prefix (from DB tables): '$cli_detected_prefix'\n");
+            cli_print("The configured db_prepend does not match the actual database tables.\n\n", 'yellow');
+        } else {
+            cli_print("Legacy whitelabel config detected (db_prepend + brand_table_prefix).\n\n");
+        }
+        if (cli_confirm("Preserve the table prefix by setting db_prepend to '$cli_migrate_prefix' in conf.inc.php?", true)) {
+            if (persist_db_prepend($configFile, $cli_migrate_prefix, $phpwcms)) {
+                $phpwcms['db_prepend'] = $cli_migrate_prefix;
+                unset($phpwcms['brand_table_prefix']);
+                $dbPrepend = $cli_migrate_prefix . '_';
+                $cli_prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
+                cli_print("db_prepend set to '$cli_migrate_prefix'. Continuing.\n\n", 'green');
+            } else {
+                $cli_persist_why = !is_writable($configFile)
+                    ? 'the file is not writable'
+                    : 'writing the file failed';
+                cli_print("Error: Could not update db_prepend in $configFile — $cli_persist_why.\n\n", 'red');
+            }
+        }
+    } elseif ($cli_legacy_prefix !== null) {
+        // Effective prefix is unchanged — remove the retired line only, so a
+        // later manual db_prepend change cannot be doubled by the legacy pair.
+        if (remove_legacy_brand_table_prefix_from_file($configFile)) {
+            unset($phpwcms['brand_table_prefix']);
+        } else {
+            cli_print("Warning: Could not remove the retired brand_table_prefix line from $configFile.\n\n", 'yellow');
+        }
+    }
     if ($cli_prepend_check['mismatch']) {
         $cli_detected = $cli_prepend_check['detected'];
         cli_print("---------------------------------------------------------\n", 'red');
-        cli_print(" DB Table Prefix Mismatch Detected\n", 'bold');
+        cli_print(" DB Table Prefix Mismatch — Upgrade Blocked\n", 'bold');
         cli_print("---------------------------------------------------------\n", 'red');
         cli_print("Expected prefix (from conf.inc.php): '$dbPrepend'\n");
-        cli_print("Detected prefix (from DB tables):    '$cli_detected'\n\n", 'yellow');
-        cli_print("The configured brand_table_prefix does not match the actual database tables.\n");
+        cli_print("Detected prefix (from DB tables):    '" . ($cli_detected ?? 'unknown') . "'\n\n", 'yellow');
         cli_print("Proceeding would backup and migrate the wrong (or no) tables.\n\n");
-        // Auto-preserve legacy/whitelabel prefixes (e.g. cmsgo from older versions).
-        // Prefer the prefix from a valid whitelabel license (the license step above
-        // lets the user enter it before this check); fall back to the detected tables.
-        $cli_db_part = (!empty($phpwcms['db_prepend']) ? rtrim((string)$phpwcms['db_prepend'], '_') . '_' : '');
-        $cli_brand = $cli_detected !== null ? derive_brand_prefix_from_detected($cli_detected, $cli_db_part) : '';
-        $cli_wl_payload = (!empty($phpwcms['whitelabel_key']) && function_exists('setup_validate_whitelabel_key'))
-            ? setup_validate_whitelabel_key((string)$phpwcms['whitelabel_key'])
-            : false;
-        if ($cli_wl_payload !== false && !empty($cli_wl_payload['brand_table_prefix'])) {
-            $cli_wl_brand = preg_replace('/[^a-zA-Z0-9_]/', '', (string)$cli_wl_payload['brand_table_prefix']);
-            if ($cli_wl_brand !== '' && $cli_wl_brand !== 'phpwcms') {
-                $cli_brand = $cli_wl_brand;
-            }
+        if ($cli_detected !== null) {
+            cli_print("To fix this, set db_prepend in conf.inc.php to the detected prefix ('" . rtrim((string)$cli_detected, '_') . "'), then re-run.\n\n");
+        } else {
+            cli_print("Could not determine the table prefix. Set db_prepend in conf.inc.php to the\n");
+            cli_print("full prefix used by this installation, then re-run.\n\n");
         }
-        if ($cli_brand !== '' && preg_match('/^[a-zA-Z0-9_]+$/', $cli_brand)) {
-            if (cli_confirm("Preserve the detected prefix by setting brand_table_prefix to '$cli_brand' in conf.inc.php?", true)) {
-                if (persist_brand_table_prefix($configFile, $cli_brand, $phpwcms)) {
-                    $phpwcms['brand_table_prefix'] = $cli_brand;
-                    $_brand_prefix = $cli_brand;
-                    $dbPrepend = $cli_db_part . $cli_brand . '_';
-                    $cli_prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
-                    cli_print("brand_table_prefix set to '$cli_brand'. Continuing.\n\n", 'green');
-                } else {
-                    $cli_persist_why = !is_writable($configFile)
-                        ? 'the file is not writable'
-                        : (strpos((string) @file_get_contents($configFile), "\$phpwcms['brand_table_prefix']") === false
-                            ? "the file does not contain a \$phpwcms['brand_table_prefix'] line (e.g. legacy cmsgo config that could not be migrated)"
-                            : 'writing the file failed');
-                    cli_print("Error: Could not update brand_table_prefix in $configFile — $cli_persist_why.\n\n", 'red');
-                }
-            }
-        }
-        if ($cli_prepend_check['mismatch']) {
-            cli_print("To fix this, set brand_table_prefix in conf.inc.php to match\n");
-            cli_print("the detected prefix ('" . rtrim((string)$cli_detected, '_') . "'), then re-run.\n\n");
-            cli_print("If this is a whitelabel installation, ensure a valid whitelabel\n");
-            cli_print("license with a matching brand_table_prefix is configured.\n\n");
-            exit(1);
-        }
+        exit(1);
     }
 
     // 4. Fetch Release Info
@@ -2591,7 +2648,7 @@ if ($isCli) {
     }
 
     if ($upgrade_storage_error !== '') {
-        cli_print("Private storage directory {$upgrade_storage_error} could not be created or is not writable.\n", 'red');
+        cli_print("Private storage directory $upgrade_storage_error could not be created or is not writable.\n", 'red');
         cli_print("Create it with mode 0700 for the PHP user, or set \$phpwcms['storage_path'] to a writable path.\n", 'yellow');
         exit(1);
     }
@@ -2739,6 +2796,14 @@ try {
     $error = 'Database connection is not available. Please check your configuration.';
 }
 
+// Resolve the effective prefix from configuration. Database detection runs
+// after a successful login only: anonymous requests must not scan the tables,
+// and a detected prefix must never be used for credential lookup.
+$web_detected_prefix = '';
+$web_legacy_prefix = upgrade_legacy_table_prefix($phpwcms);
+$web_config_prepend = upgrade_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''));
+$web_effective_prepend = $web_legacy_prefix ?? $web_config_prepend;
+
 // Server-side sliding-window rate limiter (persisted in content/tmp so dropping cookies cannot bypass it)
 function upgrade_rate_limit_dir(string $docRoot, array $phpwcms): string {
     $contentPath = trim((string)($phpwcms['content_path'] ?? 'content'), '/\\');
@@ -2762,9 +2827,9 @@ function upgrade_rate_limit(string $dir, string $bucket, int $maxAttempts, int $
     $limited = false;
     if (@flock($fp, LOCK_EX)) {
         $raw = stream_get_contents($fp);
-        $hits = is_string($raw) && $raw !== '' ? json_decode($raw, true) : array();
+        $hits = is_string($raw) && $raw !== '' ? json_decode($raw, true) : [];
         if (!is_array($hits)) {
-            $hits = array();
+            $hits = [];
         }
         $cutoff = $now - $windowSeconds;
         $hits = array_values(array_filter($hits, static function ($ts) use ($cutoff): bool {
@@ -2795,7 +2860,7 @@ function upgrade_rate_limit_clear(string $dir, string $bucket): void {
 }
 
 $upgradeRlDir = upgrade_rate_limit_dir($docRoot, $phpwcms);
-$upgradeClientIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$upgradeClientIp = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 
 // Brute-force throttling for browser sessions
 if (empty($_SESSION['upgrade_failed_attempts'])) {
@@ -2887,9 +2952,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'logout') {
         unset($_SESSION['upgrade_authenticated'], $_SESSION['upgrade_user'], $_SESSION['upgrade_2fa_pending']);
     } elseif ($action === 'save_whitelabel' && !empty($_SESSION['upgrade_authenticated'])) {
-        // Validate and persist whitelabel_key + brand_table_prefix to conf.inc.php
+        // Validate and persist whitelabel_key to conf.inc.php
         $wl_key_post    = trim($_POST['whitelabel_key'] ?? '');
-        $wl_prefix_post = preg_replace('/[^a-zA-Z0-9_]/', '', trim($_POST['brand_table_prefix'] ?? ''));
         $wl_save_error  = '';
 
         // License validation (sodium-based)
@@ -2908,52 +2972,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($wl_save_error === '' && is_writable($configFile)) {
             $wl_conf = file_get_contents($configFile);
             if ($wl_conf !== false) {
-                $wl_esc_key = str_replace(['\\', "'"], ['\\\\', "\\'"], $wl_key_post);
-                $wl_prefix_replacements = 0;
+                $wl_key_replacements = 0;
+                $wl_conf = upgrade_patch_config_setting($wl_conf, 'whitelabel_key', $wl_key_post, $wl_key_replacements);
 
-                // Patch whitelabel_key line — fail if the line is missing (unexpected conf.inc.php layout)
-                $wl_conf = preg_replace(
-                    "/(\\\$phpwcms\['whitelabel_key'\]\s*=\s*')[^']*(')/",
-                    "\${1}" . $wl_esc_key . '${2}',
-                    $wl_conf,
-                    -1,
-                    $wl_key_replacements
-                );
-                // Patch brand_table_prefix line only when a prefix change is part of
-                // this save (license present). Clearing the key keeps the configured
-                // prefix untouched so a custom prefix is never wiped silently.
-                $wl_esc_prefix = null;
-                if ($wl_payload !== false) {
-                    // 'phpwcms' is the default anyway — store empty instead
-                    $wl_esc_prefix = $wl_prefix_post === 'phpwcms' ? '' : $wl_prefix_post;
-                    $wl_conf = preg_replace(
-                        "/(\\\$phpwcms\['brand_table_prefix'\]\s*=\s*')[^']*(')/",
-                        "\${1}" . $wl_esc_prefix . '${2}',
-                        $wl_conf,
-                        -1,
-                        $wl_prefix_replacements
-                    );
-                }
-
-                // Legacy configs lack the whitelabel_key / brand_table_prefix
-                // lines — insert them instead of failing.
+                // Legacy configs lack the whitelabel_key line — insert it instead of failing.
                 if ($wl_key_replacements === 0) {
                     $wl_conf = insert_missing_config_setting($wl_conf, 'whitelabel_key', $wl_key_post);
-                }
-                if ($wl_esc_prefix !== null && $wl_prefix_replacements === 0) {
-                    $wl_conf = insert_missing_config_setting($wl_conf, 'brand_table_prefix', $wl_esc_prefix);
                 }
 
                 if (file_put_contents($configFile, $wl_conf, LOCK_EX) !== false) {
                     // Reload $phpwcms from the updated file so the page reflects the new state
-                    $phpwcms['whitelabel_key']     = $wl_key_post;
-                    if ($wl_esc_prefix !== null) {
-                        $phpwcms['brand_table_prefix'] = $wl_esc_prefix;
-                    }
-                    // Recompute $_brand_prefix and $dbPrepend so the same-request
-                    // prefix check reflects the saved values without a reload
-                    $_brand_prefix = ($phpwcms['brand_table_prefix'] ?? '') !== '' ? (string)$phpwcms['brand_table_prefix'] : 'phpwcms';
-                    $dbPrepend = (!empty($phpwcms['db_prepend']) ? rtrim((string)$phpwcms['db_prepend'], '_') . '_' : '') . $_brand_prefix . '_';
+                    $phpwcms['whitelabel_key'] = $wl_key_post;
                     $notice = 'Whitelabel license settings saved successfully.';
                 } else {
                     $wl_save_error = 'Could not write to ' . upgrade_html_specialchars($configFile) . '. Check file permissions.';
@@ -2975,7 +3004,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $isAuthenticated = !empty($_SESSION['upgrade_authenticated']);
 
-// Honour the storage-path override only after login, and create the tree only
+// Honor the storage-path override only after login, and create the tree only
 // for an authenticated request. The CLI branch above always exits, so only
 // browser requests reach this point.
 if ($isAuthenticated) {
@@ -3017,26 +3046,38 @@ if ($isAuthenticated) {
     if ($mysqli instanceof mysqli) {
         $prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
         if ($prepend_check['mismatch'] && $prepend_check['detected'] !== null) {
-            // Auto-preserve legacy/whitelabel prefixes (e.g. cmsgo from older
-            // versions): persist the detected brand prefix to conf.inc.php so
-            // the upgrade targets the tables that are actually there.
-            $web_db_part = (!empty($phpwcms['db_prepend']) ? rtrim((string)$phpwcms['db_prepend'], '_') . '_' : '');
-            $web_brand = derive_brand_prefix_from_detected((string)$prepend_check['detected'], $web_db_part);
-            $web_license_payload = trim((string)($phpwcms['whitelabel_key'] ?? '')) !== ''
-                ? setup_validate_whitelabel_key((string)$phpwcms['whitelabel_key'])
-                : false;
-            if ($web_brand !== '' && preg_match('/^[a-zA-Z0-9_]+$/', $web_brand)
-                && $web_license_payload === false
-                && ($phpwcms['brand_table_prefix'] ?? '') !== $web_brand
-                && persist_brand_table_prefix($configFile, $web_brand, $phpwcms)
-            ) {
-                $phpwcms['brand_table_prefix'] = $web_brand;
-                $_brand_prefix = $web_brand;
-                $dbPrepend = $web_db_part . $web_brand . '_';
+            $web_detected_prefix = upgrade_normalize_table_prefix((string)$prepend_check['detected']);
+        }
+
+        // Migrate a database-detected prefix, or a legacy config pair whose
+        // combined value differs from the configured db_prepend. The default
+        // pair (empty db_prepend + empty brand) resolves to phpwcms and is
+        // left untouched to avoid a session cookie rename on every update.
+        $web_migrate_prefix = $web_detected_prefix;
+        if ($web_migrate_prefix === '' && $web_legacy_prefix !== null && $web_legacy_prefix !== $web_config_prepend) {
+            $web_migrate_prefix = $web_legacy_prefix;
+        }
+        if ($web_migrate_prefix !== '') {
+            if (persist_db_prepend($configFile, $web_migrate_prefix, $phpwcms)) {
+                $phpwcms['db_prepend'] = $web_migrate_prefix;
+                unset($phpwcms['brand_table_prefix']);
+                $dbPrepend = $web_migrate_prefix . '_';
                 $prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
                 if (!$prepend_check['mismatch']) {
-                    $notice = 'Detected table prefix "' . upgrade_html_specialchars($dbPrepend) . '" — $phpwcms[\'brand_table_prefix\'] was set to \'' . upgrade_html_specialchars($web_brand) . '\' in conf.inc.php to preserve the existing tables.';
+                    $notice = 'Detected table prefix "' . upgrade_html_specialchars($dbPrepend) . '" — $phpwcms[\'db_prepend\'] was set to \'' . upgrade_html_specialchars($web_migrate_prefix) . '\' in conf.inc.php to preserve the existing tables.';
                 }
+            } else {
+                $error = 'Could not update db_prepend in ' . upgrade_html_specialchars($configFile) . '. Check file permissions.';
+                $dbPrepend = $web_effective_prepend . '_';
+                $prepend_check = detect_actual_db_prepend($mysqli, $dbPrepend);
+            }
+        } elseif ($web_legacy_prefix !== null) {
+            // Effective prefix is unchanged — remove the retired line only, so
+            // a later manual db_prepend change cannot be doubled by the pair.
+            if (remove_legacy_brand_table_prefix_from_file($configFile)) {
+                unset($phpwcms['brand_table_prefix']);
+            } else {
+                $error = 'Could not remove the retired brand_table_prefix line from ' . upgrade_html_specialchars($configFile) . '. Check file permissions.';
             }
         }
         if ($prepend_check['mismatch']) {
@@ -3142,20 +3183,8 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
             <?php
             // Evaluate current whitelabel state from conf.inc.php values
             $wl_current_key     = trim($phpwcms['whitelabel_key'] ?? '');
-            $wl_current_prefix  = $phpwcms['brand_table_prefix'] ?? '';
             $wl_sodium_available = function_exists('sodium_crypto_sign_verify_detached') && function_exists('sodium_hex2bin');
             $wl_current_payload = $wl_current_key !== '' ? setup_validate_whitelabel_key($wl_current_key) : false;
-
-            // Determine prefix display value: preserve real custom value only
-            if ($wl_current_payload !== false) {
-                $wl_prefix_display = ($wl_current_prefix !== '' && $wl_current_prefix !== 'phpwcms')
-                    ? $wl_current_prefix
-                    : ((!empty($wl_current_payload['brand_table_prefix']) && $wl_current_payload['brand_table_prefix'] !== 'phpwcms')
-                        ? $wl_current_payload['brand_table_prefix']
-                        : '');
-            } else {
-                $wl_prefix_display = '';
-            }
 
             // Show whitelabel card only when the upgrade itself is permitted.
             // While "Upgrade Not Permitted" is shown (revision too old, downgrade,
@@ -3165,7 +3194,7 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
             ?>
 
             <?php if (!empty($cmsgoMigrationNotice)): ?>
-                <div class="alert <?= strpos($cmsgoMigrationNotice, 'could not be updated') !== false ? 'alert-warning' : 'alert-success' ?> mb-4">
+                <div class="alert <?= str_contains($cmsgoMigrationNotice, 'could not be updated') ? 'alert-warning' : 'alert-success' ?> mb-4">
                     <?= $cmsgoMigrationNotice ?>
                 </div>
             <?php endif; ?>
@@ -3234,9 +3263,6 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
                                         if (!empty($wl_current_payload['valid_until']) && (int)$wl_current_payload['valid_until'] > 0) {
                                             $wl_info[] = 'Expires: <strong>' . date('Y-m-d', (int)$wl_current_payload['valid_until']) . '</strong>';
                                         }
-                                        if (!empty($wl_current_payload['brand_table_prefix'])) {
-                                            $wl_info[] = 'Prefix: <strong>' . upgrade_html_specialchars($wl_current_payload['brand_table_prefix']) . '</strong>';
-                                        }
                                         if ($wl_info) {
                                             echo ' &mdash; ' . implode(' &bull; ', $wl_info);
                                         }
@@ -3253,22 +3279,9 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
 
                                 <div class="mb-3">
                                     <label class="form-label fw-bold" for="wl-key">License Key</label>
-                                    <textarea name="whitelabel_key" id="wl-key" class="form-control" style="font-family:var(--font-mono);font-size:0.82em;" rows="3" placeholder="Paste your signed whitelabel license key here &hellip;"><?= upgrade_html_specialchars($wl_current_key) ?></textarea>
+                                    <textarea name="whitelabel_key" id="wl-key" class="form-control" style="font-family:var(--font-mono),monospace;font-size:0.82em;" rows="3" placeholder="Paste your signed whitelabel license key here &hellip;"><?= upgrade_html_specialchars($wl_current_key) ?></textarea>
                                     <div class="text-muted small mt-1">Leave empty to clear the license and revert to the standard open-source mode.</div>
                                 </div>
-
-                                <?php if ($wl_current_payload !== false): ?>
-                                <div class="mb-3">
-                                    <label class="form-label fw-bold" for="wl-prefix">Brand Table Prefix</label>
-                                    <input type="text" name="brand_table_prefix" id="wl-prefix" class="form-control" value="<?= upgrade_html_specialchars($wl_prefix_display) ?>" placeholder="phpwcms" maxlength="64" pattern="[a-zA-Z0-9_]*" style="max-width:280px;">
-                                    <div class="text-muted small mt-1">
-                                        Replaces <code>phpwcms</code> in all DB table names. Only <code>a-z A-Z 0-9 _</code> allowed.
-                                        <?php if (!empty($wl_current_payload['brand_table_prefix']) && $wl_current_payload['brand_table_prefix'] !== 'phpwcms'): ?>
-                                            License suggests: <code><?= upgrade_html_specialchars($wl_current_payload['brand_table_prefix']) ?></code>
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                                <?php endif; ?>
 
                                 <button type="submit" class="btn btn-primary btn-sm">Save License Settings</button>
                             </form>
@@ -3299,8 +3312,8 @@ $realContentPath = $phpwcms['content_path'] ?? 'content';
                         </table>
                         <p class="mb-1 fw-bold">To resolve:</p>
                         <ol class="mb-0 small ps-3">
-                            <li>If this is a <strong>whitelabel installation</strong>: enter a valid whitelabel license key with a matching <code>brand_table_prefix</code> in the card above and save.</li>
-                            <li>If this is a <strong>standard installation</strong> with a custom prefix: manually set <code>$phpwcms['brand_table_prefix']</code> in <code>conf.inc.php</code> to <code><?= upgrade_html_specialchars(rtrim((string)$prepend_check['detected'], '_')) ?></code>.</li>
+                            <li>Set <code>$phpwcms['db_prepend']</code> in <code>conf.inc.php</code> to the full table prefix shown above (without the trailing underscore), then reload this page.</li>
+                            <li>For a whitelabel/legacy installation, use the prefix that matches the cmsgo or brand tables already in the database.</li>
                         </ol>
                     </div>
                 </div>

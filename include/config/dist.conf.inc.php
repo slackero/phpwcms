@@ -16,7 +16,7 @@ $phpwcms['db_port']              = 3306;
 $phpwcms['db_user']              = '';
 $phpwcms['db_pass']              = '';
 $phpwcms['db_table']             = '';
-$phpwcms['db_prepend']           = '';
+$phpwcms['db_prepend']           = 'phpwcms'; // Full database table prefix (without trailing underscore)
 $phpwcms['db_pers']              = 0;
 $phpwcms['db_charset']           = 'utf8mb4';
 $phpwcms['db_collation']         = 'utf8mb4_unicode_ci';
@@ -212,6 +212,5 @@ $phpwcms['brand_custom_css']     = ''; // Custom backend stylesheet URL or path
 $phpwcms['brand_support_url']    = ''; // Custom support / documentation URL
 $phpwcms['brand_url']            = ''; // Custom website URL (defaults to brand_support_url if empty)
 $phpwcms['brand_copyright']      = ''; // Custom copyright text (defaults to licensee if empty)
-$phpwcms['brand_table_prefix']   = ''; // Custom database table prefix in whitelabel mode (default: phpwcms)
 
 define('PHPWCMS_INCLUDE_CHECK', true);

@@ -13,6 +13,7 @@ defined('PHPWCMS_SETUP_SESSION') || define('PHPWCMS_SETUP_SESSION', true);
 require_once __DIR__ . '/inc/session.inc.php';
 setup_start_session(dirname(__DIR__));
 
+/** @var array<string, mixed> $phpwcms */
 $phpwcms = array();
 
 require_once __DIR__ . '/inc/setup.func.inc.php';
@@ -20,9 +21,6 @@ require_once $DOCROOT . '/setup/setup.conf.inc.php';
 
 if (!empty($_SESSION['whitelabel_key']) && empty($phpwcms['whitelabel_key'])) {
     $phpwcms['whitelabel_key'] = $_SESSION['whitelabel_key'];
-}
-if (!empty($_SESSION['brand_table_prefix']) && empty($phpwcms['brand_table_prefix'])) {
-    $phpwcms['brand_table_prefix'] = $_SESSION['brand_table_prefix'];
 }
 if (!empty($_SESSION['brand_name']) && empty($phpwcms['brand_name'])) {
     $phpwcms['brand_name'] = $_SESSION['brand_name'];
@@ -42,7 +40,6 @@ if (is_file($DOCROOT . '/include/config/conf.inc.php')) {
 $step     = isset($_GET['step']) ? (int)$_GET['step'] : 0;
 $do       = isset($_POST['do']) ? (int)$_POST['do'] : 0;
 $err      = 0;
-$prepend  = $phpwcms["db_prepend"];
 
 if ($do && empty($NO_ACCESS)) {
     $setup_csrf_posted = isset($_POST['setup_csrf_token']) && is_string($_POST['setup_csrf_token']) ? $_POST['setup_csrf_token'] : '';

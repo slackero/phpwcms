@@ -37,13 +37,6 @@ if (isset($step)) {
                 $_SESSION['whitelabel_key'] = $submitted_key;
             } else {
                 unset($_SESSION['whitelabel_key']);
-                $phpwcms['brand_table_prefix'] = '';
-                unset($_SESSION['brand_table_prefix']);
-            }
-
-            if ($wl_payload !== false && !empty($wl_payload['brand_table_prefix']) && $wl_payload['brand_table_prefix'] !== 'phpwcms') {
-                $phpwcms['brand_table_prefix'] = preg_replace('/[^a-zA-Z0-9_]/', '', trim((string)$wl_payload['brand_table_prefix']));
-                $_SESSION['brand_table_prefix'] = $phpwcms['brand_table_prefix'];
             }
 
             write_conf_file($phpwcms);
@@ -94,11 +87,7 @@ if (isset($step)) {
         $phpwcms['db_user'] = slweg($_POST['db_user']);
         $phpwcms['db_pass'] = slweg($_POST['db_pass']);
         $phpwcms['db_table'] = slweg($_POST['db_table']);
-        $phpwcms['db_prepend'] = rtrim((string)preg_replace('/[^a-zA-Z0-9_]/', '', slweg($_POST['db_prepend'])), '_');
-        if (isset($_POST['brand_table_prefix'])) {
-            $phpwcms['brand_table_prefix'] = preg_replace('/[^a-zA-Z0-9_]/', '', trim((string)$_POST['brand_table_prefix']));
-            $_SESSION['brand_table_prefix'] = $phpwcms['brand_table_prefix'];
-        }
+        $phpwcms['db_prepend'] = setup_normalize_table_prefix(slweg($_POST['db_prepend'] ?? ''));
         $phpwcms['db_pers'] = empty($_POST['db_pers']) ? 0 : 1;
 
         $phpwcms['charset'] = 'utf-8'; // Fixed
@@ -145,8 +134,6 @@ if (isset($step)) {
             write_conf_file($phpwcms);
         }
         $err = 0;
-
-        $prepend = $phpwcms['db_prepend'];
 
         if(isset($_POST['dbsavesubmit'])) {
 
@@ -223,18 +210,15 @@ if (isset($step)) {
 
                     mysqli_free_result($result);
 
-                    $_brand_prefix = !empty($phpwcms['brand_table_prefix']) ? preg_replace('/[^a-zA-Z0-9_]/', '', $phpwcms['brand_table_prefix']) : 'phpwcms';
-                    if ($_brand_prefix === '') {
-                        $_brand_prefix = 'phpwcms';
-                    }
+                    $_db_prefix = setup_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''));
 
-                    $db_current_target = ($phpwcms['db_host'] ?? '') . ':' . ($phpwcms['db_port'] ?? 3306) . '/' . ($phpwcms['db_table'] ?? '') . '/' . ($phpwcms['db_prepend'] ?? '') . '/' . $_brand_prefix;
+                    $db_current_target = ($phpwcms['db_host'] ?? '') . ':' . ($phpwcms['db_port'] ?? 3306) . '/' . ($phpwcms['db_table'] ?? '') . '/' . $_db_prefix;
                     if (!empty($_SESSION['db_target']) && $_SESSION['db_target'] !== $db_current_target) {
                         unset($_SESSION['db_tables_created'], $_SESSION['db_no_create'], $_SESSION['admin_set'], $_SESSION['admin_save']);
                     }
                     $_SESSION['db_target'] = $db_current_target;
 
-                    if($result = mysqli_query($db, "SHOW TABLES LIKE '". ($phpwcms['db_prepend'] ? mysqli_real_escape_string($db, $phpwcms['db_prepend']) . '_' : '') . $_brand_prefix . "_user'")) {
+                    if($result = mysqli_query($db, "SHOW TABLES LIKE '". mysqli_real_escape_string($db, $_db_prefix) . "_user'")) {
 
                         if (!empty($result->num_rows)) {
                             if (empty($_SESSION['db_tables_created']) && empty($_SESSION['admin_set'])) {
@@ -288,11 +272,8 @@ if (isset($step)) {
 
                             // now read and display sql queries
 
-                            $_brand_prefix = !empty($phpwcms['brand_table_prefix']) ? preg_replace('/[^a-zA-Z0-9_]/', '', $phpwcms['brand_table_prefix']) : 'phpwcms';
-                            if ($_brand_prefix === '') {
-                                $_brand_prefix = 'phpwcms';
-                            }
-                            $_db_prepend = ($phpwcms['db_prepend'] ? mysqli_real_escape_string($db, $phpwcms['db_prepend']) . '_' : '') . $_brand_prefix . '_';
+                            $_db_prefix = setup_normalize_table_prefix((string)($phpwcms['db_prepend'] ?? ''));
+                            $_db_prepend = mysqli_real_escape_string($db, $_db_prefix) . '_';
 
                             $sql_data = read_textfile($DOCROOT . '/setup/default_sql/phpwcms_init.sql');
                             $sql_data = $sql_data . read_textfile($DOCROOT . '/setup/default_sql/phpwcms_inserts.sql');

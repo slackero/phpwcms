@@ -83,4 +83,4 @@ Modules are optional functional units (shop, calendar, glossary, newsletter, ads
 | Backend users / groups | `phpwcms_user`, `phpwcms_usergroup` |
 | Module data | one set per module (e.g. `phpwcms_shop`, `phpwcms_calendar`, `phpwcms_glossary`) |
 
-Table prefixes (`db_prepend`, brand prefix) are set in the admin panel during setup; [Installation](../installation/setup-wizard.md) explains.
+The table prefix (`db_prepend`) is set in the setup wizard's database step; [Installation](../installation/setup-wizard.md) explains.

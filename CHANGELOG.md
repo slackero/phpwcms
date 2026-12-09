@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Changed
+- **Database table prefix is configuration-only:** `$phpwcms['db_prepend']` now holds the full table prefix (for example `cmsgo` or `foo_phpwcms`) and `DB_PREPEND` is simply `<db_prepend>_`. The whitelabel-only `brand_table_prefix` key is retired: a license key no longer controls the schema, so an expired, invalid or missing key — or a server without the `sodium` extension — can no longer point the installation at nonexistent tables. The setup wizard exposes one *Table Prefix* field instead of the separate brand prefix. Custom prefixes from earlier releases are migrated by the standalone updater, which combines the legacy `db_prepend` namespace and `brand_table_prefix` value into one full prefix, persists it to `db_prepend`, and removes the legacy line; the default empty pair resolves to `phpwcms` and needs no rewrite. Until that migration runs, `dbcon.inc.php` still resolves the legacy pair, so in-app updates keep working; the CLI updater now detects the table prefix before authentication so legacy `cmsgo` tables can be found without manually editing `conf.inc.php` first. A license payload's legacy `brand_table_prefix` field is ignored.
+
 ## [2.0.0-beta.10] - 2026-12-08
 
 ### Added
