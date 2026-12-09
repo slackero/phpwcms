@@ -37,7 +37,7 @@ $news = new phpwcmsNews();
 ?>
     <div class="navBarLeft imgButton chatlist">
         &nbsp;&nbsp;
-        <a href="<?php echo $news->base_url ?>&amp;cntid=0&amp;action=edit" title="<?php echo $BL['be_news_create'] ?>"><img src="img/famfamfam/page_white_add.gif" alt="New" border="0" /><span><?php echo $BL['be_news_create'] ?></span></a>
+        <a href="<?php echo $news->base_url ?>&amp;cntid=0&amp;action=edit" title="<?php echo $BL['be_news_create'] ?>"><img src="img/famfamfam/page_white_add.svg" alt="New" border="0" /><span><?php echo $BL['be_news_create'] ?></span></a>
     </div>
 
     <form action="<?php echo $news->base_url ?>" method="post" id="paginate">
@@ -81,7 +81,7 @@ $news = new phpwcmsNews();
                     </td>
 
                     <td><input type="search" name="filter" id="filter" size="20" value="<?php echo html($news->filter) ?>" class="v12 width125" /></td>
-                    <td><input type="image" name="gofilter" src="img/famfamfam/action_go.gif" style="margin-left:2px" /></td>
+                    <td><input type="image" name="gofilter" src="img/famfamfam/action_go.svg" style="margin-left:2px" /></td>
                     <td class="nowrap">&nbsp;&nbsp;<?php echo $news->getPagination(); ?>&nbsp;&nbsp;</td>
                 </tr>
             </table></td>

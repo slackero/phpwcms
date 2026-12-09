@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - **Dependencies:** replaced the abandoned `greew/oauth2-azure-provider` with `ipwsystems/oauth2-entraid-provider` 2.0.0 (MIT). The provider class is now `IpwSystems\OAuth2\Client\Provider\EntraID`; constructor options are unchanged. `composer audit` is clean.
+- **Icons:** replaced the bundled FamFamFam Silk GIF/PNG icons with the SVG recreations from [nismo-camassia/famfamfam-silk-svg](https://github.com/nismo-camassia/famfamfam-silk-svg) v1.3.6 (CC BY 4.0). Backend, module and setup icon references now use `.svg`; the legacy file names are kept and the mapping is documented in `img/famfamfam/README.md`. The FamFamFam flag icons in `img/famfamfam/lang/` are unchanged.
 
 ### Security
 - **Vendor backports for CVE-2026-111234 and CVE-2026-142188:** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.

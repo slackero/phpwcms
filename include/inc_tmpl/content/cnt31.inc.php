@@ -282,7 +282,7 @@ for($max_image_col = 1; $max_image_col <= 25; $max_image_col++) {
                 <tr>
                     <td class="tdbottom5"><em title="<?php echo $sort_up_down; ?>" class="handle" style="margin:0 5px;">&nbsp;</em></td>
                     <td colspan="2"></td>
-                    <td class="tdbottom5" colspan="3"><a href="#" onclick="return deleteImgElement('image_<?php echo $key ?>');"><img src="img/famfamfam/image_delete.gif" alt="" border="" /></a></td>
+                    <td class="tdbottom5" colspan="3"><a href="#" onclick="return deleteImgElement('image_<?php echo $key ?>');"><img src="img/famfamfam/image_delete.svg" alt="" border="" /></a></td>
                 </tr>
 
                 <tr>
@@ -715,7 +715,7 @@ include PHPWCMS_ROOT.'/include/inc_lib/wysiwyg.editor.inc.php';
         new_entry += '<'+'table border="0" cellpadding="0" cellspacing="0" summary=""'+'>';
         new_entry += '<'+'tr>';
         new_entry += '<'+'td colspan="3"><'+'/td>';
-        new_entry += '<'+'td class="tdbottom5"><a href="#" onclick="return deleteImgElement(\'image_'+entry_number+'\');"><img src="img/famfamfam/image_delete.gif" alt="" border="" /'+'><'+'/a></'+'td>';
+        new_entry += '<'+'td class="tdbottom5"><a href="#" onclick="return deleteImgElement(\'image_'+entry_number+'\');"><img src="img/famfamfam/image_delete.svg" alt="" border="" /'+'><'+'/a></'+'td>';
         new_entry += '<'+'/tr>';
         new_entry += '<'+'tr>';
         new_entry += '<'+'td class="chatlist right">';

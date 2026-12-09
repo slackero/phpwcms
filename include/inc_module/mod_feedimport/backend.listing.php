@@ -12,7 +12,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
 <div class="navBarLeft imgButton chatlist">
 	&nbsp;&nbsp;
-	<a href="<?php echo MODULE_HREF ?>&amp;edit=0" title="<?php echo $BLM['create_new'] ?>"><img src="img/famfamfam/rss_add.png" alt="Add" border="0" /><span><?php echo $BLM['create_new'] ?></span></a>
+	<a href="<?php echo MODULE_HREF ?>&amp;edit=0" title="<?php echo $BLM['create_new'] ?>"><img src="img/famfamfam/rss_add.svg" alt="Add" border="0" /><span><?php echo $BLM['create_new'] ?></span></a>
 </div>
 
 <!-- No Pagination or filter -->
@@ -36,7 +36,7 @@ foreach($data as $row) {
 	echo '<tr style="cursor:pointer"'.( ($row_count % 2) ? ' bgcolor="#F3F5F8"' : '' );
 	echo ' onclick="document.location=\''.MODULE_HREF.'&amp;edit='.$row["cnt_id"].'\';">'.LF;
 	echo '<td width="25" style="padding:2px 3px 2px 4px;">';
-	echo '<img src="img/famfamfam/rss.png" alt="'.$BLM['backend_menu'].'" /></td>'.LF;
+	echo '<img src="img/famfamfam/rss.svg" alt="'.$BLM['backend_menu'].'" /></td>'.LF;
 	echo '<td class="dir nowrap" width="55%" style="padding-left:3px" nowrap="nowrap">'.html($row['cnt_name'])."</td>\n";
 
 	echo '<td class="dir nowrap" width="35%" nowrap="nowrap">&nbsp;'.$url."&nbsp;&nbsp;</td>\n";

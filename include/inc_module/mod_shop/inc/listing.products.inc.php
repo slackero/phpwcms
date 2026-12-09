@@ -108,7 +108,7 @@ if($_SESSION['detail_page'] > $_entry['pages_total']) {
 
 <div class="navBarLeft imgButton chatlist">
     &nbsp;&nbsp;
-    <a href="<?php echo shop_url(array('controller=prod', 'edit=0')) ?>" title="<?php echo $BLM['create_new_prod'] ?>"><img src="img/famfamfam/package_add.gif" alt="Add" border="0" /><span><?php echo $BLM['create_new_prod'] ?></span></a>
+    <a href="<?php echo shop_url(array('controller=prod', 'edit=0')) ?>" title="<?php echo $BLM['create_new_prod'] ?>"><img src="img/famfamfam/package_add.svg" alt="Add" border="0" /><span><?php echo $BLM['create_new_prod'] ?></span></a>
 </div>
 
 
@@ -130,9 +130,9 @@ if($_entry['pages_total'] > 1) {
     echo '<td>';
     if($_SESSION['detail_page'] > 1) {
         echo '<a href="'. shop_url( array('controller=prod', 'page='.($_SESSION['detail_page']-1)) ) . '">';
-        echo '<img src="img/famfamfam/action_back.gif" alt="" border="0" /></a>';
+        echo '<img src="img/famfamfam/action_back.svg" alt="" border="0" /></a>';
     } else {
-        echo '<img src="img/famfamfam/action_back.gif" alt="" border="0" class="inactive" />';
+        echo '<img src="img/famfamfam/action_back.svg" alt="" border="0" class="inactive" />';
     }
     echo '</td>';
     echo '<td><input type="text" name="page" id="page" maxlength="4" size="4" value="'.$_SESSION['detail_page'];
@@ -141,9 +141,9 @@ if($_entry['pages_total'] > 1) {
     echo '<td>';
     if($_SESSION['detail_page'] < $_entry['pages_total']) {
         echo '<a href="'.shop_url( array('controller=prod', 'page='.($_SESSION['detail_page']+1)) ) .'">';
-        echo '<img src="img/famfamfam/action_forward.gif" alt="" border="0" /></a>';
+        echo '<img src="img/famfamfam/action_forward.svg" alt="" border="0" /></a>';
     } else {
-        echo '<img src="img/famfamfam/action_forward.gif" alt="" border="0" class="inactive" />';
+        echo '<img src="img/famfamfam/action_forward.svg" alt="" border="0" class="inactive" />';
     }
     echo '</td><td class="chatlist">&nbsp;|&nbsp;</td>';
 
@@ -160,7 +160,7 @@ if($_entry['pages_total'] > 1) {
                 }
 
                 ?>" class="textinput" style="margin:0 2px 0 0;width:110px;text-align:left;" title="filter results by username, name or email" /></td>
-                <td><input type="image" name="gofilter" src="img/famfamfam/action_go.gif" style="margin-right:3px;" /></td>
+                <td><input type="image" name="gofilter" src="img/famfamfam/action_go.svg" style="margin-right:3px;" /></td>
 
             </tr>
         </table></td>
@@ -209,7 +209,7 @@ if($data) {
         echo '<tr'.( ($row_count % 2) ? ' class="adsAltRow"' : '' ).'>'.LF;
 
         echo '<td width="25" style="padding:2px 3px 2px 4px;">';
-        echo '<img src="img/famfamfam/package.gif" alt="'.$BLM['shop_product'].'" /></td>'.LF;
+        echo '<img src="img/famfamfam/package.svg" alt="'.$BLM['shop_product'].'" /></td>'.LF;
 
         echo '<td class="dir">';
         if(SHOP_FELANG_SUPPORT) {

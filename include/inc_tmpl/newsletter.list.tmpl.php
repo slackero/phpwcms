@@ -74,7 +74,7 @@ if($_SESSION['newsletter_page'] < 1) {
 
 <div class="navBarLeft imgButton chatlist">
 	&nbsp;&nbsp;
-	<a href="phpwcms.php?do=messages&amp;p=3&amp;s=0&amp;edit=1"><img src="img/famfamfam/email_add.gif" alt="Add" border="0" /><span><?php echo $BL['be_newsletter_new'] ?></span></a>
+	<a href="phpwcms.php?do=messages&amp;p=3&amp;s=0&amp;edit=1"><img src="img/famfamfam/email_add.svg" alt="Add" border="0" /><span><?php echo $BL['be_newsletter_new'] ?></span></a>
 </div>
 
 
@@ -87,9 +87,9 @@ if($_newsletter['pages_total'] > 1) {
 	echo '<table border="0" cellpadding="0" cellspacing="0" summary=""><tr><td>';
 	if($_SESSION['newsletter_page'] > 1) {
 		echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;page='.($_SESSION['newsletter_page']-1).'">';
-		echo '<img src="img/famfamfam/action_back.gif" alt="" border="0" /></a>';
+		echo '<img src="img/famfamfam/action_back.svg" alt="" border="0" /></a>';
 	} else {
-		echo '<img src="img/famfamfam/action_back.gif" alt="" border="0" class="inactive" />';
+		echo '<img src="img/famfamfam/action_back.svg" alt="" border="0" class="inactive" />';
 	}
 	echo '</td>';
 	echo '<td><input type="text" name="page" id="page" maxlength="4" size="4" value="'.$_SESSION['newsletter_page'];
@@ -98,9 +98,9 @@ if($_newsletter['pages_total'] > 1) {
 	echo '<td>';
 	if($_SESSION['newsletter_page'] < $_newsletter['pages_total']) {
 		echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;page='.($_SESSION['newsletter_page']+1).'">';
-		echo '<img src="img/famfamfam/action_forward.gif" alt="" border="0" /></a>';
+		echo '<img src="img/famfamfam/action_forward.svg" alt="" border="0" /></a>';
 	} else {
-		echo '<img src="img/famfamfam/action_forward.gif" alt="" border="0" class="inactive" />';
+		echo '<img src="img/famfamfam/action_forward.svg" alt="" border="0" class="inactive" />';
 	}
 	echo '</td></tr></table>';
 } else {
@@ -159,10 +159,10 @@ if($_newsletter['pages_total'] > 1) {
 			$count_recipient	= countNewsletterRecipients($row['newsletter_vars']['subscription']);
 
 			if(empty($row["newsletter_active"]) || !$count_queue) {
-				echo '<img src="img/famfamfam/email.gif" alt="NL" title="ID:'.$row["newsletter_id"].'" />';
+				echo '<img src="img/famfamfam/email.svg" alt="NL" title="ID:'.$row["newsletter_id"].'" />';
 			} else {
 				echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;s='.$row["newsletter_id"];
-				echo '&amp;send=1"><img src="img/famfamfam/email_go.gif" alt="Send" border="0" title="ID:'.$row["newsletter_id"].'"></a>';
+				echo '&amp;send=1"><img src="img/famfamfam/email_go.svg" alt="Send" border="0" title="ID:'.$row["newsletter_id"].'"></a>';
 			}
 
 			echo '</td>'.LF;

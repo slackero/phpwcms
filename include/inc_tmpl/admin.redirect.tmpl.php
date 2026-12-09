@@ -129,7 +129,7 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
 			<tr>
 				<td width="30%" class="nowrap chatlist">
 					<a href="phpwcms.php?do=admin&amp;p=14&amp;rid=0" title="<?php echo $BL['be_new_linkredirect'] ?>">
-						<img src="img/famfamfam/arrow_forward.png" alt="Add" border="0" style="vertical-align:middle;" /><?php echo $BL['be_new_linkredirect'] ?>
+						<img src="img/famfamfam/arrow_forward.svg" alt="Add" border="0" style="vertical-align:middle;" /><?php echo $BL['be_new_linkredirect'] ?>
 					</a>
 				</td>
 				<td style="padding:0 10px 0 20px;" class="nowrap">
@@ -146,23 +146,23 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
 		if($_entry['pages_total'] > 1) {
 			echo '<td class="chatlist nowrap" style="padding:0 10px 0 0;">';
 			if($_SESSION['redirect_detail_page'] > 1) {
-				echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;page='.($_SESSION['redirect_detail_page']-1).'"><img src="img/famfamfam/action_back.gif" alt="" style="vertical-align:middle;margin:0 3px;" /></a>';
+				echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;page='.($_SESSION['redirect_detail_page']-1).'"><img src="img/famfamfam/action_back.svg" alt="" style="vertical-align:middle;margin:0 3px;" /></a>';
 			} else {
-				echo '<img src="img/famfamfam/action_back.gif" alt="" class="inactive" style="vertical-align:middle;margin:0 3px;" />';
+				echo '<img src="img/famfamfam/action_back.svg" alt="" class="inactive" style="vertical-align:middle;margin:0 3px;" />';
 			}
 
 			echo '<input type="text" name="page" id="page" maxlength="4" size="4" value="'.$_SESSION['redirect_detail_page'].'" class="width20 f11b center-text" />/'.$_entry['pages_total'];
 			if($_SESSION['redirect_detail_page'] < $_entry['pages_total']) {
-				echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;page='.($_SESSION['redirect_detail_page']+1).'"><img src="img/famfamfam/action_forward.gif" alt="" style="vertical-align:middle;margin:0 3px;" /></a>';
+				echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;page='.($_SESSION['redirect_detail_page']+1).'"><img src="img/famfamfam/action_forward.svg" alt="" style="vertical-align:middle;margin:0 3px;" /></a>';
 			} else {
-				echo '<img src="img/famfamfam/action_forward.gif" alt="" class="inactive" style="vertical-align:middle;margin:0 3px;" />';
+				echo '<img src="img/famfamfam/action_forward.svg" alt="" class="inactive" style="vertical-align:middle;margin:0 3px;" />';
 			}
 			echo '</td>';
 		}
 ?>
 				<td style="padding:0 10px 0 0;" class="nowrap">
 					<input type="search" name="filter" size="10" value="<?php	if(isset($_POST['filter']) && is_array($_POST['filter']) ) echo html(implode(' ', $_POST['filter'])); ?>" class="width100" />
-					<input type="image" name="gofilter" src="img/famfamfam/action_go.gif" style="vertical-align:middle;" />
+					<input type="image" name="gofilter" src="img/famfamfam/action_go.svg" style="vertical-align:middle;" />
 				</td>
 
 				<td class="chatlist nowrap" align="right" width="30%">

@@ -301,7 +301,7 @@ if($BE['LANG'] == 'ar') {
                 if(!empty($_SESSION['phpwcms_backend_search'])) {
                     echo html_specialchars($_SESSION['phpwcms_backend_search']);
                 }
-            ?>" class="backend-search-input v11" /><input type="image" src="img/famfamfam/magnifier.png" class="backend-search-button" />
+            ?>" class="backend-search-input v11" /><input type="image" src="img/famfamfam/magnifier.svg" class="backend-search-button" />
 
         </form>
 

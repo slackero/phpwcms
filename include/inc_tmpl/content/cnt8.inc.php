@@ -369,7 +369,7 @@ initMootoolsAutocompleter();
                 <td>&nbsp;</td>
                 <td><input type="checkbox" name="teaser_filter_category_by_tags" id="filter_category_by_tags" value="1"<?php if($content['alink']['filter_tags'] !== null) echo ' checked="checked"'; ?> /></td>
                 <td class="chatlist"><label for="teaser_filter_category_by_tags">&nbsp;<?php echo $BL['be_filter_with_tags'] ?>&nbsp;</label></td>
-                <td><input type="image" src="img/famfamfam/magnifier.png" class="backend-search-button" name="Submit"></td>
+                <td><input type="image" src="img/famfamfam/magnifier.svg" class="backend-search-button" name="Submit"></td>
             </tr>
         </table>
     </td>

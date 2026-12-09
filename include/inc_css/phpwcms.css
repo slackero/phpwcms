@@ -611,7 +611,7 @@
 }
 
 .errorInputText {
-    background: #FFECEC url(../../img/famfamfam/cancel.gif) no-repeat right;
+    background: #FFECEC url(../../img/famfamfam/cancel.svg) no-repeat right;
     border: 1px solid #C30;
     color: #C30;
     padding: 2px 1px;
@@ -1563,7 +1563,7 @@ br.clear {
 }
 
 button span.btn_image_add {
-    background: url(../../img/famfamfam/image_add.gif) no-repeat left center;
+    background: url(../../img/famfamfam/image_add.svg) no-repeat left center;
     float: left;
     font-size: 12px;
     font-weight: 700;
@@ -1578,7 +1578,7 @@ button.btn_add_tab {
 }
 
 button.btn_add_tab span {
-    background: url(../../img/famfamfam/tab_add.gif) no-repeat 5px center;
+    background: url(../../img/famfamfam/tab_add.svg) no-repeat 5px center;
     float: left;
     font-size: 12px;
     line-height: 1.5em;
@@ -1596,7 +1596,7 @@ div.checkbox-list.checkbox-list-darker {
 }
 
 div.status_message_error {
-    background: #FFC6C6 url(../../img/famfamfam/exclamation.png) no-repeat 4px 4px !important;
+    background: #FFC6C6 url(../../img/famfamfam/exclamation.svg) no-repeat 4px 4px !important;
     border: 1px solid #C30;
     color: #C03;
     font-size: 12px;
@@ -1606,7 +1606,7 @@ div.status_message_error {
 }
 
 div.status_message_info {
-    background: #FEE16C url(../../img/famfamfam/information.png) no-repeat 4px 4px !important;
+    background: #FEE16C url(../../img/famfamfam/information.svg) no-repeat 4px 4px !important;
     border: 1px solid #FC0;
     color: #363C47;
     font-size: 12px;
@@ -1616,7 +1616,7 @@ div.status_message_info {
 }
 
 div.status_message_success {
-    background: #DEF9AC url(../../img/famfamfam/accept.png) no-repeat 4px 4px !important;
+    background: #DEF9AC url(../../img/famfamfam/accept.svg) no-repeat 4px 4px !important;
     border: 1px solid #090;
     color: #060;
     font-size: 12px;
@@ -1626,7 +1626,7 @@ div.status_message_success {
 }
 
 div.status_message_warning {
-    background: #FFC6C6 url(../../img/famfamfam/exclamation.png) no-repeat 4px 4px !important;
+    background: #FFC6C6 url(../../img/famfamfam/exclamation.svg) no-repeat 4px 4px !important;
     border: 1px solid #C30;
     color: #C03;
     font-size: 12px;
@@ -1964,7 +1964,7 @@ table.listing td a {
 }
 
 table.listing td.colfirst {
-    background: url(../../img/famfamfam/page_white.gif) no-repeat 1px center;
+    background: url(../../img/famfamfam/page_white.svg) no-repeat 1px center;
     padding-left: 21px;
     white-space: nowrap;
 }
