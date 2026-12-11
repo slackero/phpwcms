@@ -442,17 +442,17 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.4",
-            "version_normalized": "7.17.4.0",
+            "version": "7.18.0",
+            "version_normalized": "7.18.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3"
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
                 "shasum": ""
             },
             "require": {
@@ -471,7 +471,7 @@
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "ext-curl": "*",
                 "guzzle/client-integration-tests": "3.0.3",
-                "guzzlehttp/test-server": "^0.7",
+                "guzzlehttp/test-server": "^0.8",
                 "php-http/message-factory": "^1.1",
                 "phpunit/phpunit": "^8.5.52 || ^9.6.34",
                 "psr/log": "^1.1 || ^2.0 || ^3.0"
@@ -481,7 +481,7 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
-            "time": "2026-12-07T03:06:33+00:00",
+            "time": "2026-12-10T17:25:01+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -553,7 +553,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.4"
+                "source": "https://github.com/guzzle/guzzle/tree/7.18.0"
             },
             "funding": [
                 {
@@ -867,17 +867,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.11",
-            "version_normalized": "2.10.11.0",
+            "version": "2.10.12",
+            "version_normalized": "2.10.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
+                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
+                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
                 "shasum": ""
             },
             "require": {
@@ -911,7 +911,7 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-12-01T12:13:14+00:00",
+            "time": "2026-12-10T23:24:15+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {

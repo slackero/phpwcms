@@ -6,10 +6,19 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+## [2.10.12] - 2026-12-10
+
+### Fixed
+- Fixed a description list description whose blocks are separated by a blank line, such as two paragraphs, being rendered as tight; its paragraphs are now wrapped in `<p>` tags instead of being merged together, as in Markdown Extra (#1191)
+- Fixed a PHP 8.5 deprecation warning about `ReflectionProperty::setAccessible()` in `FallbackNodeXmlRenderer` (#1198)
+- Fixed a line with only a pipe, such as `|`, being added to a table as an empty row; now it ends the table, as in GFM (#1197)
+- Fixed a delimiter row indented by four or more columns starting a table instead of continuing the paragraph, as in GFM (#1187)
+
 ## [2.10.11] - 2026-12-01
 
 ### Changed
 - Improved the speed and memory usage of advancing the cursor through lines that contain tabs (#1183)
+- Documented that `Cursor::advanceBy()` does not support negative counts; this was never supported, and the documentation now says so explicitly. Use `saveState()` and `restoreState()` to move the cursor back instead (#1189, #1190)
 
 ## [2.10.10] - 2026-11-26
 
@@ -952,7 +961,8 @@ No changes were introduced since the previous release.
     - Alternative 1: Use `CommonMarkConverter` or `GithubFlavoredMarkdownConverter` if you don't need to customize the environment
     - Alternative 2: Instantiate a new `Environment` and add the necessary extensions yourself
 
-[unreleased]: https://github.com/thephpleague/commonmark/compare/2.10.11...HEAD
+[unreleased]: https://github.com/thephpleague/commonmark/compare/2.10.12...HEAD
+[2.10.12]: https://github.com/thephpleague/commonmark/compare/2.10.11...2.10.12
 [2.10.11]: https://github.com/thephpleague/commonmark/compare/2.10.10...2.10.11
 [2.10.10]: https://github.com/thephpleague/commonmark/compare/2.10.9...2.10.10
 [2.10.9]: https://github.com/thephpleague/commonmark/compare/2.10.8...2.10.9
