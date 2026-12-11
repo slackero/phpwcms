@@ -1228,6 +1228,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     } else {
                         $cnt_form['upload_value']['exclude'] = '';
                     }
+                    $cnt_form_upload_dir = '';
                     if($cnt_form["fields"][$key]['required'] && empty($_FILES[$POST_name]['name'])) {
                         $POST_ERR[$key] = $cnt_form["fields"][$key]['error'];
                         $POST_ERR[$key] = str_replace('{MAXLENGTH}', '', $POST_ERR[$key]);

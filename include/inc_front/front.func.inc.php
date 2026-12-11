@@ -4456,7 +4456,7 @@ function getArticleMenuTitle($data) {
 /**
  * Add HTML Head meta tag
  */
-function set_meta($name='', $content=null, $type=FALSE, $return=false, $allow_multiple=false) {
+function set_meta($name='', $content=null, bool|string|null $type=false, $return=false, $allow_multiple=false) {
     if(empty($name) || !is_string($content)) {
         return NULL;
     }
@@ -4464,11 +4464,13 @@ function set_meta($name='', $content=null, $type=FALSE, $return=false, $allow_mu
     $meta  = '  <meta ';
     if($type === FALSE) {
         $meta .= 'name';
-    } elseif($type == 'prop' || $type == 'property') {
+    } elseif($type === TRUE) {
+        $meta .= 'http-equiv';
+    } elseif($type === 'prop' || $type === 'property') {
         $meta .= 'property';
-    } elseif($type == 'itemprop') {
+    } elseif($type === 'itemprop') {
         $meta .= 'itemprop';
-    } elseif($type === TRUE || $type == 'http-equiv') {
+    } elseif($type === 'http-equiv') {
         $meta .= 'http-equiv';
     } elseif($type) {
         $meta .= $type;

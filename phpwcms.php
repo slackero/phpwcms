@@ -38,6 +38,7 @@ $BE = [
 
 require_once __DIR__.'/include/config/conf.inc.php';
 require_once __DIR__.'/include/inc_lib/default.inc.php';
+$phpwcms = phpwcms_config($phpwcms);
 require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
@@ -401,11 +402,11 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                 echo '<ul class="submenu"><li class="submenu-title">' . html($BL['be_nav_files']) . '</li>' . $subnav . '</ul></li>';
             }
 
-            if (!empty($phpwcms['enable_backend_module']) && in_array($_SESSION['wcs_user_id'], $grouparray['module'])) {
+            if (!empty($phpwcms['enable_backend_module'] ?? false) && in_array($_SESSION['wcs_user_id'], $grouparray['module'])) {
                 $active = ($do === 'modules') ? ' active' : '';
                 echo '<li class="nav-item' . $active . '"><a href="#" title="' . html($BL['be_nav_modules']) . '"><i class="fa-solid fa-puzzle-piece fa-fw"></i> <span class="nav-label">' . $BL['be_nav_modules'] . '</span>  <span class="arrow fa-solid fa-angle-down"></span></a>';
                 $subnav = '';
-                foreach ($phpwcms['modules'] as $value) {
+                foreach ($phpwcms['modules'] ?? [] as $value) {
                     if (isset($modulearray[$value['name']]) && in_array($_SESSION['wcs_user_id'], $modulearray[$value['name']])) {
                         $subnav .= subnavtext($BL['modules'][ $value['name'] ]['backend_menu'], 'phpwcms.php?do=modules&amp;module='.$value['name'], $module, $value['name'], 0);
                     }
@@ -627,7 +628,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
       case 'modules':    //Modules
             // serve a module only to admins, and to users in the module group
             // and that module's own group — the same gates the backend menu uses
-            if (!empty($phpwcms['enable_backend_module']) && isset($phpwcms['modules'][$module])) {
+            if (!empty($phpwcms['enable_backend_module'] ?? false) && isset($phpwcms['modules'][$module])) {
                 $module_allowed = !empty($_SESSION['wcs_user_admin'])
                     || (in_array($_SESSION['wcs_user_id'], $grouparray['module'])
                         && isset($modulearray[$module])
@@ -635,8 +636,9 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
             } else {
                 $module_allowed = false;
             }
-            if ($module_allowed) {
-                include $phpwcms['modules'][$module]['path'].'backend.default.php';
+            $module_backend_path = $phpwcms['modules'][$module]['path'] ?? '';
+            if ($module_allowed && $module_backend_path !== '') {
+                include $module_backend_path.'backend.default.php';
             } else {
                 // disabled, unknown or denied module: show the backend start page
                 headerRedirect(PHPWCMS_URL . 'phpwcms.php?' . get_token_get_string());
@@ -848,9 +850,7 @@ $BE['HTML'] = ob_get_clean();
 //    <!-- phpwcms HEADER -->
 
 // special body onload JavaScript
-if ($body_onload) {
-    $BE['HTML'] = preg_replace('/<body(\s+[^>]*)?>/i', '<body$1 '.$body_onload.'>', $BE['HTML'], 1);
-}
+$BE['HTML'] = phpwcms_inject_body_onload($BE['HTML'], $body_onload);
 
 //$BE['HEADER'][] = '';
 

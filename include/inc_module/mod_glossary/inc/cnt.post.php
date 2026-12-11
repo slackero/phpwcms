@@ -22,7 +22,7 @@ $content['glossary'] = array();
 $content['glossary']['glossary_template']	= '';
 $glossary_template = clean_slweg($_POST['glossary_template'] ?? '');
 if ($glossary_template !== '' && phpwcms_template_file_path(
-    $phpwcms['modules'][$content['module']]['path'] . 'template/',
+    ($GLOBALS['phpwcms']['modules'][$content['module']]['path'] ?? '') . 'template/',
     $glossary_template
 ) !== '') {
 	$content['glossary']['glossary_template'] = $glossary_template;

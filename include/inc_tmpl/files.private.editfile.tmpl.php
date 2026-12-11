@@ -23,6 +23,7 @@ initJsAutocompleter();
 $file_id = isset($_GET["editfile"]) ? intval($_GET["editfile"]) : 0;
 $file_ext = '';
 $ja = 0;
+$file_pid = 0;
 $file_thumb_small = '';
 $file_image_iptc = array();
 $file_image_width = 0;

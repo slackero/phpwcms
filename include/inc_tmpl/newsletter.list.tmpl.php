@@ -191,7 +191,7 @@ if($_SESSION['newsletter_page'] < 1) {
           // last sending
           echo '<td class="text-nowrap">&nbsp;';
           if($row['lastsend']) {
-            @date($BL['be_shortdate'], $row['lastsend']);
+            echo @date($BL['be_shortdate'], $row['lastsend']);
           }
           echo '&nbsp;</td>';
 

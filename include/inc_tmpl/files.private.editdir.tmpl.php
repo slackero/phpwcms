@@ -16,6 +16,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 $dir_error = 0;
+$dir_pid   = 0;
 
 //Auswerten des Formulars
 if(isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"]) == 2) {

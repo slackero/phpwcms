@@ -17,7 +17,8 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/security-check.inc.php';
 $security_storage_root = defined('PHPWCMS_STORAGE_ROOT') ? (string)PHPWCMS_STORAGE_ROOT : '';
 $security_notice = '';
 
-if (!empty($_POST['fix_security']) && validate_csrf_tokens()) {
+if (!empty($_POST['fix_security'])) {
+    validate_csrf_tokens();
     $security_ids = array_map('strval', (array)($_POST['fix_ids'] ?? array()));
     $security_result = phpwcms_security_fix(PHPWCMS_ROOT, $security_storage_root, $security_ids);
     $security_fixed = count(array_filter($security_result));
@@ -99,6 +100,8 @@ $security_intro = sprintf(
 
 <?php if ($security_fixable !== array()): ?>
   <form method="post" action="phpwcms.php?do=admin&amp;p=20">
+    <input type="hidden" name="csrf_token_name" value="csrf_form_token">
+    <input type="hidden" name="csrf_token_value" value="<?php echo html(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>">
     <?php foreach ($security_fixable as $security_id): ?>
       <input type="hidden" name="fix_ids[]" value="<?php echo html($security_id); ?>">
     <?php endforeach; ?>

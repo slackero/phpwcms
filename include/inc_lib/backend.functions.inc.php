@@ -2337,3 +2337,18 @@ function get_template_file_select($block='', $name='', $selected='', $path='') {
     }
     return '';
 }
+
+/**
+ * Add the backend body onload attribute to the rendered page template.
+ *
+ * @param string $html   Rendered backend page
+ * @param mixed  $onload Onload attribute set by an included backend module
+ * @return string
+ */
+function phpwcms_inject_body_onload($html, $onload) {
+    if (!is_string($html) || !is_string($onload) || trim($onload) === '') {
+        return (string)$html;
+    }
+
+    return (string)preg_replace('/<body(\s+[^>]*)?>/i', '<body$1 ' . $onload . '>', $html, 1);
+}

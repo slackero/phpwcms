@@ -62,6 +62,15 @@ if (is_file($jslib_file)) {
 if (!function_exists('initJSLib')) {
     require_once PHPWCMS_ROOT . '/include/inc_front/lib/js.jquery.default.php';
     function initJSLib() {
+        // No wrapper installed: load the current jQuery line directly so
+        // helpers that emit jQuery code still find the library.
+        if (empty($GLOBALS['block']['custom_htmlhead']['jquery.js'])) {
+            if (PHPWCMS_USE_CDN) {
+                $GLOBALS['block']['custom_htmlhead']['jquery.js'] = phpwcms_jquery_cdn_link('jquery-3.8.0.min.js');
+            } else {
+                $GLOBALS['block']['custom_htmlhead']['jquery.js'] = getJavaScriptSourceLink(TEMPLATE_PATH . 'lib/jquery/jquery-3.8.0.min.js');
+            }
+        }
         return true;
     }
 }

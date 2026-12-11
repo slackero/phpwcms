@@ -29,6 +29,7 @@ if(!is_file($basepath.'/include/config/conf.inc.php')) {
 }
 require_once $basepath.'/include/config/conf.inc.php';
 require_once $basepath.'/include/inc_lib/default.inc.php';
+$phpwcms = phpwcms_config($phpwcms);
 require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 

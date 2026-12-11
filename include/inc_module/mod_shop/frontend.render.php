@@ -544,6 +544,7 @@ if( $_shop_load_cat !== false ) {
     $shop_cat = array();
 
     $shop_cat_selected = isset($GLOBALS['_getVar']['shop_cat']) ? $GLOBALS['_getVar']['shop_cat'] : 'all';
+    $shop_subcat_selected = 0;
     if(strpos($shop_cat_selected, '_')) {
         $shop_cat_selected = explode('_', $shop_cat_selected, 2);
         if(isset($shop_cat_selected[1])) {
@@ -719,6 +720,7 @@ if( $_shop_load_list !== false ) {
 
     // check selected category
     $shop_cat_selected = isset($GLOBALS['_getVar']['shop_cat']) ? $GLOBALS['_getVar']['shop_cat'] : 0;
+    $shop_subcat_selected = 0;
     if(strpos($shop_cat_selected, '_')) {
         $shop_cat_selected = explode('_', $shop_cat_selected, 2);
         if(isset($shop_cat_selected[1])) {

@@ -17,6 +17,20 @@ if (!defined('PHPWCMS_INCLUDE_CHECK')) {
 }
 // ----------------------------------------------------------------
 
+/**
+ * Widen the installation configuration array.
+ *
+ * conf.inc.php and the bootstrap merge keys at runtime, so the
+ * configuration is an open string-keyed array, not a fixed shape.
+ * Entry scripts call this after loading the bootstrap.
+ *
+ * @param array<string, mixed> $config
+ * @return array<string, mixed>
+ */
+function phpwcms_config(array $config = []) {
+    return $config;
+}
+
 @ini_set('arg_separator.output', '&amp;');
 
 if (!empty($phpwcms['php_timezone'])) {
@@ -1096,7 +1110,7 @@ function _initSession() {
 
     // Drop the shared PHPSESSID cookie older versions set for this
     // installation, so the browser stops sending an unused session id.
-    if (PHPWCMS_SESSION_NAME !== 'PHPSESSID' && !empty($_COOKIE['PHPSESSID']) && !headers_sent()) {
+    if (session_name() !== 'PHPSESSID' && !empty($_COOKIE['PHPSESSID']) && !headers_sent()) {
         setcookie('PHPSESSID', '', [
             'expires' => time() - 3600,
             'path' => $GLOBALS['phpwcms']['session_cookie_params']['path'],

@@ -40,7 +40,10 @@ if(is_file(PHPWCMS_TEMPLATE.'inc_script/felogin/felogin.ini.php')) {
 }
 
 // check if we are in right section
-if( defined('FELOGIN_LEVEL_DEPTH') && isset($LEVEL_ID[FELOGIN_LEVEL_DEPTH]) && $LEVEL_ID[FELOGIN_LEVEL_DEPTH] == FELOGIN_LEVEL_ID) {
+if( defined('FELOGIN_LEVEL_DEPTH') && defined('FELOGIN_LEVEL_ID') && isset($LEVEL_ID[FELOGIN_LEVEL_DEPTH]) && $LEVEL_ID[FELOGIN_LEVEL_DEPTH] == FELOGIN_LEVEL_ID) {
+
+    // constant is only defined when a valid felogin configuration exists
+    $felogin_level_id = FELOGIN_LEVEL_ID;
 
     if(isset($_GET['logout']) && $_GET['logout'] == FELOGIN_LOGOUT_GET_VALUE) {
         unset($_SESSION['FELOGIN_IS_LOGGED'], $_SESSION['FELOGIN_USER_NAME']);
@@ -133,7 +136,7 @@ if( defined('FELOGIN_LEVEL_DEPTH') && isset($LEVEL_ID[FELOGIN_LEVEL_DEPTH]) && $
                     'acat_id' => 100000,
                     'acat_name' => FELOGIN_LOGOUT_LINK,
                     'acat_info' => '',
-                    'acat_struct' => FELOGIN_LEVEL_ID,
+                    'acat_struct' => $felogin_level_id,
                     'acat_sort' => 10000,
                     'acat_hidden' => 0,
                     'acat_regonly' => 0,
@@ -142,7 +145,7 @@ if( defined('FELOGIN_LEVEL_DEPTH') && isset($LEVEL_ID[FELOGIN_LEVEL_DEPTH]) && $
                     'acat_alias' => '',
                     'acat_topcount' => -1,
                     'acat_maxlist' => 0,
-                    'acat_redirect' => 'index.php?id='.FELOGIN_LEVEL_ID.'&logout='.FELOGIN_LOGOUT_GET_VALUE,
+                    'acat_redirect' => 'index.php?id='.$felogin_level_id.'&logout='.FELOGIN_LOGOUT_GET_VALUE,
                     'acat_order' => 0,
                     'acat_timeout' => '',
                     'acat_nosearch' => '',

@@ -51,6 +51,7 @@ endif;
 
 require_once __DIR__.'/include/config/conf.inc.php';
 require_once __DIR__.'/include/inc_lib/default.inc.php';
+$phpwcms = phpwcms_config($phpwcms);
 require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
@@ -68,7 +69,6 @@ $_SESSION['REFERER_URL'] = PHPWCMS_URL.get_login_file();
 // define vars
 $err = 0;
 $wcs_user = '';
-$revision_status = true;
 
 // Validate CSRF token on POST requests; DB revision checks only run after
 // successful administrator authentication (never on unauthenticated POSTs)
@@ -95,7 +95,7 @@ _dbQuery($sql, 'UPDATE');
 require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php';
 
 // flash notice for successfully executed revision updates
-if ($revision_status && !empty($GLOBALS['phpwcms']['revision_success'])) {
+if (!empty($GLOBALS['phpwcms']['revision_success'])) {
     $_SESSION['wcs_revision_notice'] = $BL['login_revision_success'] . ': ' . implode(', ', $GLOBALS['phpwcms']['revision_success']) . '.';
 }
 
@@ -267,7 +267,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
     if ($tfa_fails >= 5 || phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, false)) {
         unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
         $err = 1;
-    } elseif (!$csrf_error && $revision_status && $submitted_2fa_code !== '') {
+    } elseif (!$csrf_error && $submitted_2fa_code !== '') {
 
         $sql_query = 'SELECT * FROM ' . DB_PREPEND . 'user WHERE usr_id=' . $pending_uid . ' AND usr_aktiv=1 AND (usr_fe=1 OR usr_fe=2) LIMIT 1';
         $result = _dbQuery($sql_query);
@@ -311,7 +311,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                 $_SESSION['wcs_user_admin']     = intval($result[0]['usr_admin']);
                 $_SESSION['wcs_user_thumb']     = 1;
 
-                if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision']) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
+                if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision'] ?? null) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
                     $revision_status = phpwcms_revision_check($phpwcms['revision']);
                     if ($revision_status && !empty($GLOBALS['phpwcms']['revision_success'])) {
                         $_SESSION['wcs_revision_notice'] = $BL['login_revision_success'] . ': ' . implode(', ', $GLOBALS['phpwcms']['revision_success']) . '.';
@@ -423,7 +423,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
     $login_rate_limited = phpwcms_rate_limit('be_login_ip:' . getRemoteIP(), 20, 900, false)
         || ($wcs_user !== '' && phpwcms_rate_limit('be_login_user:' . strtolower($wcs_user), 10, 900, false));
 
-    if(!$csrf_error && $revision_status && !$login_rate_limited) {
+    if(!$csrf_error && !$login_rate_limited) {
 
         $result = _dbQuery($sql_query);
 
@@ -486,7 +486,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                     $_SESSION["wcs_user_admin"]     = intval($result[0]["usr_admin"]);
                     $_SESSION["wcs_user_thumb"]     = 1;
 
-                    if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision']) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
+                    if ($_SESSION['wcs_user_admin'] && !empty($phpwcms['revision'] ?? null) && phpwcms_revision_check_temp($phpwcms['revision']) !== true) {
                         $revision_status = phpwcms_revision_check($phpwcms['revision']);
                         if ($revision_status && !empty($GLOBALS['phpwcms']['revision_success'])) {
                             $_SESSION['wcs_revision_notice'] = $BL['login_revision_success'] . ': ' . implode(', ', $GLOBALS['phpwcms']['revision_success']) . '.';

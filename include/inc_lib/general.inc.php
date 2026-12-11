@@ -2252,7 +2252,7 @@ function phpwcms_form_upload_dir($folder = '') {
     }
     // the pre-split default was the literal 'content/form', independent of a
     // renamed content path
-    if (strcasecmp($folder, 'content/form') === 0 || ($legacy_root !== '' && strcasecmp($folder, $legacy_root) === 0)) {
+    if (strcasecmp($folder, 'content/form') === 0 || strcasecmp($folder, $legacy_root) === 0) {
         return $base;
     }
 

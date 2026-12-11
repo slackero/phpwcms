@@ -17,6 +17,7 @@ if( !empty($phpwcms['SESSION_FEinit']) ) {
 }
 
 require_once __DIR__ . '/include/inc_lib/default.inc.php';
+$phpwcms = phpwcms_config($phpwcms);
 if (!defined('FEUSER_LOGIN_STATUS')) {
     define('FEUSER_LOGIN_STATUS', 0);
 }
@@ -139,7 +140,7 @@ if(!empty($hash) && strlen($hash) === 32) {
 
                 if(!isset($_GET['ios']) || $disposition !== 'inline') {
                     $dl_name = !empty($download['f_name']) ? $download['f_name'] : $filename;
-                    if($phpwcms['sanitize_dlname']) {
+                    if(!empty($phpwcms['sanitize_dlname'])) {
                         $dl_name = phpwcms_remove_accents($dl_name);
                     }
                     header('Content-Disposition: ' . $disposition . '; ' . phpwcms_content_disposition_filename($dl_name));

@@ -112,7 +112,7 @@ class SVGMetadataExtractor {
             $height = $width / $aspect;
         } elseif ($width !== null && $height === null) {
             $height = $width / $aspect;
-        } elseif ($height !== null && $width === null) {
+        } elseif ($width === null) {
             $width = $height * $aspect;
         }
 

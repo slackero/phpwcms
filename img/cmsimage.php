@@ -12,6 +12,7 @@ $phpwcms = array();
 $root = rtrim(str_replace('\\', '/', realpath(dirname(__FILE__).'/../') ), '/').'/';
 require_once $root.'/include/config/conf.inc.php';
 require_once $root.'/include/inc_lib/default.inc.php';
+$phpwcms = phpwcms_config($phpwcms);
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/imagick.convert.inc.php';
 
@@ -277,7 +278,7 @@ if(isset($data[1])) {
             $value["max_height"]    = $height ? $height : '';
             $value['target_ext']    = $ext;
             $value['image_name']    = $hash . '.' . $ext;
-            $value['thumb_name']    = md5($hash.$value["max_width"].$value["max_height"].$phpwcms['sharpen_level'].$crop.$crop_pos.$quality.$phpwcms['colorspace']);
+            $value['thumb_name']    = md5($hash.$value["max_width"].$value["max_height"].($phpwcms['sharpen_level'] ?? 0).$crop.$crop_pos.$quality.$phpwcms['colorspace']);
             $value['crop_image']    = $crop;
             $value['crop_pos']      = $crop_pos;
             $value['is_file']       = is_file(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.$value['image_name']);
@@ -415,7 +416,7 @@ if(isset($data[1])) {
             if(!empty($image[0])) {
 
                 // Redirect, the "old" way
-                if(!empty($phpwcms['cmsimage_redirect'])) {
+                if(!empty($phpwcms['cmsimage_redirect'] ?? false)) {
                     headerRedirect(PHPWCMS_URL.PHPWCMS_IMAGES.$image[0], 301);
                 }
 

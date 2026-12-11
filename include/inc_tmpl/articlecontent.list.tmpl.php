@@ -16,6 +16,8 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 // Article List
+$article          = $article ?? array();
+$article_writable = $article_writable ?? false;
 $buttonAction  = '<a class="btn btn-sm btn-blue me-2" href="phpwcms.php?do=articles" title="' . html($BL['be_article_cnt_center']) . '">';
 $buttonAction .= '<i class="fa-solid fa-list me-1"></i>' . $BL['be_article_cnt_center'] . '</a>';
 // Article Preview (new window)
