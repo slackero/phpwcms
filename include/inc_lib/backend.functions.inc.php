@@ -1379,6 +1379,50 @@ function get_pix_or_percent($val) {
     return $val;
 }
 
+// Check if a folder may be used as target for file/folder actions
+function phpwcms_is_valid_file_dir($dir_id, $forbid_ancestor_id = 0) {
+    $dir_id = intval($dir_id);
+    if($dir_id === 0) {
+        return true;
+    }
+    $sql  = "SELECT f_pid FROM ".DB_PREPEND."phpwcms_file WHERE f_id=".$dir_id." AND f_kid=0 AND f_trash=0";
+    if(empty($_SESSION["wcs_user_admin"])) {
+        $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
+    }
+    $row = _dbQuery($sql);
+    if(!isset($row[0]["f_pid"])) {
+        return false;
+    }
+    if($forbid_ancestor_id) {
+        $forbid_ancestor_id = intval($forbid_ancestor_id);
+        $parent_id = $dir_id;
+        $visited = array();
+        while($parent_id && !isset($visited[$parent_id])) {
+            $visited[$parent_id] = true;
+            if($parent_id === $forbid_ancestor_id) {
+                return false;
+            }
+            $parent = _dbQuery("SELECT f_pid FROM ".DB_PREPEND."phpwcms_file WHERE f_id=".$parent_id." AND f_kid=0 LIMIT 1");
+            $parent_id = isset($parent[0]["f_pid"]) ? intval($parent[0]["f_pid"]) : 0;
+        }
+    }
+    return true;
+}
+
+// Return the current parent folder ID of a file
+function phpwcms_get_file_parent($file_id) {
+    $file_id = intval($file_id);
+    if(!$file_id) {
+        return 0;
+    }
+    $sql  = "SELECT f_pid FROM ".DB_PREPEND."phpwcms_file WHERE f_id=".$file_id." AND f_kid=1";
+    if(empty($_SESSION["wcs_user_admin"])) {
+        $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
+    }
+    $row = _dbQuery($sql." LIMIT 1");
+    return isset($row[0]["f_pid"]) ? intval($row[0]["f_pid"]) : 0;
+}
+
 // List private files
 function dir_menu($pid, $zid, $vor, $userID, $vorzeichen = ":") {
     $pid  = intval($pid);
