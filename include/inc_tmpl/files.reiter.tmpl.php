@@ -21,11 +21,11 @@ $files_folder = (isset($_GET["f"])) ? intval($_GET["f"]) : 0; //Ermitteln, welch
 // if cut/paste is active
 $add_paste_icon = '<a class="btn btn-blue btn-sm" href="phpwcms.php?do=files&amp;f=0&amp;mkdir=0" data-bs-toggle="tooltip" title="'.$BL['be_ftab_createnew'].
           '"><i class="fa-solid fa-fw fa-plus"></i></a>';
-if(isset($_GET["cut"])) {
-  $cutID = intval($_GET["cut"]);
+$cutID = isset($_GET['cut']) ? (int)$_GET['cut'] : 0;
+if($cutID) {
   $add_paste_icon = '<a class="btn btn-danger btn-sm" data-bs-toggle="tooltip" href="include/inc_act/act_file.php?paste='.$cutID.'|0" title="'.$BL['be_ftab_paste'].
             '"><i class="fa-solid fa-fw fa-arrow-down"></i></a>';
-} else { $cutID=0; }
+}
 
 $change_thumbnail_icon = '<a class="btn btn-blue btn-sm" data-bs-toggle="tooltip" href="include/inc_act/act_file.php?thumbnail=';
 if($_SESSION["wcs_user_thumb"]) {

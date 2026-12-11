@@ -79,7 +79,8 @@ if($count_user_files) {
     echo html($BL['ROOT_DIR']) . ' ';
     echo '<span class="small ms-2">' . phpwcms_render_file_usage_legend() . '</span>';
     echo '</td></tr>';
-    list_private(0, 0, 'phpwcms.php?do=files&amp;f=0', $_SESSION['wcs_user_id'], 0, $phpwcms);
+    $cutID = isset($_GET['cut']) ? (int)$_GET['cut'] : 0;
+    list_private(0, 0, 'phpwcms.php?do=files&amp;f=0', $_SESSION['wcs_user_id'], $cutID, $phpwcms);
     include_once PHPWCMS_ROOT. '/include/inc_lib/files.private-filelist.inc.php';
     echo '</table>';
 } else {
