@@ -26,7 +26,8 @@ if (is_file($cust_lang)) {
 
 if (!checkLogin('RETURN')) {
     headerRedirect('', 401);
-    $errMsg = !empty($BL['CSRF_GET_FAILED']) ? clean_plain_utf8($BL['CSRF_GET_FAILED']) : 'Session expired';
+    // the CSRF link is intentional, the message is shown in an HTML alert by the uploader
+    $errMsg = !empty($BL['CSRF_GET_FAILED']) ? clean_uploader_message($BL['CSRF_GET_FAILED']) : 'Session expired';
     die(json_encode(['jquery-upload-file-error' => $errMsg]));
 }
 

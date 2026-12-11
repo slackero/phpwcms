@@ -1654,7 +1654,22 @@ function clean_plain_utf8($string = '', $in_charset = null, $allowable_tags = nu
         }
     }
 
-    return decode_entities($string);
+    $string = decode_entities($string);
+
+    // drop tags that were entity encoded and only became markup by decoding
+    return phpwcms_strip_tags($string, $allowable_tags);
+}
+
+/**
+ * Clean an uploader message and keep the markup shipped in language files
+ *
+ * Uploader messages are rendered as HTML by Dropzone and the upload alerts.
+ *
+ * @param mixed $message
+ * @return string
+ */
+function clean_uploader_message($message = '') {
+    return clean_plain_utf8($message, null, ['i', 'span', 'br', 'small', 'strong', 'a', 'abbr']);
 }
 
 function convertHexNumericToChar($matches) {

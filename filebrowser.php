@@ -637,16 +637,19 @@ $(function() {
             if (existingFiles.indexOf(file.name.toLowerCase()) !== -1) {
                 var errStr = <?php
                     $err = !empty($BL['be_fprivup_err12']) ? $BL['be_fprivup_err12'] : 'File <strong>%s</strong> already exists in destination.';
-                    echo json_encode(clean_plain_utf8($err)) ?: '""';
+                    // <strong> is intentional, the message is shown in an HTML alert
+                    echo json_encode(clean_uploader_message($err)) ?: '""';
                 ?>;
-                done(errStr.replace('%s', file.name));
+                var safeName = $("<span></span>").text(file.name).html().replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+                done(errStr.replace("%s", function() { return safeName; }));
             } else {
                 done();
             }
         },
         dictDefaultMessage: <?php
             $msg = !empty($BL['be_fileuploader_dictDefaultMessage']) ? $BL['be_fileuploader_dictDefaultMessage'] : (!empty($BL['be_fileuploader_uploadButtonText']) ? $BL['be_fileuploader_uploadButtonText'] : 'Drop files here to upload');
-            echo json_encode(clean_plain_utf8($msg)) ?: '""';
+            // the message intentionally carries icon and formatted markup, rendered as HTML by Dropzone
+            echo json_encode(clean_uploader_message($msg)) ?: '""';
         ?>,
         dictFallbackMessage: <?php
             $msg = !empty($BL['be_fileuploader_dictFallbackMessage']) ? $BL['be_fileuploader_dictFallbackMessage'] : 'Your browser does not support drag and drop.';
