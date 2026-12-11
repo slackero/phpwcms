@@ -21,6 +21,11 @@ for (const file of cssFiles) {
     }
 }
 
+// The flag-icons CSS references ../flags/, but the SVGs are shipped from
+// img/flags/ (also used by the backend flag helper). Rewrite the URLs to the
+// served location; the SVGs are copied from the package with the other assets.
+combined = combined.replaceAll('url(../flags/', 'url(../../img/flags/');
+
 const noMinify = process.argv.includes('--no-minify') || process.env.MINIFY === 'false';
 
 // 1. Build backend.min.css with lightningcss
@@ -81,6 +86,30 @@ for (const item of copyMap) {
     } else {
         console.warn(`[!] Warning: Source not found: ${srcPath}`);
     }
+}
+
+// 2b. Sync flag SVGs used by the bundled flag-icons CSS to img/flags/
+const flagSrcDir = path.join(__dirname, '../../node_modules/flag-icons/flags');
+const flagDestDir = path.join(includeDir, '../img/flags');
+
+if (fs.existsSync(flagSrcDir)) {
+    let flagCount = 0;
+    for (const size of ['1x1', '4x3']) {
+        const srcSizeDir = path.join(flagSrcDir, size);
+        const destSizeDir = path.join(flagDestDir, size);
+        if (!fs.existsSync(srcSizeDir)) {
+            continue;
+        }
+        fs.mkdirSync(destSizeDir, { recursive: true });
+        for (const file of fs.readdirSync(srcSizeDir)) {
+            if (!file.endsWith('.svg')) {
+                continue;
+            }
+            fs.copyFileSync(path.join(srcSizeDir, file), path.join(destSizeDir, file));
+            flagCount++;
+        }
+    }
+    console.log(`[✓] Synced ${flagCount} flag SVGs to img/flags/`);
 }
 
 // 3. Sync FontAwesome webfonts to include/webfonts/
