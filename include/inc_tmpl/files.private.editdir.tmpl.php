@@ -37,7 +37,7 @@ if(isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"]) == 2) {
 
     }
 
-    if($dir_id == $dir_pid) {
+    if(!phpwcms_is_valid_file_dir($dir_pid, $dir_id)) {
         $dir_error += 2;
     }
     if(empty($dir_newname)) {

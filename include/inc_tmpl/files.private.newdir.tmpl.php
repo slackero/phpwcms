@@ -28,6 +28,9 @@ $dir_sort   = 0;
 //Auswerten des Formulars
 if(isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"]) == 1) {
   $dir_pid    = intval($_POST["dir_pid"]);
+  if(!phpwcms_is_valid_file_dir($dir_pid)) {
+    $dir_error = 1;
+  }
   $dir_aktiv    = empty($_POST["dir_aktiv"]) ? 0 : 1;
   $dir_public   = empty($_POST["dir_public"]) ? 0 : 1;
   $dir_newname  = clean_slweg($_POST["dir_newname"]);

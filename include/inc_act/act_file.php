@@ -28,7 +28,7 @@ if(isset($_GET["aktiv"])) {
     $wert   = intval($wert);
     if($wert != 1 && $wert != 0) $wert = 0;
     $sql  = "UPDATE ".DB_PREPEND."file SET f_aktiv=".$wert.", f_changed='".time()."' WHERE f_id=".$id;
-    if(!has_admin_permission('fileaction')) {
+    if(empty($_SESSION['wcs_user_admin'])) {
         $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
     }
     _dbQuery($sql, 'UPDATE');
@@ -40,7 +40,7 @@ if(isset($_GET["aktiv"])) {
     $wert   = intval($wert);
     if($wert != 1 && $wert != 0) $wert = 0;
     $sql = "UPDATE ".DB_PREPEND."file SET f_public=".$wert.", f_changed='".time()."' WHERE f_id=".$id;
-    if(!has_admin_permission('fileaction')) {
+    if(empty($_SESSION['wcs_user_admin'])) {
         $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
     }
     _dbQuery($sql, 'UPDATE');
@@ -52,7 +52,7 @@ if(isset($_GET["aktiv"])) {
     $wert   = intval($wert);
     if($wert == 9) {
         $sql = "UPDATE ".DB_PREPEND."file SET f_trash=9, f_changed='".time()."' WHERE f_id=".$id;
-        if(!has_admin_permission('filedelete')) {
+        if(empty($_SESSION['wcs_user_admin'])) {
             $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
         }
         _dbQuery($sql, 'UPDATE');
@@ -74,7 +74,7 @@ if(isset($_GET["aktiv"])) {
         if(!$blocked) {
             $sql  = "UPDATE ".DB_PREPEND."file SET f_pid=0, f_trash=".$wert.", f_changed='".time()."' WHERE f_kid=1 AND ";
             $sql .= $id ? "f_id=".$id : "f_trash=1";
-            if(!has_admin_permission('filedelete')) {
+            if(empty($_SESSION['wcs_user_admin'])) {
                 $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
             }
             _dbQuery($sql, 'UPDATE');
@@ -88,20 +88,12 @@ if(isset($_GET["aktiv"])) {
     $file_id    = intval($file_id);
     $dir_id     = intval($dir_id);
 
-    // Only move into the root or an existing folder; users without fileaction
-    // permission may only target their own folders.
-    $target_ok = ($dir_id === 0);
-    if(!$target_ok) {
-        $dir_sql = "SELECT f_id FROM ".DB_PREPEND."file WHERE f_id=".$dir_id." AND f_kid=0 AND f_trash=0";
-        if(!has_admin_permission('fileaction')) {
-            $dir_sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
-        }
-        $target_ok = _dbQuery($dir_sql, 'COUNT') > 0;
-    }
+    // Only move into an existing folder the user may access.
+    $target_ok = phpwcms_is_valid_file_dir($dir_id);
 
     if($target_ok) {
         $sql  = "UPDATE ".DB_PREPEND."file SET f_pid=".$dir_id.", f_changed='".time()."' WHERE f_id=".$file_id." AND f_kid=1";
-        if(!has_admin_permission('fileaction')) {
+        if(empty($_SESSION['wcs_user_admin'])) {
             $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
         }
         _dbQuery($sql, 'UPDATE');

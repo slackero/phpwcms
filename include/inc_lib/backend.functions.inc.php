@@ -1976,6 +1976,73 @@ function get_pix_or_percent($val) {
 }
 
 /**
+ * Check whether a folder ID may be used as a file or folder target.
+ *
+ * Root (0) is always valid. Any other folder must exist, must not be
+ * trashed and, for non-admins, must belong to the current user. When
+ * $forbid_ancestor_id is passed, the folder must not be that folder or
+ * one of its descendants (cycle guard).
+ *
+ * @param int $dir_id
+ * @param int $forbid_ancestor_id
+ * @return bool
+ */
+function phpwcms_is_valid_file_dir($dir_id, $forbid_ancestor_id = 0)
+{
+    $dir_id = (int)$dir_id;
+    if ($dir_id === 0) {
+        return true;
+    }
+
+    $sql = "SELECT f_pid FROM " . DB_PREPEND . "file WHERE f_id=" . $dir_id . " AND f_kid=0 AND f_trash=0";
+    if (empty($_SESSION['wcs_user_admin'])) {
+        $sql .= " AND f_uid=" . (int)$_SESSION['wcs_user_id'];
+    }
+    $row = _dbQuery($sql);
+    if (!isset($row[0]['f_pid'])) {
+        return false;
+    }
+
+    if ($forbid_ancestor_id) {
+        $forbid_ancestor_id = (int)$forbid_ancestor_id;
+        $parent_id = $dir_id;
+        $visited = [];
+        while ($parent_id && !isset($visited[$parent_id])) {
+            $visited[$parent_id] = true;
+            if ($parent_id === $forbid_ancestor_id) {
+                return false;
+            }
+            $parent = _dbQuery("SELECT f_pid FROM " . DB_PREPEND . "file WHERE f_id=" . $parent_id . " AND f_kid=0 LIMIT 1");
+            $parent_id = isset($parent[0]['f_pid']) ? (int)$parent[0]['f_pid'] : 0;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Return the current parent folder ID of a file.
+ *
+ * @param int $file_id
+ * @return int
+ */
+function phpwcms_get_file_parent($file_id)
+{
+    $file_id = (int)$file_id;
+    if (!$file_id) {
+        return 0;
+    }
+
+    $sql = "SELECT f_pid FROM " . DB_PREPEND . "file WHERE f_id=" . $file_id . " AND f_kid=1";
+    if (empty($_SESSION['wcs_user_admin'])) {
+        $sql .= " AND f_uid=" . (int)$_SESSION['wcs_user_id'];
+    }
+    $row = _dbQuery($sql . " LIMIT 1");
+
+    return isset($row[0]['f_pid']) ? (int)$row[0]['f_pid'] : 0;
+}
+
+/**
  * Render select options for directory tree
  *
  * @param int $pid Parent directory ID
