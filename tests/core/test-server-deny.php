@@ -32,7 +32,7 @@ $rules = [
     'inc_help directory' => '|inc_help',
     'inc_lang directory' => '|inc_lang',
     'inc_lib directory' => '|inc_lib',
-    'inc_tmpl except the cnt51 popup' => 'inc_tmpl/(?!content/cnt51\.open\.php$)',
+    'inc_tmpl except the cnt51 popup and map renderer' => 'inc_tmpl/(?!content/cnt51\.(?:open|map)\.php$)',
     'inc_module stays filtered around the shop API' => 'api\.shop\.php',
     'vendor except TinyMCE' => 'include/vendor/(?!tinymce/|mklkj/tinymce-i18n/)',
     'include/inc_ext except ckeditor' => 'include/inc_ext',
@@ -80,11 +80,11 @@ check(
 
 // PHP must not execute from a module template directory either.
 check(
-    str_contains($configs['.htaccess'], '/include/inc_module/(?!.*/api\.shop\.php$).*\.php$'),
+    str_contains($configs['.htaccess'], '/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$'),
     '.htaccess denies PHP in include/inc_module'
 );
 check(
-    str_contains($configs['nginx.conf'], '/include/inc_module/(?!.*/api\.shop\.php$).*\.php$'),
+    str_contains($configs['nginx.conf'], '/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$'),
     'nginx denies PHP in include/inc_module'
 );
 check(str_contains($configs['web.config'], 'Allow root PHP entry points'), 'web.config allows root PHP entry scripts (includes formfile.php)');
