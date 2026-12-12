@@ -1,6 +1,6 @@
 # phpwcms 2.x Documentation
 
-> Reference documentation for phpwcms, the open source PHP 8.2+/MySQL content management system: structure levels, articles, content parts, templates, replacement tags, backend administration and modules.
+> Reference documentation for phpwcms, the open source PHP 8.5+/MySQL content management system: structure levels, articles, content parts, templates, replacement tags, backend administration and modules.
 
 
 ## Introduction

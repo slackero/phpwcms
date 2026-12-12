@@ -12,7 +12,7 @@ sidebar_position: 1
 
 | Requirement | Minimum | Recommended |
 | ----------- | ------- | ----------- |
-| PHP | 8.4 | 8.4 / 8.5 (tested on 8.4, 8.5) |
+| PHP | 8.5 | 8.5 / 8.6 (tested on 8.5, 8.6) |
 | MySQL / MariaDB | 5.5 | MariaDB 10.4+ / MySQL 8.0+, InnoDB, utf8mb4 |
 | Web server | Apache with `mod_rewrite`, Nginx or IIS | Apache / Nginx |
 
@@ -41,7 +41,7 @@ Image tooling beyond GD: ImageMagick and GhostScript extend supported input form
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
 
 The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
@@ -51,7 +51,7 @@ Backend UI is Bootstrap 5 based and targets current evergreen browsers; no legac
 
 ## Docker
 
-A complete local stack (PHP 8.4, MariaDB 10.11, phpMyAdmin, Mailpit, image tools) ships as `docker-compose.yml` / `Dockerfile` — see [Docker installation](../installation/docker.md).
+A complete local stack (PHP 8.5, MariaDB 10.11, phpMyAdmin, Mailpit, image tools) ships as `docker-compose.yml` / `Dockerfile` — see [Docker installation](../installation/docker.md).
 
 ## Related
 

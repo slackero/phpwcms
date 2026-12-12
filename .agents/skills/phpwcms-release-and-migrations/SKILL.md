@@ -10,7 +10,7 @@ Use this skill when adding database revision scripts (`rNNN.php`), running `comp
 ## 1. Branch & Version Lineage
 - `v1.9-dev` → `phpwcms-legacy` (1.9.x legacy releases, PHP 7.4)
 - `v1.10-dev` → `master` (1.12.x current stable releases, PHP 8.2+)
-- `v2-dev` (2.0.0-dev / `v2.0.0-beta.x`, PHP 8.4+)
+- `v2-dev` (2.0.0-dev / `v2.0.0-beta.x`, PHP 8.5+)
 - **Important**:
   - Development branches (`v2-dev`, `v1.10-dev`, `v1.9-dev`) are the leading branches. Merge forward only (`v1.10-dev` → `master`, `v1.9-dev` → `phpwcms-legacy`). **Never** merge `master` or release commits back into a development branch.
   - No released phpwcms 2.x version exists yet (only `v2.0.0-beta.x` from `v2-dev`). Ignore unrelated git tags `v2.4.x`–`v2.5.2` when writing changelogs or security advisories.

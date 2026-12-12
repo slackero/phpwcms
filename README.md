@@ -8,14 +8,14 @@
 
 [![Release](https://img.shields.io/badge/release-2.0.0--beta.10-orange.svg?style=flat-edge)](https://github.com/slackero/phpwcms/releases)
 [![Revision](https://img.shields.io/badge/revision-r567-informational.svg?style=flat-edge)](CHANGELOG.md)
-[![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.4-8892BF.svg?style=flat-edge)](https://php.net)
+[![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.5-8892BF.svg?style=flat-edge)](https://php.net)
 [![Database](https://img.shields.io/badge/MySQL-%3E%3D%205.5%20(MariaDB%20rec)-blue.svg?style=flat-edge)](https://mysql.com)
 [![Maintainer](https://img.shields.io/badge/Maintained%20by-Oliver%20Georgi-informational.svg?style=flat-edge)](https://www.phpwcms.org)
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-green.svg?style=flat-edge)](https://opensource.org/licenses/GPL-2.0)
 
 **phpwcms** is an exceptionally flexible, fast, robust, and developer-friendly web-based Content Management System (CMS) and CMS Framework. Crafted for speed, customizable architectures, and ease of use, phpwcms empowers developers to build and manage highly-tailored digital experiences under PHP and MySQL/MariaDB.
 
-Current development state: **2.0.0-beta.10** (database revision `r567`), PHP 8.4+.
+Current development state: **2.0.0-beta.10** (database revision `r567`), PHP 8.5+.
 
 Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
 
@@ -37,18 +37,18 @@ Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
 * **Enterprise-Ready Emailing**: Standardized on **PHPMailer 7.1+** supporting modern secure transports including OAuth2 (Google & Microsoft Entra ID).
 * **AI & LLM Integration**: Built-in standard `ai.txt` (AI bot crawling rules and EU TDM Article 4(3) reservation) and `llms.txt` (structured project context for AI models).
 * **Complete Reference Documentation**: 94-page documentation set in `docs/` covering concepts, installation, administration, backend, frontend, templates, all 37 content part types and every shipped module — plus agent-ready `docs/llms.txt` (curated index) and `docs/llms-full.txt` (full content in one file).
-* **Docker Ready**: Complete local development environment with PHP 8.4, MariaDB 10.11, phpMyAdmin, Mailpit email capture, and image processing tools.
+* **Docker Ready**: Complete local development environment with PHP 8.5, MariaDB 10.11, phpMyAdmin, Mailpit email capture, and image processing tools.
 
 ---
 
 ## Server & System Requirements 🖥️
 
-This version is fine-tuned and fully compatible with **PHP 8.4+** (tested on PHP 8.4 and 8.5).
+This version is fine-tuned and fully compatible with **PHP 8.5+** (tested on PHP 8.5 and 8.6).
 
 ### Required Environment
 | Requirement | Minimum Version | Recommended Version | Note |
 |:---|:---|:---|:---|
-| **PHP** | `8.4` | `8.4+` or `8.5` | Native type safety, JIT support, and memory optimizations |
+| **PHP** | `8.5` | `8.5+` or `8.6` | Native type safety, JIT support, and memory optimizations |
 | **MySQL / MariaDB** | `5.5` | `10.4+` (MariaDB) / `8.0+` (MySQL) | InnoDB transactional storage engines and utf8mb4 |
 | **Web Server** | Apache (with `mod_rewrite`), Nginx, or IIS | Apache / Nginx | Configuration templates provided (`.htaccess`, `nginx.conf`, `web.config`) |
 
@@ -131,7 +131,7 @@ Temporary files, caches, logs, updater backups and form uploads live outside the
 A pre-configured development stack is included:
 
 ```bash
-# Start Apache PHP 8.4, MariaDB 10.11, phpMyAdmin, and Mailpit
+# Start Apache PHP 8.5, MariaDB 10.11, phpMyAdmin, and Mailpit
 docker compose up -d
 ```
 
@@ -144,7 +144,7 @@ docker compose up -d
 ## Upgrading Existing Installations 🔄
 
 > [!IMPORTANT]
-> **Before upgrading**: Always create a full backup of your database and files. Ensure your host environment runs **PHP 8.4 or higher**.
+> **Before upgrading**: Always create a full backup of your database and files. Ensure your host environment runs **PHP 8.5 or higher**.
 
 phpwcms provides three seamless upgrade methods depending on your preferences:
 
@@ -279,10 +279,8 @@ A native `Makefile` is included to streamline development, code quality, and tes
 
 ```bash
 make help             # Display all available make targets
-make phpstan-analyse  # Run PHPStan Level 5 static analysis (100% passing)
-make phpstan-update   # Regenerate PHPStan baseline file
-make phpstan-analyse-85 # Run PHPStan analysis against PHP 8.5
-make phpstan-update-85  # Regenerate the PHP 8.5 PHPStan baseline file
+make phpstan-analyse  # Run PHPStan Level 5 static analysis against PHP 8.5 (100% passing)
+make phpstan-update   # Regenerate the PHP 8.5 PHPStan baseline file
 make phpstan-analyse-86 # Run PHPStan analysis against PHP 8.6
 make phpstan-update-86  # Regenerate the PHP 8.6 PHPStan baseline file
 make minify           # Compile and minify CSS and JS frontend/backend bundles

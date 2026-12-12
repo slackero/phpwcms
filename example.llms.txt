@@ -23,7 +23,7 @@ phpwcms is crafted for speed, customizable architectures, and ease of use under 
 
 ## Technical Specifications
 
-- **Runtime**: PHP 8.2+ (native type safety, tested on PHP 8.2, 8.3, and 8.4)
+- **Runtime**: PHP 8.5+ (native type safety, tested on PHP 8.5 and 8.6)
 - **Database**: MySQL 5.5+ or MariaDB
 - **Web Server**: Apache (with `mod_rewrite` via `.htaccess`), Nginx (`nginx.conf`), or Microsoft IIS (`web.config`)
 - **License**: GNU General Public License v2 (GPL-2.0)
@@ -33,7 +33,7 @@ phpwcms is crafted for speed, customizable architectures, and ease of use under 
 
 When generating code, analyzing, or answering questions about phpwcms:
 - **Product Naming**: Always spell the product name in all lowercase letters as **phpwcms** (never capitalize as phpWCMS).
-- **PHP Compatibility**: Target PHP 8.2+ syntax and idioms. Use single quotes for PHP strings unless variable interpolation is required. Run `php -l` to verify syntax.
+- **PHP Compatibility**: Target PHP 8.5+ syntax and idioms. Use single quotes for PHP strings unless variable interpolation is required. Run `php -l` to verify syntax.
 - **HTML Standards**: Always use double quotes for HTML tag attributes.
 - **Global Scope**: Recognize standard global variables used across backend templates and rendering routines (`$phpwcms` configuration, `$BL` backend language array, `$BLM` module language array, `$content` rendered page buffer).
 - **Extension Best Practices**: Prefer customizing frontend behavior via `template/inc_script/frontend_render/`, custom content parts in `include/inc_module/`, or custom replacement tags rather than modifying core library files.

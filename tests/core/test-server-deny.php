@@ -128,7 +128,7 @@ check(str_contains($compose, 'nginx'), 'docker-compose starts an nginx service')
 check(str_contains($compose, 'phpwcms-storage'), 'docker-compose mounts the private storage volume');
 
 $fpm = read_or_empty($root . '/Dockerfile.fpm');
-check(str_contains($fpm, 'php:8.4-fpm'), 'Dockerfile.fpm uses PHP 8.4');
+check(str_contains($fpm, 'php:8.5-fpm'), 'Dockerfile.fpm uses PHP 8.5');
 
 $http_test = read_or_empty($root . '/tests/web/path-protection.sh');
 check($http_test !== '', 'tests/web/path-protection.sh exists');

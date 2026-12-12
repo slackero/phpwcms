@@ -21,11 +21,11 @@ When documenting features, replacement tags, content parts, or configuration, re
 - After adding or modifying pages in `docs/`:
   1. Verify all internal links:
      ```bash
-     php84 docs/_authoring/linkcheck.php
+     php85 docs/_authoring/linkcheck.php
      ```
   2. Regenerate `docs/llms.txt` and `docs/llms-full.txt`:
      ```bash
-     php84 docs/_authoring/gen-llms.php
+     php85 docs/_authoring/gen-llms.php
      ```
 
 ## 3. Standalone GitHub Wiki (`/Users/slackero/Dropbox/Development/phpwcms/phpwcms-wiki`)

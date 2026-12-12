@@ -1,5 +1,5 @@
 <?php
-// tests/core/test-security-hardening-2026-12.php — run: php84 tests/core/test-security-hardening-2026-12.php
+// tests/core/test-security-hardening-2026-12.php — run: php85 tests/core/test-security-hardening-2026-12.php
 // Regression suite for the 2026-12-05 security hardening plan (Phases 1–6).
 
 $root = dirname(__DIR__, 2);

@@ -74,7 +74,7 @@ foreach ($sections as [$label, $entry]) {
 
 // llms.txt
 $out  = "# phpwcms 2.x Documentation\n\n";
-$out .= "> Reference documentation for phpwcms, the open source PHP 8.2+/MySQL content management system: structure levels, articles, content parts, templates, replacement tags, backend administration and modules.\n\n";
+$out .= "> Reference documentation for phpwcms, the open source PHP 8.5+/MySQL content management system: structure levels, articles, content parts, templates, replacement tags, backend administration and modules.\n\n";
 $cur = null;
 foreach ($pages as [$label, $path, $fm]) {
     if ($label !== $cur) {

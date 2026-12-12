@@ -26,7 +26,7 @@ if (function_exists('ignore_user_abort')) {
 
 const UPGRADE_VERSION = '2.0.0';
 const UPGRADE_REPO    = 'slackero/phpwcms';
-const MIN_PHP_VERSION = '8.4.0';
+const MIN_PHP_VERSION = '8.5.0';
 const MIN_INSTALLED_REVISION = 401;
 
 /**

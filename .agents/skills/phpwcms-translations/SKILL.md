@@ -40,10 +40,10 @@ Before and after inserting translations, **grep the target `lang.inc.php` file**
   - **Estonian (`et`)**: Verify existing terminology in the file (e.g., `grupp`/`grupi`, not `rühm`).
 
 ## 4. Verification
-1. Lint every modified language file with the branch's PHP command (`php84` on `v2-dev`):
+1. Lint every modified language file with the branch's PHP command (`php85` on `v2-dev`):
    ```bash
    for f in include/inc_lang/backend/*/lang.inc.php; do
-     php84 -l "$f" >/dev/null || echo "FAIL: $f"
+     php85 -l "$f" >/dev/null || echo "FAIL: $f"
    done
    ```
 2. Verify each new key appears exactly once per file (`grep -c "\$BL\['key_name'\]" include/inc_lang/backend/*/lang.inc.php`).

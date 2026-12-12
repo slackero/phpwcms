@@ -3,11 +3,11 @@
         "vendor-dir": "include/vendor",
         "preferred-install": "dist",
         "platform": {
-            "php": "8.4.0"
+            "php": "8.5.0"
         }
     },
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "algo26-matthias/idna-convert": "^5.0.0",
         "tinymce/tinymce": "^8.11.1",
         "mklkj/tinymce-i18n": "^26.12.7",
@@ -53,7 +53,6 @@
     },
     "scripts": {
         "phpstan": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon",
-        "phpstan:8.5": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php85.neon",
         "phpstan:8.6": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php86.neon"
     }
 }

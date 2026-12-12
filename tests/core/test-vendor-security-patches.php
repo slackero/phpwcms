@@ -2,7 +2,7 @@
 // tests/core/test-vendor-security-patches.php
 // Local backports for CVE-2026-111234 (SimplePie) and CVE-2026-142188
 // (HTMLPurifier). Remove once fixed Composer releases are installed.
-// Run: php84 tests/core/test-vendor-security-patches.php
+// Run: php85 tests/core/test-vendor-security-patches.php
 
 require_once __DIR__ . '/../../include/vendor/autoload.php';
 

@@ -1,5 +1,5 @@
 <?php
-// tests/core/test-wysiwyg-default.php — run: php84 tests/core/test-wysiwyg-default.php
+// tests/core/test-wysiwyg-default.php — run: php85 tests/core/test-wysiwyg-default.php
 // A stored usr_wysiwyg of 0 means "use $phpwcms['wysiwyg_editor']",
 // -1 explicitly disables the editor, 1/2 select an editor directly.
 

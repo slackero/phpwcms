@@ -1,7 +1,6 @@
 includes:
+	# The default profile includes the shared PHP 8.5+ baseline.
 	- phpstan.neon
-	# PHP 8.5+ stub findings apply to later versions as well.
-	- phpstan-baseline-php85.neon
 	- phpstan-baseline-php86.neon
 
 parameters:

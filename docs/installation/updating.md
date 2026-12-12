@@ -8,7 +8,7 @@ sidebar_position: 4
 
 > Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r567.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
 
-Always back up the database and files before updating, and confirm the host runs PHP 8.4+. Three paths cover every situation; all of them run the same database revision chain afterward.
+Always back up the database and files before updating, and confirm the host runs PHP 8.5+. Three paths cover every situation; all of them run the same database revision chain afterward.
 
 **Back up before every update — no exceptions.** A full backup means both:
 
@@ -52,7 +52,7 @@ Behavior:
 
 - **Same backup rule as above, before you download anything: full database dump plus the protected files (`conf.inc.php`, `template/`, `filearchive/`, `content/images/`), stored off the server.** The script's own dump/zip under `<storage_path>/backup/` covers rollback on the same host only.
 
-- Requires PHP 8.4+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
+- Requires PHP 8.5+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
 - Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
@@ -83,7 +83,7 @@ Database revisions are one-way transformations. If a revision fails half-applied
 
 This is the riskiest update path — legacy schema, version jumps, PHP changes. Treat the backup rule as mandatory: full database dump + all protected files, off the server, before you touch anything.
 
-- **PHP baseline moved to 8.4.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.4 or newer — upgrade PHP first.
+- **PHP baseline moved to 8.5.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.5 or newer — upgrade PHP first.
 - **GD 1.x support removed**; pick a modern engine from the setup ([Image processing](../administration/image-processing.md)).
 - The revision system starts at r401: upgrading from a 1.x state without revisions uses `setup/upgrade.php` (possibly with `--allow-unverified`) or the manual path; the in-app engine remains locked at versions 2.0.0 and below.
 - Table prefixes: the standalone script migrates a legacy `cmsgo`-style prefix into `db_prepend`. The CLI updater detects the real tables before login; the browser updater requires the configured prefix to match, so run the CLI once for an install whose `db_prepend` does not resolve.

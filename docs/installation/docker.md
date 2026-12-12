@@ -8,7 +8,7 @@ sidebar_position: 3
 
 > Source: `docker-compose.yml`, `Dockerfile`, `Dockerfile.fpm`, `nginx.conf`
 
-The repository ships a complete local development stack: PHP 8.4 with Apache, PHP-FPM and nginx, MariaDB, phpMyAdmin and Mailpit, including the full graphics toolchain. It is a development environment — do not expose it to production as-is.
+The repository ships a complete local development stack: PHP 8.5 with Apache, PHP-FPM and nginx, MariaDB, phpMyAdmin and Mailpit, including the full graphics toolchain. It is a development environment — do not expose it to production as-is.
 
 ## Starting
 
@@ -22,8 +22,8 @@ Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Se
 
 | Service | Image | Ports (host:container) | Purpose |
 | ------- | ----- | ---------------------- | ------- |
-| `web` | built from local `Dockerfile` (`php:8.4-apache`) | `8080:80` | phpwcms with Apache; repository bind-mounted at `/var/www/html`. |
-| `php` | built from local `Dockerfile.fpm` (`php:8.4-fpm`) | — | PHP-FPM worker for the nginx service; same extensions as the Apache image. |
+| `web` | built from local `Dockerfile` (`php:8.5-apache`) | `8080:80` | phpwcms with Apache; repository bind-mounted at `/var/www/html`. |
+| `php` | built from local `Dockerfile.fpm` (`php:8.5-fpm`) | — | PHP-FPM worker for the nginx service; same extensions as the Apache image. |
 | `nginx` | `nginx:1.27-alpine` | `8082:80` | nginx with the repository `nginx.conf` included before the PHP location; use it to verify the default-deny rules. |
 | `db` | `mariadb:10.11` | `3307:3306` | Database with `--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`; data in the named volume `db_data`. |
 | `mailpit` | `axllent/mailpit:latest` | `8026:8025` (web), `1026:1025` (SMTP) | Captures all outgoing mail; limited to `MP_MAX_MESSAGES = 500`. |

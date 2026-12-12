@@ -6,7 +6,7 @@
 
 > Source: `README.md`, `https://github.com/slackero/phpwcms`
 
-phpwcms is a free, open source web based content management system (CMS) and CMS framework, written in PHP 8.4+ and backed by MySQL or MariaDB. It has been continuously developed since 2002 and is maintained by [Oliver Georgi](https://github.com/slackero).
+phpwcms is a free, open source web based content management system (CMS) and CMS framework, written in PHP 8.5+ and backed by MySQL or MariaDB. It has been continuously developed since 2002 and is maintained by [Oliver Georgi](https://github.com/slackero).
 
 phpwcms is built for speed and for the separation of layout and content: you define the layout once in templates, editors fill structure levels and articles with content parts, and the system serves pages on demand — no page cache rebuilding ceremonies, no build step. It stays developer friendly: plain file templates, replacement tags, and frontend render scripts you can script against without touching the core.
 
@@ -220,7 +220,7 @@ The redirects admin lists entries with filters (active/inactive, search terms, p
 
 | Requirement | Minimum | Recommended |
 | ----------- | ------- | ----------- |
-| PHP | 8.4 | 8.4 / 8.5 (tested on 8.4, 8.5) |
+| PHP | 8.5 | 8.5 / 8.6 (tested on 8.5, 8.6) |
 | MySQL / MariaDB | 5.5 | MariaDB 10.4+ / MySQL 8.0+, InnoDB, utf8mb4 |
 | Web server | Apache with `mod_rewrite`, Nginx or IIS | Apache / Nginx |
 
@@ -249,7 +249,7 @@ Image tooling beyond GD: ImageMagick and GhostScript extend supported input form
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.4). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
 
 The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
@@ -259,7 +259,7 @@ Backend UI is Bootstrap 5 based and targets current evergreen browsers; no legac
 
 ## Docker
 
-A complete local stack (PHP 8.4, MariaDB 10.11, phpMyAdmin, Mailpit, image tools) ships as `docker-compose.yml` / `Dockerfile` — see [Docker installation](../installation/docker.md).
+A complete local stack (PHP 8.5, MariaDB 10.11, phpMyAdmin, Mailpit, image tools) ships as `docker-compose.yml` / `Dockerfile` — see [Docker installation](../installation/docker.md).
 
 ## Related
 
@@ -274,11 +274,11 @@ A complete local stack (PHP 8.4, MariaDB 10.11, phpMyAdmin, Mailpit, image tools
 
 > Source: `README.md` (Installation), `setup/index.php`, `setup/inc/step6.inc.php`, `setup/inc/setup.func.inc.php`
 
-Confirm the [system requirements](../requirements/index.md) first — PHP 8.4+, a MySQL 5.5+/MariaDB database, and at least one graphics library. For a prebuilt local stack, see [Docker installation](docker.md).
+Confirm the [system requirements](../requirements/index.md) first — PHP 8.5+, a MySQL 5.5+/MariaDB database, and at least one graphics library. For a prebuilt local stack, see [Docker installation](docker.md).
 
 ## Install steps
 
-1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.4; see [system requirements](../requirements/index.md) for the local vendor security backports that a vendor replacement removes.
+1. **Download and extract** a phpwcms release archive (releases ship `include/vendor/` prebuilt, so no Composer step is needed) into the web server document root. Installing from Git instead requires `composer install --no-dev --optimize-autoloader` under PHP 8.5; see [system requirements](../requirements/index.md) for the local vendor security backports that a vendor replacement removes.
 2. **Configure the web server**: use the shipped templates — rename `_.htaccess` to `.htaccess` for Apache (the setup wizard offers to do this), adapt `nginx.conf` or `web.config`. Rewritten URLs need `mod_rewrite`/matching server rules; see [SEO settings](../administration/seo-settings.md).
 3. **Set write permissions** for the web server user on:
    - `content/images/`, `content/rss/` and `content/pages/` (public assets)
@@ -332,7 +332,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | Page | Title | Content |
 | ---- | ----- | ------- |
 | `setup/index.php` | Licence | GNU GPL-2.0 text in a scrollable box; the *I Agree* checkbox unlocks only after scrolling to the end. |
-| `setup.php?step=0` | System requirements & environment check | Web server, PHP version (8.4+ required), MySQLi extension and client driver, sodium availability (optional; only whitelabel license keys need it). Detects image tools (Imagick, ImageMagick CLI, GraphicsMagick CLI, GD, Ghostscript, NetPBM) with supported formats, plus recommended extensions (curl, mbstring, intl, openssl, zip, fileinfo) and PHP directives (memory limit, post/upload sizes). Blocks on an unwritable `setup/setup.conf.inc.php` (offers `chmod 666`); warns when recommendations are unmet. |
+| `setup.php?step=0` | System requirements & environment check | Web server, PHP version (8.5+ required), MySQLi extension and client driver, sodium availability (optional; only whitelabel license keys need it). Detects image tools (Imagick, ImageMagick CLI, GraphicsMagick CLI, GD, Ghostscript, NetPBM) with supported formats, plus recommended extensions (curl, mbstring, intl, openssl, zip, fileinfo) and PHP directives (memory limit, post/upload sizes). Blocks on an unwritable `setup/setup.conf.inc.php` (offers `chmod 666`); warns when recommendations are unmet. |
 | `step=1` | Edition & whitelabel license | Standard GPL edition (leave the key empty) or Whitelabel edition: paste a signed license key, validated live via libsodium with licensee, domain and expiry shown. |
 | `step=2` | Database server connection | Host, port (auto-detected), user, password, database name (created automatically when missing, utf8mb4), full table prefix (default `phpwcms`), persistent connection. After connecting: MySQL version, default/allowed language selection with browser-language detection, collation choice (utf8mb4 variants), *Create initial phpwcms database tables* checkbox, then the superuser form (name, username, password + repeat, email) writing the `usr_admin` account. |
 | `step=3` | Site URL & email transport | Detected site basis URL, timezone select, sender email/name, mail transport (`mail()`, SMTP, unix sendmail), host/port, encryption (none/STARTTLS/SMTPS), SMTP authentication and credentials; whitelabel licenses additionally expose brand name, website URL and copyright. |
@@ -374,7 +374,7 @@ The generated configuration enables the backend module and newsletter menus by d
 
 > Source: `docker-compose.yml`, `Dockerfile`, `Dockerfile.fpm`, `nginx.conf`
 
-The repository ships a complete local development stack: PHP 8.4 with Apache, PHP-FPM and nginx, MariaDB, phpMyAdmin and Mailpit, including the full graphics toolchain. It is a development environment — do not expose it to production as-is.
+The repository ships a complete local development stack: PHP 8.5 with Apache, PHP-FPM and nginx, MariaDB, phpMyAdmin and Mailpit, including the full graphics toolchain. It is a development environment — do not expose it to production as-is.
 
 ## Starting
 
@@ -388,8 +388,8 @@ Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Se
 
 | Service | Image | Ports (host:container) | Purpose |
 | ------- | ----- | ---------------------- | ------- |
-| `web` | built from local `Dockerfile` (`php:8.4-apache`) | `8080:80` | phpwcms with Apache; repository bind-mounted at `/var/www/html`. |
-| `php` | built from local `Dockerfile.fpm` (`php:8.4-fpm`) | — | PHP-FPM worker for the nginx service; same extensions as the Apache image. |
+| `web` | built from local `Dockerfile` (`php:8.5-apache`) | `8080:80` | phpwcms with Apache; repository bind-mounted at `/var/www/html`. |
+| `php` | built from local `Dockerfile.fpm` (`php:8.5-fpm`) | — | PHP-FPM worker for the nginx service; same extensions as the Apache image. |
 | `nginx` | `nginx:1.27-alpine` | `8082:80` | nginx with the repository `nginx.conf` included before the PHP location; use it to verify the default-deny rules. |
 | `db` | `mariadb:10.11` | `3307:3306` | Database with `--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`; data in the named volume `db_data`. |
 | `mailpit` | `axllent/mailpit:latest` | `8026:8025` (web), `1026:1025` (SMTP) | Captures all outgoing mail; limited to `MP_MAX_MESSAGES = 500`. |
@@ -437,7 +437,7 @@ Mailpit exposes a web UI at `http://localhost:8026` where every caught message i
 
 > Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r567.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
 
-Always back up the database and files before updating, and confirm the host runs PHP 8.4+. Three paths cover every situation; all of them run the same database revision chain afterward.
+Always back up the database and files before updating, and confirm the host runs PHP 8.5+. Three paths cover every situation; all of them run the same database revision chain afterward.
 
 **Back up before every update — no exceptions.** A full backup means both:
 
@@ -481,7 +481,7 @@ Behavior:
 
 - **Same backup rule as above, before you download anything: full database dump plus the protected files (`conf.inc.php`, `template/`, `filearchive/`, `content/images/`), stored off the server.** The script's own dump/zip under `<storage_path>/backup/` covers rollback on the same host only.
 
-- Requires PHP 8.4+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
+- Requires PHP 8.5+ and an installed revision of `r401` or newer (the revision tracking was introduced in r401); upgrades from phpwcms 1.x without a manifest need the `--allow-unverified` flag.
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
 - Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
@@ -512,7 +512,7 @@ Database revisions are one-way transformations. If a revision fails half-applied
 
 This is the riskiest update path — legacy schema, version jumps, PHP changes. Treat the backup rule as mandatory: full database dump + all protected files, off the server, before you touch anything.
 
-- **PHP baseline moved to 8.4.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.4 or newer — upgrade PHP first.
+- **PHP baseline moved to 8.5.** 1.x installs run on PHP 7.4/8.0/8.1-compatible code; 2.x requires PHP 8.5 or newer — upgrade PHP first.
 - **GD 1.x support removed**; pick a modern engine from the setup ([Image processing](../administration/image-processing.md)).
 - The revision system starts at r401: upgrading from a 1.x state without revisions uses `setup/upgrade.php` (possibly with `--allow-unverified`) or the manual path; the in-app engine remains locked at versions 2.0.0 and below.
 - Table prefixes: the standalone script migrates a legacy `cmsgo`-style prefix into `db_prepend`. The CLI updater detects the real tables before login; the browser updater requires the configured prefix to match, so run the CLI once for an install whose `db_prepend` does not resolve.

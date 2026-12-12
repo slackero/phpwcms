@@ -1,5 +1,5 @@
 <?php
-// tests/update/test-table-prefix.php — run: php84 tests/update/test-table-prefix.php
+// tests/update/test-table-prefix.php — run: php85 tests/update/test-table-prefix.php
 // Table prefix lives in $phpwcms['db_prepend'] (full prefix, default phpwcms).
 // $phpwcms['brand_table_prefix'] is retired and migrated by the updater.
 

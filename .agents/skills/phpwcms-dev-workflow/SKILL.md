@@ -8,26 +8,23 @@ description: Local development environment, MAMP PHP binaries per branch, PHPSta
 Use this skill whenever running PHP commands, static analysis (PHPStan), syncing changes to the local test web server, or managing git state.
 
 ## 1. Branch-to-PHP Binary Mapping
-Always use the PHP command matching the active branch (plain `php` may point to a missing or outdated version). These are executables symlinked into `~/.local/bin`, so they resolve in any shell, interactive or not:
+Always use the PHP command matching the active branch (plain `php` may point to a missing or outdated version). These are zsh aliases; non-interactive shells (make, scripts) must use the full MAMP binary path:
 
-| Branch | Minimum PHP | Command |
-|---|---|---|
-| `v2-dev` | **PHP 8.4+** | `php84` |
-| `v1.10-dev`, `master` (1.12.x) | **PHP 8.2+** | `php82` |
-| `v1.9-dev`, `phpwcms-legacy` (1.9.x) | **PHP 7.4** | `php74` |
+| Branch | Minimum PHP | Command | Binary |
+|---|---|---|---|
+| `v2-dev` | **PHP 8.5+** | `php85` | `/Applications/MAMP/bin/php/php8.5.13/bin/php` |
+| `v1.10-dev`, `master` (1.12.x) | **PHP 8.2+** | `php82` | `/Applications/MAMP/bin/php/php8.2.36/bin/php` |
+| `v1.9-dev`, `phpwcms-legacy` (1.9.x) | **PHP 7.4** | `php74` | `/Applications/MAMP/bin/php/php7.4.33/bin/php` |
 
-- Forward-compatibility syntax checks can also be run with `php85` or `php86`.
+- Forward-compatibility syntax checks can also be run with `php86`.
 - Always run `<php-command> -l <file.php>` on every modified PHP file.
 - Never introduce PHP 8-only functions (`str_contains`, `str_starts_with`, `str_ends_with`, named arguments) into `v1.9-dev` / `phpwcms-legacy`.
 
 ## 2. Running PHPStan
 - Always run the **bundled** PHPStan binary (`include/vendor/bin/phpstan`) with the branch's PHP command and `--memory-limit=2G --no-progress`:
   ```bash
-  # On v2-dev:
-  php84 include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon --memory-limit=2G --no-progress
-
-  # On v2-dev (PHP 8.5 config):
-  php85 include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php85.neon --memory-limit=2G --no-progress
+  # On v2-dev (PHP 8.5):
+  php85 include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon --memory-limit=2G --no-progress
 
   # On v2-dev (PHP 8.6 config; runs under the php85 binary):
   php85 include/vendor/bin/phpstan analyse -c .phpstan/phpstan-php86.neon --memory-limit=2G --no-progress
