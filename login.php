@@ -247,7 +247,7 @@ $BL = apply_brand_replacements($BL);
 //1 = CKEditor
 //2 = TinyMCE
 /** @phpstan-ignore-next-line */
-$phpwcms["wysiwyg_editor"] = empty($phpwcms["wysiwyg_editor"]) ? 0 : intval($phpwcms["wysiwyg_editor"]);
+$phpwcms['wysiwyg_editor'] = phpwcms_resolve_wysiwyg_editor($phpwcms['wysiwyg_editor'] ?? 0);
 $_SESSION["WYSIWYG_EDITOR_CHOICE"] = 0;
 $_SESSION["WYSIWYG_EDITOR"] = phpwcms_resolve_wysiwyg_editor(0);
 
