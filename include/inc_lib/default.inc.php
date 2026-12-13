@@ -1463,7 +1463,8 @@ function html_specialchars($string = '', $quote_mode = ENT_QUOTES, $charset = PH
  *
  * `usr_wysiwyg` values: -1 = no editor, 0 = use the configured default
  * (`$phpwcms['wysiwyg_editor']`), 1 = CKEditor, 2 = TinyMCE. Unknown values
- * fall back to the configured default.
+ * fall back to the configured default. A missing or invalid configured
+ * default falls back to TinyMCE; an explicit 0 or null disables the editor.
  *
  * @param mixed $choice Stored user choice
  *
@@ -1478,9 +1479,17 @@ function phpwcms_resolve_wysiwyg_editor($choice) {
         return $choice;
     }
 
-    $default = empty($GLOBALS['phpwcms']['wysiwyg_editor']) ? 0 : (int)$GLOBALS['phpwcms']['wysiwyg_editor'];
+    // A missing key means an unconfigured installation and an invalid value a
+    // broken configuration: both fall back to the future-proof TinyMCE default.
+    // An explicit 0 (or null) still keeps the editor disabled.
+    $config = is_array($GLOBALS['phpwcms'] ?? null) ? $GLOBALS['phpwcms'] : array();
+    $default = array_key_exists('wysiwyg_editor', $config) ? (int)$config['wysiwyg_editor'] : 2;
 
-    return ($default === 1 || $default === 2) ? $default : 0;
+    if ($default === 1 || $default === 2) {
+        return $default;
+    }
+
+    return $default === 0 ? 0 : 2;
 }
 
 function getMicrotime() {

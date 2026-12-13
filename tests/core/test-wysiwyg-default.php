@@ -41,6 +41,19 @@ check(phpwcms_resolve_wysiwyg_editor(99) === 1, 'unknown value falls back to the
 $GLOBALS['phpwcms']['wysiwyg_editor'] = 2;
 check(phpwcms_resolve_wysiwyg_editor(0) === 2, 'stored 0 inherits the TinyMCE default');
 
+unset($GLOBALS['phpwcms']['wysiwyg_editor']);
+check(phpwcms_resolve_wysiwyg_editor(0) === 2, 'missing config key falls back to TinyMCE');
+
+$GLOBALS['phpwcms']['wysiwyg_editor'] = 3;
+check(phpwcms_resolve_wysiwyg_editor(0) === 2, 'invalid config value falls back to TinyMCE');
+
+$GLOBALS['phpwcms']['wysiwyg_editor'] = null;
+check(phpwcms_resolve_wysiwyg_editor(0) === 0, 'null config value keeps the editor off');
+
+$GLOBALS['phpwcms'] = 'broken';
+check(phpwcms_resolve_wysiwyg_editor(0) === 2, 'scalar config falls back to TinyMCE');
+$GLOBALS['phpwcms'] = array();
+
 $GLOBALS['phpwcms']['wysiwyg_editor'] = 0;
 check(phpwcms_resolve_wysiwyg_editor(0) === 0, 'stored 0 stays off when the configured default is none');
 check(phpwcms_resolve_wysiwyg_editor(-1) === 0, 'explicit off stays off when the configured default is none');
@@ -48,6 +61,7 @@ check(phpwcms_resolve_wysiwyg_editor(-1) === 0, 'explicit off stays off when the
 $login = file_get_contents($root . '/login.php');
 check(str_contains($login, 'WYSIWYG_EDITOR_CHOICE'), 'login stores the raw choice separately from the resolved editor');
 check(str_contains($login, 'phpwcms_resolve_wysiwyg_editor('), 'login resolves the editor through the shared helper');
+check((bool)preg_match("/\\\$phpwcms\['wysiwyg_editor'\]\s*=\s*phpwcms_resolve_wysiwyg_editor\(/", $login), 'login normalizes the config editor through the shared helper');
 
 $profile_template = file_get_contents($root . '/include/inc_tmpl/profile.account.tmpl.php');
 check(str_contains($profile_template, 'value="-1"'), 'profile offers an explicit inactive choice');
