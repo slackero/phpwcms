@@ -419,14 +419,14 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                 $active = $do === 'messages' ? ' active' : '';
                 echo '<li class="nav-item' . $active . '"><a href="#" title="' . html($BL['be_nav_messages']) . '"><i class="fa-solid fa-envelope fa-fw"></i> <span class="nav-label">' . $BL['be_nav_messages'] . '</span> <span class="arrow fa-solid fa-angle-down"></span></a> ';
                 $subnav = '';
-                if (in_array($_SESSION['wcs_user_id'], $grouparray['nlabo'])) {
-                    $subnav .= subnavtext($BL['be_subnav_msg_newsletter'], 'phpwcms.php?do=messages&amp;p=2', $p, 2, 0);
-                }
                 if (in_array($_SESSION['wcs_user_id'], $grouparray['nllist'])) {
                     $subnav .= subnavtext($BL['be_subnav_msg_newslettersend'], 'phpwcms.php?do=messages&amp;p=3', $p, 3, 0);
                 }
                 if (in_array($_SESSION['wcs_user_id'], $grouparray['nlrecip'])) {
                     $subnav .= subnavtext($BL['be_subnav_msg_subscribers'], 'phpwcms.php?do=messages&amp;p=4', $p, 4, 0);
+                }
+                if (in_array($_SESSION['wcs_user_id'], $grouparray['nlabo'])) {
+                    $subnav .= subnavtext($BL['be_subnav_msg_newsletter'], 'phpwcms.php?do=messages&amp;p=2', $p, 2, 0);
                 }
                 echo '<ul class="submenu"><li class="submenu-title">' . html($BL['be_nav_messages']) . '</li>' . LF . $subnav . "\n</ul></li>";
             }
