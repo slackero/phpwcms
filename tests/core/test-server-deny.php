@@ -87,6 +87,10 @@ check(
     str_contains($configs['nginx.conf'], '/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$'),
     'nginx denies PHP in include/inc_module'
 );
+check(
+    str_contains($configs['web.config'], 'Block module template PHP'),
+    'web.config denies PHP below a module template directory'
+);
 check(str_contains($configs['web.config'], 'Allow root PHP entry points'), 'web.config allows root PHP entry scripts (includes formfile.php)');
 check(str_contains($configs['web.config'], 'url="^[^/]+\\.php$"'), 'web.config root PHP rule matches root-level .php files');
 

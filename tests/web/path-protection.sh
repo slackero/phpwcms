@@ -26,6 +26,7 @@ FIXTURES=(
     include/inc_module/other/nested/api.shop.php
     include/inc_module/mod_ads/template/probe.js
     include/inc_module/mod_ads/template/probe.php
+    include/inc_module/mod_ads/template/probe.phtml
     include/inc_tmpl/probe.php
     include/build/probe.js
     tests/probe.txt
@@ -47,6 +48,7 @@ DENY=(
     include/inc_module/probe.php
     include/inc_module/other/nested/api.shop.php
     include/inc_module/mod_ads/template/probe.php
+    include/inc_module/mod_ads/template/probe.phtml
     include/inc_tmpl/probe.php
     include/build/probe.js
     tests/probe.txt

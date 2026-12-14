@@ -27,10 +27,13 @@ RedirectMatch 404 (?i)/(phpwcms-storage|bin|scripts|build|docker|release|phpwcms
 # include/inc_act hosts the browser-invoked action endpoints, so it stays
 # reachable. include/inc_tmpl opens the file-list popup and map renderer
 # only; include/inc_module serves its template assets and the shop API only.
+# A module that needs another browser endpoint gets that one file added to the
+# two include/inc_module rules below (name it api.<name>.php); nested files stay
+# blocked. The *.php rule keeps PHP out of the module template/ directory, which
+# the following catch-all rule serves as static assets.
 RedirectMatch 404 (?i)/include/inc_tmpl/(?!content/cnt51\.(?:open|map)\.php$)
 RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.php$
-RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/api\.shop\.php$).*\.(php[0-9]|phtml|pht|phar|phps)$
-RedirectMatch 404 (?i)/include/inc_module/(?!.*/template/)(?![^/]+/api\.shop\.php$)
+RedirectMatch 404 (?i)/include/inc_module/(?![^/]+/template/)(?![^/]+/api\.shop\.php$)
 RedirectMatch 404 (?i)/include/build(?:/|$)
 # Vendor stays private except TinyMCE and its language packs, which the
 # browser loads as editor assets straight from the vendor directory.
