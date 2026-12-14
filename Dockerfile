@@ -26,7 +26,8 @@ RUN sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' /e
     && sed -i 's/rights="none" pattern="PS"/rights="read|write" pattern="PS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
     && sed -i 's/rights="none" pattern="XPS"/rights="read|write" pattern="XPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true
 
-# Configure and install PHP extensions and Imagick PECL module
+# Configure and install PHP extensions and Imagick PECL module.
+# opcache is built into the php:8.5 image and must not be installed again.
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) \
         gd \
@@ -36,7 +37,6 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
         zip \
         mbstring \
         bcmath \
-        opcache \
     && pecl install imagick \
     && docker-php-ext-enable imagick
 
