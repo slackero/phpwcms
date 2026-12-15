@@ -54,7 +54,7 @@ if (empty($_SESSION['detail_page'])) {
     $_SESSION['detail_page'] = 1;
 }
 
-$_entry['list_active'] = $_SESSION['list_active'] ?? 1;
+$_entry['list_active'] = (int)($_SESSION['list_active'] ?? 1);
 $_entry['list_inactive'] = (int)($_SESSION['list_inactive'] ?? 1);
 
 // set correct status query
@@ -113,20 +113,20 @@ if ($_SESSION['detail_page'] > $_entry['pages_total']) {
     <div class="row g-2 align-items-center">
 		<div class="col-auto">
 			<div class="btn-group btn-group-sm">
-				<button type="button" class="btn btn-sm <?php echo $_entry['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Active">
-					<i class="fa-solid fa-eye"></i>
+				<button type="button" class="btn btn-sm <?php echo $_entry['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" aria-pressed="<?php echo $_entry['list_active'] ? 'true' : 'false' ?>" title="<?php echo html($BL['be_active']) ?>">
+					<i class="fa-solid fa-eye" aria-hidden="true"></i>
 				</button>
-				<button type="button" class="btn btn-sm <?php echo $_entry['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Inactive">
-					<i class="fa-solid fa-eye-slash"></i>
+				<button type="button" class="btn btn-sm <?php echo $_entry['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" aria-pressed="<?php echo $_entry['list_inactive'] ? 'true' : 'false' ?>" title="<?php echo html($BL['be_inactive']) ?>">
+					<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
 				</button>
 			</div>
 		</div>
 
         <div class="col-auto">
             <div class="input-group input-group-sm">
-                <input name="filter" id="filter" size="15" data-bs-toggle="tooltip" title="<?php echo html($BL['be_filter']); ?>" class="form-control" value="<?php echo html($_entry['post_filter']); ?>" type="search" style="min-width: 250px;" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." />
+                <input name="filter" id="filter" size="15" data-bs-toggle="tooltip" title="<?php echo html($BL['be_filter']); ?>" class="form-control form-control-sm" value="<?php echo html($_entry['post_filter']); ?>" type="search" style="min-width: 250px;" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." />
                 
-                    <button class="btn btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
+                    <button class="btn btn-sm btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
                 
             </div>
         </div>

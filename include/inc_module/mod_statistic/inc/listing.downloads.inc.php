@@ -126,8 +126,8 @@ $result = _dbQuery($sql);
 				if(isset($_POST['filter']) && is_array($_POST['filter']) ) {
 					echo html_specialchars(implode(' ', $_POST['filter']));
 				}
-				?>" class="form-control" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." title="<?php echo html($BL['be_filter']); ?>" style="min-width: 250px;" />
-				<select name="list_search" class="form-select" id="list_search">
+				?>" class="form-control form-control-sm" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." title="<?php echo html($BL['be_filter']); ?>" style="min-width: 250px;" />
+				<select name="list_search" class="form-select form-select-sm" id="list_search">
 					<option value="">-- Sortierung --</option>
 					<option value="f_name" <?php echo ($_SESSION['list_search'] == 'f_name' ? ' selected' : '') ?>><?php echo $BLM['filename'] ?></option>
 					<option value="f_dlstart" <?php echo ($_SESSION['list_search'] == 'f_dlstart' ? ' selected' : '') ?>><?php echo $BLM['downloads_start'] ?></option>
@@ -135,7 +135,7 @@ $result = _dbQuery($sql);
 					<option value="f_created" <?php echo ($_SESSION['list_search'] == 'f_created' ? ' selected' : '') ?>><?php echo $BLM['erstellt'] ?></option>
 				</select>
 				
-					<button class="btn btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
+					<button class="btn btn-sm btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
 				
 			</div>
 		</div>

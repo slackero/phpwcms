@@ -34,9 +34,6 @@ if(empty($_SESSION['list_user_count'])) {
 // paginate and search form processing
 if(isset($_POST['do_pagination'])) {
 
-	$_SESSION['list_active']	= empty($_POST['showactive']) ? 0 : 1;
-	$_SESSION['list_inactive']	= empty($_POST['showinactive']) ? 0 : 1;
-
 	$_SESSION['filter_seo']			= clean_slweg($_POST['filter']);
 	if(empty($_SESSION['filter_seo'])) {
 		unset($_SESSION['filter_seo']);
@@ -52,9 +49,6 @@ if(isset($_POST['do_pagination'])) {
 if(empty($_SESSION['seolog_page'])) {
 	$_SESSION['seolog_page'] = 1;
 }
-
-$_entry['list_active']		= isset($_SESSION['list_active'])	? $_SESSION['list_active']		: 1;
-$_entry['list_inactive']	= isset($_SESSION['list_inactive'])	? $_SESSION['list_inactive']	: 1;
 
 
 $_entry['query'] = '1=1';
@@ -134,9 +128,9 @@ if($_SESSION['seolog_page'] > $_entry['pages_total']) {
 						if(isset($_POST['filter']) && is_array($_POST['filter']) ) {
 							echo html(implode(' ', $_POST['filter']));
 						}
-						?>" class="form-control" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." title="<?php echo html($BL['be_filter']); ?>" style="min-width: 250px;" />
+						?>" class="form-control form-control-sm" placeholder="<?php echo html($BL['be_ftab_search']); ?>..." title="<?php echo html($BL['be_filter']); ?>" style="min-width: 250px;" />
 						
-							<button class="btn btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
+							<button class="btn btn-sm btn-secondary" type="submit" name="gofilter" title="<?php echo html($BL['be_filter']); ?>"><i class="fa-solid fa-search"></i></button>
 						
 					</div>
 				</div>

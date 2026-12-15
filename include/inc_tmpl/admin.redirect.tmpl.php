@@ -143,11 +143,11 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
       <input type="hidden" name="showinactive" id="showinactive_input" value="<?php echo $_entry['list_inactive'] ?>" />
       <div class="col-12 col-sm-auto">
         <div class="btn-group btn-group-sm" role="group" aria-label="redirect-filter">
-          <button type="button" class="btn btn-sm <?php echo $_entry['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Active">
-            <i class="fa-solid fa-eye"></i>
+          <button type="button" class="btn btn-sm <?php echo $_entry['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" aria-pressed="<?php echo $_entry['list_active'] ? 'true' : 'false' ?>" title="<?php echo html($BL['be_active']) ?>">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
           </button>
-          <button type="button" class="btn btn-sm <?php echo $_entry['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Inactive">
-            <i class="fa-solid fa-eye-slash"></i>
+          <button type="button" class="btn btn-sm <?php echo $_entry['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" aria-pressed="<?php echo $_entry['list_inactive'] ? 'true' : 'false' ?>" title="<?php echo html($BL['be_inactive']) ?>">
+            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
           </button>
         </div>
       </div>

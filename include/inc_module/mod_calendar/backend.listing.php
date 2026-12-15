@@ -25,8 +25,6 @@ if(!empty($BLM['locale_string'])) {
     setlocale(LC_TIME, $BLM['locale_string']);
 }
 
-$_entry['query']            = '';
-
 // define some defaults
 if(isset($_GET['calendardate'])) {
 
@@ -100,61 +98,6 @@ if($plugin['current_month'] == 1) {
 }
 $plugin['week_add']         = intval(gmdate('W', gmmktime(0, 0, 0, 1, 1, $plugin['current_year']))) ? 0 : 1;
 
-// paginate and search form processing
-if(isset($_POST['do_pagination'])) {
-
-    $_SESSION['list_active']    = empty($_POST['showactive']) ? 0 : 1;
-    $_SESSION['list_inactive']  = empty($_POST['showinactive']) ? 0 : 1;
-
-    $_SESSION['filter_calendar'] = clean_slweg($_POST['filter']);
-    if(empty($_SESSION['filter_calendar'])) {
-        unset($_SESSION['filter_calendar']);
-    } else {
-        $_SESSION['filter_calendar'] = convertStringToArray($_SESSION['filter_calendar'], ' ');
-        $_POST['filter'] = $_SESSION['filter_calendar'];
-    }
-
-}
-
-
-$_entry['list_active']      = isset($_SESSION['list_active'])   ? $_SESSION['list_active']      : 1;
-$_entry['list_inactive']    = isset($_SESSION['list_inactive']) ? $_SESSION['list_inactive']    : 1;
-
-
-// set correct status query
-if($_entry['list_active'] != $_entry['list_inactive']) {
-
-    if(!$_entry['list_active']) {
-        $_entry['query'] .= 'calendar_status=0';
-    }
-    if(!$_entry['list_inactive']) {
-        $_entry['query'] .= 'calendar_status=1';
-    }
-
-} else {
-    $_entry['query'] .= 'calendar_status!=9';
-}
-
-if(isset($_SESSION['filter_calendar']) && is_array($_SESSION['filter_calendar']) && count($_SESSION['filter_calendar'])) {
-
-    $_entry['filter_array'] = array();
-
-    foreach($_SESSION['filter_calendar'] as $_entry['filter']) {
-        //usr_name, usr_login, usr_email
-        $_entry['filter_array'][] = 'CONCAT(calendar_title, calendar_tag, calendar_text) LIKE ' . _dbEscapeLike($_entry['filter']);
-    }
-    if(count($_entry['filter_array'])) {
-
-        $_SESSION['filter_calendar'] = ' AND ('.implode(' OR ', $_entry['filter_array']).')';
-        $_entry['query'] .= $_SESSION['filter_calendar'];
-
-    }
-
-} elseif(isset($_SESSION['filter_calendar']) && is_string($_SESSION['filter_calendar'])) {
-
-    $_entry['query'] .= $_SESSION['filter_calendar'];
-
-}
 ?>
 <h1><?php echo $BLM['listing_title'] ?></h1>
 <div class="card">

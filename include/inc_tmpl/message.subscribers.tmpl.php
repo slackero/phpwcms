@@ -211,28 +211,32 @@ if($_SESSION['subscriber_page'] > $_userInfo['pages_total']) {
     <hr />
 
     <div class="row g-2 align-items-center mb-3">
-      <input type="hidden" name="showactive" id="showactive_input" value="<?php echo $_entry['list_active'] ?>" />
-      <input type="hidden" name="showinactive" id="showinactive_input" value="<?php echo $_entry['list_inactive'] ?>" />
+      <input type="hidden" name="showactive" id="showactive_input" value="<?php echo (int)$_userInfo['list_active'] ?>" />
+      <input type="hidden" name="showinactive" id="showinactive_input" value="<?php echo (int)$_userInfo['list_inactive'] ?>" />
+      <input type="hidden" name="showchannel" id="showchannel_input" value="<?php echo (int)$_userInfo['list_channel'] ?>" />
       <div class="col-12 col-sm-auto">
         <div class="btn-group btn-group-sm" role="group" aria-label="subscribers-filter">
-          <button type="button" class="btn btn-sm <?php echo $_entry['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Active">
-            <i class="fa-solid fa-eye"></i>
+          <button type="button" class="btn btn-sm <?php echo $_userInfo['list_active'] ? 'btn-success' : 'btn-outline-secondary' ?>" aria-pressed="<?php echo $_userInfo['list_active'] ? 'true' : 'false' ?>" onclick="document.getElementById('showactive_input').value = (document.getElementById('showactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="<?php echo html($BL['be_active']) ?>">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
           </button>
-          <button type="button" class="btn btn-sm <?php echo $_entry['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="Inactive">
-            <i class="fa-solid fa-eye-slash"></i>
+          <button type="button" class="btn btn-sm <?php echo $_userInfo['list_inactive'] ? 'btn-warning' : 'btn-outline-secondary' ?>" aria-pressed="<?php echo $_userInfo['list_inactive'] ? 'true' : 'false' ?>" onclick="document.getElementById('showinactive_input').value = (document.getElementById('showinactive_input').value == '1' ? '0' : '1'); this.form.submit();" title="<?php echo html($BL['be_inactive']) ?>">
+            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-sm <?php echo $_userInfo['list_channel'] ? 'btn-info' : 'btn-outline-secondary' ?>" aria-pressed="<?php echo $_userInfo['list_channel'] ? 'true' : 'false' ?>" onclick="document.getElementById('showchannel_input').value = (document.getElementById('showchannel_input').value == '1' ? '0' : '1'); this.form.submit();" title="<?php echo html($BL['be_newsletter_title']) ?>">
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
           </button>
         </div>
       </div>
 
       <div class="col-12 col-sm-auto">
         <div class="input-group input-group-sm my-2 my-sm-0">
-          <input name="filter" id="filter" size="15" data-bs-toggle="tooltip" title="Filtern nach Benutzername, Name oder E-Mail" class="form-control" value="<?php
+          <input name="filter" id="filter" size="15" data-bs-toggle="tooltip" title="<?php echo html($BL['be_tooltip_filter_user']) ?>" class="form-control form-control-sm" value="<?php
   if(isset($_SESSION['filter_subscriber']) && count($_SESSION['filter_subscriber']) ) {
     echo html(implode(' ', $_SESSION['filter_subscriber']));
   }
   ?>" type="search">
-          
-            <button class="btn btn-secondary" name="gofilter" type="button"><i class="fa-solid fa-filter me-1"></i> <?php echo $BL['be_filter'] ?></button>
+
+            <button class="btn btn-sm btn-secondary" name="gofilter" type="submit"><i class="fa-solid fa-filter me-1"></i> <?php echo $BL['be_filter'] ?></button>
           
         </div>
       </div>
