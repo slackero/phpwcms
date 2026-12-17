@@ -30,13 +30,7 @@ function str_empty($string) {
 }
 
 function slweg($text = '', $maxlen = 0, $trim = true) {
-    $text = (string) $text;
-    if ($text && str_ends_with($text, '>')) {
-        $text = \voku\helper\UTF8::html_stripe_empty_tags($text);
-        $text = \voku\helper\UTF8::remove_html_breaks($text);
-        $text = preg_replace('/<p>&nbsp;<\/p>$/i', '', rtrim($text));
-    }
-    $text = \voku\helper\UTF8::cleanup($text);
+    $text = \voku\helper\UTF8::cleanup((string) $text);
     if ($trim) {
         $text = trim($text);
     }
@@ -45,6 +39,65 @@ function slweg($text = '', $maxlen = 0, $trim = true) {
     }
 
     return $text;
+}
+
+/**
+ * Cleanup for values saved through a WYSIWYG editor.
+ *
+ * Editors append trailing empty markup. Line breaks are always preserved.
+ * The scope is set by $phpwcms['wysiwyg_strip_trailing'] or the $trailing
+ * argument:
+ * - 'basic' strips trailing <br>, <p></p> and <p>&nbsp;</p> only;
+ * - 'all' strips any trailing empty tag, nested ones included. Empty tags
+ *   carrying class, id or style attributes are kept: they are usually icons
+ *   or spacers (`<i class="fa fa-alert"></i>`, `<div class="clear">`).
+ *   Content tags (script, style, textarea, iframe, object, svg, canvas,
+ *   video, audio, pre, code) are never entered.
+ * Use this at fields edited in an editor, plain slweg() everywhere else so
+ * stored code (custom HTML, templates) stays untouched. Trailing whitespace
+ * is always removed before the check; $trim only applies inside slweg().
+ */
+function clean_wysiwyg_html($text = '', $maxlen = 0, $trim = true, $trailing = null) {
+    $text = rtrim((string) $text);
+    if ($text !== '' && str_ends_with($text, '>')) {
+        if ($trailing === null) {
+            $config = isset($GLOBALS['phpwcms']) && is_array($GLOBALS['phpwcms']) ? $GLOBALS['phpwcms'] : array();
+            $trailing = $config['wysiwyg_strip_trailing'] ?? 'basic';
+        }
+        $trailing = strtolower((string) $trailing);
+        // trailing empty pair, allowing only plain closing tags after it;
+        // class/id/style keep an empty tag (icons, spacers) and the content
+        // of protected tags stays untouched
+        $protected = 'script|style|textarea|iframe|object|svg|canvas|video|audio|pre|code';
+        $empty_tag = '/<(?!(?:' . $protected . ')\b)([a-z][a-z0-9-]*)\b'
+            . '(?!\s(?:[^<>"\']|"[^"]*"|\'[^\']*\')*(?<=\s)(?:class|id|style)\s*=)'
+            . '(?:\s(?:[^<>"\']|"[^"]*"|\'[^\']*\')*)?'
+            . '>(?:\s|&nbsp;)*<\/\1>'
+            . '(?=(?:\s*<\/(?!(?:' . $protected . ')\b)[a-z][a-z0-9-]*>)*\s*$)/i';
+        do {
+            $before = $text;
+            if ($trailing === 'all') {
+                $result = preg_replace($empty_tag, '', $text);
+                if ($result !== null) {
+                    $text = $result;
+                }
+            }
+            $result = preg_replace(['/<br\s*\/?>$/i', '/<p><\/p>$/i', '/<p>&nbsp;<\/p>$/i'], '', $text);
+            if ($result !== null) {
+                $text = $result;
+            }
+        } while ($text !== $before);
+    }
+
+    return slweg($text, $maxlen, $trim);
+}
+
+/**
+ * Textarea id the WYSIWYG editor loader derives from a POST field name.
+ * Shared so labels can point at the textarea the loader emits.
+ */
+function wysiwyg_editor_field_id($field = '') {
+    return trim(preg_replace('/[^a-z0-9\-\_]/', '_', (string) $field), '_');
 }
 
 /**

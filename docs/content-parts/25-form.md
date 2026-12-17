@@ -63,6 +63,8 @@ Type-specific notes verifiable in code:
 | PHP function | text | — | Callback for the recipient mail, called before sending with `($POST_savedb, $cnt_form, $mail)`. Stored names that are already callable get a `_Proof_` prefix. |
 | Copy template | checkbox "same as recipient" + text/HTML | equal | Separate body for the copy mail. |
 
+Custom HTML is stored exactly as typed (code editor, line breaks kept). Recipient and copy templates run through the editor cleanup described in [WYSIWYG HTML](03-wysiwyg-html.md): line breaks are kept, only trailing empty editor markup is removed.
+
 ### Result tab
 
 | Field | Type | Default | Description |

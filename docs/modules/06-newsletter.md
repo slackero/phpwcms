@@ -33,7 +33,7 @@ URL root: `phpwcms.php?do=messages`, pages by `p` parameter:
 | Sender name | text | – | `from_name` |
 | Sender email | text | – | Validated |
 | Reply-to | text | – | Validated |
-| HTML body | textarea | – | HTML email content |
+| HTML body | WYSIWYG editor | – | HTML email content. Line breaks are kept; only trailing empty editor markup is removed on save (see [WYSIWYG editor settings](../backend/01-overview.md#wysiwyg-editor-settings)). |
 | Text body | textarea | – | Plain text content |
 | Template name | text | – | Optional template file, see [Sending](#sending) |
 | Active | checkbox | off | Activation triggers queue building |

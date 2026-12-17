@@ -721,6 +721,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 | Key | Type | Default | Effect |
 | --- | ---- | ------- | ------ |
 | `wysiwyg_editor` | int | `2` | Global default editor for backend users without an explicit profile choice: `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
+| `wysiwyg_strip_trailing` | string | `'basic'` | Trailing markup removed when an editor value is saved: `'basic'` strips trailing `<br>`, `<p></p>` and `<p>&nbsp;</p>`; `'all'` strips any trailing empty tag. Empty tags carrying `class`, `id` or `style` are kept either way, as are the contents of `script`, `style`, `textarea`, `pre` and `code`. |
 | `wysiwyg_template` | array | `[]` | Deprecated, unused. |
 | `FCK_FileBrowser` | bool | `1` | Use the phpwcms file browser inside FCKeditor instead of its built-in one. |
 | `js_lib` | array | `[]` | Extends the default template library settings. |
@@ -1539,6 +1540,8 @@ Upgrading from phpwcms 1.12.10 or earlier: a stored `usr_wysiwyg = 0` previously
 
 With `FCK_FileBrowser` enabled in the configuration, both editors get file/article browser pickers backed by `filebrowser.php` and `articlebrowser.php`.
 
+Editor values keep their line breaks and formatting when saved. Only trailing empty editor markup is removed: `<br>`, `<p></p>` and `<p>&nbsp;</p>` by default; `$phpwcms['wysiwyg_strip_trailing'] = 'all'` removes any trailing empty tag. Empty tags that carry `class`, `id` or `style` are always kept, so icon and spacer markup such as `<i class="fa fa-alert"></i>` survives. Fields without an editor (plain HTML, source templates) are stored exactly as typed. See [configuration](../installation/config-file.md#editors-and-frontend-libraries).
+
 ## Theme switching
 
 > Source: `phpwcms.php`, `include/inc_lib/backend.functions.inc.php` (`get_backend_theme()`, `set_theme_cookie()`), `include/inc_lib/default.inc.php` (`get_theme_boot_script()`)
@@ -1683,7 +1686,7 @@ The form has four tabs — Content, Images, Meta data, Settings — and three su
 | Article alias (`article_alias`) | text | generated from title | Up to 1000 chars; buttons propose title-only, parent-path + title or category-path + title aliases; `alias_allow_slash` decides whether `/` or `-` joins the segments. |
 | Language (`article_lang`, `article_lang_type`, `article_lang_id`) | select + radio + picker | default language | Shown only with more than one language; links this article to the default-language article (`article`) or level (`category`) whose ID is picked via the article browser. Below the field, sibling translations of the linked article are listed as links. |
 | Alias ID (`article_aliasid`) | text | — | Optional numeric ID to reuse another article's alias context; *Use this article's header data* (`article_headerdata`) adopts that article's header information. |
-| Summary (`article_summary`) | WYSIWYG | — | Rich text summary used by listings, teasers and RSS; rendered with the user's [WYSIWYG editor](01-overview.md#wysiwyg-editor-settings). |
+| Summary (`article_summary`) | WYSIWYG | — | Rich text summary used by listings, teasers and RSS; rendered with the user's [WYSIWYG editor](01-overview.md#wysiwyg-editor-settings). Line breaks are kept; trailing empty editor markup is removed on save (see [WYSIWYG editor settings](01-overview.md#wysiwyg-editor-settings)). |
 
 ### Images tab
 
@@ -4237,7 +4240,7 @@ A pass-through block for your own HTML. You edit the markup in a source editor; 
 | Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/html/`. Empty uses the shipped default. |
 | Plain html | textarea, 20 rows | — | The HTML source. Edits in the Ace code editor in HTML mode. |
 
-Trailing `<br>`, `<br />` and empty `<p></p>` editor artifacts are stripped from the end of the input; the remainder is stored as typed.
+The markup is stored as typed: line breaks, indentation and trailing markup are preserved. This part has no rich text editor, so no editor cleanup runs on save.
 
 ## Rendering
 
@@ -4288,7 +4291,9 @@ The rich text block edited in the WYSIWYG editor configured per backend user —
 | ----- | ---- | ------- | ----------- |
 | Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/wysiwyg/`. Changing it reloads the dialog when template-bound field groups exist. |
 | HTML text | WYSIWYG editor, 15 rows | — | Main content, edited with the user's configured editor, 400 px height. |
-| Custom fields | mixed | — | Optional. Each field renders from the definition in `$template_default['settings']['wysiwyg_custom_fields']` (`include/config/conf.template_default.inc.php`). Supported types: `str`, `textarea` (optionally with `render: 'wysiwyg'`), `option`, `select`, `int`, `float`, `bool`. Common definition keys: `legend`, `placeholder`, `default`, `class`, `hr`; textarea adds `rows`/`height`; `int`/`float` add `min`/`max`/`step`; `option`/`select` carry a `values` list where the `empty` key means "no value". |
+| Custom fields | mixed | — | Optional. Each field renders from the definition in `$template_default['settings']['wysiwyg_custom_fields']` (`include/config/conf.template_default.inc.php`). Supported types: `str`, `textarea` (optionally with `render: 'wysiwyg'`), `option`, `select`, `int`, `float`, `bool`. Common definition keys: `legend`, `placeholder`, `default`, `class`, `hr`; textarea adds `rows`/`height`; `int`/`float` add `min`/`max`/`step`; `option`/`select` carry a `values` list where the `empty` key means "no value". A textarea with `render: 'wysiwyg'` gets the user's editor; other render modes stay plain. |
+
+Editor values are stored with their line breaks. On save only trailing empty editor markup is removed — `<br>`, `<p></p>` and `<p>&nbsp;</p>` by default, any trailing empty tag with `$phpwcms['wysiwyg_strip_trailing'] = 'all'` (see [configuration](../installation/config-file.md)). Empty tags carrying `class`, `id` or `style` are kept in both modes, so icons and spacers survive.
 
 ### Custom fields configuration
 
@@ -5189,7 +5194,7 @@ A location map over a static graphic you upload to `template/inc_cntpart/map/map
 | X / Y | number, max 4 digits px | — | Pixel position of the next location on the map image; "open map" (`cnt51.open.php`) is a click picker that fills both. |
 | Location title | text | — | Required; saving without a title raises an error. |
 | ZIP / City | text | — | Shown in the location info. |
-| Entry/info | WYSIWYG | — | Description of the location. |
+| Entry/info | WYSIWYG | — | Description of the location. Stored as HTML with its line breaks; the frontend only applies `nl2br()` when the entry contains no markup. |
 | Location list | table | — | Existing locations with X×Y, title, edit and delete links; delete is a soft delete (`map_deleted = 9`). |
 | Text | textarea | — | Intro text rendered at `{TEXT}`. |
 
@@ -6008,6 +6013,8 @@ Type-specific notes verifiable in code:
 | PHP function | text | — | Callback for the recipient mail, called before sending with `($POST_savedb, $cnt_form, $mail)`. Stored names that are already callable get a `_Proof_` prefix. |
 | Copy template | checkbox "same as recipient" + text/HTML | equal | Separate body for the copy mail. |
 
+Custom HTML is stored exactly as typed (code editor, line breaks kept). Recipient and copy templates run through the editor cleanup described in [WYSIWYG HTML](03-wysiwyg-html.md): line breaks are kept, only trailing empty editor markup is removed.
+
 ### Result tab
 
 | Field | Type | Default | Description |
@@ -6737,7 +6744,7 @@ Field rows depend on the definition (`include/inc_tmpl/content/cnt60.inc.php`). 
 | Template | select | *(empty = default)* | First templates from `template/inc_cntpart/custom/<cpt_key>/`, then matching `inc_cntpart/custom/<cpt_key>*` files, then all general files. |
 | Data rows | repeat list | — | `repeater` mode: add, sort, delete rows. `single` mode: exactly one row. Each row renders one input per defined field. |
 
-Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` with render `html`, `markdown`, `wysiwyg` keep HTML; everything else `clean_slweg()` honoring `maxlength`.
+Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` render `html`/`markdown` keeps the value as typed via `slweg()`; render `wysiwyg` uses `clean_wysiwyg_html()`, which only drops trailing empty editor markup and honors `$phpwcms['wysiwyg_strip_trailing']`; everything else `clean_slweg()` honoring `maxlength`.
 
 ## Rendering
 
@@ -7464,7 +7471,7 @@ URL root: `phpwcms.php?do=messages`, pages by `p` parameter:
 | Sender name | text | – | `from_name` |
 | Sender email | text | – | Validated |
 | Reply-to | text | – | Validated |
-| HTML body | textarea | – | HTML email content |
+| HTML body | WYSIWYG editor | – | HTML email content. Line breaks are kept; only trailing empty editor markup is removed on save (see [WYSIWYG editor settings](../backend/01-overview.md#wysiwyg-editor-settings)). |
 | Text body | textarea | – | Plain text content |
 | Template name | text | – | Optional template file, see [Sending](#sending) |
 | Active | checkbox | off | Activation triggers queue building |

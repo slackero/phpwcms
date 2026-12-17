@@ -70,6 +70,7 @@ $phpwcms['alias_allow_utf8']     = 1; // If charset is utf-8 special chars will 
 $phpwcms['alias_maxlength']      = 170; // Max. character length of an alias (50-500)
 $phpwcms['alias_auto_path']      = 0; // build aliases from the structure path (folder/folder/article); 0 = own name only
 $phpwcms['wysiwyg_editor']       = 2; // 0 = no wysiwyg editor, 1 = CKEditor (legacy), 2 = TinyMCE 8
+$phpwcms['wysiwyg_strip_trailing'] = 'basic'; // trailing markup removed from editor values: 'basic' = <br> and empty <p> only, 'all' = any trailing empty tag without attributes (icons are kept)
 $phpwcms['default_lang']         = 'de'; // default language
 $phpwcms['DOCTYPE_LANG']         = ''; // by default same as $phpwcms['default_lang'], but can be injected by whatever you like
 $phpwcms['allowed_lang']         = array('en', 'de', 'fr', 'es'); //array of allowed languages

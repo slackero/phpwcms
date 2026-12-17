@@ -36,7 +36,7 @@ if(isset($_POST['glossary_title'])) {
                 'glossary_changed'      => date('Y-m-d H:i:s'),
                 'glossary_tag'          => clean_slweg($_POST['glossary_tag']),
                 'glossary_keyword'      => clean_slweg($_POST['glossary_keyword']),
-                'glossary_text'         => slweg($_POST['glossary_text']),
+                'glossary_text'         => clean_wysiwyg_html($_POST['glossary_text']),
                 'glossary_object'       => array(),
                 'glossary_status'       => empty($_POST['glossary_status']) ? 0 : 1,
                 'glossary_highlight'    => empty($_POST['glossary_highlight']) ? 0 : 1

@@ -273,6 +273,7 @@ function write_conf_file($val) {
     $conf_file .= "\$phpwcms['IE7-js'] = 0; // load IE7-js - fix for HTML/CSS/PNG bugs in IE\n";
     $conf_file .= "\$phpwcms['php_timezone'] = " . var_export((string)($val['php_timezone'] ?? ''), true) . "; // overwrite PHP default time zone http://php.net/manual/en/timezones.php\n";
     $conf_file .= "\$phpwcms['wysiwyg_editor'] = 2; // 0 = no wysiwyg editor, 1 = CKEditor (legacy), 2 = TinyMCE 8\n";
+    $conf_file .= "\$phpwcms['wysiwyg_strip_trailing'] = 'basic'; // trailing markup removed from editor values: 'basic' = <br> and empty <p> only, 'all' = any trailing empty tag without attributes (icons are kept)\n";
     $conf_file .= "\$phpwcms['wysiwyg_template'] = array(); // deprecated\n";
     $conf_file .= "\$phpwcms['GET_pageinfo'] = 0; // will add \"&pageinfo=/cat1/cat2/page-title.htm\" based on the breadcrumb information for each site link \n";
     $conf_file .= "\$phpwcms['version_check'] = 1; // checks for current release of phpwcms online \n";

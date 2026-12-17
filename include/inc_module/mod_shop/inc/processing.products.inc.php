@@ -65,8 +65,8 @@ if($action == 'edit') {
 
         $plugin['data']['shopprod_netgross']		= empty($_POST['shopprod_netgross']) ? 0 : 1; //0 = net, 1 = gross
 
-        $plugin['data']['shopprod_description0']	= slweg($_POST['shopprod_description0']);
-        $plugin['data']['shopprod_description1']	= slweg($_POST['shopprod_description1']);
+        $plugin['data']['shopprod_description0']	= clean_wysiwyg_html($_POST['shopprod_description0']);
+        $plugin['data']['shopprod_description1']	= clean_wysiwyg_html($_POST['shopprod_description1']);
         $plugin['data']['shopprod_description2']	= clean_slweg($_POST['shopprod_description2']);
         $plugin['data']['shopprod_description3']	= clean_slweg($_POST['shopprod_description3']);
 

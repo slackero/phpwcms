@@ -89,6 +89,8 @@ Upgrading from phpwcms 1.12.10 or earlier: a stored `usr_wysiwyg = 0` previously
 
 With `FCK_FileBrowser` enabled in the configuration, both editors get file/article browser pickers backed by `filebrowser.php` and `articlebrowser.php`.
 
+Editor values keep their line breaks and formatting when saved. Only trailing empty editor markup is removed: `<br>`, `<p></p>` and `<p>&nbsp;</p>` by default; `$phpwcms['wysiwyg_strip_trailing'] = 'all'` removes any trailing empty tag. Empty tags that carry `class`, `id` or `style` are always kept, so icon and spacer markup such as `<i class="fa fa-alert"></i>` survives. Fields without an editor (plain HTML, source templates) are stored exactly as typed. See [configuration](../installation/config-file.md#editors-and-frontend-libraries).
+
 ## Theme switching
 
 > Source: `phpwcms.php`, `include/inc_lib/backend.functions.inc.php` (`get_backend_theme()`, `set_theme_cookie()`), `include/inc_lib/default.inc.php` (`get_theme_boot_script()`)

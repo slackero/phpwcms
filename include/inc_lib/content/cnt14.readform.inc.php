@@ -17,7 +17,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 // Content Type WYSIWYG HTML
-$content["html"]		= slweg($_POST["chtml"]);
+$content["html"]		= clean_wysiwyg_html($_POST["chtml"]);
 $content["template"]	= sanitize_template_name(clean_slweg($_POST['template']));
 
 $cnt_fieldgroup_fields = null;
@@ -41,7 +41,7 @@ if(!empty($cnt_fieldgroup_fields)) {
 		unset($_POST['customfield'][$custom_field]);
 
 		if(isset($cnt_fieldgroup_fields[$custom_field]['render']) && in_array($cnt_fieldgroup_fields[$custom_field]['render'], $cnt_fieldgroup_field_render)) {
-			$content['custom_fields'][$custom_field] = slweg($custom_field_value);
+			$content['custom_fields'][$custom_field] = $cnt_fieldgroup_fields[$custom_field]['render'] === 'wysiwyg' ? clean_wysiwyg_html($custom_field_value) : slweg($custom_field_value);
 		} elseif($cnt_fieldgroup_fields[$custom_field]['type'] === 'int') {
 			$content['custom_fields'][$custom_field] = intval($custom_field_value);
 		} elseif($cnt_fieldgroup_fields[$custom_field]['type'] === 'float') {

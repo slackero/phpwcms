@@ -20,7 +20,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // Content Type FAQ
 
 $content["image_info"]      = '';
-$content["faq_answer"]      = slweg($_POST["faq_answer"]);
+$content["faq_answer"]      = clean_wysiwyg_html($_POST["faq_answer"]);
 $content["faq_question"]    = slweg($_POST["faq_question"]);
 
 $content["faq"]['faq_template'] = sanitize_template_name(clean_slweg($_POST["faq_template"]));

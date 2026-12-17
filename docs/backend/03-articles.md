@@ -40,7 +40,7 @@ The form has four tabs — Content, Images, Meta data, Settings — and three su
 | Article alias (`article_alias`) | text | generated from title | Up to 1000 chars; buttons propose title-only, parent-path + title or category-path + title aliases; `alias_allow_slash` decides whether `/` or `-` joins the segments. |
 | Language (`article_lang`, `article_lang_type`, `article_lang_id`) | select + radio + picker | default language | Shown only with more than one language; links this article to the default-language article (`article`) or level (`category`) whose ID is picked via the article browser. Below the field, sibling translations of the linked article are listed as links. |
 | Alias ID (`article_aliasid`) | text | — | Optional numeric ID to reuse another article's alias context; *Use this article's header data* (`article_headerdata`) adopts that article's header information. |
-| Summary (`article_summary`) | WYSIWYG | — | Rich text summary used by listings, teasers and RSS; rendered with the user's [WYSIWYG editor](01-overview.md#wysiwyg-editor-settings). |
+| Summary (`article_summary`) | WYSIWYG | — | Rich text summary used by listings, teasers and RSS; rendered with the user's [WYSIWYG editor](01-overview.md#wysiwyg-editor-settings). Line breaks are kept; trailing empty editor markup is removed on save (see [WYSIWYG editor settings](01-overview.md#wysiwyg-editor-settings)). |
 
 ### Images tab
 

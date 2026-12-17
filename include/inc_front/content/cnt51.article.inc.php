@@ -88,12 +88,16 @@ if(!$map['tmpl_content']) {
         if($map['loc']['map_zip']) {
             $map["location"] .= '<strong>'.html_specialchars($map['loc']['map_zip'])."</strong>\n";
         }
+        $entry_is_html = false;
         if($map['loc']['map_entry']) {
+            // editor content already carries its breaks; nl2br() would double them
+            $entry_is_html = (bool) preg_match('/<\/?(?:p|div|br|ul|ol|li|dl|dt|dd|table|h[1-6]|blockquote|pre|hr|img|a|strong|em|span|section|article|figure|main|aside|header|footer|nav)\b[^<>]*>/i', $map['loc']['map_entry']);
             $map["location"] .= $map['loc']['map_entry'];
         }
         $map["location"] = trim($map["location"]);
         if($map["location"]) {
-            $CNT_TMP .= nl2br(div_class($map["location"], $template_default["article"]["text_class"]));
+            $map["location"] = div_class($map["location"], $template_default["article"]["text_class"]);
+            $CNT_TMP .= $entry_is_html ? $map["location"] : nl2br($map["location"]);
         }
     }
 

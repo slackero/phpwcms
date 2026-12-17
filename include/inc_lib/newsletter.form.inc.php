@@ -61,7 +61,7 @@ if(isset($_POST["newsletter_id"])) {
         $newsletter['error']['replyto']             = 1;
     }
 
-    $newsletter['newsletter_vars']['html']          = slweg($_POST["newsletter_html"]);
+    $newsletter['newsletter_vars']['html']          = clean_wysiwyg_html($_POST["newsletter_html"]);
     $newsletter['newsletter_vars']['text']          = clean_slweg($_POST["newsletter_text"]);
     $newsletter["newsletter_vars"]['template']      = clean_slweg($_POST["newsletter_template"]);
 

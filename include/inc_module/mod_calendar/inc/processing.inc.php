@@ -28,7 +28,7 @@ if(isset($_POST['calendar_title'])) {
         'calendar_tag'          => clean_slweg($_POST['calendar_tag']),
         'calendar_lang'         => isset($_POST['calendar_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['calendar_lang'])) : '',
         'calendar_teaser'       => clean_slweg($_POST['calendar_teaser']),
-        'calendar_text'         => slweg($_POST['calendar_text']),
+        'calendar_text'         => clean_wysiwyg_html($_POST['calendar_text']),
         'calendar_object'       => array(),
         'calendar_status'       => empty($_POST['calendar_status']) ? 0 : 1,
         'calendar_start_date'   => clean_slweg($_POST['calendar_start_date']),

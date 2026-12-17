@@ -36,13 +36,9 @@ if(isset($_POST['cmap_location_x']) && $content['id']) {
     $content["location"]['title']   = clean_slweg($_POST["cmap_location_title"]);
     $content["location"]['zip']     = clean_slweg($_POST["cmap_location_zip"]);
     $content["location"]['city']    = clean_slweg($_POST["cmap_location_city"]);
-    $content["location"]['entry']   = slweg($_POST["cmap_location_entry"]);
-    if(!$_SESSION["WYSIWYG_EDITOR"]) {
-        $content["location"]['entry'] = nl2br($content["location"]['entry']);
-    } else {
-        $content["location"]['entry'] = str_replace("\r\n", '', $content["location"]['entry']);
-        $content["location"]['entry'] = str_replace("\n", '', $content["location"]['entry']);
-    }
+    // with or without the editor this is an HTML field; the frontend decides
+    // whether plain text still needs nl2br()
+    $content["location"]['entry'] = clean_wysiwyg_html($_POST["cmap_location_entry"]);
 
     if(!$content["location"]['title']) {
         $content["error"][] = $BL['be_cmap_location_error_notitle'];

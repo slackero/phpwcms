@@ -492,7 +492,9 @@ function custom_field_sanitize_value($field_def, $raw_value) {
             }
         }
         return $clean;
-    } elseif (in_array($render, array('html', 'markdown', 'wysiwyg'))) {
+    } elseif ($render === 'wysiwyg') {
+        return clean_wysiwyg_html((string)$raw_value);
+    } elseif (in_array($render, array('html', 'markdown'))) {
         return slweg((string)$raw_value);
     } else {
         $maxlength = !empty($field_def['maxlength']) ? (int)$field_def['maxlength'] : 0;
@@ -537,6 +539,11 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
         $input_id   = 'cfield_' . $field_key;
     }
 
+    // the editor loader derives its textarea id from the field name
+    if ($render === 'wysiwyg') {
+        $input_id = wysiwyg_editor_field_id($input_name);
+    }
+
     $out = '';
     if ($hr) {
         $out .= '<hr class="my-2">' . LF;
@@ -550,6 +557,28 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
         case 'textarea':
             $rows = !empty($field_def['rows']) ? (int)$field_def['rows'] : 3;
             $height = !empty($field_def['height']) ? ' style="height:' . html($field_def['height']) . ';"' : '';
+            if ($render === 'wysiwyg' && !empty($_SESSION['WYSIWYG_EDITOR'])) {
+                // the loader echoes the textarea and registers its header assets
+                $BE = $GLOBALS['BE'] ?? array();
+                $phpwcms = $GLOBALS['phpwcms'] ?? array();
+                $wysiwyg_editor = array(
+                    'value'  => (string) $value,
+                    'field'  => $input_name,
+                    'rows'   => $rows,
+                    'height' => !empty($field_def['height']) ? (string) $field_def['height'] : '',
+                );
+                ob_start();
+                try {
+                    include PHPWCMS_ROOT . '/include/inc_lib/wysiwyg.editor.inc.php';
+                    $out .= ob_get_clean();
+                } catch (\Throwable $e) {
+                    ob_end_clean();
+                    throw $e;
+                } finally {
+                    $GLOBALS['BE'] = $BE;
+                }
+                break;
+            }
             $wysiwyg_class = ($render === 'wysiwyg') ? ' wysiwyg-editor' : '';
             $code_class = '';
             $mode_attr = '';

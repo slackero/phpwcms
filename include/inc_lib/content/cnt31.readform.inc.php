@@ -18,7 +18,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
 
 // Content Type Images Special
-$content["image_html"]      = slweg($_POST['image_html']);
+$content["image_html"]      = clean_wysiwyg_html($_POST['image_html']);
 $content["image_template"]  = sanitize_template_name(clean_slweg($_POST['template']));
 $content['image_special']   = array(
     'pos'           => empty($_POST['cimage_pos']) ? 0 : intval($_POST['cimage_pos']),
@@ -137,7 +137,7 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
 
                 if(isset($tab_fieldgroup_fields[$custom_field]['render']) && in_array($tab_fieldgroup_fields[$custom_field]['render'], $tab_fieldgroup_field_render)) {
 
-                    $image_entry['custom_fields'][$custom_field] = slweg($custom_field_value);
+                    $image_entry['custom_fields'][$custom_field] = $tab_fieldgroup_fields[$custom_field]['render'] === 'wysiwyg' ? clean_wysiwyg_html($custom_field_value) : slweg($custom_field_value);
 
                 } elseif($tab_fieldgroup_fields[$custom_field]['type'] === 'int') {
 

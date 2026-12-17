@@ -15,7 +15,9 @@ The rich text block edited in the WYSIWYG editor configured per backend user —
 | ----- | ---- | ------- | ----------- |
 | Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/wysiwyg/`. Changing it reloads the dialog when template-bound field groups exist. |
 | HTML text | WYSIWYG editor, 15 rows | — | Main content, edited with the user's configured editor, 400 px height. |
-| Custom fields | mixed | — | Optional. Each field renders from the definition in `$template_default['settings']['wysiwyg_custom_fields']` (`include/config/conf.template_default.inc.php`). Supported types: `str`, `textarea` (optionally with `render: 'wysiwyg'`), `option`, `select`, `int`, `float`, `bool`. Common definition keys: `legend`, `placeholder`, `default`, `class`, `hr`; textarea adds `rows`/`height`; `int`/`float` add `min`/`max`/`step`; `option`/`select` carry a `values` list where the `empty` key means "no value". |
+| Custom fields | mixed | — | Optional. Each field renders from the definition in `$template_default['settings']['wysiwyg_custom_fields']` (`include/config/conf.template_default.inc.php`). Supported types: `str`, `textarea` (optionally with `render: 'wysiwyg'`), `option`, `select`, `int`, `float`, `bool`. Common definition keys: `legend`, `placeholder`, `default`, `class`, `hr`; textarea adds `rows`/`height`; `int`/`float` add `min`/`max`/`step`; `option`/`select` carry a `values` list where the `empty` key means "no value". A textarea with `render: 'wysiwyg'` gets the user's editor; other render modes stay plain. |
+
+Editor values are stored with their line breaks. On save only trailing empty editor markup is removed — `<br>`, `<p></p>` and `<p>&nbsp;</p>` by default, any trailing empty tag with `$phpwcms['wysiwyg_strip_trailing'] = 'all'` (see [configuration](../installation/config-file.md)). Empty tags carrying `class`, `id` or `style` are kept in both modes, so icons and spacers survive.
 
 ### Custom fields configuration
 

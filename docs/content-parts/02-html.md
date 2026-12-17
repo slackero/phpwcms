@@ -16,7 +16,7 @@ A pass-through block for your own HTML. You edit the markup in a source editor; 
 | Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/html/`. Empty uses the shipped default. |
 | Plain html | textarea, 20 rows | — | The HTML source. Edits in the Ace code editor in HTML mode. |
 
-Trailing `<br>`, `<br />` and empty `<p></p>` editor artifacts are stripped from the end of the input; the remainder is stored as typed.
+The markup is stored as typed: line breaks, indentation and trailing markup are preserved. This part has no rich text editor, so no editor cleanup runs on save.
 
 ## Rendering
 

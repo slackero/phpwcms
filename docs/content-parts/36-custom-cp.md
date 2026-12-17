@@ -32,7 +32,7 @@ Field rows depend on the definition (`include/inc_tmpl/content/cnt60.inc.php`). 
 | Template | select | *(empty = default)* | First templates from `template/inc_cntpart/custom/<cpt_key>/`, then matching `inc_cntpart/custom/<cpt_key>*` files, then all general files. |
 | Data rows | repeat list | — | `repeater` mode: add, sort, delete rows. `single` mode: exactly one row. Each row renders one input per defined field. |
 
-Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` with render `html`, `markdown`, `wysiwyg` keep HTML; everything else `clean_slweg()` honoring `maxlength`.
+Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` render `html`/`markdown` keeps the value as typed via `slweg()`; render `wysiwyg` uses `clean_wysiwyg_html()`, which only drops trailing empty editor markup and honors `$phpwcms['wysiwyg_strip_trailing']`; everything else `clean_slweg()` honoring `maxlength`.
 
 ## Rendering
 

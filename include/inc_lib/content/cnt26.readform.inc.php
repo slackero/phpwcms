@@ -18,7 +18,7 @@ if(!defined('PHPWCMS_ROOT')) {
 // recipe
 
 $content['recipe'] = array(
-    'preparation' => slweg($_POST['recipe_preparation']),
+    'preparation' => clean_wysiwyg_html($_POST['recipe_preparation']),
     'calorificvalue' => intval($_POST['recipe_calorificvalue']),
     'calorificvalue_add' => slweg($_POST['recipe_calorificvalue_add']),
     'ingredients' => clean_slweg($_POST['recipe_ingredients']),

@@ -35,7 +35,7 @@ if(empty($wysiwyg_editor['rows'])) {
 	$wysiwyg_editor['rows'] = '15';
 }
 
-$wysiwyg_editor['id'] = trim(preg_replace('/[^a-z0-9\-\_]/', '_', $wysiwyg_editor['field']), '_');
+$wysiwyg_editor['id'] = wysiwyg_editor_field_id($wysiwyg_editor['field']);
 
 if($wysiwyg_editor['editor']) {
 

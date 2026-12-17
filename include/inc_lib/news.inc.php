@@ -787,7 +787,7 @@ class phpwcmsNews {
         $post['cnt_editor']         = isset($_POST['cnt_editor']) ? clean_slweg($_POST['cnt_editor']) : '';
         $post['cnt_place']          = isset($_POST['cnt_place']) ? clean_slweg($_POST['cnt_place']) : '';
         $post['cnt_teasertext']     = isset($_POST['cnt_teasertext']) ? clean_slweg($_POST['cnt_teasertext']) : '';
-        $post['cnt_text']           = isset($_POST['cnt_text']) ? slweg($_POST['cnt_text']) : '';
+        $post['cnt_text']           = isset($_POST['cnt_text']) ? clean_wysiwyg_html($_POST['cnt_text']) : '';
 
         $category                   = isset($_POST['cnt_category']) ? decode_entities(clean_slweg($_POST['cnt_category'])) : '';
         $category                   = trim( trim( preg_replace('/\s+/', ' ', $category), ',' ) );

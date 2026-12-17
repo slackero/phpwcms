@@ -18,7 +18,7 @@ A location map over a static graphic you upload to `template/inc_cntpart/map/map
 | X / Y | number, max 4 digits px | — | Pixel position of the next location on the map image; "open map" (`cnt51.open.php`) is a click picker that fills both. |
 | Location title | text | — | Required; saving without a title raises an error. |
 | ZIP / City | text | — | Shown in the location info. |
-| Entry/info | WYSIWYG | — | Description of the location. |
+| Entry/info | WYSIWYG | — | Description of the location. Stored as HTML with its line breaks; the frontend only applies `nl2br()` when the entry contains no markup. |
 | Location list | table | — | Existing locations with X×Y, title, edit and delete links; delete is a soft delete (`map_deleted = 9`). |
 | Text | textarea | — | Intro text rendered at `{TEXT}`. |
 

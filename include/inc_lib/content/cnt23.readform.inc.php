@@ -126,10 +126,10 @@ $content['form']["onsuccess"] = $content['form']["onsuccess_redirect"] === 2 ? s
 $content['form']["onerror"]   = $content['form']["onerror_redirect"]   === 2 ? slweg($_POST["cform_onerror"])   : clean_slweg($_POST["cform_onerror"]);
 
 $content['form']["template_format"] = intval($_POST["cform_template_format"]) ? 1 : 0;
-$content['form']["template"]        = slweg($_POST["cform_template"]);
+$content['form']["template"]        = clean_wysiwyg_html($_POST["cform_template"]);
 
 $content['form']["template_format_copy"]    = intval($_POST["cform_template_format_copy"]) ? 1 : 0;
-$content['form']["template_copy"]           = slweg($_POST["cform_template_copy"]);
+$content['form']["template_copy"]           = clean_wysiwyg_html($_POST["cform_template_copy"]);
 
 $content['form']["function_to"] = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST["cform_function_to"]);
 $content['form']["function_cc"] = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST["cform_function_cc"]);

@@ -19,7 +19,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // Content Type Text with Image
 
 $content["image_info"] = '';
-$content["text"] = slweg($_POST["ctext"]);
+$content["text"] = clean_wysiwyg_html($_POST["ctext"]);
 
 $content["image_id"] = intval($_POST["cimage_id"]);
 $content["image_pos"] = intval($_POST["cimage_pos"]);
