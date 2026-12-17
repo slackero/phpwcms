@@ -160,6 +160,15 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
         $form_field = '';
         $form_name = html_specialchars($cnt_form["fields"][$key]['name']);
         $POST_name = $cnt_form["fields"][$key]['name'];
+        $form_element_type = match ($cnt_form["fields"][$key]['type']) {
+            'textarea' => 'textarea',
+            'country', 'selectemail', 'select' => 'select',
+            'list' => 'list',
+            'upload' => 'upload',
+            'submit' => 'submit',
+            'reset' => 'reset',
+            default => 'input',
+        };
 
         switch($cnt_form["fields"][$key]['type']) {
 
@@ -201,11 +210,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                         $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                     }
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -240,11 +248,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -310,7 +317,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 $block['custom_htmlhead']['recaptcha_api.js'] = '  ' . $recaptcha->get_api_src($cnt_form['recaptcha']['lang'], true);
 
                 if($cnt_form["fields"][$key]['class'] || $cnt_form["fields"][$key]['style']) {
-                    $form_field = '<div class="'.$cnt_form["fields"][$key]['class'].'" style="'.$cnt_form["fields"][$key]['style'].'">' . $form_field . '</div>';
+                    $form_field = '<div class="'.html($cnt_form["fields"][$key]['class']).'" style="'.html($cnt_form["fields"][$key]['style']).'">' . $form_field . '</div>';
                 }
 
                 break;
@@ -507,11 +514,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -564,11 +570,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -602,11 +607,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' rows="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -656,11 +660,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -710,9 +713,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 //
 
                 $form_field .= '<select name="'.$form_name.'" id="'.$form_name.'" ';
-                $form_field .= 'class="' . ($cnt_form["fields"][$key]['class'] ? $cnt_form["fields"][$key]['class'] : 'form-control form-select') . '"';
+                $form_field .= get_form_element_class_attr('select', $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes('select');
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if($cnt_form["fields"][$key]['required']) {
                     $form_field .= ' required="required"';
@@ -827,7 +831,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     }
                 }
                 //
-                $form_field .= '<select class="form-select" id="'.$form_name.'"';
+                $form_field .= '<select id="'.$form_name.'"';
                 if($cnt_form["fields"][$key]['size']) {
                     $form_field .= ' size="'.$cnt_form["fields"][$key]['size'].'"';
                 }
@@ -837,11 +841,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 } else {
                     $form_field .= ' name="'.$form_name.'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if($cnt_form["fields"][$key]['required']) {
                     $form_field .= ' required="required"';
@@ -946,7 +949,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 $form_value = explode("\n", $cnt_form["fields"][$key]['value']);
                 $form_value = array_map('trim', $form_value);
                 $form_value = array_diff($form_value, array(''));
-                $checkbox_style = $cnt_form["fields"][$key]['style'] ? ' style="'.$cnt_form["fields"][$key]['style'].'"' : '';
+                $checkbox_style = $cnt_form["fields"][$key]['style'] ? ' style="'.html($cnt_form["fields"][$key]['style']).'"' : '';
                 if (count($form_value) > 1) {
                     $form_value_single = false;
                     $form_value_inline = $cnt_form["fields"][$key]['size'] ? false : true;
@@ -957,15 +960,11 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
                 if (substr($cnt_form["fields"][$key]['max'], 0, 1) === 'B') {
                     $form_bs = intval(substr($cnt_form["fields"][$key]['max'], -1));
-                    $form_field_prefix = '<div class="'.trim('form-check '.$cnt_form["fields"][$key]['class']);
-                    if ($form_value_inline) {
-                        $form_field_prefix .= ' form-check-inline';
-                    }
                 } else {
                     $form_bs = 0;
-                    $form_field_prefix = '<div class="'.trim('form-checkbox '.$cnt_form["fields"][$key]['class']);
                 }
-                $form_field_prefix .= '">';
+                $form_markup = get_form_choice_markup('checkbox', $form_bs);
+                $form_field_prefix = '<div class="' . html(trim($form_markup['wrapper'] . ' ' . $cnt_form["fields"][$key]['class'] . ($form_value_inline ? ' ' . $form_markup['wrapper_inline'] : ''))) . '">';
                 $form_field .= $form_field_prefix;
 
                 if($checkbox_copy || $form_value_single || !$form_value) {
@@ -981,12 +980,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     }
                     $checkbox_value = $checkbox_value ? html_specialchars($checkbox_value) : $form_name;
                     if ($form_bs < 4) {
-                        $form_field .= '<label for="' . $form_name . '"' . $checkbox_style . '>';
+                        $form_field .= '<label for="' . $form_name . '"' . $checkbox_style . get_form_choice_label_markup($form_markup) . '>';
                     }
                     $form_field .= '<input type="checkbox" name="'.$form_name.'" id="'.$form_name.'" ';
-                    if ($form_bs > 3) {
-                        $form_field .= ' class="form-check-input" ';
-                    }
+                    $form_field .= get_form_choice_input_markup($form_markup);
                     if(substr($checkbox_value, -8) != ' checked') {
                         $form_field .= 'value="' . $checkbox_value . '" ';
                     } else {
@@ -998,7 +995,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     }
                     $form_field .= HTML_TAG_CLOSE . ' ';
                     if ($form_bs > 3) {
-                        $form_field .= '<label for="' . $form_name . '" class="form-check-label">';
+                        $form_field .= '<label for="' . $form_name . '"' . get_form_choice_label_markup($form_markup) . '>';
                     }
                     $form_field .= $checkbox_label . '</label>';
 
@@ -1025,15 +1022,11 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
                         if ($form_bs < 4) {
                             $form_field .= '<label for="' . $form_name . $checkbox_counter . '"' . $checkbox_style;
-                            if ($form_value_inline) {
-                                $form_field .= ' class="checkbox-inline"';
-                            }
+                            $form_field .= get_form_choice_label_markup($form_markup, $form_value_inline);
                             $form_field .= '>';
                         }
                         $form_field .= '<input type="checkbox" name="' . $form_name .'[]" id="' . $form_name . $checkbox_counter.'" ';
-                        if ($form_bs > 3) {
-                            $form_field .= ' class="form-check-input" ';
-                        }
+                        $form_field .= get_form_choice_input_markup($form_markup);
                         if(substr($checkbox_value, -8) !== ' checked') {
                             $form_field .= 'value="' . $checkbox_value . '"';
                         } else {
@@ -1042,7 +1035,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                         }
                         $form_field .= HTML_TAG_CLOSE . ' ';
                         if ($form_bs > 3) {
-                            $form_field .= '<label for="' . $form_name . $checkbox_counter . '" class="form-check-label">';
+                            $form_field .= '<label for="' . $form_name . $checkbox_counter . '"' . get_form_choice_label_markup($form_markup) . '>';
                         }
                         $form_field .= $checkbox_label .'</label>';
                         $checkbox_counter++;
@@ -1068,7 +1061,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 $form_value = explode("\n", $cnt_form["fields"][$key]['value']);
                 $form_value = array_map('trim', $form_value);
                 $form_value = array_diff($form_value, array(''));
-                $checkbox_style = $cnt_form["fields"][$key]['style'] ? ' style="'.$cnt_form["fields"][$key]['style'].'"' : '';
+                $checkbox_style = $cnt_form["fields"][$key]['style'] ? ' style="'.html($cnt_form["fields"][$key]['style']).'"' : '';
                 if (count($form_value) > 1) {
                     $form_value_single = false;
                     $form_value_inline = $cnt_form["fields"][$key]['size'] ? false : true;
@@ -1079,15 +1072,11 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
                 if (substr($cnt_form["fields"][$key]['max'], 0, 1) === 'B') {
                     $form_bs = intval(substr($cnt_form["fields"][$key]['max'], -1));
-                    $form_field_prefix = '<div class="'.trim('form-check '.$cnt_form["fields"][$key]['class']);
-                    if ($form_value_inline) {
-                        $form_field_prefix .= ' form-check-inline';
-                    }
                 } else {
                     $form_bs = 0;
-                    $form_field_prefix = '<div class="'.trim('form-radiobutton '.$cnt_form["fields"][$key]['class']);
                 }
-                $form_field_prefix .= '">';
+                $form_markup = get_form_choice_markup('radio', $form_bs);
+                $form_field_prefix = '<div class="' . html(trim($form_markup['wrapper'] . ' ' . $cnt_form["fields"][$key]['class'] . ($form_value_inline ? ' ' . $form_markup['wrapper_inline'] : ''))) . '">';
                 $form_field .= $form_field_prefix;
 
                 if($form_value_single || !$form_value) {
@@ -1104,12 +1093,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     }
                     $checkbox_value = $checkbox_value ? html_specialchars($checkbox_value) : $form_name;
                     if ($form_bs < 4) {
-                        $form_field .= '<label for="' . $form_name . '"' . $checkbox_style . '>';
+                        $form_field .= '<label for="' . $form_name . '"' . $checkbox_style . get_form_choice_label_markup($form_markup) . '>';
                     }
                     $form_field .= '<input type="radio" name="'.$form_name.'" id="'.$form_name.'" ';
-                    if ($form_bs > 3) {
-                        $form_field .= ' class="form-check-input" ';
-                  }
+                    $form_field .= get_form_choice_input_markup($form_markup);
                     if(substr($checkbox_value, -8) != ' checked') {
                         $form_field .= 'value="' . $checkbox_value . '" ';
                     } else {
@@ -1121,7 +1108,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     }
                     $form_field .= HTML_TAG_CLOSE . ' ';
                     if ($form_bs > 3) {
-                        $form_field .= '<label for="' . $form_name . '" class="form-check-label">';
+                        $form_field .= '<label for="' . $form_name . '"' . get_form_choice_label_markup($form_markup) . '>';
                     }
                     $form_field .= $checkbox_label .'</label>';
 
@@ -1145,15 +1132,11 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
                         if ($form_bs < 4) {
                             $form_field .= '<label for="' . $form_name . $checkbox_counter . '"' . $checkbox_style;
-                            if ($form_value_inline) {
-                                $form_field .= ' class="radio-inline"';
-                            }
+                            $form_field .= get_form_choice_label_markup($form_markup, $form_value_inline);
                             $form_field .= '>';
                         }
                         $form_field .= '<input type="radio" name="'.$form_name.'" id="'.$form_name.$checkbox_counter.'" ';
-                        if ($form_bs > 3) {
-                            $form_field .= ' class="form-check-input" ';
-                    }
+                        $form_field .= get_form_choice_input_markup($form_markup);
                         if(substr($checkbox_value, -8) !== ' checked') {
                             $form_field .= 'value="' . $checkbox_value . '" ';
                         } else {
@@ -1165,7 +1148,7 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                         }
                         $form_field .= HTML_TAG_CLOSE . ' ';
                         if ($form_bs > 3) {
-                            $form_field .= '<label for="' . $form_name . $checkbox_counter . '" class="form-check-label">';
+                            $form_field .= '<label for="' . $form_name . $checkbox_counter . '"' . get_form_choice_label_markup($form_markup) . '>';
                         }
                         $form_field .= $checkbox_label .'</label>';
                         $checkbox_counter++;
@@ -1317,23 +1300,22 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
                 $form_field .= '<input type="file" name="'.$form_name.'" id="'.$form_name.'"';
                 if(!empty($cnt_form['upload_value']['accept']) ) {
-                    $form_field .= ' accept=".'.str_replace('|', ',.', $cnt_form['upload_value']['accept']).'"';
+                    $form_field .= ' accept="'.html('.' . str_replace('|', ',.', $cnt_form['upload_value']['accept'])).'"';
                 }
                 if($cnt_form["fields"][$key]['size']) {
                     $form_field .= ' size="'.$cnt_form["fields"][$key]['size'].'"';
                 }
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
-                    $form_field .= ' title="max. '.fsize($cnt_form["fields"][$key]['max'],' ',1).'"';
+                    $form_field .= ' title="max. '.html(fsize($cnt_form["fields"][$key]['max'],' ',1)).'"';
                 } elseif (!empty($cnt_form['upload_value']['maxlength'])) {
                     $form_field .= ' maxlength="'.$cnt_form['upload_value']['maxlength'].'"';
-                    $form_field .= ' title="max. '.fsize($cnt_form['upload_value']['maxlength'],' ',1).'"';
+                    $form_field .= ' title="max. '.html(fsize($cnt_form['upload_value']['maxlength'],' ',1)).'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 $form_field .= ' />';
                 unset($cnt_form['upload_value']);
@@ -1346,14 +1328,20 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 /*
                  * Submit
                  */
-                $cnt_form["fields"][$key]['class'] = trim('phpwcms-recaptcha-class '.$cnt_form["fields"][$key]['class']);
+                $submit_default_class = get_form_element_markup('submit')['class'];
+                $submit_class = implode(' ', array_filter(array(
+                    'phpwcms-recaptcha-class',
+                    $cnt_form["fields"][$key]['class'],
+                    $cnt_form["fields"][$key]['class'] === '' ? $submit_default_class : '',
+                )));
                 $cnt_form["fields"][$key]['recaptchainv'] = ' data-recaptchainv-submit';
 
                 if(strpos(strtolower($cnt_form["fields"][$key]['value']), 'src=') === false) {
                     $form_field .= '<button type="submit" name="'.$form_name.'" id="'.$form_name.'" ';
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
+                    $form_field .= ' class="'.html($submit_class).'"';
+                    $form_field .= get_form_element_attributes('submit');
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= $cnt_form["fields"][$key]['recaptchainv'].'>';
                     $form_field .= ($cnt_form["fields"][$key]['value'] != '') ? html($cnt_form["fields"][$key]['value']) : '@@Submit@@';
@@ -1361,9 +1349,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 } else {
                     $form_field .= '<input type="image" name="'.$form_name.'" id="'.$form_name.'" ';
                     $form_field .= $cnt_form["fields"][$key]['value'];
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
+                    $form_field .= ' class="'.html($submit_class).'"';
+                    $form_field .= get_form_element_attributes('submit');
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= $cnt_form["fields"][$key]['recaptchainv'].' />###RESET###';
                 }
@@ -1375,11 +1364,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                  */
                 if(strpos(strtolower($cnt_form["fields"][$key]['value']), 'src=') === false) {
                     $form_field .= '<button type="reset" name="'.$form_name.'" id="'.$form_name.'" ';
-                    if($cnt_form["fields"][$key]['class']) {
-                        $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                    }
+                    $form_field .= get_form_element_class_attr('reset', $cnt_form["fields"][$key]['class']);
+                    $form_field .= get_form_element_attributes('reset');
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= '>';
                     $form_field .= ($cnt_form["fields"][$key]['value'] != '') ? html($cnt_form["fields"][$key]['value']) : '@@Reset@@';
@@ -1387,11 +1375,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 } else {
                     $form_field .= '<img name="'.$form_name.'" id="'.$form_name.'" ';
                     $form_field .= $cnt_form["fields"][$key]['value'];
-                    if($cnt_form["fields"][$key]['class']) {
-                        $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                    }
+                    $form_field .= get_form_element_class_attr('reset', $cnt_form["fields"][$key]['class']);
+                    $form_field .= get_form_element_attributes('reset');
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= ' onclick="document.phpwcmsForm'.$crow["acontent_id"].'.reset();" />';
                 }
@@ -1404,10 +1391,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['style'] || $cnt_form["fields"][$key]['class']) {
                     $form_field .= '<div id="'.$form_name.'"';
                     if($cnt_form["fields"][$key]['class']) {
-                        $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
+                        $form_field .= ' class="'.html($cnt_form["fields"][$key]['class']).'"';
                     }
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= '>';
                     $form_field .= $cnt_form["fields"][$key]['value'];
@@ -1424,10 +1411,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['style'] || $cnt_form["fields"][$key]['class']) {
                     $form_field .= '<div id="'.$form_name.'"';
                     if($cnt_form["fields"][$key]['class']) {
-                        $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
+                        $form_field .= ' class="'.html($cnt_form["fields"][$key]['class']).'"';
                     }
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= '>';
                     $form_field .= plaintext_htmlencode($cnt_form["fields"][$key]['value']);
@@ -1444,10 +1431,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if(empty($cnt_form["fields"][$key]['value']) && ($cnt_form["fields"][$key]['style'] || $cnt_form["fields"][$key]['class'])) {
                     $form_field .= '<div id="'.$form_name.'"';
                     if($cnt_form["fields"][$key]['class']) {
-                        $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
+                        $form_field .= ' class="'.html($cnt_form["fields"][$key]['class']).'"';
                     }
                     if($cnt_form["fields"][$key]['style']) {
-                        $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                        $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                     }
                     $form_field .= '>{CAPTCHA}</div>';
                 } elseif(!empty($cnt_form["fields"][$key]['value'])) {
@@ -1484,11 +1471,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 if($cnt_form["fields"][$key]['max']) {
                     $form_field .= ' maxlength="'.$cnt_form["fields"][$key]['max'].'"';
                 }
-                if($cnt_form["fields"][$key]['class']) {
-                    $form_field .= ' class="'.$cnt_form["fields"][$key]['class'].'"';
-                }
+                $form_field .= get_form_element_class_attr($form_element_type, $cnt_form["fields"][$key]['class']);
+                $form_field .= get_form_element_attributes($form_element_type);
                 if($cnt_form["fields"][$key]['style']) {
-                    $form_field .= ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $form_field .= ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 }
                 if(!empty($cnt_form["fields"][$key]['placeholder'])) {
                     $form_field .= ' placeholder="'.html_specialchars($cnt_form["fields"][$key]['placeholder']).'"';
@@ -1689,17 +1675,18 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                 $form_newletter_setting['subscriptions'] = $form_value;
 
                 if($cnt_form["fields"][$key]['class']) {
-                    $form_field     .= '<div class="'.$cnt_form["fields"][$key]['class'].'">';
+                    $form_field     .= '<div class="'.html($cnt_form["fields"][$key]['class']).'">';
                     $checkbox_class  = '</div>';
                 } else {
                     $checkbox_class  = '';
                 }
                 if($cnt_form["fields"][$key]['style']) {
-                    $checkbox_style = ' style="'.$cnt_form["fields"][$key]['style'].'"';
+                    $checkbox_style = ' style="'.html($cnt_form["fields"][$key]['style']).'"';
                 } else {
                     $checkbox_style = '';
                 }
                 // list of checkboxes
+                $form_markup      = get_form_choice_markup('checkbox');
                 $checkbox_counter = 0;
                 $checkbox_spacer  = $cnt_form["fields"][$key]['size'] ? '<br />' : ' ';
                 foreach($form_value as $checkbox_key => $checkbox_value) {
@@ -1715,8 +1702,9 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
                     if($checkbox_counter) {
                         $form_field .= $checkbox_spacer;
                     }
-                    $form_field .= '<label for="'.$form_name.$checkbox_counter.'"' . $checkbox_style . '>';
+                    $form_field .= '<label for="'.$form_name.$checkbox_counter.'"' . $checkbox_style . get_form_choice_label_markup($form_markup) . '>';
                     $form_field .= '<input type="checkbox" name="'.$form_name.'[]" id="'.$form_name.$checkbox_counter.'" ';
+                    $form_field .= get_form_choice_input_markup($form_markup);
                     if(substr($checkbox_key, -8) != ' checked' && substr($checkbox_value, -8) != ' checked') {
                         $form_field .= 'value="' . $checkbox_key . '" />';
                     } else {
@@ -1871,10 +1859,10 @@ if(isset($cnt_form["fields"]) && is_array($cnt_form["fields"]) && count($cnt_for
 
     if(empty($crow['recaptcha_submit_data'])) {
         $form_cnt = str_replace(' data-recaptchainv-submit', '', $form_cnt);
-        $form_cnt = str_replace('phpwcms-recaptcha-class ', '', $form_cnt);
+        $form_cnt = preg_replace('/class="phpwcms-recaptcha-class\s*/', 'class="', $form_cnt);
     } else {
         $form_cnt = str_replace(' data-recaptchainv-submit', $crow['recaptcha_submit_data'], $form_cnt);
-        $form_cnt = str_replace('phpwcms-recaptcha-class', ' g-recaptcha', $form_cnt);
+        $form_cnt = preg_replace('/class="phpwcms-recaptcha-class\s*/', 'class="g-recaptcha ', $form_cnt);
     }
 
     // check against custom PHP function used to validate form

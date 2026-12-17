@@ -441,6 +441,21 @@ $template_default['settings'] = array(
      // mode if there is only 1 article left in the category
     'force_article_list_mode' => 0,
 
+    // Checkbox/radio markup per form part. Keys per type: wrapper,
+    // wrapper_inline, input, input_attributes, label, label_inline,
+    // label_attributes. `checkbox_bs`/`radio_bs` apply when the field's M/R
+    // value uses Bootstrap markup (B3/B4/B5); the others otherwise.
+    // Example Bootstrap switch:
+    // 'checkbox_bs' => array(
+    //     'wrapper' => 'form-check form-switch',
+    //     'input_attributes' => 'role="switch"'
+    // ),
+    // Other form elements take 'class' and 'attributes' under their type key
+    // (input, textarea, select, list, upload, submit, reset). The field's own
+    // class always wins over the configured default. Example:
+    // 'submit' => array('class' => 'btn btn-primary'),
+    'form_field_markup' => array(),
+
     'html5_player' => array(
         'sizes' => array(
             '426x240' => '240p',

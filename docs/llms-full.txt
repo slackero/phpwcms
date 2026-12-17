@@ -5994,7 +5994,7 @@ Type-specific notes verifiable in code:
 - `email` — validated with `is_valid_email()`; can act as recipient, sender or sender-name source.
 - `special` — value is an INI-style list: `type=` (`MIX`, `INT`, `FLOAT`, `DEC`, `IDENT`, `STRING`, `DATE`, `A-Z`, `a-Z`, `a-z`, `0-9`, `WORD`, `LETTER+SPACE`, `PHONE`, `REGEX`), `default=`, `dateformat=` (default `Y-m-d`), `validatedateformat=`, `pattern=`; `default=NOW` fills the current date in date mode. `IDENT` compares posted value with the default.
 - `select` / `selectemail` / `country` / `list` — one option per line, `OPTGROUP <label>` / `/OPTGROUP` group rows, `label-|-value` pairs; a row ending in ` selected` preselects, an option value ending in ` -` renders an empty first option. `selectemail` encrypts posted values with `phpwcms_encrypt()`; `country` takes `lang=`, `default=`, `prepend=`, `first=` INI values and uses `list_country()`.
-- `checkbox` / `radio` / `checkboxcopy` — `M/R` accepts `B3`, `B4`, `B5` to switch to Bootstrap form-check markup; multiple value lines build a group and post as array.
+- `checkbox` / `radio` / `checkboxcopy` — `M/R` accepts `B3`, `B4`, `B5` to switch to Bootstrap form-check markup; multiple value lines build a group and post as array. Wrapper, input and label classes/attributes are configurable per template, see [Checkbox and radio markup](#checkbox-and-radio-markup).
 - `newsletter` — value is an INI list: `all=`, `email_field=`, `name_field=` (`+`-joined field names), `sender_email=`, `sender_name=`, `url_subscribe=`, `url_unsubscribe=`, `double_optin=`, `optin_template=`, `subject=` and numeric subscription IDs (`<id>=<label>`). Requires a valid `email_field`. A newsletter field shows a `verifyemail` textarea as the opt-in mail template.
 - `upload` — value INI list: `maxlength=`, `folder=` (optional subdirectory below `<storage_path>/form/`; absolute paths and `..` are rejected), `accept=` (replaces `exclude=`), `exclude=` (long script/config blocklist by default), `attachment=` (attach to mail instead of link), `text_no_upload=`. Files are renamed `<time>_<sanitized name>`; error text placeholders `{MAXLENGTH}`, `{FILESIZE}`, `{FILENAME}`, `{FILEEXT}`.
 - `captcha` / `captcha image` — SPAF captcha (`img/captcha.php`). The backend disables adding a second `captcha`, `captcha image`, `math spam protect`, `reCAPTCHA`, invisible reCAPTCHA or `submit` row once one of each exists in the form.
@@ -6003,6 +6003,59 @@ Type-specific notes verifiable in code:
 - `text`–`radio` single values and `textarea`/`list`/`checkbox` get a "Store in profile" select when "Store in profile" is on.
 - Fields whose name, label, value, error and style all stay empty are dropped. Names are cleaned with `attribute_name_clean()`; `submit` and `reset` names get an `It` suffix; duplicate base names get numeric suffixes.
 - Newsletter field row 5 also carries the opt-in mail template (`cform_field_verifyemail`).
+
+### Checkbox and radio markup
+
+> Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_choice_markup()`)
+
+Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`).
+
+| Key | Meaning | Plain default | Bootstrap default |
+| --- | ------- | ------------- | ----------------- |
+| `wrapper` | wrapper `class` | `form-checkbox` / `form-radiobutton` | `form-check` |
+| `wrapper_inline` | added when the field renders inline | — | `form-check-inline` |
+| `input` | input `class` | — | `form-check-input` |
+| `input_attributes` | extra input attributes, inserted verbatim | — | — |
+| `label` | label `class` | — | `form-check-label` |
+| `label_inline` | label `class` when inline | `checkbox-inline` / `radio-inline` | — |
+| `label_attributes` | extra label attributes, inserted verbatim | — | — |
+
+Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. `checkboxcopy` follows the plain `checkbox` keys. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input. Example Bootstrap switch in `B4` mode:
+
+```php
+$template_default['settings']['form_field_markup']['checkbox_bs'] = array(
+    'wrapper' => 'form-check form-switch',
+    'input_attributes' => 'role="switch"',
+);
+```
+
+### Other form element markup
+
+> Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_element_markup()`)
+
+Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value takes precedence; configured attributes are appended in both cases.
+
+| Type key | Elements | Built-in default `class` |
+| -------- | -------- | ------------------------ |
+| `input` | text, email, tel, url, number, date, time, password, range, special, captcha, mathspam | — |
+| `textarea` | textarea | — |
+| `select` | select, selectemail, country | `form-control form-select` |
+| `list` | list (single or multiple select) | `form-select` |
+| `upload` | upload | — |
+| `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class`) |
+| `reset` | reset button, reset image | — |
+
+For `list`, a field class now replaces the built-in `form-select`; earlier the element carried both class attributes.
+
+Class values are HTML-escaped. The `attributes` string is inserted verbatim (needed for `role="switch"`, `data-*`) and must come from template configuration only. Non-scalar config values are ignored.
+
+Example — Bootstrap buttons and inputs:
+
+```php
+$template_default['settings']['form_field_markup']['input'] = array('class' => 'form-control');
+$template_default['settings']['form_field_markup']['submit'] = array('class' => 'btn btn-primary');
+$template_default['settings']['form_field_markup']['reset'] = array('class' => 'btn btn-secondary');
+```
 
 ### Templates tab
 
