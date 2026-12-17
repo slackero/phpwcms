@@ -5,11 +5,13 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- **Composer Dependencies:** `tinymce/tinymce` 8.11.1 → 8.12.0, `mklkj/tinymce-i18n` 26.12.7 → 26.12.15, `league/commonmark` 2.10.11 → 2.10.13, `netcarver/textile` 4.1.13 → 4.1.15, `phpoffice/phpspreadsheet` 5.12.0 → 5.13.0, `algo26-matthias/idna-convert` 4.2.2 → 5.0.0. Guzzle 8 and `league/oauth2-client` 2.10.0 stay blocked by `ipwsystems/oauth2-entraid-provider` 2.0.0 requiring `guzzlehttp/psr7 ^2.12.3`. Constraints state the installed versions as caret ranges.
 - **Dependencies:** replaced the abandoned `greew/oauth2-azure-provider` with `ipwsystems/oauth2-entraid-provider` 2.0.0 (MIT). The provider class is now `IpwSystems\OAuth2\Client\Provider\EntraID`; constructor options are unchanged. `composer audit` is clean.
 - **Icons:** replaced the bundled FamFamFam Silk GIF/PNG icons with the SVG recreations from [nismo-camassia/famfamfam-silk-svg](https://github.com/nismo-camassia/famfamfam-silk-svg) v1.3.6 (CC BY 4.0). Backend, module and setup icon references now use `.svg`; the legacy file names are kept and the mapping is documented in `img/famfamfam/README.md`. The language flags in `img/famfamfam/lang/` are SVG too, taken from the `flag-icons` set used by phpwcms 2.
 - **Backend icons:** replaced the `img/icons` and `img/symbole` GIFs with SVG assets from the same Silk set; phpwcms-specific layout, label and toggle graphics were redrawn as SVG. Dynamic paths for file type icons, tree toggles, pagination icons, media players and file-list templates now emit `.svg`. Old `.gif` paths under these directories are gone; custom templates or CSS that still reference them must switch to `.svg`. `extimg()` now returns `.svg` file names.
 
 ### Security
+- **Guzzle proxy header advisory (GHSA-jxpx-53gf-mvvw):** `guzzlehttp/guzzle` 7.17.4 → 7.19.1 and `guzzlehttp/psr7` 2.13.7 → 2.13.8 fix the CLI proxy header handling issue; `composer audit` is clean.
 - **Vendor backports for CVE-2026-111234 and CVE-2026-142188:** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.
 
 ---
