@@ -442,23 +442,23 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.18.0",
-            "version_normalized": "7.18.0.0",
+            "version": "7.19.1",
+            "version_normalized": "7.19.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.7",
+                "guzzlehttp/psr7": "^2.13.8",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -481,7 +481,7 @@
                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                 "psr/log": "Required for using the Log middleware"
             },
-            "time": "2026-12-10T17:25:01+00:00",
+            "time": "2026-12-17T00:46:39+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -553,7 +553,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.18.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -660,17 +660,17 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.7",
-            "version_normalized": "2.13.7.0",
+            "version": "2.13.8",
+            "version_normalized": "2.13.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
                 "shasum": ""
             },
             "require": {
@@ -694,7 +694,7 @@
             "suggest": {
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
-            "time": "2026-12-06T00:13:21+00:00",
+            "time": "2026-12-15T23:17:28+00:00",
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -762,7 +762,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
             },
             "funding": [
                 {
@@ -867,17 +867,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.12",
-            "version_normalized": "2.10.12.0",
+            "version": "2.10.13",
+            "version_normalized": "2.10.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47"
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3c3d4c57b257654f0d582cc06585717b8bd1dd99",
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99",
                 "shasum": ""
             },
             "require": {
@@ -911,7 +911,7 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-12-10T23:24:15+00:00",
+            "time": "2026-12-16T03:04:03+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -967,10 +967,6 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
             "install-path": "../league/commonmark"
@@ -1383,20 +1379,20 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "26.12.7",
-            "version_normalized": "26.12.7.0",
+            "version": "26.12.15",
+            "version_normalized": "26.12.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
-                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c"
+                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/228cac1c64aef41653b2ff54b1acc25300f4fd5c",
-                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c",
+                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/fa750796c8630e8544d00c608797d3b9731e43cc",
+                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc",
                 "shasum": ""
             },
-            "time": "2026-12-08T09:19:01+00:00",
+            "time": "2026-12-15T08:46:44+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -1418,23 +1414,23 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.7"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.15"
             },
             "install-path": "../mklkj/tinymce-i18n"
         },
         {
             "name": "netcarver/textile",
-            "version": "v4.1.13",
-            "version_normalized": "4.1.13.0",
+            "version": "v4.1.15",
+            "version_normalized": "4.1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/textile/php-textile.git",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7"
+                "reference": "58a3b175fb1acf4ae2ef80a8a79a4e946ecef27b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/textile/php-textile/zipball/9afc297da60577c8215f2e1d90676dc16d3c5fa7",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7",
+                "url": "https://api.github.com/repos/textile/php-textile/zipball/58a3b175fb1acf4ae2ef80a8a79a4e946ecef27b",
+                "reference": "58a3b175fb1acf4ae2ef80a8a79a4e946ecef27b",
                 "shasum": ""
             },
             "require": {
@@ -1447,7 +1443,7 @@
                 "squizlabs/php_codesniffer": "3.*",
                 "symfony/yaml": "^5.4.40"
             },
-            "time": "2026-12-04T14:09:14+00:00",
+            "time": "2026-12-15T19:42:56+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1922,17 +1918,17 @@
         },
         {
             "name": "phpoffice/phpspreadsheet",
-            "version": "5.12.0",
-            "version_normalized": "5.12.0.0",
+            "version": "5.13.0",
+            "version_normalized": "5.13.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPOffice/PhpSpreadsheet.git",
-                "reference": "f03bcf6cbcae3a719b9b56c32077379b5cde2190"
+                "reference": "5b1987f100a008392e774da82413fb08c9ff13dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/f03bcf6cbcae3a719b9b56c32077379b5cde2190",
-                "reference": "f03bcf6cbcae3a719b9b56c32077379b5cde2190",
+                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/5b1987f100a008392e774da82413fb08c9ff13dd",
+                "reference": "5b1987f100a008392e774da82413fb08c9ff13dd",
                 "shasum": ""
             },
             "require": {
@@ -1967,13 +1963,14 @@
                 "friendsofphp/php-cs-fixer": "^3.2",
                 "mitoteam/jpgraph": "^10.5",
                 "mpdf/mpdf": "^8.1.1",
+                "phpbench/phpbench": "^1.7",
                 "phpcompatibility/php-compatibility": "^9.3",
                 "phpstan/phpstan": "^1.1 || ^2.0",
                 "phpstan/phpstan-deprecation-rules": "^1.0 || ^2.0",
                 "phpstan/phpstan-phpunit": "^1.0 || ^2.0",
                 "phpunit/phpunit": "^10.5 || ^11.0",
                 "squizlabs/php_codesniffer": "^3.7",
-                "tecnickcom/tcpdf": ">=6.8.0 <7.0.0"
+                "tecnickcom/tcpdf": "^6.8 || ^7.0"
             },
             "suggest": {
                 "dompdf/dompdf": "Option for rendering PDF with PDF Writer",
@@ -1983,7 +1980,7 @@
                 "mpdf/mpdf": "Option for rendering PDF with PDF Writer",
                 "tecnickcom/tcpdf": "Option for rendering PDF with PDF Writer"
             },
-            "time": "2026-11-22T06:48:07+00:00",
+            "time": "2026-12-14T06:20:14+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2032,7 +2029,7 @@
             ],
             "support": {
                 "issues": "https://github.com/PHPOffice/PhpSpreadsheet/issues",
-                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.12.0"
+                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.13.0"
             },
             "install-path": "../phpoffice/phpspreadsheet"
         },
@@ -3210,20 +3207,20 @@
         },
         {
             "name": "tinymce/tinymce",
-            "version": "8.11.1",
-            "version_normalized": "8.11.1.0",
+            "version": "8.12.0",
+            "version_normalized": "8.12.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tinymce/tinymce-dist.git",
-                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05"
+                "reference": "82e89b18f0391e3e14dd588489bffadb8ae65d7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tinymce/tinymce-dist/zipball/adce78c25c191077a35bb6cd8f7dc0f75308eb05",
-                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05",
+                "url": "https://api.github.com/repos/tinymce/tinymce-dist/zipball/82e89b18f0391e3e14dd588489bffadb8ae65d7c",
+                "reference": "82e89b18f0391e3e14dd588489bffadb8ae65d7c",
                 "shasum": ""
             },
-            "time": "2026-12-03T03:30:51+00:00",
+            "time": "2026-12-16T01:33:19+00:00",
             "type": "component",
             "extra": {
                 "component": {
@@ -3266,7 +3263,7 @@
                 "wysiwyg"
             ],
             "support": {
-                "source": "https://github.com/tinymce/tinymce-dist/tree/8.11.1"
+                "source": "https://github.com/tinymce/tinymce-dist/tree/8.12.0"
             },
             "install-path": "../tinymce/tinymce"
         },

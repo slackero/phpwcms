@@ -6,6 +6,18 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+## [2.10.13] - 2026-12-15
+
+### Changed
+- Improved the speed of parsing deeply nested lists that are followed by long lines, by matching list markers and thematic breaks without copying the rest of the line (#1209, #1210)
+- Improved the speed of parsing paragraphs by not creating a cursor for lines that cannot start a link reference definition (#1212)
+
+### Fixed
+- Fixed escaped entities, such as `\&copy;`, being decoded in link destinations, link titles and info strings of fenced code blocks; now they are kept as text, like everywhere else (#1201)
+- Fixed the title of a link reference definition ending too early, with the rest of it rendered as text, when a line of the title ends with an escaped quote or an entity such as `&quot;` (#1202)
+- Fixed a multibyte character in the `commonmark/unordered_list_markers` option, such as `•`, also starting list items for other characters that share its first byte, such as `–` and `€`; the list's `bulletChar` now holds the full character instead of a single byte (#1214, #1215)
+- Fixed task list markers, such as `[x]`, being recognized at the start of a paragraph that is not the first block of a list item; now only the first block can start with a task list marker, as in GFM (#1203)
+
 ## [2.10.12] - 2026-12-10
 
 ### Fixed
@@ -961,7 +973,8 @@ No changes were introduced since the previous release.
     - Alternative 1: Use `CommonMarkConverter` or `GithubFlavoredMarkdownConverter` if you don't need to customize the environment
     - Alternative 2: Instantiate a new `Environment` and add the necessary extensions yourself
 
-[unreleased]: https://github.com/thephpleague/commonmark/compare/2.10.12...HEAD
+[unreleased]: https://github.com/thephpleague/commonmark/compare/2.10.13...HEAD
+[2.10.13]: https://github.com/thephpleague/commonmark/compare/2.10.12...2.10.13
 [2.10.12]: https://github.com/thephpleague/commonmark/compare/2.10.11...2.10.12
 [2.10.11]: https://github.com/thephpleague/commonmark/compare/2.10.10...2.10.11
 [2.10.10]: https://github.com/thephpleague/commonmark/compare/2.10.9...2.10.10
