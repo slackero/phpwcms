@@ -70,7 +70,11 @@ Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form
 | `label_inline` | label `class` when inline | `checkbox-inline` / `radio-inline` | — |
 | `label_attributes` | extra label attributes, inserted verbatim | — | — |
 
-Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. `checkboxcopy` follows the plain `checkbox` keys. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input. Example Bootstrap switch in `B4` mode:
+Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input.
+
+Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` uses a plain `<div>` with the field `class` as wrapper (the `wrapper` key does not apply); its input and label follow the plain `checkbox` keys.
+
+Example Bootstrap switch in `B4` mode — applies to every `checkbox` field with `M/R = B4`:
 
 ```php
 $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
@@ -83,7 +87,7 @@ $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_element_markup()`)
 
-Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value takes precedence; configured attributes are appended in both cases.
+Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value **replaces** the configured/built-in class; configured attributes are appended either way.
 
 | Type key | Elements | Built-in default `class` |
 | -------- | -------- | ------------------------ |

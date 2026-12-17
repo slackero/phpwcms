@@ -523,7 +523,14 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
     if ($placeholder !== '' && function_exists('i18n_substitute_text')) {
         $placeholder = i18n_substitute_text($placeholder);
     }
-    $class       = $field_def['class'] ?? '';
+    // a field class replaces the built-in class; attributes are verbatim
+    // configuration, never request or database input
+    $class       = isset($field_def['class']) && is_string($field_def['class']) ? trim($field_def['class']) : '';
+    $attributes  = isset($field_def['attributes']) && is_string($field_def['attributes']) ? trim($field_def['attributes']) : '';
+    $attr_suffix = $attributes !== '' ? ' ' . $attributes : '';
+    $input_class = $class !== '' ? $class : 'form-control form-control-sm';
+    $wrapper_class = isset($field_def['wrapper_class']) && is_string($field_def['wrapper_class']) ? trim($field_def['wrapper_class']) : '';
+    $label_class   = isset($field_def['label_class']) && is_string($field_def['label_class']) ? trim($field_def['label_class']) : '';
     $hr          = !empty($field_def['hr']);
     $default     = $field_def['default'] ?? '';
 
@@ -562,10 +569,12 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
                 $BE = $GLOBALS['BE'] ?? array();
                 $phpwcms = $GLOBALS['phpwcms'] ?? array();
                 $wysiwyg_editor = array(
-                    'value'  => (string) $value,
-                    'field'  => $input_name,
-                    'rows'   => $rows,
-                    'height' => !empty($field_def['height']) ? (string) $field_def['height'] : '',
+                    'value'      => (string) $value,
+                    'field'      => $input_name,
+                    'rows'       => $rows,
+                    'height'     => !empty($field_def['height']) ? (string) $field_def['height'] : '',
+                    'class'      => $class,
+                    'attributes' => $attributes,
                 );
                 ob_start();
                 try {
@@ -590,13 +599,14 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
                     initAceEditor();
                 }
             }
-            $out .= '    <textarea name="' . html($input_name) . '" id="' . html($input_id) . '" rows="' . $rows . '" class="form-control form-control-sm' . $wysiwyg_class . $code_class . ' ' . html($class) . '"' . $mode_attr . ' placeholder="' . html($placeholder) . '"' . $height . '>' . html($value) . '</textarea>' . LF;
+            $out .= '    <textarea name="' . html($input_name) . '" id="' . html($input_id) . '" rows="' . $rows . '" class="' . html(trim($input_class . $wysiwyg_class . $code_class)) . '"' . $mode_attr . ' placeholder="' . html($placeholder) . '"' . $height . $attr_suffix . '>' . html($value) . '</textarea>' . LF;
             break;
 
         case 'option':
         case 'select':
             $values = $field_def['values'] ?? array();
-            $out .= '    <select name="' . html($input_name) . '" id="' . html($input_id) . '" class="form-select form-select-sm ' . html($class) . '">' . LF;
+            $select_class = $class !== '' ? $class : 'form-select form-select-sm';
+            $out .= '    <select name="' . html($input_name) . '" id="' . html($input_id) . '" class="' . html($select_class) . '"' . $attr_suffix . '>' . LF;
             if (is_array($values)) {
                 foreach ($values as $val_k => $val_label) {
                     if (function_exists('i18n_substitute_text')) {
@@ -611,9 +621,10 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
 
         case 'bool':
             $checked = !empty($value) ? ' checked="checked"' : '';
-            $out .= '    <div class="form-check">' . LF;
-            $out .= '      <input type="checkbox" name="' . html($input_name) . '" id="' . html($input_id) . '" value="1" class="form-check-input ' . html($class) . '"' . $checked . '>' . LF;
-            $out .= '      <label class="form-check-label" for="' . html($input_id) . '">' . html($legend) . '</label>' . LF;
+            $bool_class = $class !== '' ? $class : 'form-check-input';
+            $out .= '    <div class="' . html($wrapper_class !== '' ? $wrapper_class : 'form-check') . '">' . LF;
+            $out .= '      <input type="checkbox" name="' . html($input_name) . '" id="' . html($input_id) . '" value="1" class="' . html($bool_class) . '"' . $checked . $attr_suffix . '>' . LF;
+            $out .= '      <label class="' . html($label_class !== '' ? $label_class : 'form-check-label') . '" for="' . html($input_id) . '">' . html($legend) . '</label>' . LF;
             $out .= '    </div>' . LF;
             break;
 
@@ -622,18 +633,19 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
             $min  = isset($field_def['min']) ? ' min="' . (float)$field_def['min'] . '"' : '';
             $max  = isset($field_def['max']) ? ' max="' . (float)$field_def['max'] . '"' : '';
             $step = isset($field_def['step']) ? ' step="' . (float)$field_def['step'] . '"' : ($type === 'float' ? ' step="any"' : ' step="1"');
-            $out .= '    <input type="number" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="form-control form-control-sm ' . html($class) . '" placeholder="' . html($placeholder) . '"' . $min . $max . $step . '>' . LF;
+            $out .= '    <input type="number" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="' . html($input_class) . '" placeholder="' . html($placeholder) . '"' . $min . $max . $step . $attr_suffix . '>' . LF;
             break;
 
         case 'color':
             $out .= '    <div class="input-group input-group-sm">' . LF;
-            $out .= '      <input type="color" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value ?: '#000000') . '" class="form-control form-control-sm form-control-color ' . html($class) . '" style="max-width: 60px;">' . LF;
+            $color_class = $class !== '' ? $class : 'form-control form-control-sm form-control-color';
+            $out .= '      <input type="color" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value ?: '#000000') . '" class="' . html($color_class) . '" style="max-width: 60px;"' . $attr_suffix . '>' . LF;
             $out .= '      <input type="text" value="' . html($value) . '" class="form-control form-control-sm" placeholder="#ffffff" oninput="document.getElementById(\'' . html($input_id) . '\').value = this.value;">' . LF;
             $out .= '    </div>' . LF;
             break;
 
         case 'date':
-            $out .= '    <input type="date" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="form-control form-control-sm ' . html($class) . '">' . LF;
+            $out .= '    <input type="date" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="' . html($input_class) . '"' . $attr_suffix . '>' . LF;
             break;
 
         case 'file':
@@ -641,7 +653,7 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
             $file_val = is_array($value) ? ($value['file_id'] ?? $value['image_id'] ?? '') : (string)$value;
             $opt = ($type === 'image') ? 1 : 4;
             $out .= '    <div class="input-group input-group-sm">' . LF;
-            $out .= '      <input type="text" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($file_val) . '" class="form-control form-control-sm ' . html($class) . '" placeholder="' . html($placeholder ?: ($type === 'image' ? 'Image ID / Path' : 'File ID / Path')) . '">' . LF;
+            $out .= '      <input type="text" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($file_val) . '" class="' . html($input_class) . '" placeholder="' . html($placeholder ?: ($type === 'image' ? 'Image ID / Path' : 'File ID / Path')) . '"' . $attr_suffix . '>' . LF;
             $out .= '      ' . LF;
             $out .= '        <button class="modalButton btn btn-sm btn-blue folder-open" type="button" data-bs-toggle="modal" data-bs-target="#browserModal" data-src="filebrowser.php?opt=' . $opt . '&amp;target=nolist"><i class="fa-solid fa-folder-open"></i></button>' . LF;
             $out .= '      ' . LF;
@@ -653,7 +665,7 @@ function custom_field_render_input($field_key, $field_def, $value = null, $name_
         default:
             $maxlength = !empty($field_def['maxlength']) ? ' maxlength="' . (int)$field_def['maxlength'] . '"' : '';
             $input_type = ($type === 'url') ? 'url' : 'text';
-            $out .= '    <input type="' . $input_type . '" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="form-control form-control-sm ' . html($class) . '" placeholder="' . html($placeholder) . '"' . $maxlength . '>' . LF;
+            $out .= '    <input type="' . $input_type . '" name="' . html($input_name) . '" id="' . html($input_id) . '" value="' . html($value) . '" class="' . html($input_class) . '" placeholder="' . html($placeholder) . '"' . $maxlength . $attr_suffix . '>' . LF;
             break;
     }
 

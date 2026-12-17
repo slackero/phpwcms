@@ -37,6 +37,13 @@ if(empty($wysiwyg_editor['rows'])) {
 
 $wysiwyg_editor['id'] = wysiwyg_editor_field_id($wysiwyg_editor['field']);
 
+// optional class and verbatim attributes, e.g. from custom field definitions.
+// A given class replaces the functional editor class; attributes are inserted
+// as configured and must never come from request or database input.
+$wysiwyg_editor['class']       = isset($wysiwyg_editor['class']) && is_string($wysiwyg_editor['class']) ? trim($wysiwyg_editor['class']) : '';
+$wysiwyg_editor['attributes']  = isset($wysiwyg_editor['attributes']) && is_string($wysiwyg_editor['attributes']) ? trim($wysiwyg_editor['attributes']) : '';
+$wysiwyg_editor['attr_suffix'] = $wysiwyg_editor['attributes'] !== '' ? ' ' . $wysiwyg_editor['attributes'] : '';
+
 if($wysiwyg_editor['editor']) {
 
 	$wysiwyg_editor['lang']	= isset($_SESSION["wcs_user_lang"]) ? $_SESSION["wcs_user_lang"] : 'en';
@@ -46,7 +53,7 @@ if($wysiwyg_editor['editor']) {
 		$BE['HEADER']['tinymce.js'] = getJavaScriptSourceLink('include/vendor/tinymce/tinymce/tinymce.min.js');
 
 		// simple textarea - no WYSIWYG editor
-		echo '<textarea class="tinymce-editor" name="'.$wysiwyg_editor['field'].'" rows="'.$wysiwyg_editor['rows'].'" id="'.$wysiwyg_editor['id'].'">';
+		echo '<textarea class="'.html($wysiwyg_editor['class'] !== '' ? $wysiwyg_editor['class'] : 'tinymce-editor').'" name="'.$wysiwyg_editor['field'].'" rows="'.$wysiwyg_editor['rows'].'" id="'.$wysiwyg_editor['id'].'"'.$wysiwyg_editor['attr_suffix'].'>';
 		echo html($wysiwyg_editor['value'], true).'</textarea>';
 
 		echo '<script type="text/javascript">' . LF;
@@ -85,7 +92,7 @@ if($wysiwyg_editor['editor']) {
 		$BE['HEADER']['ckeditor.js'] = getJavaScriptSourceLink('include/inc_ext/ckeditor/ckeditor.js');
 
 		// simple textarea - no WYSIWYG editor
-		echo '<textarea class="ckeditor" name="'.$wysiwyg_editor['field'].'" rows="'.$wysiwyg_editor['rows'].'" id="'.$wysiwyg_editor['id'].'">';
+		echo '<textarea class="'.html($wysiwyg_editor['class'] !== '' ? $wysiwyg_editor['class'] : 'ckeditor').'" name="'.$wysiwyg_editor['field'].'" rows="'.$wysiwyg_editor['rows'].'" id="'.$wysiwyg_editor['id'].'"'.$wysiwyg_editor['attr_suffix'].'>';
 		echo html($wysiwyg_editor['value'], true).'</textarea>';
 
 		echo '<script type="text/javascript">' . LF;
@@ -145,8 +152,8 @@ if($wysiwyg_editor['editor']) {
 
 	// simple textarea - no WYSIWYG editor
 	echo '<textarea name="'.$wysiwyg_editor['field'].'" rows="'.$wysiwyg_editor['rows'];
-	echo '" class="v12 editor-textarea" id="'.$wysiwyg_editor['id'].'" ';
-	echo 'style="width:'.$wysiwyg_editor['width'].';height:'.$wysiwyg_editor['height'].';">';
+	echo '" class="'.html($wysiwyg_editor['class'] !== '' ? $wysiwyg_editor['class'] : 'v12 editor-textarea').'" id="'.$wysiwyg_editor['id'].'" ';
+	echo 'style="width:'.$wysiwyg_editor['width'].';height:'.$wysiwyg_editor['height'].';"'.$wysiwyg_editor['attr_suffix'].'>';
 	echo html($wysiwyg_editor['value'], true).'</textarea>';
 
 }

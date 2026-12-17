@@ -6020,7 +6020,11 @@ Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form
 | `label_inline` | label `class` when inline | `checkbox-inline` / `radio-inline` | — |
 | `label_attributes` | extra label attributes, inserted verbatim | — | — |
 
-Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. `checkboxcopy` follows the plain `checkbox` keys. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input. Example Bootstrap switch in `B4` mode:
+Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input.
+
+Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` uses a plain `<div>` with the field `class` as wrapper (the `wrapper` key does not apply); its input and label follow the plain `checkbox` keys.
+
+Example Bootstrap switch in `B4` mode — applies to every `checkbox` field with `M/R = B4`:
 
 ```php
 $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
@@ -6033,7 +6037,7 @@ $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_element_markup()`)
 
-Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value takes precedence; configured attributes are appended in both cases.
+Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value **replaces** the configured/built-in class; configured attributes are appended either way.
 
 | Type key | Elements | Built-in default `class` |
 | -------- | -------- | ------------------------ |
@@ -6796,6 +6800,8 @@ Field rows depend on the definition (`include/inc_tmpl/content/cnt60.inc.php`). 
 | ----- | ---- | ------- | ----------- |
 | Template | select | *(empty = default)* | First templates from `template/inc_cntpart/custom/<cpt_key>/`, then matching `inc_cntpart/custom/<cpt_key>*` files, then all general files. |
 | Data rows | repeat list | — | `repeater` mode: add, sort, delete rows. `single` mode: exactly one row. Each row renders one input per defined field. |
+
+Each field definition accepts `class`, optional `attributes`, and for `bool` fields `wrapper_class` and `label_class`. A `class` replaces the built-in control class instead of being appended — for `bool` the wrapper stays `form-check` unless `wrapper_class` is set, so a Bootstrap switch uses `'wrapper_class' => 'form-check form-switch'`, `'class' => 'form-check-input'`, `'attributes' => 'role="switch"'`. `attributes` are inserted verbatim and must come from configuration only. Classes are HTML-escaped; non-string values are ignored. For composite controls (`color`, `file`, `image`) class and attributes apply to the primary input, not the surrounding group. With `render: 'wysiwyg'` the field class replaces the functional editor class on the editor textarea, and attributes are passed through as well.
 
 Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` render `html`/`markdown` keeps the value as typed via `slweg()`; render `wysiwyg` uses `clean_wysiwyg_html()`, which only drops trailing empty editor markup and honors `$phpwcms['wysiwyg_strip_trailing']`; everything else `clean_slweg()` honoring `maxlength`.
 

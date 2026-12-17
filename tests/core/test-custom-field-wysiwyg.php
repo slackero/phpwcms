@@ -45,12 +45,63 @@ check(str_contains($out, 'it&#039;s'), 'editor textarea escapes single quotes in
 $_SESSION['WYSIWYG_EDITOR'] = 0;
 $out = custom_field_render_input('body', array('type' => 'textarea', 'render' => 'wysiwyg'), 'x');
 check(!str_contains($out, 'tinymce.init'), 'editor off renders no script');
-check(str_contains($out, 'class="form-control form-control-sm wysiwyg-editor '), 'editor off keeps the plain textarea');
+check(str_contains($out, 'class="form-control form-control-sm wysiwyg-editor"'), 'editor off keeps the plain textarea');
 
 $_SESSION['WYSIWYG_EDITOR'] = 2;
 $out = custom_field_render_input('code', array('type' => 'textarea', 'render' => 'html'), '<p>x</p>');
 check(str_contains($out, 'code-editor'), 'html render still uses the code editor');
 check(!str_contains($out, 'tinymce.init'), 'html render does not start the wysiwyg editor');
+
+// a field class replaces the built-in class; attributes are emitted verbatim
+$out = custom_field_render_input('note', array('type' => 'textarea', 'class' => 'my-field'), 'x');
+check(str_contains($out, 'class="my-field"'), 'field class replaces the textarea default class');
+check(!str_contains($out, 'form-control form-control-sm my-field'), 'built-in class is not appended to the field class');
+
+$out = custom_field_render_input('note', array('type' => 'textarea', 'attributes' => 'data-x="1"'), 'x');
+check(str_contains($out, 'data-x="1"'), 'field attributes are emitted');
+check(str_contains($out, 'class="form-control form-control-sm"'), 'default class stays when no field class is set');
+
+$out = custom_field_render_input('flag', array('type' => 'bool', 'class' => 'form-check-input my-switch', 'attributes' => 'role="switch"'), 1);
+check(str_contains($out, 'class="form-check-input my-switch"'), 'bool field class is used');
+check(str_contains($out, 'role="switch"'), 'bool field attributes are emitted');
+
+$out = custom_field_render_input('mode', array('type' => 'select', 'attributes' => 'data-y="2"'), 'a');
+check(str_contains($out, 'data-y="2"'), 'select field attributes are emitted');
+
+$out = custom_field_render_input('note', array('type' => 'textarea', 'render' => 'wysiwyg', 'class' => 'my-field', 'attributes' => 'data-z="3"'), 'x');
+check(str_contains($out, 'class="my-field"'), 'editor textarea uses the field class');
+check(str_contains($out, 'data-z="3"'), 'editor textarea receives the field attributes');
+
+$out = custom_field_render_input('flag', array('type' => 'bool', 'class' => 'form-check-input', 'wrapper_class' => 'form-check form-switch', 'label_class' => 'form-check-label form-switch-label', 'attributes' => 'role="switch"'), 0);
+check(str_contains($out, 'class="form-check form-switch"'), 'bool wrapper class is configurable');
+check(str_contains($out, 'class="form-check-label form-switch-label"'), 'bool label class is configurable');
+
+$out = custom_field_render_input('num', array('type' => 'int', 'class' => 'num-field', 'attributes' => 'data-n="1"'), 5);
+check(str_contains($out, 'class="num-field"') && str_contains($out, 'data-n="1"'), 'number field class and attributes are used');
+
+$out = custom_field_render_input('day', array('type' => 'date', 'class' => 'day-field'), '2026-01-01');
+check(str_contains($out, 'class="day-field"'), 'date field class replaces the default');
+
+$out = custom_field_render_input('tone', array('type' => 'color', 'class' => 'tone-field'), '#ffffff');
+check(str_contains($out, 'class="tone-field"'), 'color input class replaces the default');
+
+$out = custom_field_render_input('doc', array('type' => 'file', 'class' => 'doc-field', 'attributes' => 'data-f="1"'), '');
+check(str_contains($out, 'class="doc-field"') && str_contains($out, 'data-f="1"'), 'file input class and attributes are used');
+
+$out = custom_field_render_input('pic', array('type' => 'image', 'class' => 'pic-field'), '');
+check(str_contains($out, 'class="pic-field"'), 'image input class replaces the default');
+
+$out = custom_field_render_input('name', array('type' => 'str', 'class' => 0), '');
+check(str_contains($out, 'class="form-control form-control-sm"'), 'non-string class is ignored');
+
+// loader fallback textarea (editor off) keeps class and attributes
+$_SESSION['WYSIWYG_EDITOR'] = 0;
+$wysiwyg_editor = array('value' => 'x', 'field' => 'note', 'class' => 'my-field', 'attributes' => 'data-q="4"');
+ob_start();
+include $root . '/include/inc_lib/wysiwyg.editor.inc.php';
+$out = ob_get_clean();
+check(str_contains($out, 'class="my-field"'), 'fallback editor textarea uses the field class');
+check(str_contains($out, 'data-q="4"'), 'fallback editor textarea receives the field attributes');
 
 if ($failures) {
     echo "\n$failures check(s) failed\n";

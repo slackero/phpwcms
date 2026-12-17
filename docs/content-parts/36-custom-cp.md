@@ -32,6 +32,8 @@ Field rows depend on the definition (`include/inc_tmpl/content/cnt60.inc.php`). 
 | Template | select | *(empty = default)* | First templates from `template/inc_cntpart/custom/<cpt_key>/`, then matching `inc_cntpart/custom/<cpt_key>*` files, then all general files. |
 | Data rows | repeat list | — | `repeater` mode: add, sort, delete rows. `single` mode: exactly one row. Each row renders one input per defined field. |
 
+Each field definition accepts `class`, optional `attributes`, and for `bool` fields `wrapper_class` and `label_class`. A `class` replaces the built-in control class instead of being appended — for `bool` the wrapper stays `form-check` unless `wrapper_class` is set, so a Bootstrap switch uses `'wrapper_class' => 'form-check form-switch'`, `'class' => 'form-check-input'`, `'attributes' => 'role="switch"'`. `attributes` are inserted verbatim and must come from configuration only. Classes are HTML-escaped; non-string values are ignored. For composite controls (`color`, `file`, `image`) class and attributes apply to the primary input, not the surrounding group. With `render: 'wysiwyg'` the field class replaces the functional editor class on the editor textarea, and attributes are passed through as well.
+
 Sanitization per field type (`custom_field_sanitize_value()`): `int`, `float`, `bool` cast; `url` filter-sanitized; `color` accepts `#rgb`/`#rrggbb`; `date` cleaned to 20 chars; `file`/`image` keep arrays; `textarea` render `html`/`markdown` keeps the value as typed via `slweg()`; render `wysiwyg` uses `clean_wysiwyg_html()`, which only drops trailing empty editor markup and honors `$phpwcms['wysiwyg_strip_trailing']`; everything else `clean_slweg()` honoring `maxlength`.
 
 ## Rendering
