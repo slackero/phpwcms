@@ -1305,6 +1305,8 @@ $BL['be_newsletter_selectCSV']     = 'Seleccionar archivo CSV';
 $BL['be_newsletter_sendnlbutton']  = 'Enviar bolet&iacute;n';
 $BL['be_newsletter_sendnow']       = 'Enviar bolet&iacute;n';
 $BL['be_newsletter_sendprocess']   = 'Proceso de env&iacute;o';
+$BL['be_newsletter_loop']        = 'bucle';
+$BL['be_newsletter_pause']       = 'Pausa:';
 $BL['be_newsletter_shouldbe1']     = 'El archivo CSV/TXT deber&iacute;a tener este formato:';
 $BL['be_newsletter_shouldbe2']     = 'Predeterminado = <b>;</b>';
 $BL['be_newsletter_testemail']     = 'Correo de prueba';

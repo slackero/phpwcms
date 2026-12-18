@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'Sila simpan sebarang perubahan sebelum men
 $BL['be_newsletter_testemail']     = 'E-mel ujian';
 $BL['be_newsletter_sendnlbutton']  = 'Hantar surat berita';
 $BL['be_newsletter_sendprocess']   = 'Proses penghantaran';
+$BL['be_newsletter_loop']        = 'gelung';
+$BL['be_newsletter_pause']       = 'Jeda:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Perhatian!</strong> Jangan hentikan proses penghantaran.';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">Alamat e-mel ujian</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">TIDAK sah!<br />&nbsp;<br />Sila cuba lagi!</p>';
 $BL['be_newsletter_to']            = 'Penerima';

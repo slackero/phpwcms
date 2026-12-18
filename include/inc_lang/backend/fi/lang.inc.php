@@ -720,6 +720,8 @@ $BL['be_newsletter_attention1']    = 'Jos olet muokannut uutisviestiä, tallenna
 $BL['be_newsletter_testemail']     = 'Testisähköpostiosoite';
 $BL['be_newsletter_sendnlbutton']  = 'L&auml;het&auml; uutiskirje';
 $BL['be_newsletter_sendprocess']   = 'Lähetyksen kehittyminen';
+$BL['be_newsletter_loop']        = 'silmukka';
+$BL['be_newsletter_pause']       = 'Tauko:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Huomio!</strong> Älä lopeta lähetysprosessia, voit vahingossa lähettää viestin useampaan kertaan. Jos lähettäminen epäonnistuu, ne, joille viesti EI lähtenyt, saavat viestin, jos lähetät sen heti uudestaan.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Testisähköpostiosoite<strong>###TEST###</strong> ei kelpaa!<br /> <br />Yritä uudelleen!';
 $BL['be_newsletter_to']            = 'Vastaanottajat';

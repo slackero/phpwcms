@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = '内容を変更した場合は、送信前
 $BL['be_newsletter_testemail']     = 'テスト送信先メールアドレス';
 $BL['be_newsletter_sendnlbutton']  = 'メルマガを配信';
 $BL['be_newsletter_sendprocess']   = '配信処理';
+$BL['be_newsletter_loop']        = 'ループ';
+$BL['be_newsletter_pause']       = '一時停止：';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">注意！</strong> 送信処理を途中で中断しないでください。重複送信の原因となります。';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">テスト送信先メールアドレス</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">が無効です！<br />&nbsp;<br />もう一度お試しください。</p>';
 $BL['be_newsletter_to']            = '送信先';

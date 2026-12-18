@@ -722,6 +722,8 @@ $BL['be_newsletter_attention1']    = 'Si vous avez modifi&eacute; des donn&eacut
 $BL['be_newsletter_testemail']     = 'Email de test';
 $BL['be_newsletter_sendnlbutton']  = 'Envoyer la newsletter';
 $BL['be_newsletter_sendprocess']   = 'Processus d’envoi';
+$BL['be_newsletter_loop']        = 'boucle';
+$BL['be_newsletter_pause']       = 'Pause :';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Attention!</strong> Svp n’arr&ecirc;tez pas le processus d’envoi. Vous risquez d’envoyer le lettre d’infos au m&ecirc;me destinataire plusieurs fois. Quand l’envoi pr&eacute;sente des probl&egrave;mes les destinataires non atteints sont stock&eacute;s dans une table, juqu’au prochain envoi, et sont r&eacute;envoy&eacute;s de fa&ccedil;on automatique.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">L’adresse de test <strong>###TEST###</strong> n’est PAS valide!<br />&nbsp;<br />Veuillez r&eacute;essayer svp!';
 $BL['be_newsletter_to']            = 'Destinataires';

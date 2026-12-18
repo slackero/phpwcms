@@ -770,6 +770,8 @@ $BL['be_newsletter_attention1']    = 'Ако штотуку направивте
 $BL['be_newsletter_testemail']     = 'Тест адреса за е-пошта';
 $BL['be_newsletter_sendnlbutton']  = 'Изпращане на бюлетина';
 $BL['be_newsletter_sendprocess']   = 'Процес на испраќање';
+$BL['be_newsletter_loop']        = 'јамка';
+$BL['be_newsletter_pause']       = 'Пауза:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Внимание!</strong> Ве молиме не го запирајте процесот на испраќање. Во спротивно, можно е билтенот да биде испратен повеќепати до истиот примач. Доколку испраќањето прекине поради грешка, сите недостигнати примачи се зачувуваат во сесијата и ќе се користат ако веднаш го повторите испраќањето.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">The test email address <strong>###TEST###</strong> is NOT valid!<br /> <br />Try again please!';
 $BL['be_newsletter_to']            = 'Примачи';

@@ -770,6 +770,8 @@ $BL['be_newsletter_attention1']    = 'If you have made changes in above newslett
 $BL['be_newsletter_testemail']     = 'Test email';
 $BL['be_newsletter_sendnlbutton']  = 'Send newsletter';
 $BL['be_newsletter_sendprocess']   = 'Send process';
+$BL['be_newsletter_loop']        = 'loop';
+$BL['be_newsletter_pause']       = 'Pause:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Attention!</strong> Please do not stop the send process. Otherwise it is possible that you will send the newsletter more than twice to a recipient. When sending fails all non achieved recipient are stored in a session array and will be used if you send again immediately.';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">The test email address</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">is NOT valid!<br />&nbsp;<br />Try again please!</p>';
 $BL['be_newsletter_to']            = 'Recipients';

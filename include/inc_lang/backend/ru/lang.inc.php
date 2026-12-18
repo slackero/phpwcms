@@ -718,6 +718,8 @@ $BL['be_newsletter_attention1']    = 'Если вы изменили рассы�
 $BL['be_newsletter_testemail']     = 'Пробный email';
 $BL['be_newsletter_sendnlbutton']  = 'Отправить рассылку';
 $BL['be_newsletter_sendprocess']   = 'Процесс отправки';
+$BL['be_newsletter_loop']        = 'цикл';
+$BL['be_newsletter_pause']       = 'Пауза:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Внимание!</strong> Пожалуйста не останавливайте процесс отправки. В противном случае может получиться, что вы отправите рассылку одному получателю несколько раз. Если рассылка прервется, адреса всех получателей, которым не удалось отправить будут сохранены, и будут использованы, если вы сразу отправите снова.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Пробный адрес электронной почты <strong>###TEST###</strong> неправильный!<br /> <br />Пожалуйста, попробуйте еще раз!';
 $BL['be_newsletter_to']            = 'Получатели';

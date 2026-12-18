@@ -718,6 +718,8 @@ $BL['be_newsletter_attention1']    = 'Hvis du har gjort endringer i nyhetsbrevet
 $BL['be_newsletter_testemail']     = 'Test-e-post';
 $BL['be_newsletter_sendnlbutton']  = 'Send nyhetsbrev';
 $BL['be_newsletter_sendprocess']   = 'Sendeprosess';
+$BL['be_newsletter_loop']        = 'løkke';
+$BL['be_newsletter_pause']       = 'Pause:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">ADVARSEL!</strong> Ikke stopp sendeprosessen. Dersom du gjør det er det mulig at samme mottaker vil få nyhetsbrevet to ganger. Dersom sendingen feiler vil alle mottakere som ikke har fått nyhetsbrevet være lagret i en session array og vil bli benyttet dersom du sender igjen øyeblikkelig.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Email adresse for test <strong>###TEST###</strong> is NOT valid!<br /> <br />Vennligs prøv igjen!';
 $BL['be_newsletter_to']            = 'Mottakere';

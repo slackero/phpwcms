@@ -725,6 +725,8 @@ $BL['be_newsletter_attention1']    = 'Če ste zgornji e-časopis spremenili, ga 
 $BL['be_newsletter_testemail']     = 'Testna e-pošta';
 $BL['be_newsletter_sendnlbutton']  = 'Po&scaron;lji e-novice';
 $BL['be_newsletter_sendprocess']   = 'Proces pošiljanja';
+$BL['be_newsletter_loop']        = 'zanka';
+$BL['be_newsletter_pause']       = 'Premor:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Pozor!</strong> Prosim, ne prekinjajte procesa pošiljanja. Drugače je mogoče, da boste e-časopis poslali naročnikom večkrat. Če pošiljanje ne uspe, bodo naročniki, ki jim ni uspelo poslati pošto shranjeni in jim bo e-časopis poslan znova takoj.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Testni email naslov <strong>###TEST###</strong> ni pavilen<br /> <br />Poskusite znova!';
 $BL['be_newsletter_to']            = 'Naročniki';

@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'অনুগ্রহ করে পাঠ�
 $BL['be_newsletter_testemail']     = 'পরীক্ষামূলক ইমেইল';
 $BL['be_newsletter_sendnlbutton']  = 'নিউজলেটার পাঠান';
 $BL['be_newsletter_sendprocess']   = 'পাঠানোর প্রক্রিয়া';
+$BL['be_newsletter_loop']        = 'লুপ';
+$BL['be_newsletter_pause']       = 'বিরতি:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">সতর্কতা!</strong> পাঠানোর প্রক্রিয়া বন্ধ করবেন না।';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">পরীক্ষামূলক ইমেইল ঠিকানা</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">সঠিক নয়!<br />&nbsp;<br />আবার চেষ্টা করুন!</p>';
 $BL['be_newsletter_to']            = 'প্রাপকবৃন্দ';

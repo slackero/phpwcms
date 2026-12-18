@@ -31,7 +31,9 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
 
         <div class="form-group row g-2 align-items-center">
             <label for="newsletter_subject" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_msg_subject'] ?></label>
-            <div class="col-sm-10"><?php echo html($newsletter["newsletter_subject"]) ?></div>
+            <div class="col-sm-10">
+              <input type="text" class="form-control form-control-sm fw-bold bg-body-secondary" id="newsletter_subject" value="<?php echo html($newsletter["newsletter_subject"]) ?>" readonly />
+            </div>
         </div>
 
         <div class="form-group row g-2 align-items-center">
@@ -75,7 +77,7 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
 
               </select>
             </div>
-            <div class="col-auto text-muted small">&nbsp;/ loop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pause:&nbsp;</div>
+            <div class="col-auto text-muted"><small>/ <?php echo $BL['be_newsletter_loop'] ?></small><label for="pause" class="col-form-label ms-3"><?php echo $BL['be_newsletter_pause'] ?></label></div>
             <div class="col">
               <select name="pause" id="pause" class="form-select">
               <?php
@@ -91,25 +93,31 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
           </div>
 
 
-        <div class="form-group row row g-2 align-items-center">
-            <label for="send_confirm" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_confirm_sending'] ?></label>
+        <div class="form-group row g-2 align-items-center">
+            <div class="col-sm-2 col-form-label text-end"><?php echo $BL['be_confirm_sending'] ?></div>
             <div class="col-sm-10">
-              <div class="form-check alert alert-danger">
-                <label class="form-check-label">
-                  <input class="form-check-input" type="checkbox" name="send_confirm" id="send_confirm" value="confirmed"> <?php echo $BL['be_confirm_text'] ?>
-                </label>
+              <div class="alert alert-danger py-2 px-3 mb-2">
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" name="send_confirm" id="send_confirm" value="confirmed">
+                  <label class="form-check-label" for="send_confirm"><?php echo $BL['be_confirm_text'] ?></label>
+                </div>
               </div>
             </div>
         </div>
 
-        <div class="form-group row mt-4 mb-0">
+        <div class="form-group row g-2">
+          <div class="offset-sm-2 col-sm-10">
+            <div class="alert alert-warning py-2 px-3 mb-0"><?php echo $BL['be_newsletter_attention1'] ?></div>
+          </div>
+        </div>
+
+        <div class="form-group row mt-3 mb-0">
           <div class="offset-sm-2 col-sm-10">
             <button name="sendit" type="submit" class="btn btn-danger btn-sm fw-bold" value="1"><i class="fa-solid fa-paper-plane me-1"></i> <?php echo $BL['be_newsletter_sendnlbutton'] ?></button>
             <a class="btn btn-danger btn-sm ms-3" href="phpwcms.php?do=messages&amp;p=3"><i class="fa-solid fa-times me-1"></i> <?php echo $BL['be_newsletter_button_cancel'] ?></a>
           </div>
         </div>
       </form>
-      <div class="alert alert-warning"><?php echo $BL['be_newsletter_attention1'] ?><br /><?php echo $BL['be_newsletter_attention1'] ?></div>
     </div>
   </div>
 </div>

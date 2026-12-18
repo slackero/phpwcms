@@ -772,6 +772,8 @@ $BL['be_newsletter_attention1']    = 'Nếu bạn đã thực hiện thay đổi
 $BL['be_newsletter_testemail']     = 'Email thử nghiệm';
 $BL['be_newsletter_sendnlbutton']  = 'G&#7917;i b&#7843;n tin';
 $BL['be_newsletter_sendprocess']   = 'Gửi xử lý đi';
+$BL['be_newsletter_loop']        = 'vòng lặp';
+$BL['be_newsletter_pause']       = 'Tạm dừng:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Chú ý!</strong> Không dừng quá trình gửi vì có thể dẫn đến lặp lại thư tin này.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Việc kiểm tra địa chỉ email <strong>###TEST###</strong> không đúng!<br /> <br />Xin thử lại!';
 $BL['be_newsletter_to']            = 'Người nhận';

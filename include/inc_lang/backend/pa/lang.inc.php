@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'ਕਿਰਪਾ ਕਰਕੇ ਭੇਜਣ 
 $BL['be_newsletter_testemail']     = 'ਟੈਸਟ ਈਮੇਲ';
 $BL['be_newsletter_sendnlbutton']  = 'ਨਿਊਜ਼ਲੈਟਰ ਭੇਜੋ';
 $BL['be_newsletter_sendprocess']   = 'ਭੇਜਣ ਦੀ ਪ੍ਰਕਿਰਿਆ';
+$BL['be_newsletter_loop']        = 'ਲੂਪ';
+$BL['be_newsletter_pause']       = 'ਵਿਰਾਮ:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">ਧਿਆਨ ਦਿਓ!</strong> ਭੇਜਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਨਾ ਰੋਕੋ।';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">ਟੈਸਟ ਈਮੇਲ ਪਤਾ</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">ਅਵੈਧ ਹੈ!<br />&nbsp;<br />ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ!</p>';
 $BL['be_newsletter_to']            = 'ਪ੍ਰਾਪਤਕਰਤਾ';

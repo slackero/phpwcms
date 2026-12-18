@@ -729,6 +729,8 @@ $BL['be_newsletter_attention1']    = 'Waaneer er veranderingen zijn gemaakt dien
 $BL['be_newsletter_testemail']     = 'Test email';
 $BL['be_newsletter_sendnlbutton']  = 'Nieuwsbrief verzenden';
 $BL['be_newsletter_sendprocess']   = 'Versturings process';
+$BL['be_newsletter_loop']        = 'lus';
+$BL['be_newsletter_pause']       = 'Pauze:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Let op!</strong> Klik maar een keer op versturen en wacht tot u een melding krijgt dat het versturen van de nieuwsbrief correct is verlopen. Afhankelijk van de snelheid van de gebruikte server en het aantal nieuwsbrief gebruikers kan dit even duren.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Het test email adres <strong>###TEST###</strong> is niet correct!<br />&nbsp;<br />Probeer het opnieuw!';
 $BL['be_newsletter_to']            = 'Ontvangers';

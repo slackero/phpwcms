@@ -725,6 +725,8 @@ $BL['be_newsletter_attention1']    = 'Ako ste napravili neke promjene, snimite i
 $BL['be_newsletter_testemail']     = 'Testna e-mail adresa';
 $BL['be_newsletter_sendnlbutton']  = 'Pošalji newsletter';
 $BL['be_newsletter_sendprocess']   = 'Posalji proces';
+$BL['be_newsletter_loop']        = 'petlja';
+$BL['be_newsletter_pause']       = 'Pauza:';
 $BL['be_newsletter_attention2']    = 'Molimo ne prekidajte proces slanja.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Test email adresa <strong>###TEST###</strong> nije validna!<br /> <br />Pokusajte ponovo!';
 $BL['be_newsletter_to']            = 'Primaoci';

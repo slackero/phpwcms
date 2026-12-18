@@ -770,6 +770,8 @@ $BL['be_newsletter_attention1']    = 'Sollten Sie soeben &Auml;nderungen an den 
 $BL['be_newsletter_testemail']     = 'Testempf&auml;nger';
 $BL['be_newsletter_sendnlbutton']  = 'Newsletter versenden';
 $BL['be_newsletter_sendprocess']   = 'Sendevorgang';
+$BL['be_newsletter_loop']        = 'Schleife';
+$BL['be_newsletter_pause']       = 'Pause:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Achtung!</strong> Stoppen Sie den Vorgang bitte nicht, anderenfalls ist es m&ouml;glich, dass der Newsletter mehrfach an Empf&auml;nger gesendet wird. Wenn der Sendevorgang aufgrund eines Fehlers stoppt, werden alle bisher nicht erreichten Empf&auml;nger in der aktuellen Session gespeichert und genutzt, wenn der Newsletterversand sofort wiederholt wird.';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">Die Test E-Mail Adresse</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">ist NICHT g&uuml;ltig!<br />&nbsp;<br />Bitte versuchen Sie es erneut!</p>';
 $BL['be_newsletter_to']            = 'Empf&auml;nger';

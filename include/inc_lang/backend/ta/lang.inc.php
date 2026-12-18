@@ -776,6 +776,8 @@ $BL['be_newsletter_attention1']    = 'அனுப்பும் முன் �
 $BL['be_newsletter_testemail']     = 'சோதனை மின்னஞ்சல்';
 $BL['be_newsletter_sendnlbutton']  = 'செய்திமடலை அனுப்பு';
 $BL['be_newsletter_sendprocess']   = 'அனுப்பும் செயல்முறை';
+$BL['be_newsletter_loop']        = 'சுழற்சி';
+$BL['be_newsletter_pause']       = 'இடைநிறுத்தம்:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">எச்சரிக்கை!</strong> அனுப்பும் செயல்முறையை நிறுத்த வேண்டாம்.';
 $BL['be_newsletter_testerror']     = '<p style="color:#CC3300;">சோதனை மின்னஞ்சல் முகவரி</p><blockquote>###TEST###</blockquote><p style="color:#CC3300;">தவறானது!<br />&nbsp;<br />மீண்டும் முயற்சிக்கவும்!</p>';
 $BL['be_newsletter_to']            = 'பெறுநர்கள்';

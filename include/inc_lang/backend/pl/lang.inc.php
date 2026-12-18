@@ -736,6 +736,8 @@ $BL['be_newsletter_attention1']    = 'Je&#347;li dokona&#322;e&#347; zmian w now
 $BL['be_newsletter_testemail']     = 'Testuj email';
 $BL['be_newsletter_sendnlbutton']  = 'Wy&sacute;lij newsletter';
 $BL['be_newsletter_sendprocess']   = 'Proces wysy&#322;ania';
+$BL['be_newsletter_loop']        = 'pętla';
+$BL['be_newsletter_pause']       = 'Pauza:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Uwaga!</strong> Prosz&#281; nie przerywa&#263; procesu wysy&#322;ania. Inaczej mo&#380;e zaistnie&#263; mo&#380;liwo&#347;&#263; wys&#322;ania tej samej nowo&#347;ci dwa razy do tego samego odbiorcy.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">Adres testowy <strong>###TEST###</strong> jest niepoprawny!<br />&nbsp;<br />Prosz&#281; spr&oacute;buj ponownie!';
 $BL['be_newsletter_to']            = 'Odbiorcy';

@@ -721,6 +721,8 @@ $BL['be_newsletter_attention1']    = 'Ha a hírlevelet módosította, kérem el�
 $BL['be_newsletter_testemail']     = 'Teszt email';
 $BL['be_newsletter_sendnlbutton']  = 'H&iacute;rlev&eacute;l k&uuml;ld&eacute;se';
 $BL['be_newsletter_sendprocess']   = 'Küldési folyamat';
+$BL['be_newsletter_loop']        = 'ciklus';
+$BL['be_newsletter_pause']       = 'Szünet:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Figyelem!</strong> Kérem, ne szakítsa meg a küldés folyamatát! Ellenkezõ esetben elõfordulhat hogy többször elküldi a hírlevelet a címzettnek. Ha a küldés meghiúsul, az elérhetetlen címzettek tárolódnak, a lista felhasználható az azonnali ismételt küldéshez.';
 $BL['be_newsletter_testerror']     = '<span style="color:#CC3300;font-size:11px;">A teszt email cím <strong>###TEST###</strong> érvénytelen!<br /> <br />Kérem próbálja újra!';
 $BL['be_newsletter_to']            = 'Címzettek';
