@@ -46,7 +46,7 @@ if(isset($result[0]['subscription_id'])) {
 
         echo '<tr'.( ($row_count % 2) ? ' bgcolor="#F3F5F8"' : '' ).">\n<td width=\"25\" style=\"padding:1px 0 1px 0;\">";
 
-        echo '<img src="img/symbole/newsletter_susbcription.gif" width="25" height="16" alt="" /></td>'.LF;
+        echo '<img src="img/symbole/newsletter_susbcription.svg" width="25" height="16" alt="" /></td>'.LF;
 
         echo '<td width="473" class="dir">';
         echo '<a href="phpwcms.php?do=messages&amp;p=2&amp;s='.$row["subscription_id"].'&amp;edit=1">';

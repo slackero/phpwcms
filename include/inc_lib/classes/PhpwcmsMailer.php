@@ -2,8 +2,10 @@
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\OAuth;
-use Greew\OAuth2\Client\Provider\Azure;
+use IpwSystems\OAuth2\Client\Provider\EntraID;
 use League\OAuth2\Client\Provider\Google;
+
+require_once __DIR__ . '/oauth2-entraid/bootstrap.php';
 
 class PhpwcmsMailer extends PHPMailer
 {
@@ -214,7 +216,7 @@ class PhpwcmsMailer extends PHPMailer
                 $this->edebug('Set SMTPSecure to tls');
                 $this->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 
-                $provider = new Azure(
+                $provider = new EntraID(
                     [
                         'clientId' => $config['SMTP_CLIENT_ID'],
                         'clientSecret' => $config['SMTP_CLIENT_SECRET'],

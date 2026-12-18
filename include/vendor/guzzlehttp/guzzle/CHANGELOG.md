@@ -3,31 +3,119 @@
 Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version.
 
 
-## 7.17.4 - 2026-12-07
+## 8.8.1 - 2026-12-17
+
+### Security
+
+- Stop reading `HTTP_PROXY` from `$_SERVER`, where CLI servers put the `Proxy` header (GHSA-jxpx-53gf-mvvw)
+
+
+## 8.8.0 - 2026-12-15
+
+### Added
+
+- Add `proxy_tls` request option to control proxy certificate verification
+
+### Changed
+
+- Close stream handler connections when response creation or `on_headers` fails
+- Keep retried response bodies out of the `sink` during Digest authentication
+- Verify a stream handler TLS proxy against the proxy host name
+- Leave the `sink` untouched when a Digest response fails before its body
+- Wrap stream handler `progress` callback exceptions as the cURL handlers do
+- Reject HTTPS requests through a stream handler TLS proxy before connecting
+- Reject credentials in a stream handler raw transport proxy URL
+- Allow upper-case transport schemes in stream handler proxy URLs
+- Accept a CA directory for the `verify` option on the stream handler
+- Verify a stream handler IPv6 literal host against its bare address
+- Decode `x-gzip` responses in the stream handler
+- Use the system resolver for `force_ip_resolve` in the stream handler
+- Apply `force_ip_resolve` to the proxy connection in the stream handler
+- Report the caller's request on stream handler rejections
+- Allow the raw cURL `CURLOPT_PATH_AS_IS` option on libcurl 7.84.0 or newer
+- Check the libcurl version for `CURLOPT_SSL_OPTIONS` before reading the body
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.6.2`
+
+### Fixed
+
+- Trim trailing whitespace from stream handler reason phrases
+- Reject a port of more than five characters in a stream handler HTTP proxy URL
+- Stop the stream handler mistaking a missing TLS file path for a network error
+- Keep URI credentials out of the request line on the stream handler
+- Send a plus sign in URI credentials unchanged on the stream handler
+
+
+## 8.7.1 - 2026-12-15
+
+### Fixed
+
+- Remove every `Content-Encoding` casing from decoded responses
+- Stop the stream handler writing debug output for an empty `debug` value
+- Fix the stream handler giving up after a refused address without a timeout
+
+
+## 8.7.0 - 2026-12-10
+
+### Added
+
+- Add `crypto_groups` request option to restrict TLS key exchange groups
+
+### Changed
+
+- Classify cURL responses cut off inside the header block as `NetworkException`
+- Classify unanswered stream handler requests as `NetworkException`
+- Reject stream handler response headers cut off by a closed connection
+- Stop the cURL handlers returning an earlier response when the next is cut off
+- Reject whitespace between a response header name and the colon
+- Allow TLS 1.3 for stream handler HTTPS requests sent through a proxy
+- Redact the request body in stream handler exception traces on PHP 8.2+
+- Redact the URL credentials in the cURL handlers' `on_stats` handler statistics
+- Stop the cURL handlers keeping an earlier response when the next never arrives
+- Stop treating the `101` of libcurl's cleartext HTTP/2 upgrade as the response
+- Redact the URL credentials in the stream handler's `debug` output
+- Fail `CurlMultiHandler` transfers in flight when a throwable interrupts them
+
+### Fixed
+
+- Stop libcurl resending streamed request bodies without rewinding them
+- Fix the stream handler returning an interim response as the final response
+- Stop reusing cURL connections after a 417 response to `Expect: 100-continue`
+- Stop reusing cURL connections when a 2xx response precedes the request body
+- Free `CurlHandler` transfers when a raw cURL callback throws
+
+
+## 8.6.5 - 2026-12-09
+
+### Fixed
+
+- Fix every later request failing with cURL error 65 on libcurl 8.14 and 8.15
+- Reject a TLS 1.3 `crypto_method` on the stream handler when PHP lacks TLS 1.3
+- Stop the stream handler mistaking `getaddrinfo` in a URL for a DNS failure
+- Hide the request URI query in stream handler errors when PHP rewrites the URL
+
+
+## 8.6.4 - 2026-12-07
 
 ### Security
 
 - Prevent folded or malformed response header lines from being parsed as headers (GHSA-q8xj-qg45-4pvq)
 
 
-## 7.17.3 - 2026-12-07
+## 8.6.3 - 2026-12-07
 
 ### Fixed
 
 - Stop the cURL handlers replaying requests when a response header block is cut off
-- Fix the stream handler ignoring the `crypto_method` minimum TLS version
-- Reject stream handler `crypto_method` above raw `stream_context` TLS versions
-- Reject stream handler `crypto_method` above TLS 1.0 through a proxy on PHP 7.2
 - Decode stream handler gzip and deflate bodies regardless of case
 - Stop the cURL handlers adding a stale `Content-Length` to decoded responses
-- Fix stream handler truncating decoded bodies on mixed-case `Content-Length`
+- Stop the cURL handlers replaying unanswered tunneled requests
 
 ### Changed
 
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.7`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.6.1`
 
 
-## 7.17.2 - 2026-12-01
+## 8.6.2 - 2026-12-01
 
 ### Fixed
 
@@ -35,35 +123,55 @@ Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version
 - Ignore `Name` and `Value` attributes when parsing `Set-Cookie` headers
 
 
-## 7.17.1 - 2026-12-01
+## 8.6.1 - 2026-12-01
 
 ### Security
 
 - Prevent stream handler proxy credentials from reaching tunneled origins (GHSA-fhrc-5gm6-wm85)
 
 
-## 7.17.0 - 2026-11-22
+## 8.6.0 - 2026-11-22
 
 ### Changed
 
-- Adjusted `guzzlehttp/promises` version constraint to `^2.6.2`
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.6`
+- Adjusted `guzzlehttp/promises` version constraint to `^3.2`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.6`
 - Remove every case variant when the cURL handlers remove a request header
 - Reject third-party URIs whose string form is malformed or names another origin
 - Reject request header names that are not HTTP tokens in the built-in handlers
+- Reject request methods that are not HTTP tokens in the built-in handlers
 - Redact proxy credentials that libcurl cuts off in cURL errors
-- Redact raw `CURLOPT_PRE_PROXY` credentials in cURL errors
 - Redact proxy credentials that libcurl names as the proxy host in cURL errors
-- Redact proxy passwords that begin with a raw `/`, `?` or `#` in cURL errors
 - Decode percent-encoded proxy credentials in the stream handler
-- Remove deprecation for the raw cURL `CURLOPT_SSL_OPTIONS` option on libcurl 7.83.1 or newer
+- Allow the raw cURL `CURLOPT_SSL_OPTIONS` option on libcurl 7.83.1 or newer
+- Convert internationalized hosts while parsing URI strings
+
+### Deprecated
+
+- Deprecated request URIs and `base_uri` values that start with a host and port
+- Deprecated `proxy` URLs whose host has non-ASCII data
 
 ### Fixed
 
-- Stop cURL multi handler waits looping forever after its destructor has run
+- Reject cURL multi handler waits with `HandlerClosedException` after its destructor has run
 
 
-## 7.16.5 - 2026-11-20
+## 8.5.6 - 2026-11-21
+
+### Fixed
+
+- Wrap redirect URIs that `guzzlehttp/psr7` rejects in `BadResponseException`
+
+
+## 8.5.5 - 2026-11-21
+
+### Security
+
+- Reject hosts that `idn_conversion` converts to an invalid host (GHSA-2g6w-c7gx-fxj8)
+- Reject invalid hosts before parsing a URI string again (GHSA-2g6w-c7gx-fxj8)
+
+
+## 8.5.4 - 2026-11-20
 
 ### Security
 
@@ -71,33 +179,28 @@ Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version
 - Reject malformed proxy URLs that older libcurl silently skips or misreads (GHSA-q8h8-pjjq-cq2h)
 
 
-## 7.16.4 - 2026-11-20
+## 8.5.3 - 2026-11-20
 
 ### Fixed
 
 - Reject hosts longer than 4096 bytes when `idn_conversion` is enabled
 - Fix `idn_conversion` failures escaping as `IntlException` or a PSR-7 exception
-- Redact proxy credentials in cURL errors when the proxy scheme has a plus sign
+- Stop servers from raising the `guzzlehttp/psr7` host deprecation
 
 ### Changed
 
-- Adjusted `guzzlehttp/promises` version constraint to `^2.6.1`
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.5`
+- Adjusted `guzzlehttp/promises` version constraint to `^3.1.1`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.5.1`
 
 
-## 7.16.3 - 2026-11-17
+## 8.5.2 - 2026-11-17
 
 ### Security
 
 - Exclude URI fragments from stream handler request targets (GHSA-gqx6-m769-3x35)
-- Reject bracketed request URI hosts that are not IP literals (GHSA-hpvq-6rrx-pc47)
-
-### Changed
-
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.4`
 
 
-## 7.16.2 - 2026-11-17
+## 8.5.1 - 2026-11-17
 
 ### Fixed
 
@@ -105,64 +208,133 @@ Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version
 - Reject CR, LF, and NUL in request header fields in the built-in handlers
 - Reject CR, LF, and NUL in request methods in the built-in handlers
 
+
+## 8.5.0 - 2026-11-13
+
+### Added
+
+- Add `Utils::setDefaultHandlerFactory()` to replace the default handler
+
 ### Changed
 
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.3`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.4`
+
+### Deprecated
+
+- Deprecated `Utils::defaultUserAgent()` in favor of `ClientInterface::MAJOR_VERSION`
+- Deprecated `Utils::headersFromLines()`, `Utils::normalizeHeaderKeys()`, `Utils::debugResource()`, and `Utils::normalizeProtocols()`
 
 
-## 7.16.1 - 2026-10-25
+## 8.4.0 - 2026-11-12
+
+### Added
+
+- Add `max_idle_handles` client and cURL handler option to limit idle handles
+
+### Changed
+
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.3`
+- Send longer-path cookies first in the `Cookie` header, like browsers and libcurl
+- Replace stored cookies in place so a refreshed cookie keeps its position in the `Cookie` header
+
+### Fixed
+
+- Fix overlapping stream handler transfers swallowing and mixing up PHP errors
+- Fix the stream handler sending an empty `From` header with no `from` ini set
+
+
+## 8.3.2 - 2026-11-12
+
+### Fixed
+
+- Fix overlapping stream handler transfers leaving the `from` ini setting blank
+
+
+## 8.3.1 - 2026-10-25
 
 ### Fixed
 
 - Fix `CookieJar` storing already expired cookies instead of removing the stored cookie
 - Fix `CookieJar` ignoring a same-value cookie that changes its expiry or its `Discard`, `Secure`, or `HttpOnly` flag
+- Fix `SetCookie` renewing the lifetime of `Max-Age` cookies rebuilt from an array, so persisted cookies never expired
 
 
-## 7.16.0 - 2026-10-18
+## 8.3.0 - 2026-10-18
 
 ### Changed
 
-- Adjusted `guzzlehttp/promises` version constraint to `^2.6`
+- Adjusted `guzzlehttp/promises` version constraint to `^3.1`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.2`
 - Replace the deprecated `Promise\Is` with `Promise\State` for PHP 8.6
+- Decode chunked stream handler bodies as they arrive, ending at the last chunk
+- Reject truncated and malformed chunked stream handler bodies, like libcurl
+- Reject unsupported response transfer codings, like libcurl 8.14+
+- End stream handler bodies at their declared `Content-Length`, including `0`
+- Throw when a streamed body ends before its declared `Content-Length`
+- Classify cURL errors 8 and 23 with a response as `ResponseTransferException`
+- Reject stream handler gzip and deflate bodies with trailing data, like libcurl
+- Accept raw deflate stream handler bodies, like libcurl
+
+### Fixed
+
+- Fix streamed stream handler bodies delaying bytes that arrived with the headers
 
 
-## 7.15.6 - 2026-10-18
+## 8.2.1 - 2026-10-18
 
 ### Fixed
 
 - Fix PHP 8.6 notices for oversized numeric hosts
-- Fix `MockHandler` truncating fractional delays
+- Fix `delay` values over 71 minutes
+- Fix `CurlMultiHandler` delays over 71 minutes
+- Fix overlapping stream handler requests sharing a deadline
 - Fix stream handler responses in Swoole coroutines on PHP 8.4+
+- Fix reads of streamed gzip and deflate responses waiting for 8 KiB of decoded data
+- Fix stream handler accepting corrupt gzip and deflate response bodies
 
 ### Changed
 
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.2`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.1.1`
 
 
-## 7.15.5 - 2026-08-24
+## 8.2.0 - 2026-09-06
 
 ### Changed
 
-- Adjusted `guzzlehttp/psr7` version constraint to `^2.13.1`
-- Adjusted `guzzlehttp/promises` version constraint to `^2.5.3`
+- Allow connection caps to be combined with persistent transport sharing on libcurl 8.22.0+
 
 
-## 7.15.4 - 2026-08-24
+## 8.1.0 - 2026-08-24
 
 ### Added
 
-- Added support for PHP 8.6
+- Add PHP 8.6+ stream TLS session sharing, while persistent sharing remains cURL-only
+- Add support for PHP 8.6
+- Add in-transfer resends of seekable streamed uploads when PHP exposes `CURLOPT_SEEKFUNCTION`
 
 ### Changed
 
-- Replace the deprecated spl_object_hash() in handler stack debug output for PHP 8.6
+- Adjusted `guzzlehttp/promises` version constraint to `^3.0.2`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.1`
+- Classify stream handler transport failures using PHP 8.6+ structured stream error codes
+- Hide URI credentials, queries, and fragments in automatic exception messages
+- Match `no_proxy` rules against IPv4 hosts written in the shorthand a transport reads as an address
+- Hold the cURL easy handle out of the reuse pool until a silent retry has been dispatched
+- Treat a deferred resolved with a pending retry promise as progress when waiting on cURL transfers
 
 
-## 7.15.3 - 2026-08-05
+## 8.0.3 - 2026-08-24
 
 ### Changed
 
-- Adjusted `guzzlehttp/promises` version constraint to `^2.5.2`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.0.1`
+
+
+## 8.0.2 - 2026-08-05
+
+### Changed
+
+- Adjusted `guzzlehttp/promises` version constraint to `^3.0.1`
 
 ### Fixed
 
@@ -172,19 +344,191 @@ Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version
 - Settle a cURL multi handler transfer displaced by a request reusing its native handle ID
 
 
-## 7.15.2 - 2026-07-26
+## 8.0.1 - 2026-07-26
 
 ### Security
 
-- Reject non-printable-ASCII and percent-escaped URI hosts and `Host` headers (GHSA-v5mv-p594-2x33)
-- Reject request URI hosts that contain a URI authority delimiter (GHSA-v5mv-p594-2x33)
+- Reject request URI hosts and `Host` header values that are not printable ASCII (GHSA-v5mv-p594-2x33)
+- Reject URI hosts with a percent escape or that are not valid RFC 3986 hosts (GHSA-v5mv-p594-2x33)
 - Reject numeric-looking URI hosts with trailing dots, read as IPv4 addresses (GHSA-v5mv-p594-2x33)
-- Treat numeric-in-any-base and percent-escaped cookie domains as exact-match-only (GHSA-f7vp-7xgx-4w4r)
+- Treat percent-escaped cookie domains as exact-match-only (GHSA-f7vp-7xgx-4w4r)
 - Regenerate a derived `Host` header after client URI rewrites (GHSA-v5mv-p594-2x33)
 
-### Fixed
 
-- Preserve `RequestException` when the stream handler rejects a request before opening a stream
+## 8.0.0 - 2026-07-20
+
+### Added
+
+- Add `SensitiveParameter` metadata to credential-bearing parameters so PHP 8.2+ redacts their values in exception traces
+- Add HTTP/3 request support to the built-in cURL handlers when PHP 8.4+ and libcurl provide HTTP/3 support
+- Add `Multiplexing::NONE` support as a client, cURL multi handler, and conditional request option
+- Add generic and structured PHPDoc annotations to client request/config option, async promise, handler, middleware, pool, and mock handler APIs
+- Add `ConnectTimeoutException` for connect-phase timeouts, extending `ConnectException`
+- Add `NetworkException` for no-response network failures
+- Add `NetworkTimeoutException` for no-response transport timeouts
+- Add `ResponseTransferException`, with `ResponseTimeoutException` for response-transfer timeouts
+- Add PSR-17 `request_factory`, `response_factory`, `stream_factory`, and `uri_factory` request options
+- Add explicit `close()` lifecycle methods to the built-in cURL handlers and concrete cURL factory
+- Add `HandlerClosedException` for pending transfers rejected by `CurlMultiHandler::close()`
+- Add persistent transport sharing modes (`TransportSharing::PERSISTENT_PREFER` and `TransportSharing::PERSISTENT_REQUIRE`)
+- Add `ProxyOptions` for proxy option resolution
+- Add `ResponseException` for request failures with responses
+- Add auth middleware for built-in Basic and Digest authentication
+
+### Changed
+
+- Canonicalize IPv6 hosts in Digest challenge cache keys
+- Canonicalize IPv6 hosts in cookie domains, host-only identities, and domain matching
+- Restrict cookie domain suffix matching to valid non-literal, nonnumeric host names
+- Reject Secure cookies and insecure overlays received over insecure connections
+- Enforce the `__Secure-` and `__Host-` prefix requirements on response cookies
+- Hardened `FileCookieJar` and `SessionCookieJar` persistence against unsafe unserialization
+- Reject native PHP serialization of runtime objects
+- Restrict persisted `FileCookieJar` cookie files to owner-only permissions
+- Require persisted cookie data to use JSON lists and construct all records before changing the jar
+- Normalize persistent cookie JSON failures as `RuntimeException`
+- Moved the internal `Utils` time, timeout, IDN, and environment helpers to dedicated internal classes
+- Adjusted `guzzlehttp/promises` version constraint to `^3.0`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.0`
+- Quote multipart `Content-Type` boundary parameters when required
+- Added parameter and return types to `SetCookie` methods
+- Added native property types to supported public cURL handler state properties
+- Added a `string` return type to `SetCookie::__toString()`
+- Validate proxy and no-proxy option types strictly across handlers
+- Match leading-dot no-proxy entries against the bare domain and split string no-proxy lists on whitespace
+- Validate `force_ip_resolve`, protocols, and `delay` ranges at the client boundary
+- Treat a matching proxy `no` entry as final even without a scheme-specific proxy entry
+- Validate proxy URLs in the built-in handlers and reject malformed or unsupported ones up front
+- Default a port-less proxy to 1080 in the stream handler, matching libcurl
+- Downgrade HTTP/3 requests to HTTP/2 or HTTP/1.1 when the proxy is resolved from environment variables
+- Throw `RequestException`, not `InvalidArgumentException`, for an unavailable proxy or TLS feature
+- Resolve proxy environment variables in the stream handler, consistent with the cURL handlers
+- Honor `no_proxy`/`NO_PROXY` from the environment in the stream handler, including `*` to disable proxying
+- Reject an environment-resolved `https://` or SOCKS proxy in the stream handler, matching its `proxy` option behavior
+- Require cURL proxy header separation for first-class `Proxy-Authorization` on every route
+- Reject every first-class `Proxy-Authorization` field, including empty, on stream proxies
+- Reject raw `CURLOPT_PROXYHEADER` without proxy header separation support
+- Pass the request as the second argument to `on_headers` callbacks
+- Pass the `Pool` iterable key as a trailing argument to per-request observer callbacks
+- Declare strict types across remaining source files
+- Reject request option values that do not match their documented types
+- Reject invalid `idn_conversion`, `retries`, and built-in handler `on_stats` option values before use
+- Reject non-finite floats in the `query` and `form_params` options
+- Reject non-string scalar values in the `body` option
+- Apply automatic `Expect: 100-Continue` injection to HTTP/1.1 requests only
+- Reject invalid `SetCookie` constructor field types instead of coercing them
+- Validate and normalize request framing across the built-in cURL and stream handlers
+- Reject raw cURL request options outside the built-in cURL handlers' allow-list
+- Reject non-string raw cURL header-list entries before applying them
+- Reject proxy tunnels that require fresh connections when persistent transport sharing requires reuse
+- Reject PHP stream context options outside the built-in stream handler allow-list
+- Reject selected request options ignored by incompatible built-in handlers
+- Treat only `null` as an omitted path or name when clearing cookies
+- Validate malformed `auth` request option arrays
+- Reject colons in built-in Basic usernames and ASCII control characters in Basic credentials
+- Move built-in Basic and Digest authentication handling to the default auth middleware
+- Reject unchallenged Digest probes for body-bearing requests instead of replaying the request unauthenticated
+- Reject malformed Digest challenge parameter lists that libcurl's Digest parser may have tolerated
+- Reuse Digest challenges to authorize subsequent body-less requests preemptively
+- Advance the Digest nonce count when a stale challenge repeats the same nonce during the initial handshake
+- Remove first-class NTLM authentication from the `auth` request option
+- Stop forwarding the generic `auth` request option when following cross-origin redirects
+- Limit the `Referer` header to the origin on cross-origin redirects
+- Follow only redirect status codes 301, 302, 303, 307, and 308
+- Reject invalid `HandlerStack::remove()` arguments
+- Require `Pool` request collections to be iterable
+- Raised the built-in cURL handler floor to libcurl 7.34.0 with SSL support
+- Store response cookies without a `Domain` attribute as host-only cookies
+- Prefer cookie `Max-Age` over `Expires` when both attributes are present
+- Match cookie names case-sensitively in `CookieJar::getCookieByName()`
+- Ignore float-like or exponent `Max-Age` cookie values instead of truncating them
+- Tighten invalid response handling and avoid exposing response-derived cURL stats
+- Reject malformed response protocol versions and reason phrases
+- Escape controls and malformed UTF-8 when copying raw values into exception messages
+- Reject malformed or conflicting response `Content-Length` and combinations with `Transfer-Encoding`
+- Expose raw stream-handler `Transfer-Encoding` metadata and coalesced framing in `progress` on newer PHP
+- Wrap malformed redirect `Location` values in `BadResponseException`
+- Default HTTPS requests sent by the built-in cURL and stream handlers to TLS 1.2 or newer
+- Apply the stream handler `crypto_method` option through the SSL context so it consistently controls the minimum TLS version
+- Validate built-in handler timeout options before applying them
+- Require a request when constructing `TransferException` and its subclasses
+- Classify empty, malformed, or handler-unsupported request protocol versions as request exceptions
+- Classify additional cURL transport failures without a response as `NetworkException`
+- Classify stream connect failures as `ConnectException`, with connect timeouts as `ConnectTimeoutException`
+- Classify stream transport failures without a response as `NetworkException`, with timeouts as `NetworkTimeoutException`
+- Classify generic response-aware request failures as `ResponseException`
+- Classify response-aware transfer failures as `ResponseTransferException`
+- The stream handler returns an empty body and releases the connection at the end of the headers for HEAD and CONNECT-2xx exchanges and 1xx, 204, and 304 responses
+- The stream handler no longer writes to the `sink` option or reads trailing bytes for responses that cannot carry a body
+- Reject short buffered stream-handler bodies against `Content-Length`, including decoded gzip/deflate
+- Normalize duplicate `Content-Length` casings and preserve encoded values on decoded responses
+- Reject unrepresentable byte counts and response sizes requiring integer bounds as `ResponseException`
+- Ignore cURL informational responses other than `101 Switching Protocols` before the final response
+- Treat response sink rewind failures as `ResponseException` and skip non-seekable sink rewinds
+- Classify redirect request-body rewind failures as `ResponseException`
+- Ignore stream source close failures after a complete response body transfer
+- Throw `GuzzleHttp\Exception\InvalidArgumentException` for invalid built-in handler options
+- Classify built-in cURL handle, `sink`, and HTTP/3 setup failures as `RequestException`
+- Throw `ConnectTimeoutException` for connect timeouts
+- Throw `NetworkTimeoutException` for cURL no-response timeout errors
+- Throw `ResponseTimeoutException` for response-aware transfer timeouts
+- Enforce the `timeout` option as a total transfer deadline in the stream handler when it buffers the response
+- Reject stream handler responses whose header block arrives after the `timeout` deadline
+- Stop consulting the `default_socket_timeout` ini setting in the stream handler
+- Treat stream handler `read_timeout` as an idle timeout for every request stage, defaulting to 60 seconds
+- Default the cURL connect timeout to 60 seconds, with `connect_timeout` set to `0` disabling it
+- Stop the stream handler from injecting `User-Agent` and `From` header values from the `user_agent` and `from` ini settings
+- Classify request-body stream size detection, read, stringification, and rewind failures as `RequestException` or `ResponseException` by phase
+- Classify cURL response sink write failures, including timeouts, as `ResponseException` or `RequestException` by phase
+- Treat request method names case-sensitively in built-in handler and redirect method-specific behavior
+- Treat PHP resources passed as `sink` as caller-owned in the built-in cURL and stream handlers
+- Use the configured PSR-17 URI factory when parsing redirect `Location` headers
+- Allow built-in cURL handler `progress` callbacks to abort transfers with truthy return values
+- Normalize built-in handler `progress` callback arguments to integer byte counts
+- Reject built-in cURL `progress` throwables with `ResponseException` when a response exists, otherwise `RequestException`
+- Release built-in cURL easy handles before invoking `on_stats`
+- Prefer `CURLOPT_XFERINFOFUNCTION` for built-in cURL progress callbacks when available
+- Made `MessageFormatter` final and required `Middleware::log()` formatters to implement `MessageFormatterInterface`
+- Made `CurlFactory`, `CurlHandler`, `CurlMultiHandler`, `MockHandler`, and `StreamHandler` final
+- Made static utility classes non-instantiable and declared `GuzzleHttp\Handler\Proxy` final
+- Pass the request to `on_trailers` callbacks, reject non-callable `on_trailers` values, and wrap `on_trailers` callback exceptions in `ResponseException`
+- Wait for in-progress HTTP/2-capable connections by default (`multiplex` defaults to `Multiplexing::WAIT`)
+- Require libcurl 7.65.2 or newer for HTTP/2 requests so multiplex waiting is never silently unavailable
+- Require libcurl 7.54.0 for HTTPS proxies and requests tunneled through HTTP proxies
+- Suppress proxy CONNECT response headers for tunneled requests
+- Point rejections of the raw `CURLOPT_PIPEWAIT` cURL option at the `multiplex` request option
+- Reject raw `CURLMOPT_PIPELINING` in favour of the `multiplex` cURL multi handler option
+- Reject required multiplexing when the final `CURLOPT_HTTPAUTH` mask permits NTLM
+- Reject cURL multi options that the runtime libcurl cannot apply
+- Reject unknown handler constructor options
+- Reject invalid `select_timeout` cURL multi handler option values
+- Reject raw cURL multi connection cap options in favour of the named options
+- Parse `Set-Cookie` strings with RFC 6265 whitespace trimming
+- Ignore valueless `Set-Cookie` attributes that require a value when parsing
+- Trim only the trailing CRLF from the stream handler header block
+- Fail streamed uploads immediately when the body cannot be resent for an auth challenge
+
+### Removed
+
+- Dropped support for PHP 7.2 and 7.3
+- Removed `Client::__call()`; use the typed HTTP verb methods or `request()`/`requestAsync()`
+- Removed `ClientInterface::getConfig()`; the concrete `Client::getConfig()` remains available
+- Removed support for the `GUZZLE_CURL_SELECT_TIMEOUT` environment variable; use `CurlMultiHandler`'s `select_timeout` option
+- Removed support for the `handler` request option; configure the handler on the client
+- Removed direct access to `CurlMultiHandler::$_mh`; pass `CURLMOPT_*` values through constructor `options` instead
+- Removed `RedirectMiddleware::$defaultSettings`; use `RedirectMiddleware::DEFAULT_SETTINGS`
+- Removed the deprecated `RetryMiddleware::exponentialDelay()` method
+- Removed the deprecated `RequestException::wrapException()` method
+- Removed the deprecated `Utils::describeType()` method
+- Removed `Utils::jsonDecode()` and `Utils::jsonEncode()` in favor of native JSON functions
+- Removed deprecated `GuzzleHttp` namespace functions in favor of native or class equivalents
+- Removed `Utils::defaultCaBundle()`; rely on the system trust store or pass a bundle path via the `verify` option
+- Removed `HandlerStack::__toString()`
+- Removed `RequestException::getHandlerContext()` and `ConnectException::getHandlerContext()`
+- Removed response access from `RequestException`; use `ResponseException`
+- Removed `Utils::isHostInNoProxy()`; use `ProxyOptions` helpers for Guzzle 8 no-proxy matching
+- Removed `Utils::isUriInNoProxy()`; use `ProxyOptions::isUriInNoProxy()`
+- Removed `Handler\Proxy::wrapTlsFallback()`; the default handler stack selects the cURL or stream handler by TLS support automatically
 
 
 ## 7.15.1 - 2026-07-18

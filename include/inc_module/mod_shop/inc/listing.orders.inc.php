@@ -52,7 +52,7 @@ if($data) {
         echo '<td width="25" style="padding:2px 3px 2px 4px;">';
 
         echo '<a href="'.$_controller_link.'&amp;show='.$row["order_id"].'">';
-        echo '<img src="img/famfamfam/cart_go.gif" alt="'.$BLM['shop_order'].'" border="0" />';
+        echo '<img src="img/famfamfam/cart_go.svg" alt="'.$BLM['shop_order'].'" border="0" />';
         echo '</a></td>'.LF;
 
         echo '<td class="dir nowrap" width="13%">';
@@ -60,7 +60,7 @@ if($data) {
         if(SHOP_FELANG_SUPPORT) {
             $row['order_data']		= @unserialize($row['order_data'], ['allowed_classes' => false]);
             $row['shopprod_lang']	= empty($row['order_data']['lang']) ? '' : html_specialchars(strtolower($row['order_data']['lang']));
-            echo '<img src="img/famfamfam/lang/'.($row['shopprod_lang'] ?: 'all').'.png" alt="'.$row['shopprod_lang'].'" style="position:relative;top:1px;margin:0 3px 0 3px;" />';
+            echo '<img src="img/famfamfam/lang/'.($row['shopprod_lang'] ?: 'all').'.svg" alt="'.$row['shopprod_lang'].'" style="position:relative;top:1px;margin:0 3px 0 3px;" />';
         }
 
         echo html_specialchars($row['order_number'])."&nbsp;</td>\n";

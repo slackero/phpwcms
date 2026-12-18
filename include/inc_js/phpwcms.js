@@ -185,14 +185,14 @@ function changeImagePos(x, f) {
         document.articlecontent.cimage_pos.selectedIndex = x;
     }
     for (var i = 0; i <= 9; i++) {
-        MM_swapImage('imgpos' + i, '', i === x ? 'img/symbole/content_selected.gif' : 'img/leer.gif', 0);
+        MM_swapImage('imgpos' + i, '', i === x ? 'img/symbole/content_selected.svg' : 'img/leer.gif', 0);
     }
 }
 
 function changeImagePosMenu(f) {
     var x = f ? document.article.cimage_pos.selectedIndex : document.articlecontent.cimage_pos.selectedIndex;
     for (var i = 0; i <= 9; i++) {
-        MM_swapImage('imgpos' + i, '', i === x ? 'img/symbole/content_selected.gif' : 'img/leer.gif', 0);
+        MM_swapImage('imgpos' + i, '', i === x ? 'img/symbole/content_selected.svg' : 'img/leer.gif', 0);
     }
     if (f) {
         document.article.cimage_pos.focus();

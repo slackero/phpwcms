@@ -20,22 +20,22 @@ a.fe-link:hover {
 	background-color: transparent;
 }
 a.fe-link.fe-article {
-	background-image: url(../../../img/famfamfam/page_go.png);
+	background-image: url(../../../img/famfamfam/page_go.svg);
 }
 a.fe-link.fe-summary {
-	background-image: url(../../../img/famfamfam/page_edit.png);
+	background-image: url(../../../img/famfamfam/page_edit.svg);
 }
 a.fe-link.fe-CP {
-	background-image: url(../../../img/famfamfam/page_white_edit.png);
+	background-image: url(../../../img/famfamfam/page_white_edit.svg);
 }
 a.fe-link.fe-module {
-	background-image: url(../../../img/famfamfam/plugin_go.png);
+	background-image: url(../../../img/famfamfam/plugin_go.svg);
 }
 a.fe-link.fe-news {
-	background-image: url(../../../img/famfamfam/pencil.png);
+	background-image: url(../../../img/famfamfam/pencil.svg);
 }
 a.fe-link.fe-structure {
-	background-image: url(../../../img/famfamfam/folder_edit.png);
+	background-image: url(../../../img/famfamfam/folder_edit.svg);
 }
 #fe-link {
 	position: fixed;
@@ -56,16 +56,16 @@ a.fe-link.fe-structure {
 }
 #fe-link.enabled {
     background-color: #E1FFC4;
-	background-image: url(../../../img/famfamfam/pencil_delete.png);
+	background-image: url(../../../img/famfamfam/pencil_delete.svg);
 }
 #fe-link.disabled {
     background-color: #FFDDDD;
-	background-image: url(../../../img/famfamfam/pencil_add.png);
+	background-image: url(../../../img/famfamfam/pencil_add.svg);
 }
 #fe-link.disabled:hover {
     background-color: #95d757;
 }
 #fe-link.enabled:hover {
     background-color: #e94f4f;
-	background-image: url(../../../img/famfamfam/pencil_delete.png);
+	background-image: url(../../../img/famfamfam/pencil_delete.svg);
 }

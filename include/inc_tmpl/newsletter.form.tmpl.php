@@ -30,7 +30,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
         echo $BL['be_msg_subject'];
         if(!empty($newsletter['error']['subject'])) {
-            echo '<img src="img/symbole/error_9x9.gif" width="9" height="9" alt="" />';
+            echo '<img src="img/symbole/error_9x9.svg" width="9" height="9" alt="" />';
         }
 
 
@@ -71,7 +71,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
         echo $BL['be_newsletter_fromemail'];
         if(isset($newsletter['error']['from_email'])) {
-            echo '<img src="img/symbole/error_9x9.gif" width="9" height="9" alt="" />';
+            echo '<img src="img/symbole/error_9x9.svg" width="9" height="9" alt="" />';
         }
 
         ?>:&nbsp;</td>
@@ -83,7 +83,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
         echo $BL['be_newsletter_replyto'];
         if(isset($newsletter['error']['replyto'])) {
-            echo '<img src="img/symbole/error_9x9.gif" width="9" height="9" alt="" />';
+            echo '<img src="img/symbole/error_9x9.svg" width="9" height="9" alt="" />';
         }
 
         ?>:&nbsp;</td>

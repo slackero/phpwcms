@@ -7,7 +7,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 ?>
-<h1 class="title" style="margin-bottom:10px;padding-left:21px;background:url(img/famfamfam/rss.png) no-repeat left center;"><?php echo $BLM['listing_title'] ?></h1>
+<h1 class="title" style="margin-bottom:10px;padding-left:21px;background:url(img/famfamfam/rss.svg) no-repeat left center;"><?php echo $BLM['listing_title'] ?></h1>
 
 <form action="<?php echo MODULE_HREF ?>&amp;edit=<?php echo $plugin['data']['id'] ?>" method="post" id="address_form" style="background:#F3F5F8;border-top:1px solid #92A1AF;border-bottom:1px solid #92A1AF;margin:0 0 5px 0;padding:10px 8px 15px 8px">
 <input type="hidden" name="id" value="<?php echo $plugin['data']['id'] ?>" />

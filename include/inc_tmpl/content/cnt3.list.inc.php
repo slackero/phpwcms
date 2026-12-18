@@ -37,7 +37,7 @@ foreach($cinfo as $value) {
 $cinfo["result"] .= str_replace("\n", " / ", html(chop($cinfo["result"])));
 echo "<tr><td>&nbsp;</td><td class=\"v10\">";
 echo "<a href=\"" . $content["link"] . "\" target=\"_blank\">";
-echo "<img src=\"img/symbole/link_to.gif\" border=\"0\" ";
+echo "<img src=\"img/symbole/link_to.svg\" border=\"0\" ";
 echo "title=\"test link to: " . html($content["link"]) . "\"></a>";
 if($cinfo["result"]) { //Zeige Inhaltinfo
     echo " <a href=\"phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;id=" . $article["article_id"];

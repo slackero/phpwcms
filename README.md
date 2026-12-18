@@ -194,8 +194,8 @@ make stacklit-update
 
 ## FAQ ❓
 
-### How to set up SMTP with Microsoft Azure and XOAUTH2?
-You can find the complete step-by-step setup guide for Microsoft Azure and XOAUTH2 integration in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide).
+### How to set up SMTP with Microsoft Entra ID (Azure) and XOAUTH2?
+You can find the complete step-by-step setup guide for Microsoft Entra ID and XOAUTH2 integration in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Microsoft-Azure-and-XOAUTH2-setup-guide). Both `'Azure'` and `'Microsoft'` are accepted as `SMTP_XOAUTH_PROVIDER`.
 
 ### How to set up SMTP with Google and XOAUTH2?
 You can find the complete step-by-step setup guide for Google and XOAUTH2 in the [PHPMailer Wiki Guide](https://github.com/PHPMailer/PHPMailer/wiki/Using-Gmail-with-XOAUTH2).
@@ -214,7 +214,7 @@ You can find the complete step-by-step setup guide for Google and XOAUTH2 in the
 
 ## Version 🔢
 
-Current release: **1.12.12** (revision 568, released 2026-12-08).
+Current development release: **1.12.13-dev** (revision 568, released 2026-12-08).
 
 The version, release date and revision are defined in `include/inc_lib/revision/revision.php`. Database and setup
 upgrades are shipped as numbered revision files in `include/inc_lib/revision/` and applied automatically on upgrade.

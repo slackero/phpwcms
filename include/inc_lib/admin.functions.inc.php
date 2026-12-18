@@ -49,12 +49,12 @@ function struct_levellist($struct, $key, $counter, $copy_article_content, $cut_a
     $a .= '<td nowrap="nowrap" class=""nowrap"><img src="img/leer.gif" width="'.(14+(14*($counter-1)))."\" height=\"1\" alt=\"\" />"; //14
     $a .= $child_count ? '<a href="phpwcms.php?'.$page_val.'&amp;open='.rawurlencode($struct[$key]["acat_id"].':'.(empty($_SESSION["structure"][$struct[$key]["acat_id"]]) ? 1 : 0)).'">' : '';
     $a .= "<img src=\"img/symbole/plus_".($child_count ? (empty($_SESSION["structure"][$struct[$key]["acat_id"]]) ? "open" : "close") : "empty");
-    $a .= ".gif\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".($child_count ? "</a>" : "");
+    $a .= ".svg\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".($child_count ? "</a>" : "");
     $a .= "<img src=\"img/symbole/page_".($struct[$key]["acat_hidden"] ? 7 : 1);
     if($struct[$key]["acat_regonly"]) {
         $a .= '_locked';
     }
-    $a .= ".gif\" width=\"11\" height=\"15\" ";
+    $a .= ".svg\" width=\"11\" height=\"15\" ";
 
     $info  = 'ID: <b>'.$struct[$key]["acat_id"].'</b><br />';
     $info .= js_tooltip_string($BL['be_alias']).': '.js_tooltip_string($struct[$key]["acat_alias"]).'<br />';
@@ -251,12 +251,12 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
             $a .= "<td class=\"nowrap\"><img src=\"img/leer.gif\" width=\"".(14+14+(14*($counter-1)))."\" height=\"1\" alt=\"\" />";
             $a .= ($acontent_count) ? "<a href=\"phpwcms.php?do=articles&amp;opena=".rawurlencode($article[$akey]["article_id"].":".((!empty($_SESSION["structure"]["article"][$article[$akey]["article_id"]]))?0:1))."\">" : "";
             $a .= "<img src=\"img/symbole/plus_".(($acontent_count) ? ((!empty($_SESSION["structure"]["article"][ $article[$akey]["article_id"] ])) ? "close" : "open") : "empty");
-            $a .= ".gif\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".(($acontent_count) ? "</a>" : "");
+            $a .= ".svg\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".(($acontent_count) ? "</a>" : "");
         } else {
             $a .= "<td class=\"nowrap\"><img src=\"img/leer.gif\" width=\"".(14+29+(14*($counter-1)))."\" height=\"1\" alt=\"\" />";
         }
 
-        $a .= "<img src=\"img/symbole/text_1.gif\" width=\"11\" height=\"15\" ";
+        $a .= "<img src=\"img/symbole/text_1.svg\" width=\"11\" height=\"15\" ";
 
         $info  = '<table cellspacing=0 cellpadding=1 border=0>';
         $info .= '<tr><td>'.js_tooltip_string($BL['be_func_struct_articleID']).':</td><td><b>'.$article[$akey]["article_id"].'</b></td></tr>';
@@ -454,7 +454,7 @@ function struct_articlecontentlist($article, $akey, $copy_article_content, $cut_
             }
             $gk = 14+14+29+(14*($counter-1));
             $a .= "<td width=\"".$gk."\"><img src=\"img/leer.gif\" width=\"".$gk."\" height=\"1\" alt=\"\" /></td>";    //$counter-1
-            $a .= "<td width=\"13\"><img src=\"img/symbole/content_9x11.gif\" width=\"9\" height=\"11\" border=\"0\" alt=\"\" onmouseover=\"".$info."\" /></td>";
+            $a .= "<td width=\"13\"><img src=\"img/symbole/content_9x11.svg\" width=\"9\" height=\"11\" border=\"0\" alt=\"\" onmouseover=\"".$info."\" /></td>";
 			$a .= "<td class=\"v09\" style=\"color:#727889;padding:1px 0 1px 0;\" onmouseover=\"".$info."\">";
 
             $ab  = '[ID:'.$article_content["acontent_id"].'] ';
@@ -466,7 +466,7 @@ function struct_articlecontentlist($article, $akey, $copy_article_content, $cut_
             $a .= $ab;
 
             $a .= "</td>";
-            $a .= "<td width=\"16\"><img src=\"img/symbole/block.gif\" width=\"9\" height=\"11\" border=\"0\" alt=\"\" style=\"margin:0 3px 0 3px;\" /></td>";
+            $a .= "<td width=\"16\"><img src=\"img/symbole/block.svg\" width=\"9\" height=\"11\" border=\"0\" alt=\"\" style=\"margin:0 3px 0 3px;\" /></td>";
             $a .= "<td class=\"v09\" style=\"color:#727889;\" width=\"102\">".html(' {'.$article_content['acontent_block'].'} ')."</td>";
 			$a .= '<td class="nowrap" style="padding:1px 0 1px 0;width:94px;white-space:nowrap;" onmouseover="'.$info.'">';
 

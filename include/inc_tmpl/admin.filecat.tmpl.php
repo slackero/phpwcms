@@ -280,7 +280,7 @@ if(isset($_GET['open'])) {
                     echo "<td>";
                     echo ($child_count) ? "<a href=\"phpwcms.php?do=admin&p=7&open=".$row["fcat_id"]. ':' .(empty($_SESSION["fcatlist"][$row["fcat_id"]])?1:0)."\">" : '';
                     echo "<img src=\"img/symbole/plus_".(($child_count) ? (empty($_SESSION["fcatlist"][$row["fcat_id"]]) ? 'open' : 'close') : 'empty');
-                    echo ".gif\" width=\"15\" height=\"15\" border=\"0\">".(($child_count) ? '</a>' : '')."</td>\n";
+                    echo ".svg\" width=\"15\" height=\"15\" border=\"0\">".(($child_count) ? '</a>' : '')."</td>\n";
 
                     echo "<td><img src=\"img/leer.gif\" width=\"2\" height=\"15\"></td>\n";
                     echo "<td><strong".(($row["fcat_needed"])?" style=\"color:#FF3300\"":"").">".html($row['fcat_name'])."</strong> [".$row["fcat_sort"]."]</td>\n";
@@ -311,7 +311,7 @@ if(isset($_GET['open'])) {
                                 echo "<tr onMouseOver=\"this.bgColor='#CCFF00';\" onMouseOut=\"this.bgColor='#FFFFFF';\">\n";
                                 echo "<td><table border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\n<tr>\n";
                                 echo "<td><img src=\"img/leer.gif\" width=\"16\" height=\"1\">";
-                                echo "<img src=\"img/symbole/key_1.gif\" width=\"11\" height=\"15\"></td>\n";
+                                echo "<img src=\"img/symbole/key_1.svg\" width=\"11\" height=\"15\"></td>\n";
                                 echo "<td><img src=\"img/leer.gif\" width=\"2\" height=\"15\"></td>\n";
                                 echo "<td>".html($krow['fkey_name'])." [".$krow['fkey_sort']."]</td>\n";
                                 echo "</tr>\n</table></td>\n";

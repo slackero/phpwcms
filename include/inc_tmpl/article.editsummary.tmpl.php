@@ -194,7 +194,7 @@ calEnd.setYearCombo(false);
                     <tr>
 
                         <td><label><input type="radio" name="article_lang" class="lang-default" value=""<?php is_checked('', $article['article_lang']); ?> />
-                                <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.png" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" /><?php echo ' ('.$BL['be_admin_tmpl_default'].')' ?>
+                                <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.svg" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" /><?php echo ' ('.$BL['be_admin_tmpl_default'].')' ?>
                                 &nbsp;
                             </label>
                         </td>
@@ -210,7 +210,7 @@ calEnd.setYearCombo(false);
 
 ?>
                         <td><label><input type="radio" name="article_lang" value="<?php echo $lang ?>"<?php is_checked($lang, $article['article_lang']) ?> class="lang-opt" />
-                                <img src="img/famfamfam/lang/<?php echo $lang ?>.png" title="<?php echo get_language_name($lang) ?>" />
+                                <img src="img/famfamfam/lang/<?php echo $lang ?>.svg" title="<?php echo get_language_name($lang) ?>" />
                                 &nbsp;
                             </label>
                         </td>
@@ -225,7 +225,7 @@ calEnd.setYearCombo(false);
                     &nbsp;
                     <label><input type="radio" name="article_lang_type" value="article"<?php is_checked('article', $article['article_lang_type']); ?> /><?php echo $BL['be_cnt_articles'] ?> ID</label>
                     &nbsp;
-                    <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.png" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" />&nbsp;
+                    <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.svg" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" />&nbsp;
                     <input name="article_lang_id" type="text" class="bold width75" value="<?php echo $article['article_lang_id'] ?: ''; ?>" size="11" maxlength="11" />
                 </div>
 

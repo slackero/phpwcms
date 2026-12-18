@@ -378,7 +378,7 @@ if(isset($plugin['error']['image'])) {
 ?>
 	<tr>
 
-		<td align="right" class="chatlist"><a href="#" onclick="showImageAds();return false;" title="Preview"><?php echo $BLM['ad_type_0'] ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
+		<td align="right" class="chatlist"><a href="#" onclick="showImageAds();return false;" title="Preview"><?php echo $BLM['ad_type_0'] ?><img src="img/symbole/redirect.svg" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
 		<td><table summary="" cellpadding="0" cellspacing="0" border="0">
 			<tr>
 				<td><select name="adcampaign_image" id="adcampaign_image" class="v12 width175">
@@ -402,7 +402,7 @@ if(isset($plugin['error']['flash'])) {
 
 	<tr>
 
-		<td align="right" class="chatlist"><a href="#" onclick="showFlashAds();return false;" title="Preview"><?php echo $BLM['ad_type_1'] ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
+		<td align="right" class="chatlist"><a href="#" onclick="showFlashAds();return false;" title="Preview"><?php echo $BLM['ad_type_1'] ?><img src="img/symbole/redirect.svg" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
 		<td><table summary="" cellpadding="0" cellspacing="0" border="0">
 			<tr>
 				<td><select name="adcampaign_flash" id="adcampaign_flash" class="v12 width175">
@@ -454,7 +454,7 @@ if(empty($plugin['data']['adcampaign_id'])) {
 
 	<tr>
 
-		<td align="right" class="chatlist tdtop3"><a href="#" onclick="showHtmlAds();return false;" title="Preview"><?php echo $BLM['ad_type_2'] ?><img src="img/symbole/redirect.gif" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
+		<td align="right" class="chatlist tdtop3"><a href="#" onclick="showHtmlAds();return false;" title="Preview"><?php echo $BLM['ad_type_2'] ?><img src="img/symbole/redirect.svg" alt="" border="0" style="margin:0 1px 0 4px;position:relative;top:1px;" /></a>:&nbsp;</td>
 		<td><textarea name="adcampaign_html" id="adcampaign_html" rows="5" class="width400 code"><?php echo html($plugin['data']['adcampaign_data']['html']) ?></textarea></td>
 
 	</tr>

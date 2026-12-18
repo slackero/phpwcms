@@ -35,16 +35,16 @@ $setup_recommend = true;
             switch (version_compare('8.1', phpversion())) {
 
                 case -1:    // current used PHP is > OK
-                    echo '<img src="../img/famfamfam/icon_accept.gif" alt="OK" class="icon1" />';
+                    echo '<img src="../img/famfamfam/icon_accept.svg" alt="OK" class="icon1" />';
                     break;
 
                 case  0:    // the same version - HM not recommend
-                    echo '<img src="../img/famfamfam/icon_alert.gif" alt="OK" class="icon1" />';
+                    echo '<img src="../img/famfamfam/icon_alert.svg" alt="OK" class="icon1" />';
                     echo ' (your version of PHP is OK but update to 8.2+ is recommend)';
                     break;
 
                 case  1:    // false it's older
-                    echo '<img src="../img/famfamfam/action_stop.gif" alt="Stop" class="icon1" />';
+                    echo '<img src="../img/famfamfam/action_stop.svg" alt="Stop" class="icon1" />';
                     echo ' (your version of PHP is too old - it is not recommend to continue)';
                     $setup_recommend = false;
                     break;
@@ -53,9 +53,9 @@ $setup_recommend = true;
             ?></li>
         <li>MySQLi extension: <?php
             if (function_exists('mysqli_connect')) {
-                echo '<strong>installed</strong> <img src="../img/famfamfam/icon_accept.gif" alt="OK" class="icon1" />';
+                echo '<strong>installed</strong> <img src="../img/famfamfam/icon_accept.svg" alt="OK" class="icon1" />';
             } else {
-                echo '<strong class="error">not installed</strong> <img src="../img/famfamfam/action_stop.gif" alt="Stop" class="icon1" />';
+                echo '<strong class="error">not installed</strong> <img src="../img/famfamfam/action_stop.svg" alt="Stop" class="icon1" />';
                 $setup_recommend = false;
             }
             ?></li>
@@ -78,11 +78,11 @@ $setup_recommend = true;
             if ($mysql_version[0] >= 5 && ($mysql_version[1] >= 6 || $mysqlnd)) {
 
                 // current MySQL isOK
-                echo '<img src="../img/famfamfam/icon_accept.gif" alt="OK" class="icon1" />';
+                echo '<img src="../img/famfamfam/icon_accept.svg" alt="OK" class="icon1" />';
             } else {
 
                 // the same version or older
-                echo '<img src="../img/famfamfam/action_stop.gif" alt="Stop" class="icon1" />';
+                echo '<img src="../img/famfamfam/action_stop.svg" alt="Stop" class="icon1" />';
                 echo ' (not supported any longer)';
 
                 $setup_recommend = false;
@@ -90,20 +90,20 @@ $setup_recommend = true;
 
             ?></li>
         <li>PHP settings<a href="http://www.php.net/manual/en/security.php" target="_blank" title="PHP Security"><img
-                    src="../img/famfamfam/icon_info.gif" alt="Security risks" class="icon1" border="0"/></a>
+                    src="../img/famfamfam/icon_info.svg" alt="Security risks" class="icon1" border="0"/></a>
             <ul>
                 <li><strong>register_globals </strong><?php
 
                     if (ini_get('register_globals')) {
                         echo '<strong>On</strong>';
-                        echo '<img src="../img/famfamfam/icon_alert.gif" alt="OK" class="icon1" />';
+                        echo '<img src="../img/famfamfam/icon_alert.svg" alt="OK" class="icon1" />';
                         echo ' (should always be set Off';
                         echo '<a href="http://phpsec.org/projects/guide/1.html#1.3" target="_blank">';
-                        echo '<img src="../img/famfamfam/icon_info.gif" alt="Security risks" class="icon1" border="0" />';
+                        echo '<img src="../img/famfamfam/icon_info.svg" alt="Security risks" class="icon1" border="0" />';
                         echo '</a>)';
                     } else {
                         echo '<strong>Off</strong>';
-                        echo '<img src="../img/famfamfam/icon_accept.gif" alt="OK" class="icon1" />';
+                        echo '<img src="../img/famfamfam/icon_accept.svg" alt="OK" class="icon1" />';
                     }
 
                     ?>
@@ -113,14 +113,14 @@ $setup_recommend = true;
 
                         if (ini_get('safe_mode')) {
                             echo '<strong>On</strong>';
-                            echo '<img src="../img/famfamfam/icon_accept.gif" alt="OK" class="icon1" />';
+                            echo '<img src="../img/famfamfam/icon_accept.svg" alt="OK" class="icon1" />';
                             echo ' (limited permissions, but recommend)';
                         } else {
                             echo '<strong>Off</strong>';
-                            echo '<img src="../img/famfamfam/icon_alert.gif" alt="Warning" class="icon1" />';
+                            echo '<img src="../img/famfamfam/icon_alert.svg" alt="Warning" class="icon1" />';
                             echo ' (check information about security risks';
                             echo '<a href="http://www.php.net/features.safe-mode" target="_blank">';
-                            echo '<img src="../img/famfamfam/icon_info.gif" alt="Security risks" class="icon1" border="0" />';
+                            echo '<img src="../img/famfamfam/icon_info.svg" alt="Security risks" class="icon1" border="0" />';
                             echo '</a>)';
                         }
 
@@ -140,16 +140,16 @@ $setup_recommend = true;
 
                     if (function_exists('imagegd2')) {
                         echo '2</strong> ' . $_phpinfo['gd_version'];
-                        echo '<img src="../img/famfamfam/icon_accept.gif" alt="GD2" class="icon1" />';
+                        echo '<img src="../img/famfamfam/icon_accept.svg" alt="GD2" class="icon1" />';
                         $is_gd = true;
                     } elseif (function_exists('imagegd')) {
                         echo '1</strong> ' . $_phpinfo['gd_version'];
-                        echo '<img src="../img/famfamfam/icon_alert.gif" alt="GD1" class="icon1" />';
+                        echo '<img src="../img/famfamfam/icon_alert.svg" alt="GD1" class="icon1" />';
                         echo ' (GD2 is recommend)';
                         $is_gd = true;
                     } else {
                         echo ' not available</strong>';
-                        echo '<img src="../img/famfamfam/action_stop.gif" alt="GD not present" class="icon1" />';
+                        echo '<img src="../img/famfamfam/action_stop.svg" alt="GD not present" class="icon1" />';
                         $is_gd = false;
                     }
 
@@ -158,19 +158,19 @@ $setup_recommend = true;
                         $is_gd = array();
 
                         if (imagetypes() & IMG_GIF) {
-                            $is_gd[] = 'GIF<img src="../img/famfamfam/icon_accept.gif" alt="GIF supported" class="icon1" />';
+                            $is_gd[] = 'GIF<img src="../img/famfamfam/icon_accept.svg" alt="GIF supported" class="icon1" />';
                         } else {
-                            $is_gd[] = 'GIF<img src="../img/famfamfam/action_stop.gif" alt="GIF not supported" class="icon1" />';
+                            $is_gd[] = 'GIF<img src="../img/famfamfam/action_stop.svg" alt="GIF not supported" class="icon1" />';
                         }
                         if (imagetypes() & IMG_PNG) {
-                            $is_gd[] = 'PNG<img src="../img/famfamfam/icon_accept.gif" alt="PNG supported" class="icon1" />';
+                            $is_gd[] = 'PNG<img src="../img/famfamfam/icon_accept.svg" alt="PNG supported" class="icon1" />';
                         } else {
-                            $is_gd[] = 'PNG<img src="../img/famfamfam/action_stop.gif" alt="PNG not supported" class="icon1" />';
+                            $is_gd[] = 'PNG<img src="../img/famfamfam/action_stop.svg" alt="PNG not supported" class="icon1" />';
                         }
                         if (imagetypes() & IMG_JPG) {
-                            $is_gd[] = 'JPG<img src="../img/famfamfam/icon_accept.gif" alt="JPG supported" class="icon1" />';
+                            $is_gd[] = 'JPG<img src="../img/famfamfam/icon_accept.svg" alt="JPG supported" class="icon1" />';
                         } else {
-                            $is_gd[] = 'JPG<img src="../img/famfamfam/action_stop.gif" alt="JPG not supported" class="icon1" />';
+                            $is_gd[] = 'JPG<img src="../img/famfamfam/action_stop.svg" alt="JPG not supported" class="icon1" />';
                         }
 
                         echo '<br />Image types supported: ' . implode('/ ', $is_gd);
@@ -208,7 +208,7 @@ if (!is_writable($DOCROOT . '/setup/setup.conf.inc.php')) {
     if (!$setup_recommend) {
 
         echo '<p class="error">
-		    <img src="../img/famfamfam/icon_alert.gif" alt="" class="icon1" />
+		    <img src="../img/famfamfam/icon_alert.svg" alt="" class="icon1" />
 		    <strong>It is not recommend to continue with setup. See the warnings!</strong>
 		</p>';
     }

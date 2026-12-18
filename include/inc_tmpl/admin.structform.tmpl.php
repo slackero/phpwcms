@@ -187,7 +187,7 @@ switch($acat_hidden) {
 
                 <td>
                     <label><input type="radio" name="acat_lang" class="lang-default" value=""<?php is_checked('', $acat_lang); ?> />
-                        <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.png" title="<?php echo get_language_name($phpwcms['default_lang']) . $lang_default ?>" /><?php echo $lang_default ?>
+                        <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.svg" title="<?php echo get_language_name($phpwcms['default_lang']) . $lang_default ?>" /><?php echo $lang_default ?>
                         &nbsp;
                     </label>
                 </td>
@@ -203,7 +203,7 @@ switch($acat_hidden) {
 
 ?>
                     <td><label><input type="radio" name="acat_lang" class="lang-opt" value="<?php echo $lang ?>"<?php is_checked($lang, $acat_lang); ?> />
-                            <img src="img/famfamfam/lang/<?php echo $lang ?>.png" title="<?php echo get_language_name($lang) ?>" />
+                            <img src="img/famfamfam/lang/<?php echo $lang ?>.svg" title="<?php echo get_language_name($lang) ?>" />
                             &nbsp;
                         </label>
                     </td>
@@ -218,7 +218,7 @@ switch($acat_hidden) {
                     &nbsp;
                     <label><input type="radio" name="acat_lang_type" value="article"<?php is_checked('article', $acat_lang_type); ?> /><?php echo $BL['be_cnt_articles'] ?> ID</label>
                     &nbsp;
-                    <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.png" title="<?php echo get_language_name($phpwcms['default_lang']) . $lang_default ?>" />&nbsp;
+                    <img src="img/famfamfam/lang/<?php echo $phpwcms['default_lang'] ?>.svg" title="<?php echo get_language_name($phpwcms['default_lang']) . $lang_default ?>" />&nbsp;
                     <input name="acat_lang_id" type="text" class="bold width75" value="<?php echo $acat_lang_id ?: ''; ?>" size="11" maxlength="11" />
                 </div>
 

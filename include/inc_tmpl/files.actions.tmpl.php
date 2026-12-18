@@ -35,12 +35,14 @@ if(isset($_POST['file_action'])) {
     $file_action_msg        = '';
 }
 
+$file_owner_sql = empty($_SESSION["wcs_user_admin"]) ? " AND f_uid=".intval($_SESSION["wcs_user_id"]) : "";
+
 if($file_action['action'] === 1 && $file_action["mark"]) {
     if(is_array($file_action["mark"]) && count($file_action["mark"])) {
         foreach($file_action["mark"] as $key => $value) {
             $key = intval($key);
             if($key) {
-                $sql = 'UPDATE '.DB_PREPEND.'phpwcms_file SET f_trash=1 WHERE f_id='.$key;
+                $sql = 'UPDATE '.DB_PREPEND.'phpwcms_file SET f_trash=1 WHERE f_id='.$key.' AND f_kid=1'.$file_owner_sql;
                 @_dbQuery($sql, 'UPDATE');
             } else {
                 unset($key);
@@ -50,11 +52,11 @@ if($file_action['action'] === 1 && $file_action["mark"]) {
     }
 } elseif($file_action['action'] === 2 && $file_action["mark"]) {
     $newdir = intval($file_action["newdir"]);
-    if(is_array($file_action["mark"]) && count($file_action["mark"])) {
+    if(phpwcms_is_valid_file_dir($newdir) && is_array($file_action["mark"]) && count($file_action["mark"])) {
         foreach($file_action["mark"] as $key => $value) {
             $key = intval($key);
             if($key) {
-                $sql  = 'UPDATE '.DB_PREPEND.'phpwcms_file SET f_pid='.$newdir.' WHERE f_id='.$key;
+                $sql  = 'UPDATE '.DB_PREPEND.'phpwcms_file SET f_pid='.$newdir.' WHERE f_id='.$key.' AND f_kid=1'.$file_owner_sql;
                 @_dbQuery($sql, 'UPDATE');
             } else {
                 unset($key);
@@ -72,7 +74,7 @@ if($file_action['action'] === 1 && $file_action["mark"]) {
                 $sql  = 'UPDATE '.DB_PREPEND.'phpwcms_file SET ';
                 $sql .= "f_aktiv= " . $file_action["aktiv"] . ", ";
                 $sql .= "f_public= " . $file_action["public"] . " ";
-                $sql .= "WHERE f_id='".$key."'";
+                $sql .= "WHERE f_id='".$key."' AND f_kid=1".$file_owner_sql;
                 @_dbQuery($sql, 'UPDATE');
             } else {
                 unset($key);
@@ -82,14 +84,16 @@ if($file_action['action'] === 1 && $file_action["mark"]) {
     }
 } elseif($file_action['action'] === 4 && $file_action["mark"]) {
     $file_action["file_user"]   = intval($_POST["file_user"]);
-    if(is_array($file_action["mark"]) && count($file_action["mark"]) && $file_action["file_user"] > 0) {
+    $file_user_valid = $file_action["file_user"] > 0
+        && _dbQuery('SELECT usr_id FROM '.DB_PREPEND.'phpwcms_user WHERE usr_id='.$file_action["file_user"].' AND usr_aktiv=1', 'COUNT') > 0;
+    if(is_array($file_action["mark"]) && count($file_action["mark"]) && $file_user_valid) {
         foreach($file_action["mark"] as $key => $value) {
             $key = intval($key);
             if($key) {
                 $sql  = 'UPDATE '.DB_PREPEND.'phpwcms_file SET ';
                 $sql .= "f_pid=0, ";
                 $sql .= "f_uid= " . $file_action["file_user"] . " ";
-                $sql .= "WHERE f_id='".$key."'";
+                $sql .= "WHERE f_id='".$key."' AND f_kid=1".$file_owner_sql;
                 @_dbQuery($sql, 'UPDATE');
             } else {
                 unset($key);

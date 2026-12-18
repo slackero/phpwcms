@@ -53,8 +53,8 @@ echo "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" summary=\"\"><tr>"
 echo '<td class="nowrap">';
 echo ($child_count) ? "<a href=\"phpwcms.php?do=admin&amp;p=6&amp;open=0:".(empty($_SESSION["structure"][0])?1:0)."\">" : "";
 echo "<img src=\"img/symbole/plus_".(($child_count) ? (empty($_SESSION["structure"][0]) ? "open" : "close") : "empty");
-echo ".gif\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".(($child_count) ? "</a>" : "");
-echo '<img src="img/symbole/page_1.gif" width="11" height="15" alt="ID:0"';
+echo ".svg\" width=\"15\" height=\"15\" border=\"0\" alt=\"\" />".(($child_count) ? "</a>" : "");
+echo '<img src="img/symbole/page_1.svg" width="11" height="15" alt="ID:0"';
 echo 'onmouseover="Tip(\'ID: <b>0</b><br>', $BL['be_alias'], ': ', html($indexpage["acat_alias"]);
 if(isset($struct_template[0]['template_name'])) {
 	echo '<br>', $BL['be_admin_struct_template'], ': ';

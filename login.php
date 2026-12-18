@@ -137,7 +137,7 @@ if(!empty($_SESSION['wcs_user_lang_custom'])) {
 //0 = use configured default editor
 //1 = CKEditor
 //2 = TinyMCE
-$phpwcms['wysiwyg_editor'] = empty($phpwcms['wysiwyg_editor']) ? 0 : (int)$GLOBALS['phpwcms']['wysiwyg_editor'];
+$phpwcms['wysiwyg_editor'] = phpwcms_resolve_wysiwyg_editor($phpwcms['wysiwyg_editor'] ?? 0);
 $_SESSION['WYSIWYG_EDITOR_CHOICE'] = 0;
 $_SESSION['WYSIWYG_EDITOR'] = phpwcms_resolve_wysiwyg_editor(0);
 

@@ -162,7 +162,7 @@ if(isset($result[0]['template_id'])) {
         $edit_link = 'do=admin&amp;p=11&amp;s='.$row["template_id"].'&amp;t='.$row["template_type"];
 
         echo "<tr".( ($row_count % 2) ? " bgcolor=\"#F3F5F8\"" : "" ).">\n<td width=\"28\">"; //#F9FAFB
-        echo '<img src="img/symbole/template_list_icon.gif" width="28" height="18" alt=""></td>'."\n";
+        echo '<img src="img/symbole/template_list_icon.svg" width="28" height="18" alt=""></td>'."\n";
         echo '<td width="470" class="dir"><a href="phpwcms.php?'.$edit_link;
         echo '"><strong>'.html($row["template_name"])."</strong>";
         echo ($row["template_default"]) ? " (".$BL['be_admin_tmpl_default'].")" : "";
@@ -436,7 +436,7 @@ if(isset($result[0]['template_id'])) {
             if(empty($createcopy)) {
                 echo '<input name="template_name" type="text" class="f11b width350" id="template_name" value="'.html($template["name"]).'" size="50" maxlength="150">';
             } else {
-                echo '<img src="img/symbole/achtung.gif" width="13" height="11" alt="" style="margin-right:2px;" /><input name="template_name" type="text" class="f11b width350" id="template_name" style="color:#FF3300" value="'.html($template["name"]).'_'.generic_string(2).'" size="50" maxlength="150">';
+                echo '<img src="img/symbole/achtung.svg" width="13" height="11" alt="" style="margin-right:2px;" /><input name="template_name" type="text" class="f11b width350" id="template_name" style="color:#FF3300" value="'.html($template["name"]).'_'.generic_string(2).'" size="50" maxlength="150">';
             }
             ?></td>
             <td>&nbsp;</td>

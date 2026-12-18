@@ -231,7 +231,7 @@ if(!$content["ecard"]["form"]) {
     $content["ecard"]["form"] .= '<table border="0" align="center" cellpadding="4" cellspacing="0" style="font-size:11px;font-family:Verdana,Arial,sans-serif;">'."\n";
     $content["ecard"]["form"] .= "<!--FORM_ERROR_START-->\n";
     $content["ecard"]["form"] .= '<tr><td colspan="5" style="margin:0 0 0 0;padding:0 0 0 0;"><table border="0" cellspacing="0" cellpadding="0">'."\n";
-    $content["ecard"]["form"] .= '<tr><td valign="top"><img src="img/symbole/achtung.gif" width="13" height="11" />&nbsp;</td>'."\n";
+    $content["ecard"]["form"] .= '<tr><td valign="top"><img src="img/symbole/achtung.svg" width="13" height="11" />&nbsp;</td>'."\n";
     $content["ecard"]["form"] .= '<td valign="top"><strong style="color:#CC3300;">'.$BL['be_cnt_ecardform_err'].'</strong></td>'."\n";
     $content["ecard"]["form"] .= "</tr></table></td></tr>\n";
     $content["ecard"]["form"] .= '<tr><td colspan="5"><img src="img/leer.gif" width="1" height="2" /></td></tr>'."\n";

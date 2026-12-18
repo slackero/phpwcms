@@ -34,7 +34,7 @@ if (!defined('PHPWCMS_ROOT')) {
                 echo '&nbsp;&nbsp;&nbsp;<span class="chatlist">'.$BL['be_profile_label_lang'].':</span> ';
                 echo '<img src="img/famfamfam/lang/';
                 echo $plugin['data']['order_data']['lang'] ?: 'all';
-                echo '.png" alt="'.$plugin['data']['order_data']['lang'].'" style="position:relative;top:1px;" />';
+                echo '.svg" alt="'.$plugin['data']['order_data']['lang'].'" style="position:relative;top:1px;" />';
             }
 
         ?></td>

@@ -73,16 +73,16 @@ function list_private($pid, $vor, $zieldatei, $userID, $cutID, $phpwcms) {
 
             case 2:
                 // gallery root dir
-                echo '<img src="img/icons/folder_galleryroot.gif" border="0" alt="'.$GLOBALS['BL']['be_gallery_root'].'" title="'.$GLOBALS['BL']['be_gallery_root'].'" />';
+                echo '<img src="img/icons/folder_galleryroot.svg" border="0" alt="'.$GLOBALS['BL']['be_gallery_root'].'" title="'.$GLOBALS['BL']['be_gallery_root'].'" />';
                 break;
 
             case 3:
                 // gallery subdir
-                echo '<img src="img/icons/folder_gallerysub.gif" border="0" alt="'.$GLOBALS['BL']['be_gallery_directory'].'" title="'.$GLOBALS['BL']['be_gallery_directory'].'" />';
+                echo '<img src="img/icons/folder_gallerysub.svg" border="0" alt="'.$GLOBALS['BL']['be_gallery_directory'].'" title="'.$GLOBALS['BL']['be_gallery_directory'].'" />';
                 break;
 
             default:
-                echo "<img src=\"img/icons/folder_zu.gif\" border=\"0\" alt=\"\" />";
+                echo "<img src=\"img/icons/folder_zu.svg\" border=\"0\" alt=\"\" />";
         }
 
         echo "<img src=\"img/leer.gif\" height=\"1\" width=\"5\"><strong>".$dirname; //Zellinhalt 1. Spalte Fortsetzung

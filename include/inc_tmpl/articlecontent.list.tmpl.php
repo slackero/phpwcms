@@ -39,9 +39,9 @@ $buttonAction .= '</tr></table>';
     </tr>
     <tr bgcolor="#F3F5F8">
         <td width="23" align="right"><?php if(count($phpwcms['allowed_lang']) == 0): ?>
-            <img src="img/symbole/article_text.gif" alt="" width="9" height="11" border="0" style="margin-right:5px;" />
+            <img src="img/symbole/article_text.svg" alt="" width="9" height="11" border="0" style="margin-right:5px;" />
         <?php else: ?>
-            <img src="img/famfamfam/lang/<?php echo ($lang = strtolower(empty($article["article_lang"]) ? $phpwcms['default_lang'] : $article["article_lang"])); ?>.png" title="<?php echo get_language_name($lang) ?>" style="margin-right:4px;" />
+            <img src="img/famfamfam/lang/<?php echo ($lang = strtolower(empty($article["article_lang"]) ? $phpwcms['default_lang'] : $article["article_lang"])); ?>.svg" title="<?php echo get_language_name($lang) ?>" style="margin-right:4px;" />
         <?php endif; ?></td>
         <td width="453" class="dir"><a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=1&amp;id=<?php echo $article["article_id"] ?>"><strong><?php echo html($article["article_title"]) ?></strong></a>&nbsp;[AID:<?php echo $article["article_id"] ?>]</td>
         <td width="62" align="right" class="h13" style="padding-right:1px"><a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=1&amp;id=<?php echo $article["article_id"] ?>"><img src="img/button/edit_22x13.gif" alt="<?php echo $BL['be_article_cnt_ledit'] ?>" width="22" height="13" border="0" /></a><a href="include/inc_act/act_articlecontent.php?do=<?php echo "3,".$article["article_id"].",0,".switch_on_off($article["article_aktiv"]) ?>" title="<?php echo $BL['be_article_cnt_lvisible'] ?>"><img src="img/button/visible_12x13_<?php echo $article["article_aktiv"] ?>.gif" alt="" width="12" height="13" border="0" /></a><a href="include/inc_act/act_articlecontent.php?do=<?php echo "1,".$article["article_id"]; ?>" title="<?php echo $BL['be_article_cnt_ldel'] ?>" onclick="return confirm('<?php echo html_js_confirm($BL['be_article_cnt_ldeljs']).'\n'.js_inline_string($article["article_title"]); ?>  \n ');"><img src="img/button/trash_13x13_1.gif" alt="" width="13" height="13" border="0" /></a></td>
@@ -215,7 +215,7 @@ $buttonAction .= '</tr></table>';
             <tr bgcolor="#D9DEE3"><td colspan="3"><table border="0" cellpadding="0" cellspacing="0" summary="">
                 <tr>
                   <td><img src="img/leer.gif" alt="" width="7" height="1" /></td>
-                  <td><img src="img/symbole/add_content.gif" alt="" width="11" height="9" /><img src="img/leer.gif" alt="" width="5" height="1" /></td>
+                  <td><img src="img/symbole/add_content.svg" alt="" width="11" height="9" /><img src="img/leer.gif" alt="" width="5" height="1" /></td>
                   <td><select name="ctype" class="v12" id="ctype" onchange="this.form.submit();">
 <?php
 
@@ -360,7 +360,7 @@ if(!$temp_count) {
                             case 'CONTENT':
                                 $contentpart_block_name = $BL['be_main_content'].$contentpart_block_name;
                                 if($article['article_paginate']) {
-                                    $contentpart_block_name .= ' / <img src="img/symbole/content_cppaginate.gif" alt="" style="margin-right:2px;" />';
+                                    $contentpart_block_name .= ' / <img src="img/symbole/content_cppaginate.svg" alt="" style="margin-right:2px;" />';
                                     $contentpart_block_name .= $BL['be_cnt_pagination'];
                                 }
                                 $contentpart_block_color = ' bgcolor="#F5CCCC"';
@@ -399,7 +399,7 @@ if(!$temp_count) {
 
             ?>
             <tr<?php echo $contentpart_block_color ?>>
-                <td align="right" style="padding-right:5px;"><img src="img/symbole/<?php echo $contentpart_block == 'CPSET' ? 'cpset' : 'block' ?>.gif" alt="" width="9" height="11" border="0" /></td>
+                <td align="right" style="padding-right:5px;"><img src="img/symbole/<?php echo $contentpart_block == 'CPSET' ? 'cpset' : 'block' ?>.svg" alt="" width="9" height="11" border="0" /></td>
                 <td style="font-size:9px;font-weight:bold;"><?php echo  $contentpart_block_name ?></td>
                 <td><img src="img/leer.gif" alt="" width="1" height="15" /></td>
             </tr>
@@ -418,7 +418,7 @@ if(!$temp_count) {
 
             ?>
             <tr<?php echo $contentpart_block_color ?>>
-                <td align="right" style="padding-right:5px;"><img src="img/symbole/tabbed.gif" alt="" width="9" height="11" border="0" /></td>
+                <td align="right" style="padding-right:5px;"><img src="img/symbole/tabbed.svg" alt="" width="9" height="11" border="0" /></td>
                 <td style="font-size:9px;"><?php
 
                         if($contentpart_tab_type == 2) {
@@ -454,7 +454,7 @@ if(!$temp_count) {
             <tr><td colspan="3"><img src="img/leer.gif" alt="" width="1" height="3" /></td></tr>
 
             <tr>
-              <td align="right" style="padding-right:5px;"><img src="img/symbole/content_9x11<?php if($row["acontent_granted"]) { echo $row["acontent_granted"] == 2 ? '_hidden_granted' : '_granted'; } ?>.gif" alt="" width="9" height="11" border="0" /></td>
+              <td align="right" style="padding-right:5px;"><img src="img/symbole/content_9x11<?php if($row["acontent_granted"]) { echo $row["acontent_granted"] == 2 ? '_hidden_granted' : '_granted'; } ?>.svg" alt="" width="9" height="11" border="0" /></td>
               <td><table border="0" cellpadding="0" cellspacing="0" summary="" width="100%">
                 <tr>
                   <td width="180" style="font-size:9px;font-weight:bold;text-transform:uppercase;"><?php
@@ -480,23 +480,23 @@ if(!$temp_count) {
                         //Display cp paginate page number
                         if($article["article_paginate"]) {
 
-                            echo '<img src="img/symbole/content_cppaginate.gif" alt="subsection" title="subsection" />';
+                            echo '<img src="img/symbole/content_cppaginate.svg" alt="subsection" title="subsection" />';
                             echo $row["acontent_paginate_page"] == 0 ? 1 : $row["acontent_paginate_page"];
 
                         }
 
                         //Anzeigen der Space Before/After Info
                         if(intval($row["acontent_before"])) {
-                            echo '<img src="img/symbole/content_space_before.gif" alt="" />'.$row["acontent_before"];
+                            echo '<img src="img/symbole/content_space_before.svg" alt="" />'.$row["acontent_before"];
                         }
                         if(intval($row["acontent_after"])) {
-                            echo '<img src="img/symbole/content_space_after.gif" alt="" />'.$row["acontent_after"];
+                            echo '<img src="img/symbole/content_space_after.svg" alt="" />'.$row["acontent_after"];
                         }
                         if($row["acontent_top"]) {
-                            echo '<img src="img/symbole/content_top.gif" alt="TOP" title="TOP" />';
+                            echo '<img src="img/symbole/content_top.svg" alt="TOP" title="TOP" />';
                         }
                         if($row["acontent_anchor"]) {
-                            echo '<img src="img/symbole/content_anchor.gif" alt="Anchor" title="Anchor" />';
+                            echo '<img src="img/symbole/content_anchor.svg" alt="Anchor" title="Anchor" />';
                         }
 
                   }
@@ -519,7 +519,7 @@ if(!$temp_count) {
               echo $BL['be_article_cnt_lvisible']
               ?>"><img src="img/button/visible_12x13_<?php
               echo $row["acontent_visible"]
-              ?>.gif" alt="" width="12" height="13" border="0" /></a><a href="include/inc_act/act_articlecontent.php?do=<?php
+              ?>.svg" alt="" width="12" height="13" border="0" /></a><a href="include/inc_act/act_articlecontent.php?do=<?php
               echo "9,".$article["article_id"].",".$row["acontent_id"]
               ?>" title="<?php echo $BL['be_article_cnt_delpart'] ?>" onclick="return confirm('<?php
               echo html_js_confirm($BL['be_article_cnt_delpartjs']) ?> \n[ID: <?php echo intval($row["acontent_id"])

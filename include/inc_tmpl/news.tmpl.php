@@ -37,7 +37,7 @@ $news = new phpwcmsNews();
 ?>
     <div class="navBarLeft imgButton chatlist">
         &nbsp;&nbsp;
-        <a href="<?php echo $news->base_url ?>&amp;cntid=0&amp;action=edit" title="<?php echo $BL['be_news_create'] ?>"><img src="img/famfamfam/page_white_add.gif" alt="New" border="0" /><span><?php echo $BL['be_news_create'] ?></span></a>
+        <a href="<?php echo $news->base_url ?>&amp;cntid=0&amp;action=edit" title="<?php echo $BL['be_news_create'] ?>"><img src="img/famfamfam/page_white_add.svg" alt="New" border="0" /><span><?php echo $BL['be_news_create'] ?></span></a>
     </div>
 
     <form action="<?php echo $news->base_url ?>" method="post" id="paginate">
@@ -81,7 +81,7 @@ $news = new phpwcmsNews();
                     </td>
 
                     <td><input type="search" name="filter" id="filter" size="20" value="<?php echo html($news->filter) ?>" class="v12 width125" /></td>
-                    <td><input type="image" name="gofilter" src="img/famfamfam/action_go.gif" style="margin-left:2px" /></td>
+                    <td><input type="image" name="gofilter" src="img/famfamfam/action_go.svg" style="margin-left:2px" /></td>
                     <td class="nowrap">&nbsp;&nbsp;<?php echo $news->getPagination(); ?>&nbsp;&nbsp;</td>
                 </tr>
             </table></td>
@@ -390,7 +390,7 @@ $(function(){
 
             <label title="<?php echo $BL['be_admin_tmpl_default'] ?>">
                 <input type="radio" name="cnt_lang" class="lang-default" value=""<?php if(empty($news->data['cnt_lang'])): ?> checked="checked"<?php endif; ?> />
-                <img src="img/famfamfam/lang/all.png" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>
+                <img src="img/famfamfam/lang/all.svg" /><?php echo ' '.$BL['be_admin_tmpl_default'] ?>
             </label>
 
 <?php   foreach($phpwcms['allowed_lang'] as $key => $lang):
@@ -399,7 +399,7 @@ $(function(){
 ?>
             <label title="<?php echo get_language_name($lang) ?>">
                 <input type="radio" name="cnt_lang" value="<?php echo $lang ?>"<?php is_checked($lang, $news->data['cnt_lang']) ?> class="lang-opt" />
-                <img src="img/famfamfam/lang/<?php echo $lang ?>.png" />
+                <img src="img/famfamfam/lang/<?php echo $lang ?>.svg" />
             </label>
 
 <?php       endforeach; ?>
