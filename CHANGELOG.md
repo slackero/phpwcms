@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.12.12] - 2026-12-08
+## [1.12.13] - 2026-12-18
 
 ### Changed
 - **Composer Dependencies:** `tinymce/tinymce` 8.11.1 → 8.12.0, `mklkj/tinymce-i18n` 26.12.7 → 26.12.15, `league/commonmark` 2.10.11 → 2.10.15, `netcarver/textile` 4.1.13 → 4.1.19, `phpoffice/phpspreadsheet` 5.12.0 → 5.13.0, `algo26-matthias/idna-convert` 4.2.2 → 5.0.0, `league/oauth2-client` 2.9.1 → 2.10.0, `guzzlehttp/guzzle` 7.18.0 → 8.8.1, `guzzlehttp/psr7` 2.13.7 → 3.7.0, `guzzlehttp/promises` 2.6.2 → 3.2.0. `netcarver/textile` 4.1.19 includes the fix for advisory PKSA-5ggd-r87z-3hk2. Constraints state the installed versions as caret ranges.
@@ -19,6 +19,11 @@ All notable changes to this project will be documented in this file.
 - **Guzzle proxy header advisory (GHSA-jxpx-53gf-mvvw):** `guzzlehttp/guzzle` 7.18.0 → 8.8.1 (fix first shipped in 7.19.1) and `guzzlehttp/psr7` 2.13.7 → 3.7.0 fix the CLI proxy header handling issue; `composer audit` is clean.
 - **Textile quadratic backtracking advisory (GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2, medium):** `netcarver/textile` 4.1.13 → 4.1.19 fixes quadratic backtracking in note reference link tag handling (affected versions ≤4.1.16).
 - **Vendor backports for CVE-2026-111234 and CVE-2026-142188:** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.
+
+## [1.12.12] - 2026-12-08
+
+### Fixed
+- **Web server hardening browser paths:** Apache, nginx and IIS denied `include/inc_act/`, so backend actions posted to `include/inc_act/act_structure.php` and other action endpoints answered 404. `include/inc_act/` stays reachable again, while the private engine directories remain blocked. The `cnt51` file-list popup, its map renderer `cnt51.map.php`, module template assets and the shop `api.shop.php` are reachable; the shop API exemption is limited to one module directory, so a nested `api.shop.php` stays blocked. The shipped `_.htaccess` also denies PHP and alternate PHP extensions in `content/`, `upload/`, `filearchive/`, `picture/` and `template/`, matching `.htaccess`.
 
 ## [1.12.11] - 2026-12-07
 
