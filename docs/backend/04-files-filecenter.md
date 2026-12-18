@@ -18,9 +18,9 @@ The **Files** section (`phpwcms.php?do=files`) organizes everything a site uploa
 | Private files | `f=0` | Your own folder tree and files; admins see all users' files, others only `f_uid =` their own ID. Upload, new folder, editfile and editdir forms replace the list while open. |
 | Public files | `f=1` | Read-only listing of all files with `f_public = 1` and `f_aktiv = 1`; a user drop-down filters by owner. |
 | Search | `f=3` | Full-text search over file name, description and tags across the private area. |
-| Trash can | `f=2` | Files moved to trash (`f_trash = 9`), restorable from here. |
+| Trash can | `f=2` | Files moved to trash (`f_trash = 9`), restorable from here. Replaced files (`f_trash = 5`) are handled by the same *Move deleted files* cleanup. |
 
-The toolbar above the tabs is per-tab: upload and new-folder buttons on the private tab, expand/collapse-all, thumbnail on/off (stored per user in `wcs_user_thumb`), and a help dialog listing every icon. A cut file changes the new-folder button into a paste button.
+The toolbar above the tabs is per-tab: upload and new-folder buttons on the private tab, expand/collapse-all, thumbnail on/off (stored per user in `wcs_user_thumb`), and a help dialog listing every icon. A cut file changes the new-folder button into a paste button; paste, upload, folder create/edit and file move targets are validated server-side (root or an existing, non-trashed folder, and non-admins may only target their own folders), and folder moves reject cycles instead of falling back to root.
 
 ## Folders and files
 
@@ -35,7 +35,7 @@ Folders and files offer:
 | Eye icon | Toggles `f_aktiv` | Toggles `f_aktiv` |
 | Lock icon | Toggles `f_public` | Toggles `f_public` |
 
-Only the owner or an admin may move a file to trash (`act_file.php?trash=`), which flags the row `f_trash` — the binary stays on disk until an admin runs *Move deleted files* (admin or `filedelete` permission): with `trash_delete_files` off it moves the binaries to `filearchive/can_be_deleted/`, with it on the files are physically unlinked.
+Only the owner or an admin may move a file to trash (`act_file.php?trash=`), which flags the row `f_trash` — the binary stays on disk until an admin runs *Move deleted files* (admin or `filedelete` permission), which processes both trashed (`f_trash = 9`) and replaced (`f_trash = 5`) files: with `trash_delete_files` off it moves the binaries to `filearchive/can_be_deleted/`, with it on the files are physically unlinked.
 
 The colored dot next to every file is the usage indicator from `files.private-usage.inc.php`: red = currently referenced by content (articles, or calendar/glossary/shop module data), not deletable; yellow = uploaded less than 24 hours ago and not yet used; green = unused and 24 hours or older; black = was referenced before but is no longer. The same status appears in file detail and disables the trash action while content uses the file.
 
@@ -103,4 +103,4 @@ Backend downloads always pass through `include/inc_act/act_download.php`. Withou
 
 > Source: `include/inc_tmpl/files.actions.tmpl.php`
 
-The bulk page (`p=4`, permission `fileaction`) works on one selected folder: it lists the files with checkboxes and applies one action to all marked files — delete to trash, move to another folder, set active/public status, or reassign owner (admin use). Below it, an *unused files* search lists files with no content references; their trash action stays disabled while the usage check still reports references.
+The bulk page (`p=4`, permission `fileaction`) works on one selected folder: it lists the files with checkboxes and applies one action to all marked files — delete to trash, move to another folder, set active/public status, or reassign owner (admin use). Bulk actions only affect file rows owned by the user unless the user is a full admin, and file transfers require an existing active target user. Below it, an *unused files* search lists files with no content references; their trash action stays disabled while the usage check still reports references.

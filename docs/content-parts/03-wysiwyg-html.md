@@ -49,7 +49,7 @@ Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, e
 | `[WYSIWYG_<FIELD>_<OPTION>]…[/WYSIWYG_<FIELD>_<OPTION>]` | For `option`/`select` fields: the block of the selected value's key. |
 | `{ID}` | Content part record ID. |
 
-How values render depends on the field definition: `bool` toggles the conditional block; `int`/`float` print the number; `render: 'html'` prints the stored markup; `render: 'markdown'` runs `parse_markdown()`; `render: 'plain'` runs `plaintext_htmlencode()`; `render: 'wysiwyg'` prints as stored; everything else prints HTML-escaped with line breaks converted.
+How values render depends on the field definition: `bool` toggles the conditional block; `int`/`float` print the number; `render: 'html'` prints the stored markup; `render: 'markdown'` runs `parse_markdown()`; `render: 'plain'` runs `plaintext_htmlencode()`; `render: 'wysiwyg'` opens a real editor in the backend and prints as stored; everything else prints HTML-escaped with line breaks converted.
 
 ## Storage
 

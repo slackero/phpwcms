@@ -37,7 +37,7 @@ The sidebar shows an item only when the user has the matching permission. Permis
 | Admin | `fa-cog` | `adm`; sub-items per page (`admuser`, `admugroup`, `admialias`, `admfilecat`, `admalias`, `admlink`, …) | User administration, User groups, Image aliases, File categories, Aliases, Links & redirects |
 | System | `fa-server` | super admin only | Flush image cache, move deleted files, System Update (`p=18`), Security Check (`p=20`), phpinfo (`p=15`) |
 
-Below the Admin menu, users with any admin permission also find two maintenance actions: *Flush image cache* (AJAX call to `include/inc_act/ajax_connector.php`) and *Move deleted files* (`include/inc_act/act_file.php?movedeletedfiles=…`). Super admins additionally get *System update* and `phpinfo()`.
+Below the Admin menu, users with any admin permission also find two maintenance actions: *Flush image cache* (AJAX call to `include/inc_act/ajax_connector.php`) and *Move deleted files* (`include/inc_act/act_file.php?movedeletedfiles=…`, covering both trashed and replaced files). Super admins additionally get *System update* and `phpinfo()`.
 
 The header holds the per-user items instead: the account menu opens the [Profile](06-profile.md) page (visible to every logged-in user, with different icons for super admin, frontend user and backend user), and *Logout* ends the session.
 

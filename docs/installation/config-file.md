@@ -169,7 +169,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 
 | Key | Type | Default | Effect |
 | --- | ---- | ------- | ------ |
-| `wysiwyg_editor` | int | `2` | Global default editor for backend users without an explicit profile choice: `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. |
+| `wysiwyg_editor` | int | `2` | Global default editor for backend users without an explicit profile choice: `0` none, `1` CKEditor (legacy), `2` TinyMCE 8. A missing or invalid value falls back to TinyMCE; an explicit `0` disables the editor. |
 | `wysiwyg_strip_trailing` | string | `'basic'` | Trailing markup removed when an editor value is saved: `'basic'` strips trailing `<br>`, `<p></p>` and `<p>&nbsp;</p>`; `'all'` strips any trailing empty tag. Empty tags carrying `class`, `id` or `style` are kept either way, as are the contents of `script`, `style`, `textarea`, `pre` and `code`. |
 | `wysiwyg_template` | array | `[]` | Deprecated, unused. |
 | `FCK_FileBrowser` | bool | `1` | Use the phpwcms file browser inside FCKeditor instead of its built-in one. |

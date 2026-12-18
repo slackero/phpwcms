@@ -9,7 +9,7 @@ sidebar_position: 5
 
 The sidebar item is labeled **Communication** (`be_nav_messages`). It appears only when `enable_backend_newsletter` is on in the configuration and the user belongs to the `nl` group; each of its three pages is additionally gated by the group members listed below. Opening any of these pages with the newsletter module disabled silently renders the dashboard instead.
 
-The page dispatch additionally requires super admin rights (`usr_admin = 1`) — group membership decides visibility in the menu, but only admins see the pages themselves.
+The page dispatch additionally requires super admin rights (`usr_admin = 1`) — group membership decides visibility in the menu, but only admins see the pages themselves. The submenu is ordered by usage: **Newsletter**, **Newsletter subscribers**, **Newsletter subscriptions**; the `p=2`/`3`/`4` routes and permission gates are unchanged. Sending requires the stored newsletter template name to be a plain directory below `inc_newsletter`; concurrent sends of the same newsletter are serialized by a database advisory lock, and mailer exceptions are recorded as queue errors.
 
 ## Pages
 
