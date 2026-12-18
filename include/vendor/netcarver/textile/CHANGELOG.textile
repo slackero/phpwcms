@@ -2,9 +2,23 @@ h1. Changelog
 
 Here's a summary of changes in each release. The list doesn't include some small changes or updates to test cases.
 
+h2. "Version 4.1.18 - 2026/12/18":https://github.com/textile/php-textile/releases/tag/v4.1.18
+
+* Improve large paragraph handling, in cases where the paragraph starts with thousands of hyphens. Previously, the paragraph would be swallowed if it contained too many leading hyphens, due to the hyphens being matched as a potential table's starting vertical alignment attribute.
+
+h2. "Version 4.1.17 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.17
+
+* Cache span tag regular expression fragments to avoid rebuilding them on each recursive span tag parsing call.
+* Improve parsing performance when the parser is given a malicious document containing a large repeating noteref link opening syntax (fixes "GHSA-8cx9-2gr4-3qcj":https://github.com/textile/php-textile/security/advisories/GHSA-8cx9-2gr4-3qcj).
+* Improve link alias and large paragraph handling, in cases where it contains hundreds or thousands of instances what looks like a potential opening of a link alias. Previously, the paragraph would be swallowed if it contained too many square bracket pairs in a row.
+
+h2. "Version 4.1.16 - 2026/12/17":https://github.com/textile/php-textile/releases/tag/v4.1.16
+
+* Fixed: In restricted mode, keeps a link URL's trailing ampersand intact. Previously, in restricted mode, if the ampersand was the last character of the used URL, the encoded @&amp;@ entity would be split by the semicolon between the link URL and the text rendered after the link, generating different result than in unrestricted mode ("#238":https://github.com/textile/php-textile/pull/238, thank you "shaurya703":https://github.com/shaurya703).
+
 h2. "Version 4.1.15 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.15
 
-* Fixed: Regression introduced in 4.1.14, where a span would following right after punctuation and line-break, would eat the line break and repat the punctuation ("#237":https://github.com/textile/php-textile/pull/237).
+* Fixed: Regression introduced in v4.1.14, where a span following right after a punctuation symbol and a line-break, would eat the line-break and repeat the punctuation ("#237":https://github.com/textile/php-textile/pull/237, thank you "BenMorel":https://github.com/BenMorel).
 
 h2. "Version 4.1.14 - 2026/12/15":https://github.com/textile/php-textile/releases/tag/v4.1.14
 

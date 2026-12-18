@@ -188,7 +188,7 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://github.com/thephpleague/oauth2-client/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
-        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider" target="_blank" rel="noopener noreferrer"><strong>Microsoft Entra ID Provider</strong></a>,
+        <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider" target="_blank" rel="noopener noreferrer"><strong>Microsoft Entra ID Provider</strong></a> (bundled copy),
         Copyright &copy; ipwsystems,
         <a href="https://bitbucket.org/ipwsystems/oauth2-entraid-provider/src/2.0.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>

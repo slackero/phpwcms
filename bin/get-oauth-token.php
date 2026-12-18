@@ -22,6 +22,8 @@ require_once $autoload_file;
 use IpwSystems\OAuth2\Client\Provider\EntraID;
 use League\OAuth2\Client\Provider\Google;
 
+require_once dirname(__DIR__) . '/include/inc_lib/classes/oauth2-entraid/bootstrap.php';
+
 function prompt(string $message, string $default = ''): string {
     $prompt_text = $message . ($default !== '' ? ' [' . $default . ']' : '') . ': ';
     fwrite(STDOUT, $prompt_text);

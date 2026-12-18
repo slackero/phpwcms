@@ -5,6 +5,8 @@ use PHPMailer\PHPMailer\OAuth;
 use IpwSystems\OAuth2\Client\Provider\EntraID;
 use League\OAuth2\Client\Provider\Google;
 
+require_once __DIR__ . '/oauth2-entraid/bootstrap.php';
+
 class PhpwcmsMailer extends PHPMailer
 {
     /**

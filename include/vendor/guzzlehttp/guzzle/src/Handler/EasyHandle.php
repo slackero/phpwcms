@@ -1,11 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace GuzzleHttp\Handler;
 
-use GuzzleHttp\Psr7;
-use GuzzleHttp\Psr7\Response;
-use GuzzleHttp\Utils;
+use GuzzleHttp\Exception\InvalidArgumentException;
+use GuzzleHttp\Exception\ResponseException;
+use GuzzleHttp\Exception\ResponseTransferException;
+use GuzzleHttp\NonSerializableTrait;
+use GuzzleHttp\Psr7\DiagnosticValue;
+use GuzzleHttp\Psr7\Exception\TimeoutException;
+use GuzzleHttp\Psr7\HttpFactory;
+use GuzzleHttp\Psr7\Utils;
+use GuzzleHttp\RequestOptions;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
@@ -16,108 +25,173 @@ use Psr\Http\Message\StreamInterface;
  */
 final class EasyHandle
 {
+    use NonSerializableTrait;
+
     /**
      * @var resource|\CurlHandle cURL resource
      */
     public $handle;
 
-    /**
-     * @var StreamInterface Where data is being written
-     */
-    public $sink;
+    public StreamInterface $sink;
+
+    public RequestInterface $request;
 
     /**
-     * @var array Received HTTP headers so far
+     * @var list<string> Received HTTP headers so far
      */
-    public $headers = [];
+    public array $headers = [];
 
     /**
-     * @var array Valid trailer lines, retained only when an on_trailers
-     *            callback is configured
+     * @var list<string> Valid trailer lines, retained only when an
+     *                   on_trailers callback is configured
      */
-    public $trailers = [];
+    public array $trailers = [];
 
     /**
      * @var bool Whether this handle was configured with CURLOPT_PIPEWAIT
      */
-    public $usesPipewait = false;
+    public bool $usesPipewait = false;
+
+    /**
+     * @var bool Whether this handle was configured for libcurl's cleartext
+     *           HTTP/2 upgrade
+     */
+    public bool $requestsHttp2Upgrade = false;
 
     /**
      * @var bool Whether this handle was configured to send a request body
      */
-    public $sendsBody = false;
+    public bool $sendsBody = false;
+
+    /**
+     * @var bool Whether processMessages() settled the deferred promise, which
+     *           a rewind retry settles with a still-pending promise
+     */
+    public bool $deferredSettled = false;
 
     /**
      * @var ResponseInterface|null Received response (if any)
      */
-    public $response;
+    public ?ResponseInterface $response = null;
 
     /**
-     * @var ResponseInterface|null Response with a status of 300 or above
-     *                             cleared by a later header block (if any)
+     * @var ResponseInterface|null Response cleared by a later header block
+     *                             (if any)
      */
-    public $clearedResponse;
+    public ?ResponseInterface $clearedResponse = null;
 
     /**
-     * @var int libcurl's response code when the status line of the response
-     *          arrived
+     * @var float|null libcurl's redirect time when the response's header block
+     *                 ended, which a custom handle factory may not record
      */
-    public $responseStartCode = 0;
-
-    /**
-     * @var RequestInterface Request being sent
-     */
-    public $request;
+    public ?float $responseAttempt = null;
 
     /**
      * @var array Request options
      */
-    public $options = [];
+    public array $options = [];
 
     /**
      * @var int cURL error number (if any)
      */
-    public $errno = 0;
+    public int $errno = 0;
 
     /**
-     * @var bool Whether libcurl read from the request body and may still want
-     *           to rewind it
+     * @var bool Whether a throwable escaped curl_exec() during the transfer
      */
-    public $bodyRewindPending = false;
-
-    /**
-     * @var bool Whether libcurl resent the request body without rewinding it
-     */
-    public $bodyRewindSkipped = false;
+    public bool $interrupted = false;
 
     /**
      * @var string|null Effective CURLOPT_PROXY value the handle was created with (if any)
      */
-    public $effectiveProxy;
+    public ?string $effectiveProxy = null;
 
     /**
      * Proxy tunnel or SOCKS proxy section signature for connection-reuse
      * isolation, or null when the request does not require sectioning.
-     *
-     * @var string|null
      */
-    public $proxyTunnelSignature;
+    public ?string $proxyTunnelSignature = null;
 
     /**
      * @var \Throwable|null Exception during on_headers (if any)
      */
-    public $onHeadersException;
+    public ?\Throwable $onHeadersException = null;
 
     /**
-     * @var \Throwable|null Exception during a callback other than
-     *                      on_headers (if any)
+     * @var \Throwable|null Exception during progress callback (if any)
      */
-    public $callbackException;
+    public ?\Throwable $progressException = null;
+
+    /**
+     * @var bool Whether the progress callback requested abort
+     */
+    public bool $progressAborted = false;
 
     /**
      * @var \Throwable|null Exception during createResponse (if any)
      */
-    public $createResponseException;
+    public ?\Throwable $createResponseException = null;
+
+    /**
+     * @var ResponseException|null Response header failure, if any.
+     */
+    public ?ResponseException $responseHeaderException = null;
+
+    /**
+     * @var TimeoutException|null Exception during request body read timeout.
+     */
+    public ?TimeoutException $bodyReadTimeoutException = null;
+
+    /**
+     * @var TimeoutException|null Exception during request body rewind timeout.
+     */
+    public ?TimeoutException $bodyRewindTimeoutException = null;
+
+    /**
+     * @var \Throwable|null Exception during request body rewind.
+     */
+    public ?\Throwable $bodyRewindException = null;
+
+    /**
+     * @var bool Whether libcurl resent the request body without rewinding it.
+     */
+    public bool $bodyRewindSkipped = false;
+
+    /**
+     * @var \Throwable|null Exception during request body read.
+     */
+    public ?\Throwable $bodyReadException = null;
+
+    /**
+     * @var bool Whether libcurl read from the request body and may still want
+     *           to rewind it.
+     */
+    public bool $bodyRewindPending = false;
+
+    /**
+     * @var TimeoutException|null Exception during response sink write timeout.
+     */
+    public ?TimeoutException $sinkWriteTimeoutException = null;
+
+    /**
+     * @var \Throwable|null Exception during response sink write.
+     */
+    public ?\Throwable $sinkWriteException = null;
+
+    /**
+     * @var bool Whether the response sink accepted a different byte count.
+     */
+    public bool $sinkWriteIncomplete = false;
+
+    /**
+     * @var int Number of response body bytes accepted by the sink.
+     */
+    public int $responseBodyBytes = 0;
+
+    /**
+     * @var \OverflowException|null Unrepresentable response body size or byte count.
+     */
+    public ?\OverflowException $responseBodySizeException = null;
 
     /**
      * Attach a response to the easy handle based on the received headers.
@@ -128,44 +202,95 @@ final class EasyHandle
     public function createResponse(): void
     {
         $this->response = null;
+        $this->responseBodyBytes = 0;
+        $this->responseBodySizeException = null;
+        $this->responseHeaderException = null;
 
         [$ver, $status, $reason, $headers] = HeaderProcessor::parseHeaders($this->headers);
+        $normalizedKeys = HeaderProcessor::normalizeHeaderKeys($headers);
 
-        $normalizedKeys = Utils::normalizeHeaderKeys($headers);
+        // Non-101 informational responses precede the final response. Do not
+        // expose them as the response for a transfer that ends before the final
+        // response arrives. 101 switches protocol and is kept as terminal,
+        // unless it switches to h2c, the upgrade that libcurl itself requests
+        // for this handle: the response only follows that 101. libcurl can
+        // fall back to HTTP/1.1 within a transfer, where a 101 is terminal.
+        $upgradesToHttp2 = $this->requestsHttp2Upgrade
+            && isset($normalizedKeys['upgrade'])
+            && Utils::caselessContains(\implode(',', $headers[$normalizedKeys['upgrade']]), 'h2c');
+        if ($status < 200 && ($status !== 101 || $upgradesToHttp2)) {
+            return;
+        }
 
-        if (isset($this->options['decode_content']) && $this->options['decode_content'] !== false && isset($normalizedKeys['content-encoding'])) {
-            $headers['x-encoded-content-encoding'] = $headers[$normalizedKeys['content-encoding']];
-            unset($headers[$normalizedKeys['content-encoding']]);
-            if (isset($normalizedKeys['content-length'])) {
-                $headers['x-encoded-content-length'] = $headers[$normalizedKeys['content-length']];
-                foreach (\array_keys($headers) as $name) {
-                    if (Psr7\Utils::caselessEquals((string) $name, 'Content-Length')) {
-                        unset($headers[$name]);
-                    }
-                }
+        $framingFailure = null;
+        try {
+            $declaredLength = HeaderProcessor::validateResponseFraming($this->request->getMethod(), $status, $headers);
+            HeaderProcessor::assertContentLengthWithinPlatformLimit($declaredLength);
+        } catch (\RuntimeException $e) {
+            $framingFailure = $e;
+        }
+
+        $decodeContent = $this->options['decode_content'] ?? false;
+        if ($framingFailure === null && $decodeContent !== false && isset($normalizedKeys['content-encoding'])) {
+            $headers['x-encoded-content-encoding'] = HeaderProcessor::removeHeader('Content-Encoding', $headers);
+            $encodedContentLength = HeaderProcessor::removeHeader('Content-Length', $headers);
+            if ($encodedContentLength !== []) {
+                $headers['x-encoded-content-length'] = $encodedContentLength;
             }
         }
 
-        // Attach a response to the easy handle with the parsed headers.
-        $this->response = new Response(
-            $status,
-            $headers,
-            $this->sink,
-            $ver,
-            $reason
-        );
+        // Attach a response to the easy handle with the parsed headers. Any
+        // exception propagates to the caller (CurlFactory), which records it as
+        // the createResponseException — do not catch it here.
+        $responseFactory = self::requireResponseFactory($this->options[RequestOptions::RESPONSE_FACTORY] ?? new HttpFactory());
+        $response = $responseFactory->createResponse($status, $reason ?? '')->withProtocolVersion($ver);
+        foreach ($headers as $name => $value) {
+            $response = $response->withAddedHeader((string) $name, $value);
+        }
+        $this->response = $response->withBody($this->sink);
+
+        if ($framingFailure instanceof \OverflowException) {
+            $this->responseHeaderException = new ResponseException(
+                $framingFailure->getMessage(),
+                $this->request,
+                $this->response,
+                $framingFailure
+            );
+        } elseif ($framingFailure !== null) {
+            $this->responseHeaderException = new ResponseTransferException(
+                $framingFailure->getMessage(),
+                $this->request,
+                $this->response,
+                $framingFailure
+            );
+        }
     }
 
     /**
-     * @param string $name
-     *
-     * @return void
-     *
+     * @param mixed $factory
+     */
+    private static function requireResponseFactory($factory): ResponseFactoryInterface
+    {
+        if (!$factory instanceof ResponseFactoryInterface) {
+            throw new InvalidArgumentException(\sprintf(
+                '%s must be an instance of %s',
+                RequestOptions::RESPONSE_FACTORY,
+                ResponseFactoryInterface::class
+            ));
+        }
+
+        return $factory;
+    }
+
+    /**
      * @throws \BadMethodCallException
      */
-    public function __get($name)
+    public function __get(string $name): void
     {
-        $msg = $name === 'handle' ? 'The EasyHandle has been released' : 'Invalid property: '.$name;
+        $msg = $name === 'handle'
+            ? 'The EasyHandle has been released'
+            : \sprintf('Invalid property: %s', DiagnosticValue::escape($name));
+
         throw new \BadMethodCallException($msg);
     }
 }

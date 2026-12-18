@@ -44,6 +44,14 @@ composer.lock
 /include/vendor/erusev/parsedown-extra/tests/
 /include/vendor/algo26-matthias/idna-convert/.github/
 /include/vendor/algo26-matthias/idna-convert/tests/
+/include/vendor/guzzlehttp/guzzle/AGENTS.md
+/include/vendor/guzzlehttp/guzzle/CLAUDE.md
+/include/vendor/guzzlehttp/promises/AGENTS.md
+/include/vendor/guzzlehttp/promises/CLAUDE.md
+/include/vendor/guzzlehttp/promises/docs/
+/include/vendor/guzzlehttp/psr7/AGENTS.md
+/include/vendor/guzzlehttp/psr7/CLAUDE.md
+/include/vendor/guzzlehttp/psr7/docs/
 /include/vendor/html2text/html2text/test/
 /include/vendor/jakeasmith/http_build_url/tests/
 /include/vendor/maennchen/zipstream-php/.github/
@@ -55,7 +63,6 @@ composer.lock
 /include/vendor/netcarver/textile/docker/
 /include/vendor/openpsa/universalfeedcreator/.github/
 /include/vendor/openpsa/universalfeedcreator/test/
-/include/vendor/ipwsystems/oauth2-entraid-provider/tests/
 
 # Required for dev only
 #/include/vendor/rector
