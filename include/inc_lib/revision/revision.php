@@ -9,6 +9,6 @@
  *
  **/
 
-const PHPWCMS_VERSION = '1.9.59-dev';
-const PHPWCMS_RELEASE_DATE = '2026/12/08';
+const PHPWCMS_VERSION = '1.9.59';
+const PHPWCMS_RELEASE_DATE = '2026/12/18';
 const PHPWCMS_REVISION = '564';

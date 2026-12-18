@@ -3,7 +3,7 @@
 All notable changes to the phpwcms legacy line (PHP 7.4 and older installations) are documented in this file.
 New features land on the v1.10-dev branch instead.
 
-## [Unreleased]
+## [1.9.59] - 2026-12-18
 
 ### Changed
 - **Composer Dependencies:** `league/commonmark` 2.10.11 → 2.10.15, `netcarver/textile` 4.1.13 → 4.1.19. `netcarver/textile` 4.1.19 includes the fix for advisory PKSA-5ggd-r87z-3hk2. Constraints state the installed versions as caret ranges. `composer audit` is clean.
