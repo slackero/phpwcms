@@ -35,6 +35,11 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
         array (
             'ZipStream\\' => 10,
         ),
+        'V' => 
+        array (
+            'Voku\\PortableUtf8EmojiData\\' => 27,
+            'Voku\\PortableAsciiMappingData\\' => 30,
+        ),
         'S' => 
         array (
             'Symfony\\Polyfill\\Php82\\' => 23,
@@ -119,6 +124,14 @@ class ComposerStaticInit4def32311bac7f87a2f7ece3f7fae4df
         'ZipStream\\' => 
         array (
             0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
+        ),
+        'Voku\\PortableUtf8EmojiData\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/voku/portable-utf8-emoji-data/src',
+        ),
+        'Voku\\PortableAsciiMappingData\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/voku/portable-ascii-mapping-data/src',
         ),
         'Symfony\\Polyfill\\Php82\\' => 
         array (

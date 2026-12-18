@@ -259,7 +259,7 @@ check(isset($composer['require']['voku/anti-xss']), 'voku/anti-xss remains a Com
 check($isTaggedCaret($composer['require']['mklkj/tinymce-i18n'] ?? ''), 'tinymce-i18n is pinned to a tagged release range');
 check($isTaggedCaret($composer['require']['simplepie/simplepie'] ?? '') && $floorAtLeast($composer['require']['simplepie/simplepie'] ?? '', '1.9.0'), 'simplepie is pinned to a tagged release range');
 check($isTaggedCaret($composer['require']['phpmailer/phpmailer'] ?? '') && $floorAtLeast($composer['require']['phpmailer/phpmailer'] ?? '', '7.5.0'), 'phpmailer constraint includes the 7.4+ security fixes');
-check((($composer['require']['netcarver/textile'] ?? '') === '^4.1.13'), 'textile constraint includes the 4.1.10+ security fix');
+check($isTaggedCaret($composer['require']['netcarver/textile'] ?? '') && $floorAtLeast($composer['require']['netcarver/textile'] ?? '', '4.1.10'), 'textile constraint includes the 4.1.10+ security fix');
 
 check(is_dir($root . '/template/lib/cookieconsent2'), 'legacy cookieconsent2 assets are preserved');
 check(is_dir($root . '/phpwcms-extended/phpwcms-fancyBox'), 'fancyBox extension is preserved for compatibility');
