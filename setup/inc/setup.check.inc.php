@@ -59,8 +59,8 @@ if (isset($step)) {
         //superuser settings
         if(isset($_POST['admin_name'])) {
 
-            $phpwcms['admin_name'] = empty($_POST['admin_name']) ? $phpwcms['admin_name'] : slweg($_POST['admin_name']);
-            $phpwcms['admin_user'] = empty($_POST['admin_user']) ? $phpwcms['admin_user'] : slweg($_POST['admin_user']);
+            $phpwcms['admin_name'] = empty($_POST['admin_name']) ? $phpwcms['admin_name'] : setup_slweg($_POST['admin_name']);
+            $phpwcms['admin_user'] = empty($_POST['admin_user']) ? $phpwcms['admin_user'] : setup_slweg($_POST['admin_user']);
 
             $admin_pass        = (string) ($_POST['admin_pass'] ?? '');
             $admin_pass_repeat = (string) ($_POST['admin_passrepeat'] ?? '');
@@ -68,10 +68,10 @@ if (isset($step)) {
             if ($admin_pass === '' || $admin_pass !== $admin_pass_repeat) {
                 $admin_err_pass = 1;
             } else {
-                $phpwcms['admin_pass'] = password_hash(slweg($admin_pass), PASSWORD_DEFAULT);
+                $phpwcms['admin_pass'] = password_hash(setup_slweg($admin_pass), PASSWORD_DEFAULT);
             }
 
-            $phpwcms['admin_email'] = clean_slweg($_POST['admin_email'] ?? '');
+            $phpwcms['admin_email'] = setup_clean_slweg($_POST['admin_email'] ?? '');
 
             if (empty($admin_err_pass) && empty($_SESSION['admin_save'])) {
                 write_conf_file($phpwcms);
@@ -82,19 +82,19 @@ if (isset($step)) {
 
         // main settings
 
-        $phpwcms['db_host'] = slweg($_POST['db_host']);
+        $phpwcms['db_host'] = setup_slweg($_POST['db_host']);
         $phpwcms['db_port'] = empty($_POST['db_port']) ? 3306 : (int)$_POST['db_port'];
-        $phpwcms['db_user'] = slweg($_POST['db_user']);
-        $phpwcms['db_pass'] = slweg($_POST['db_pass']);
-        $phpwcms['db_table'] = slweg($_POST['db_table']);
-        $phpwcms['db_prepend'] = setup_normalize_table_prefix(slweg($_POST['db_prepend'] ?? ''));
+        $phpwcms['db_user'] = setup_slweg($_POST['db_user']);
+        $phpwcms['db_pass'] = setup_slweg($_POST['db_pass']);
+        $phpwcms['db_table'] = setup_slweg($_POST['db_table']);
+        $phpwcms['db_prepend'] = setup_normalize_table_prefix(setup_slweg($_POST['db_prepend'] ?? ''));
         $phpwcms['db_pers'] = empty($_POST['db_pers']) ? 0 : 1;
 
         $phpwcms['charset'] = 'utf-8'; // Fixed
         $phpwcms['db_charset'] = 'utf8mb4';
 
         if (!empty($_POST['default_lang'])) {
-            $phpwcms['default_lang'] = clean_slweg($_POST['default_lang']);
+            $phpwcms['default_lang'] = setup_clean_slweg($_POST['default_lang']);
             $_collation_warning = false;
         } elseif (!empty($_POST['charset'])) {
             $phpwcms['default_lang'] = substr($_POST['charset'], 0, 2);
@@ -106,7 +106,7 @@ if (isset($step)) {
         if (!empty($_POST['allowed_lang']) && is_array($_POST['allowed_lang'])) {
             $cleaned_allowed = [];
             foreach ($_POST['allowed_lang'] as $al) {
-                $cal = clean_slweg($al);
+                $cal = setup_clean_slweg($al);
                 if (!empty($cal)) {
                     $cleaned_allowed[] = $cal;
                 }
@@ -123,7 +123,7 @@ if (isset($step)) {
         }
 
         if (!empty($_POST['collation']) && preg_match('/^utf8mb4[a-zA-Z0-9_]*$/i', $_POST['collation'])) {
-            $phpwcms['db_collation'] = clean_slweg($_POST['collation']);
+            $phpwcms['db_collation'] = setup_clean_slweg($_POST['collation']);
         } elseif (empty($phpwcms['db_collation'])) {
             $phpwcms['db_collation'] = 'utf8mb4_unicode_ci';
         }
@@ -369,7 +369,7 @@ if (isset($step)) {
 
     if($step == 3 && $do) {
 
-        // validate the raw input; clean_slweg() strips markup and would hide
+        // validate the raw input; setup_clean_slweg() strips markup and would hide
         // why a value is rejected
         $submitted_site = (string)($_POST['site'] ?? '');
         if (trim($submitted_site) !== '' && !setup_site_url_is_valid($submitted_site)) {
@@ -378,21 +378,21 @@ if (isset($step)) {
             $site_err = 1;
             $err      = 1;
         }
-        $phpwcms['site'] = clean_slweg($submitted_site);
+        $phpwcms['site'] = setup_clean_slweg($submitted_site);
 
         if (!empty($_POST['php_timezone']) && in_array($_POST['php_timezone'], DateTimeZone::listIdentifiers(), true)) {
-            $phpwcms['php_timezone'] = clean_slweg($_POST['php_timezone']);
+            $phpwcms['php_timezone'] = setup_clean_slweg($_POST['php_timezone']);
         }
 
-        $phpwcms['SMTP_FROM_EMAIL'] = clean_slweg($_POST['smtp_from_email']);
+        $phpwcms['SMTP_FROM_EMAIL'] = setup_clean_slweg($_POST['smtp_from_email']);
         if(!$phpwcms['SMTP_FROM_EMAIL']) {
             $phpwcms['SMTP_FROM_EMAIL'] = $phpwcms['admin_email'];
         }
-        $phpwcms['SMTP_FROM_NAME'] = clean_slweg($_POST['smtp_from_name']);
+        $phpwcms['SMTP_FROM_NAME'] = setup_clean_slweg($_POST['smtp_from_name']);
         if(!$phpwcms['SMTP_FROM_NAME']) {
             $phpwcms['SMTP_FROM_NAME'] = 'webmaster';
         }
-        $phpwcms['SMTP_HOST'] = clean_slweg($_POST['smtp_host']);
+        $phpwcms['SMTP_HOST'] = setup_clean_slweg($_POST['smtp_host']);
         if(!$phpwcms['SMTP_HOST']) {
             $phpwcms['SMTP_HOST'] = 'localhost';
         }
@@ -400,24 +400,24 @@ if (isset($step)) {
         if(!$phpwcms['SMTP_PORT']) {
             $phpwcms['SMTP_PORT'] = 25;
         }
-        $phpwcms['SMTP_MAILER'] = clean_slweg($_POST['smtp_mailer']);
+        $phpwcms['SMTP_MAILER'] = setup_clean_slweg($_POST['smtp_mailer']);
         if(!$phpwcms['SMTP_MAILER']) {
             $phpwcms['SMTP_MAILER'] = 'mail';
         }
         $phpwcms['SMTP_AUTH'] = empty($_POST['smtp_auth']) ? 0 : 1;
-        $phpwcms['SMTP_USER'] = slweg($_POST['smtp_user']);
-        $phpwcms['SMTP_PASS'] = slweg($_POST['smtp_pass']);
-        $phpwcms['SMTP_SECURE'] = clean_slweg($_POST['smtp_secure']);
+        $phpwcms['SMTP_USER'] = setup_slweg($_POST['smtp_user']);
+        $phpwcms['SMTP_PASS'] = setup_slweg($_POST['smtp_pass']);
+        $phpwcms['SMTP_SECURE'] = setup_clean_slweg($_POST['smtp_secure']);
         if (isset($_POST['brand_name'])) {
-            $phpwcms['brand_name'] = clean_slweg($_POST['brand_name']);
+            $phpwcms['brand_name'] = setup_clean_slweg($_POST['brand_name']);
             $_SESSION['brand_name'] = $phpwcms['brand_name'];
         }
         if (isset($_POST['brand_url'])) {
-            $phpwcms['brand_url'] = clean_slweg($_POST['brand_url']);
+            $phpwcms['brand_url'] = setup_clean_slweg($_POST['brand_url']);
             $_SESSION['brand_url'] = $phpwcms['brand_url'];
         }
         if (isset($_POST['brand_copyright'])) {
-            $phpwcms['brand_copyright'] = clean_slweg($_POST['brand_copyright']);
+            $phpwcms['brand_copyright'] = setup_clean_slweg($_POST['brand_copyright']);
             $_SESSION['brand_copyright'] = $phpwcms['brand_copyright'];
         }
 
@@ -433,13 +433,13 @@ if (isset($step)) {
         // a partial POST must not rewrite conf.inc.php
         $paths_ok = isset($_POST['doc_root'], $_POST['root'], $_POST['file_path'], $_POST['templates'], $_POST['ftp_path']);
 
-        $phpwcms['DOC_ROOT']       = rtrim(clean_slweg($_POST['doc_root'] ?? ''), '/');
-        $phpwcms['root']           = trim(clean_slweg($_POST['root'] ?? ''), '/');
-        $phpwcms['file_path']      = trim(clean_slweg($_POST['file_path'] ?? ''), '/');
-        $phpwcms['templates']      = trim(clean_slweg($_POST['templates'] ?? ''), '/');
-        $phpwcms['ftp_path']       = trim(clean_slweg($_POST['ftp_path'] ?? ''), '/');
+        $phpwcms['DOC_ROOT']       = rtrim(setup_clean_slweg($_POST['doc_root'] ?? ''), '/');
+        $phpwcms['root']           = trim(setup_clean_slweg($_POST['root'] ?? ''), '/');
+        $phpwcms['file_path']      = trim(setup_clean_slweg($_POST['file_path'] ?? ''), '/');
+        $phpwcms['templates']      = trim(setup_clean_slweg($_POST['templates'] ?? ''), '/');
+        $phpwcms['ftp_path']       = trim(setup_clean_slweg($_POST['ftp_path'] ?? ''), '/');
         if (isset($_POST['cdn_image_url'])) {
-            $phpwcms['cdn_image_url'] = rtrim(clean_slweg($_POST['cdn_image_url']), '/');
+            $phpwcms['cdn_image_url'] = rtrim(setup_clean_slweg($_POST['cdn_image_url']), '/');
         }
 
         $phpwcms['file_path']      = ($phpwcms['file_path']) ?: 'filearchive';
@@ -447,7 +447,7 @@ if (isset($step)) {
         $phpwcms['content_path']   = ($phpwcms['content_path']) ?: 'content';
         $phpwcms['cimage_path']    = ($phpwcms['cimage_path']) ?: 'images';
         $phpwcms['ftp_path']       = ($phpwcms['ftp_path']) ?: 'upload';
-        $phpwcms['storage_path']   = trim(clean_slweg($_POST['storage_path'] ?? '')) ?: '../phpwcms-storage';
+        $phpwcms['storage_path']   = trim(setup_clean_slweg($_POST['storage_path'] ?? '')) ?: '../phpwcms-storage';
 
         // private storage lives outside the document root; create it now and
         // block the installer when it cannot be created or is not writable

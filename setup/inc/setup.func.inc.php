@@ -103,7 +103,7 @@ function check_file_status($path) {
     return 0;
 }
 
-function slweg($string_wo_slashes_weg, $string_laenge = 0) {
+function setup_slweg($string_wo_slashes_weg, $string_laenge = 0) {
     $string_wo_slashes_weg = trim($string_wo_slashes_weg);
     if ($string_laenge) {
         $string_wo_slashes_weg = substr($string_wo_slashes_weg, 0, $string_laenge);
@@ -111,7 +111,7 @@ function slweg($string_wo_slashes_weg, $string_laenge = 0) {
     return $string_wo_slashes_weg;
 }
 
-function clean_slweg($string_wo_slashes_weg, $string_laenge = 0, $trim = true) {
+function setup_clean_slweg($string_wo_slashes_weg, $string_laenge = 0, $trim = true) {
     $string_wo_slashes_weg = (string)$string_wo_slashes_weg;
     $string_wo_slashes_weg = phpwcms_strip_tags($string_wo_slashes_weg);
     if ($trim) {
