@@ -41,7 +41,7 @@ Image tooling beyond GD: ImageMagick and GhostScript extend supported input form
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, oauth2 providers (Google, Microsoft Entra ID).
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, league/oauth2-client with the Google provider. The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
 
 The shipped vendor tree carries local security backports for CVE-2026-111234 (SimplePie rejects non-http(s) feed URLs) and CVE-2026-142188 (HTMLPurifier host blacklist is case-insensitive) until fixed upstream releases exist. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 

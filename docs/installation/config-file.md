@@ -279,7 +279,7 @@ See [SEO settings](../administration/seo-settings.md).
 
 ### XOAUTH2 with Microsoft Entra ID
 
-Register an application in the Microsoft Entra admin center, grant the delegated `https://outlook.office.com/SMTP.Send` permission and create a client secret. Generate the refresh token on the server:
+Register an application in the Microsoft Entra admin center, grant the delegated `https://outlook.office.com/SMTP.Send` permission and create a client secret. The Entra ID provider is bundled with phpwcms, so no additional package is required. Generate the refresh token on the server:
 
 ```bash
 php bin/get-oauth-token.php --provider=azure --client-id=<id> --client-secret=<secret> --tenant-id=<tenant>
