@@ -36,7 +36,13 @@ final class HttpFactory implements RequestFactoryInterface, ResponseFactoryInter
             $size = $stream->getSize();
         }
 
-        return new UploadedFile($stream, $size, $error, $clientFilename, $clientMediaType);
+        return new UploadedFile(
+            $stream,
+            Integers::assertOptionalNonNegativeSize($size, 'Uploaded file size'),
+            $error,
+            $clientFilename,
+            $clientMediaType
+        );
     }
 
     public function createStream(string $content = ''): StreamInterface
@@ -50,7 +56,7 @@ final class HttpFactory implements RequestFactoryInterface, ResponseFactoryInter
             $resource = Utils::tryFopen($file, $mode);
         } catch (\RuntimeException $e) {
             if ('' === $mode || false === \in_array($mode[0], ['r', 'w', 'a', 'x', 'c'], true)) {
-                throw new \InvalidArgumentException(sprintf('Invalid file opening mode "%s"', $mode), 0, $e);
+                throw new \InvalidArgumentException(sprintf('Invalid file opening mode: %s', DiagnosticValue::escape($mode)), 0, $e);
             }
 
             throw $e;
@@ -64,14 +70,26 @@ final class HttpFactory implements RequestFactoryInterface, ResponseFactoryInter
         return Utils::streamFor($resource);
     }
 
-    public function createServerRequest(string $method, $uri, array $serverParams = []): ServerRequestInterface
-    {
+    public function createServerRequest(
+        string $method,
+        #[\SensitiveParameter]
+        $uri,
+        #[\SensitiveParameter]
+        array $serverParams = []
+    ): ServerRequestInterface {
         if (empty($method)) {
             if (!empty($serverParams['REQUEST_METHOD'])) {
                 $method = $serverParams['REQUEST_METHOD'];
             } else {
                 throw new \InvalidArgumentException('Cannot determine HTTP method');
             }
+        }
+
+        if (is_string($uri)) {
+            // A peer must not be able to raise the URI deprecations.
+            $uri = (new ErrorScope(\E_USER_DEPRECATED))->run(static function () use ($uri): Uri {
+                return new Uri($uri);
+            });
         }
 
         return new ServerRequest($method, $uri, [], null, '1.1', $serverParams);
@@ -82,13 +100,18 @@ final class HttpFactory implements RequestFactoryInterface, ResponseFactoryInter
         return new Response($code, [], null, '1.1', $reasonPhrase);
     }
 
-    public function createRequest(string $method, $uri): RequestInterface
-    {
+    public function createRequest(
+        string $method,
+        #[\SensitiveParameter]
+        $uri
+    ): RequestInterface {
         return new Request($method, $uri);
     }
 
-    public function createUri(string $uri = ''): UriInterface
-    {
+    public function createUri(
+        #[\SensitiveParameter]
+        string $uri = ''
+    ): UriInterface {
         return new Uri($uri);
     }
 }
