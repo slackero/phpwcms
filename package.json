@@ -15,8 +15,8 @@
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
-    "ace-builds": "^1.44.0",
-    "bootstrap-icons": "^1.13.1",
+    "ace-builds": "^1.45.2",
+    "bootstrap-icons": "^1.13.2",
     "bootstrap": "^5.3.9",
     "dayjs": "^1.11.23",
     "dropzone": "^5.9.3",
@@ -26,10 +26,10 @@
     "jquery37": "npm:jquery@3.7.1",
     "jquery38": "npm:jquery@^3.8.0",
     "jquery41": "npm:jquery@^4.1.0",
-    "lightningcss": "^1.29.2",
-    "terser": "^5.51.2",
+    "lightningcss": "^1.33.0",
+    "terser": "^5.51.4",
     "tom-select": "^2.7.0",
     "vanilla-cookieconsent": "^3.3.1",
-    "video.js": "^8.23.9"
+    "video.js": "^8.24.2"
   }
 }
