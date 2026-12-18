@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.11] - 2026-12-18
 
 ### Added
 - **jQuery 4.1 frontend option:** `jquery41` (`npm:jquery@^4.1.0`) ships `template/lib/jquery/jquery-4.1.0(.slim).min.js` with jQuery Migrate 4.0.2 and is selectable per template; the backend moves to jQuery 3.8.0. Existing 3.7.1, 3.8.0 and 4.0.0 copies stay selectable, nothing was removed, and unknown library names fall back along the shipped lines.
