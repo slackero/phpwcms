@@ -109,10 +109,10 @@ if(has_admin_permission('adm') || has_admin_permission('filedelete')) { // If us
 
     $phpwcms['trash_delete_files'] = empty($phpwcms['trash_delete_files']) ? false : true;
 
-    //move deleted files into final deletion directory
+    //move deleted and replaced files into final deletion directory
     if(isset($_GET['movedeletedfiles']) && intval($_GET['movedeletedfiles']) === intval($_SESSION["wcs_user_id"])) {
 
-        $result = _dbQuery("SELECT * FROM ".DB_PREPEND."file WHERE f_trash=9 AND f_kid=1");
+        $result = _dbQuery("SELECT * FROM ".DB_PREPEND."file WHERE f_trash IN (5,9) AND f_kid=1");
 
         if(isset($result[0]['f_id'])) {
 
