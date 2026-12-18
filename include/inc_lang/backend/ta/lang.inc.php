@@ -776,6 +776,8 @@ $BL['be_newsletter_attention1']    = 'அனுப்பும் முன் �
 $BL['be_newsletter_testemail']     = 'சோதனை மின்னஞ்சல்';
 $BL['be_newsletter_sendnlbutton']  = 'செய்திமடலை அனுப்பு';
 $BL['be_newsletter_sendprocess']   = 'அனுப்பும் செயல்முறை';
+$BL['be_newsletter_sendbusy']    = 'இந்தச் செய்திமடலின் அனுப்புதல் ஏற்கனவே நடைபெறுகிறது.';
+$BL['be_newsletter_sendhint']   = 'பொத்தானை இயக்க சரியான சோதனை மின்னஞ்சல் முகவரியை உள்ளிடவும் அல்லது அனுப்புவதை உறுதிப்படுத்தவும்.';
 $BL['be_newsletter_loop']        = 'சுழற்சி';
 $BL['be_newsletter_pause']       = 'இடைநிறுத்தம்:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">எச்சரிக்கை!</strong> அனுப்பும் செயல்முறையை நிறுத்த வேண்டாம்.';

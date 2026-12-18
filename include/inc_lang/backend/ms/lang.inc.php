@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'Sila simpan sebarang perubahan sebelum men
 $BL['be_newsletter_testemail']     = 'E-mel ujian';
 $BL['be_newsletter_sendnlbutton']  = 'Hantar surat berita';
 $BL['be_newsletter_sendprocess']   = 'Proses penghantaran';
+$BL['be_newsletter_sendbusy']    = 'Penghantaran surat berita ini sedang berjalan.';
+$BL['be_newsletter_sendhint']   = 'Masukkan alamat e-mel ujian yang sah atau sahkan penghantaran untuk mendayakan butang.';
 $BL['be_newsletter_loop']        = 'gelung';
 $BL['be_newsletter_pause']       = 'Jeda:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Perhatian!</strong> Jangan hentikan proses penghantaran.';

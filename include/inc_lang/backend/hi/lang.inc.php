@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'कृपया भेजने से प
 $BL['be_newsletter_testemail']     = 'परीक्षण ईमेल';
 $BL['be_newsletter_sendnlbutton']  = 'न्यूज़लेटर भेजें';
 $BL['be_newsletter_sendprocess']   = 'भेजने की प्रक्रिया';
+$BL['be_newsletter_sendbusy']    = 'इस न्यूज़लेटर का प्रसारण पहले से चल रहा है।';
+$BL['be_newsletter_sendhint']   = 'बटन सक्षम करने के लिए एक मान्य परीक्षण ईमेल पता दर्ज करें या भेजने की पुष्टि करें।';
 $BL['be_newsletter_loop']        = 'लूप';
 $BL['be_newsletter_pause']       = 'विराम:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">ध्यान दें!</strong> कृपया भेजने की प्रक्रिया को न रोकें।';

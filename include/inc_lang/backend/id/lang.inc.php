@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'Jika Anda membuat perubahan pada data di a
 $BL['be_newsletter_testemail']     = 'Email uji';
 $BL['be_newsletter_sendnlbutton']  = 'Kirim buletin';
 $BL['be_newsletter_sendprocess']   = 'Proses pengiriman';
+$BL['be_newsletter_sendbusy']    = 'Pengiriman buletin ini sedang berlangsung.';
+$BL['be_newsletter_sendhint']   = 'Masukkan alamat email uji yang valid atau konfirmasi pengiriman untuk mengaktifkan tombol.';
 $BL['be_newsletter_loop']        = 'putaran';
 $BL['be_newsletter_pause']       = 'Jeda:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Perhatian!</strong> Harap jangan menghentikan proses pengiriman.';

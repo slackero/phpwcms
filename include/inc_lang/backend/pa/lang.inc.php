@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = 'ਕਿਰਪਾ ਕਰਕੇ ਭੇਜਣ 
 $BL['be_newsletter_testemail']     = 'ਟੈਸਟ ਈਮੇਲ';
 $BL['be_newsletter_sendnlbutton']  = 'ਨਿਊਜ਼ਲੈਟਰ ਭੇਜੋ';
 $BL['be_newsletter_sendprocess']   = 'ਭੇਜਣ ਦੀ ਪ੍ਰਕਿਰਿਆ';
+$BL['be_newsletter_sendbusy']    = 'ਇਸ ਨਿਊਜ਼ਲੈਟਰ ਦੀ ਭੇਜਣ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਹੀ ਹੈ।';
+$BL['be_newsletter_sendhint']   = 'ਬਟਨ ਸਮਰੱਥ ਕਰਨ ਲਈ ਇੱਕ ਵੈਧ ਟੈਸਟ ਈ-ਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ ਜਾਂ ਭੇਜਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
 $BL['be_newsletter_loop']        = 'ਲੂਪ';
 $BL['be_newsletter_pause']       = 'ਵਿਰਾਮ:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">ਧਿਆਨ ਦਿਓ!</strong> ਭੇਜਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਨਾ ਰੋਕੋ।';

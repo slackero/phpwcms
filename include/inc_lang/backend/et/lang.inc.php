@@ -721,6 +721,8 @@ $BL['be_newsletter_attention1']    = 'Kui oled teinud muudatusi, palun salvesta 
 $BL['be_newsletter_testemail']     = 'Test e-mail';
 $BL['be_newsletter_sendnlbutton']  = 'Saada uudiskiri';
 $BL['be_newsletter_sendprocess']   = 'Saadan';
+$BL['be_newsletter_sendbusy']    = 'Selle uudiskirja saatmine on juba käimas.';
+$BL['be_newsletter_sendhint']   = 'Sisestage kehtiv test-e-posti aadress või kinnitage saatmine, et nuppu lubada.';
 $BL['be_newsletter_loop']        = 'tsükkel';
 $BL['be_newsletter_pause']       = 'Paus:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Tähelepanu!</strong> Ära katkesta kuni uudiskirja saatmine pole õnnelikult lõpule jõudnud. Vastasel korral loetakse sessioon ebaõnnestunuks ja järgmine kord saadetakse sama uudiskiri uuesti!.';

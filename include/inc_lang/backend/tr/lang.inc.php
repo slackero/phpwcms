@@ -724,6 +724,8 @@ $BL['be_newsletter_attention1']    = 'Yukarıdaki bülten verilerinde değişikl
 $BL['be_newsletter_testemail']     = 'Test e-postası';
 $BL['be_newsletter_sendnlbutton']  = 'B&uuml;lteni g&ouml;nder';
 $BL['be_newsletter_sendprocess']   = 'Gönderme işlemi';
+$BL['be_newsletter_sendbusy']    = 'Bu bülten için zaten bir gönderim sürüyor.';
+$BL['be_newsletter_sendhint']   = 'Düğmeyi etkinleştirmek için geçerli bir test e-posta adresi girin veya gönderimi onaylayın.';
 $BL['be_newsletter_loop']        = 'döngü';
 $BL['be_newsletter_pause']       = 'Duraklat:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Dikkat!</strong> Gönderme islemini durdurun. Haberi iki yada daha fazla kullaniciya göndermenin baska bir yolu var. Gönderme isleminiz iptal edildi ancak tüm kayitli alicilar oturum dizi içerisine kaydedildi.';

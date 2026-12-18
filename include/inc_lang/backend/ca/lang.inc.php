@@ -719,6 +719,8 @@ $BL['be_newsletter_attention1']    = 'Si heu fet canvis en las dades d’aquest 
 $BL['be_newsletter_testemail']     = 'Comprovar adreça';
 $BL['be_newsletter_sendnlbutton']  = 'Enviar butlletí';
 $BL['be_newsletter_sendprocess']   = 'Procés d’enviar';
+$BL['be_newsletter_sendbusy']    = 'Ja s’està enviant aquest butlletí.';
+$BL['be_newsletter_sendhint']   = 'Introduïu una adreça de correu de prova vàlida o confirmeu l’enviament per activar el botó.';
 $BL['be_newsletter_loop']        = 'bucle';
 $BL['be_newsletter_pause']       = 'Pausa:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Atenció!</strong> No atureu el procés d’enviar. Si ho feu, és possible que un mateix destinatari rebi el butlletí més de dues vegades. Quan falla una tramesa, les adreces pendents d’enviar es conserven en un array de sessió i es tornen a utilitzar si repetiu immadiatament el procés d’enviar.';

@@ -724,6 +724,8 @@ $BL['be_newsletter_attention1']    = 'Daca ai facut modificari in newsletterul d
 $BL['be_newsletter_testemail']     = 'E-mail de test';
 $BL['be_newsletter_sendnlbutton']  = 'Trimite newsletter';
 $BL['be_newsletter_sendprocess']   = 'Proces trimitere';
+$BL['be_newsletter_sendbusy']    = 'Trimiterea acestui newsletter este deja în curs.';
+$BL['be_newsletter_sendhint']   = 'Introduceți o adresă de e-mail de test validă sau confirmați trimiterea pentru a activa butonul.';
 $BL['be_newsletter_loop']        = 'buclă';
 $BL['be_newsletter_pause']       = 'Pauză:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Atentie!</strong> Va rugam nu opriti procesul de trimitere. In caz contrar e posibil sa trimiti newsletterul de el putin 2-ori la un destinatar. Cand trimiterea esueaza toti distribuitorii neprocesati sunt stocati intr-o sesiune si vor fi folositi la o o noua trimitere.';

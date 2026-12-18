@@ -721,6 +721,8 @@ $BL['be_newsletter_attention1']    = 'Pokud jste provedli změny ve vrchních da
 $BL['be_newsletter_testemail']     = 'Testovací e-mail';
 $BL['be_newsletter_sendnlbutton']  = 'Odeslat newsletter';
 $BL['be_newsletter_sendprocess']   = 'Proces odesílání';
+$BL['be_newsletter_sendbusy']    = 'Odesílání tohoto newsletteru již probíhá.';
+$BL['be_newsletter_sendhint']   = 'Zadejte platnou testovací e-mailovou adresu nebo potvrďte odeslání pro aktivaci tlačítka.';
 $BL['be_newsletter_loop']        = 'smyčka';
 $BL['be_newsletter_pause']       = 'Pauza:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Výstraha!</strong> Prosím nezastavujte proces odesílání. Jinak je moné e zalete newsletter víckrát ne jednou! Pokud odesílíní sele, vichni nedoručení příjemcové jsou uloeni odelete newsletter jetě jednou.';

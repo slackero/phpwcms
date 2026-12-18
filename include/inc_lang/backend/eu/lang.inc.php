@@ -762,6 +762,8 @@ $BL['be_newsletter_attention1']    = 'Si ha realizado cambios en los datos del b
 $BL['be_newsletter_testemail']     = 'Correo de prueba';
 $BL['be_newsletter_sendnlbutton']  = 'Enviar bolet&iacute;n';
 $BL['be_newsletter_sendprocess']   = 'Proceso de env&iacute;o';
+$BL['be_newsletter_sendbusy']    = 'Buletin honen bidalketa martxan dago jada.';
+$BL['be_newsletter_sendhint']   = 'Sartu probako helbide elektroniko baliozkoa edo berretsi bidalketa botoia gaitzeko.';
 $BL['be_newsletter_loop']        = 'begizta';
 $BL['be_newsletter_pause']       = 'Pausa:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">&Iexcl;Atenci&oacute;n!</strong> Por favor, no detenga el proceso de env&iacute;o. De lo contrario, es posible que env&iacute;e el bolet&iacute;n m&aacute;s de dos veces a un destinatario. Si el env&iacute;o falla, todos los destinatarios no alcanzados se guardar&aacute;n en un arreglo de sesi&oacute;n y se utilizar&aacute;n si vuelve a enviar inmediatamente.';

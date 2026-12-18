@@ -766,6 +766,8 @@ $BL['be_newsletter_attention1']    = '如果您修改了上方期刊内容，请
 $BL['be_newsletter_testemail']     = '测试接收邮箱';
 $BL['be_newsletter_sendnlbutton']  = '发送期刊';
 $BL['be_newsletter_sendprocess']   = '发送进度';
+$BL['be_newsletter_sendbusy']    = '该新闻稿已在发送中。';
+$BL['be_newsletter_sendhint']   = '输入有效的测试电子邮件地址或确认发送后，按钮才会启用。';
 $BL['be_newsletter_loop']        = '循环';
 $BL['be_newsletter_pause']       = '暂停：';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">注意！</strong> 发送过程中请勿中断操作，否则可能导致同一收件人收到重复邮件。如果发送失败，未送达的收件人将被保存在会话中以便再次重试。';

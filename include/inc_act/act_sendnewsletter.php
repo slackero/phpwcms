@@ -73,7 +73,7 @@ if(!$newsletter) {
 
 } elseif(has_admin_permission('nl') || has_admin_permission('adm')) {
 
-    $notest     = 1;
+    $is_test    = false;
     $recipient  = array();
     $loop       = isset($_GET['loop']) ? intval($_GET['loop']) : 0;
     if(!$loop && @ini_get('safe_mode') == '1') {
@@ -81,10 +81,25 @@ if(!$newsletter) {
     }
     $pause      = isset($_GET['pause']) ? intval($_GET['pause']) : 1;
 
+    // serialize send requests for this newsletter; the advisory lock is
+    // released when the connection closes or explicitly at the end
+    $newsletter_lock = 'phpwcms_nl_send_'.$newsletter_id;
+    $lock_row = _dbQuery('SELECT GET_LOCK('._dbEscape($newsletter_lock).', 0) AS send_lock', 'ROW');
+    if($lock_row === false) {
+        echo '<p><strong>'.$BL['be_msg_err'].'</strong></p>';
+        echo '</body></html>';
+        exit();
+    }
+    if(empty($lock_row[0][0] ?? null)) {
+        echo '<p><strong>'.$BL['be_newsletter_sendbusy'].'</strong></p>';
+        echo '</body></html>';
+        exit();
+    }
+
     //check if a test email should be send
     if(!empty($_GET['send_testemail'])) {
 
-        $notest = 0;
+        $is_test = true;
 
         $test_email_error = array();
         $test_email = clean_slweg($_GET['send_testemail']);
@@ -109,7 +124,11 @@ if(!$newsletter) {
         }
 
         if(count($test_email_error)) {
-            echo str_replace('###TEST###', '&nbsp;&#8226; '.implode('&nbsp;&#8226; ', $test_email_error), $BL['be_newsletter_testerror']);
+            echo str_replace(
+                '###TEST###',
+                '&nbsp;&#8226; '.implode('&nbsp;&#8226; ', array_map('html', $test_email_error)),
+                $BL['be_newsletter_testerror']
+            );
         }
 
 
@@ -150,10 +169,22 @@ if(!$newsletter) {
 
     if(count($recipient)) {
 
-        echo '<p><strong>'.$BL['be_newsletter_to'].': </strong><p>';
+        echo '<p><strong>'.$BL['be_newsletter_to'].': </strong></p>';
 
-        // check for newsletter template
-        if(!empty($newsletter['newsletter_vars']['template']) && ($template = @file_get_contents(PHPWCMS_TEMPLATE.'inc_newsletter/'.$newsletter['newsletter_vars']['template'].'/newsletter.tmpl'))) {
+        // check for newsletter template; the stored name must be a plain
+        // directory below inc_newsletter, never a traversal path
+        $newsletter_template = (string)($newsletter['newsletter_vars']['template'] ?? '');
+        $newsletter_template_file = PHPWCMS_TEMPLATE.'inc_newsletter/'.$newsletter_template.'/newsletter.tmpl';
+        $newsletter_template_valid = $newsletter_template !== ''
+            && $newsletter_template !== '.'
+            && $newsletter_template !== '..'
+            && strpos($newsletter_template, "\0") === false
+            && basename($newsletter_template) === $newsletter_template;
+        if($newsletter_template_valid && is_file($newsletter_template_file)) {
+            $template = file_get_contents($newsletter_template_file);
+            if($template === false) {
+                $template = '';
+            }
             $template_html = trim(get_tmpl_section('HTML', $template));
             $template_text = trim(get_tmpl_section('TEXT', $template));
             if($template_html) {
@@ -175,42 +206,49 @@ if(!$newsletter) {
         $mail->SMTPKeepAlive = true;
 
         $x = 0;
+        $send_aborted = false;
 
         foreach($recipient as $value) {
 
-            if($x === 20) {
+            if($x > 0 && $x % 20 === 0) {
                 $mail->smtpClose(); // Manually close the SMTP connection
                 $mail->SMTPKeepAlive = true;
-            }
-
-            $mail->addAddress($value['address_email'], $value['address_name']);
-
-            if($newsletter['newsletter_vars']['html'] && $newsletter['newsletter_vars']['text']) {
-                //send both TEXT and HTML part
-                $mail->Body =    build_email_text($newsletter['newsletter_vars']['html'], $value, true);
-                $mail->AltBody = build_email_text($newsletter['newsletter_vars']['text'], $value);
-                $mail->isHTML();
-            }
-
-            if($newsletter['newsletter_vars']['html'] && !$newsletter['newsletter_vars']['text']) {
-                //send HTML part
-                $mailBody = build_email_text($newsletter['newsletter_vars']['html'], $value, true);
-                $mail->Body = $mailBody;
-                $mail->isHTML();
-                $altBody = new \Html2Text\Html2Text($mailBody);
-                $mail->AltBody = $altBody->getText();
-            }
-
-            if(!$newsletter['newsletter_vars']['html'] && $newsletter['newsletter_vars']['text']) {
-                //send TEXT part
-                $mail->Body = build_email_text($newsletter['newsletter_vars']['text'], $value);
-                $mail->isHTML(false);
             }
 
             // update newsletter queue
             $sql  = 'UPDATE '.DB_PREPEND.'newsletterqueue SET ';
             $sql .= 'queue_changed=NOW(), ';
-            if(!($mailresult = $mail->send())) {
+            try {
+                $mail->addAddress($value['address_email'], $value['address_name']);
+
+                if($newsletter['newsletter_vars']['html'] && $newsletter['newsletter_vars']['text']) {
+                    //send both TEXT and HTML part
+                    $mail->Body =    build_email_text($newsletter['newsletter_vars']['html'], $value, true);
+                    $mail->AltBody = build_email_text($newsletter['newsletter_vars']['text'], $value);
+                    $mail->isHTML();
+                }
+
+                if($newsletter['newsletter_vars']['html'] && !$newsletter['newsletter_vars']['text']) {
+                    //send HTML part
+                    $mailBody = build_email_text($newsletter['newsletter_vars']['html'], $value, true);
+                    $mail->Body = $mailBody;
+                    $mail->isHTML();
+                    $altBody = new \Html2Text\Html2Text($mailBody);
+                    $mail->AltBody = $altBody->getText();
+                }
+
+                if(!$newsletter['newsletter_vars']['html'] && $newsletter['newsletter_vars']['text']) {
+                    //send TEXT part
+                    $mail->Body = build_email_text($newsletter['newsletter_vars']['text'], $value);
+                    $mail->isHTML(false);
+                }
+
+                $mailresult = $mail->send();
+            } catch (\Throwable $e) {
+                $mailresult = false;
+                $mail->ErrorInfo = $e->getMessage();
+            }
+            if(!$mailresult) {
                 // save error information
                 $sql .= 'queue_status=2, ';
                 $sql .= "queue_errormsg="._dbEscape($mail->ErrorInfo)." ";
@@ -219,11 +257,18 @@ if(!$newsletter) {
                 $sql .= 'queue_status=1 ';
             }
             $sql .= 'WHERE queue_id='.$value['queue_id'];
-            @_dbQuery($sql, 'UPDATE');
+            $queue_updated = _dbQuery($sql, 'UPDATE');
+            if($queue_updated === false) {
+                log_message(
+                    'NEWSLETTER',
+                    'Queue update failed for newsletter '.$newsletter["newsletter_id"].' queue '.$value['queue_id']
+                );
+                $send_aborted = true;
+            }
 
             if($mailresult == false) {
-                echo '<p style="color:#CC3300">'.$value['address_email'].' ('.$mail->ErrorInfo.')</p>';
-            } else {
+                echo '<p style="color:#CC3300">'.html($value['address_email']).' ('.html($mail->ErrorInfo).')</p>';
+            } elseif(!$send_aborted) {
                 echo '. ';
             }
             flush();
@@ -231,9 +276,15 @@ if(!$newsletter) {
             $mail->clearAddresses();
             $x++;
 
-            if($loop && $loop == $x) {
+            if($send_aborted) {
+                echo '<p><strong>'.$BL['be_msg_err'].'</strong></p>';
+                break;
+            }
+
+            if(!$is_test && $loop && $loop == $x) {
                 $mail->smtpClose();
                 updateSentDate($newsletter["newsletter_id"]);
+                _dbQuery('SELECT RELEASE_LOCK('._dbEscape($newsletter_lock).')', 'ROW');
                 echo '<script type="text/javascript">'.LF.SCRIPT_CDATA_START.LF;
                 echo 'function loopIt() { self.location.href="act_sendnewsletter.php?';
                 echo 'newsletter_id='.$newsletter["newsletter_id"].'&'.get_token_get_string().'&';
@@ -248,9 +299,14 @@ if(!$newsletter) {
         }
 
         $mail->smtpClose();
-        updateSentDate($newsletter["newsletter_id"]);
-        echo '<br /><br />';
-        echo $BL['be_newsletter_ready'];
+        if(!$send_aborted) {
+            if(!$is_test) {
+                updateSentDate($newsletter["newsletter_id"]);
+            }
+            echo '<br /><br />';
+            echo $BL['be_newsletter_ready'];
+        }
+        _dbQuery('SELECT RELEASE_LOCK('._dbEscape($newsletter_lock).')', 'ROW');
 
     }
 
@@ -276,7 +332,11 @@ function build_email_text($text, $value, $isHtml = false) {
     $text = str_replace('###VERIFY_LINK###', $site_url.'verify.php?s='.$refkey, $text);
     $text = str_replace('###DELETE_LINK###', $site_url.'verify.php?u='.$refkey, $text);
 	//tag for opener, add absolute url
-	$text = str_replace('###OPENER###', '<img src="'.$site_url.'verify.php?o='.intval($value['queue_id']).'" alt="" />', $text);
+	$text = str_replace(
+        '###OPENER###',
+        $isHtml ? '<img src="'.$site_url.'verify.php?o='.intval($value['queue_id']).'" alt="" />' : '',
+        $text
+    );
 	$text = str_replace('href="download.php', 'href="'.$site_url.'download.php', $text);
 	$text = str_replace('src="img/cmsimage.php', 'src="'.$site_url.'img/cmsimage.php', $text);
 	$text = str_replace('href="http://download.php', 'href="'.$site_url.'download.php', $text);

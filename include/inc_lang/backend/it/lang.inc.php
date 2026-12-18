@@ -771,6 +771,8 @@ $BL['be_newsletter_attention1']    = 'Se hai apportato modifiche ai dati della n
 $BL['be_newsletter_testemail']     = 'Email di test';
 $BL['be_newsletter_sendnlbutton']  = 'Invia newsletter';
 $BL['be_newsletter_sendprocess']   = 'Processo di invio';
+$BL['be_newsletter_sendbusy']    = 'È già in corso un invio per questa newsletter.';
+$BL['be_newsletter_sendhint']   = 'Inserisci un indirizzo email di test valido o conferma l’invio per attivare il pulsante.';
 $BL['be_newsletter_loop']        = 'ciclo';
 $BL['be_newsletter_pause']       = 'Pausa:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Attenzione!</strong> Si prega di non interrompere il processo di invio. Altrimenti &egrave; possibile che la newsletter venga inviata pi&ugrave; di due volte a un destinatario. Se l’invio fallisce, tutti i destinatari non raggiunti verranno memorizzati in un array di sessione e utilizzati se invii di nuovo immediatamente.';

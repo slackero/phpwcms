@@ -25,7 +25,7 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
   <div class="card-body">
 
     <div id="messagesend">
-      <form action="include/inc_act/act_sendnewsletter.php" method="get" target="sendframe" id="sendnewsletter" data-csrf="off" onsubmit="hideLayer('messagesendcard');showLayer('sendjobnow');">
+      <form action="include/inc_act/act_sendnewsletter.php" method="get" target="sendframe" id="sendnewsletter" data-csrf="off" onsubmit="return this.phpwcmsNewsletterSubmit ? this.phpwcmsNewsletterSubmit() : true;">
         <input type="hidden" name="csrftoken" value="<?php echo get_token_get_value('csrftoken'); ?>" />
         <input type="hidden" name="newsletter_id" value="<?php echo intval($newsletter['newsletter_id']) ?>" />
 
@@ -113,7 +113,7 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
 
         <div class="form-group row mt-3 mb-0">
           <div class="offset-sm-2 col-sm-10">
-            <button name="sendit" type="submit" class="btn btn-danger btn-sm fw-bold" value="1"><i class="fa-solid fa-paper-plane me-1"></i> <?php echo $BL['be_newsletter_sendnlbutton'] ?></button>
+            <button name="sendit" type="submit" class="btn btn-danger btn-sm fw-bold" value="1" data-hint="<?php echo html(decode_entities($BL['be_newsletter_sendhint'])) ?>"><i class="fa-solid fa-paper-plane me-1"></i> <?php echo $BL['be_newsletter_sendnlbutton'] ?></button>
             <a class="btn btn-danger btn-sm ms-3" href="phpwcms.php?do=messages&amp;p=3"><i class="fa-solid fa-times me-1"></i> <?php echo $BL['be_newsletter_button_cancel'] ?></a>
           </div>
         </div>
@@ -142,3 +142,58 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
     </table>
   </div>
 </div>
+
+<script type="text/javascript">
+(function () {
+    var form = document.getElementById("sendnewsletter");
+    if (!form) {
+        return;
+    }
+    var button = form.querySelector("button[name='sendit']");
+    var confirmBox = document.getElementById("send_confirm");
+    var testEmail = document.getElementById("send_testemail");
+    if (!button || !confirmBox || !testEmail) {
+        return;
+    }
+    var hintText = button.getAttribute("data-hint") || "";
+    var emailValidator = document.createElement("input");
+    emailValidator.type = "email";
+
+    function hasValidTestEmail() {
+        var addresses = testEmail.value.split(/[\s,;]+/).filter(Boolean);
+        if (!addresses.length) {
+            return false;
+        }
+        return addresses.every(function (address) {
+            emailValidator.value = address;
+            return emailValidator.checkValidity();
+        });
+    }
+
+    function canSend() {
+        return confirmBox.checked || hasValidTestEmail();
+    }
+
+    function updateSendButton() {
+        button.disabled = !canSend();
+        button.title = button.disabled ? hintText : "";
+    }
+
+    form.phpwcmsNewsletterSubmit = function () {
+        if (!canSend()) {
+            updateSendButton();
+            return false;
+        }
+        button.disabled = true;
+        hideLayer("messagesendcard");
+        showLayer("sendjobnow");
+        return true;
+    };
+
+    confirmBox.addEventListener("change", updateSendButton);
+    testEmail.addEventListener("input", updateSendButton);
+    testEmail.addEventListener("change", updateSendButton);
+
+    updateSendButton();
+}());
+</script>

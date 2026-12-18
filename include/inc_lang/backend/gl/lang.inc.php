@@ -770,6 +770,8 @@ $BL['be_newsletter_attention1']    = 'Se fez quaisquer alterações no boletim d
 $BL['be_newsletter_testemail']     = 'Testar email';
 $BL['be_newsletter_sendnlbutton']  = 'Enviar newsletter';
 $BL['be_newsletter_sendprocess']   = 'Envio em processamento';
+$BL['be_newsletter_sendbusy']    = 'Xa se está a enviar este boletín.';
+$BL['be_newsletter_sendhint']   = 'Introduza un enderezo de correo de proba válido ou confirme o envío para activar o botón.';
 $BL['be_newsletter_loop']        = 'bucle';
 $BL['be_newsletter_pause']       = 'Pausa:';
 $BL['be_newsletter_attention2']    = '<strong style="color:#CC3300;">Atenção!</strong> Por favor não pare o processo de envio. Se o fizer o mesmo destinatário pode receber duas cópias do boletim de notícias. Se o envio falhar, os destinatários em falta serão registados podendo efectuar o envio posteriormente.';
