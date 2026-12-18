@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'dev-phpwcms-legacy',
-        'version' => 'dev-phpwcms-legacy',
-        'reference' => 'ff1aeddb0d3a348d7e9c136127af37bb59aead2a',
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'reference' => 'c801fce110ac7ec60f1dc969555349a6af58598e',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'dev-phpwcms-legacy',
-            'version' => 'dev-phpwcms-legacy',
-            'reference' => 'ff1aeddb0d3a348d7e9c136127af37bb59aead2a',
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'reference' => 'c801fce110ac7ec60f1dc969555349a6af58598e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../../',
             'aliases' => array(),
@@ -83,9 +83,9 @@
             'dev_requirement' => false,
         ),
         'league/commonmark' => array(
-            'pretty_version' => '2.10.11',
-            'version' => '2.10.11.0',
-            'reference' => '6b3e51fc89ef73ae5f0178ebe4e426492c230c07',
+            'pretty_version' => '2.10.15',
+            'version' => '2.10.15.0',
+            'reference' => '6834fd5fd833f721fdfe2786b91a06516a47acd9',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/commonmark',
             'aliases' => array(),
@@ -137,9 +137,9 @@
             'dev_requirement' => false,
         ),
         'netcarver/textile' => array(
-            'pretty_version' => 'v4.1.13',
-            'version' => '4.1.13.0',
-            'reference' => '9afc297da60577c8215f2e1d90676dc16d3c5fa7',
+            'pretty_version' => 'v4.1.19',
+            'version' => '4.1.19.0',
+            'reference' => '8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426',
             'type' => 'library',
             'install_path' => __DIR__ . '/../netcarver/textile',
             'aliases' => array(),

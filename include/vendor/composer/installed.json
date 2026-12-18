@@ -413,17 +413,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.11",
-            "version_normalized": "2.10.11.0",
+            "version": "2.10.15",
+            "version_normalized": "2.10.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
                 "shasum": ""
             },
             "require": {
@@ -457,7 +457,7 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-12-01T12:13:14+00:00",
+            "time": "2026-12-18T04:09:16+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -513,10 +513,6 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
             "install-path": "../league/commonmark"
@@ -868,17 +864,17 @@
         },
         {
             "name": "netcarver/textile",
-            "version": "v4.1.13",
-            "version_normalized": "4.1.13.0",
+            "version": "v4.1.19",
+            "version_normalized": "4.1.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/textile/php-textile.git",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7"
+                "reference": "8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/textile/php-textile/zipball/9afc297da60577c8215f2e1d90676dc16d3c5fa7",
-                "reference": "9afc297da60577c8215f2e1d90676dc16d3c5fa7",
+                "url": "https://api.github.com/repos/textile/php-textile/zipball/8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426",
+                "reference": "8a0b9e1d51c4e7b0ee84f0e80cf825cb0f611426",
                 "shasum": ""
             },
             "require": {
@@ -891,7 +887,7 @@
                 "squizlabs/php_codesniffer": "3.*",
                 "symfony/yaml": "^5.4.40"
             },
-            "time": "2026-12-04T14:09:14+00:00",
+            "time": "2026-12-18T16:28:36+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {

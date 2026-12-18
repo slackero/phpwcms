@@ -42,6 +42,9 @@ if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) == 1) {
     }
 
     $file_pid               = intval($_POST["file_pid"]);
+    if(!phpwcms_is_valid_file_dir($file_pid)) {
+        $file_error["file"] = $BL['be_fprivup_err3'];
+    }
     $file_aktiv             = empty($_POST["file_aktiv"]) ? 0 : 1;
     $file_public            = empty($_POST["file_public"]) ? 0 : 1;
     $file_shortinfo         = clean_slweg($_POST["file_shortinfo"]);

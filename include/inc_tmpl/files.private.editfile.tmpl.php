@@ -32,6 +32,9 @@ $file_image_height = 0;
 if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) === 2) {
     $file_id                = intval($_POST["file_id"]);
     $file_pid               = intval($_POST["file_pid"]);
+    if(!phpwcms_is_valid_file_dir($file_pid)) {
+        $file_pid = phpwcms_get_file_parent($file_id);
+    }
     $file_aktiv             = empty($_POST["file_aktiv"]) ? 0 : 1;
     $file_public            = empty($_POST["file_public"]) ? 0 : 1;
     $file_name              = clean_slweg($_POST["file_name"]);

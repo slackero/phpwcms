@@ -77,11 +77,17 @@ if(isset($_GET["aktiv"])) {
     list($file_id, $dir_id) = explode("|", $_GET["paste"]);
     $file_id    = intval($file_id);
     $dir_id     = intval($dir_id);
-    $sql  = "UPDATE ".DB_PREPEND."phpwcms_file SET f_pid=".$dir_id.", f_changed='".time()."' WHERE f_id=".$file_id." AND f_kid=1";
-    if(empty($_SESSION["wcs_user_admin"])) {
-        $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
+
+    // Only move into an existing folder the user may access.
+    $target_ok = phpwcms_is_valid_file_dir($dir_id);
+
+    if($target_ok) {
+        $sql  = "UPDATE ".DB_PREPEND."phpwcms_file SET f_pid=".$dir_id.", f_changed='".time()."' WHERE f_id=".$file_id." AND f_kid=1";
+        if(empty($_SESSION["wcs_user_admin"])) {
+            $sql .= " AND f_uid=".intval($_SESSION["wcs_user_id"]);
+        }
+        _dbQuery($sql, 'UPDATE');
     }
-    _dbQuery($sql, 'UPDATE');
 
 }
 
