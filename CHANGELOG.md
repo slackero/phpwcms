@@ -6,7 +6,7 @@ New features land on the v1.10-dev branch instead.
 ## [1.9.59] - 2026-12-18
 
 ### Changed
-- **Composer Dependencies:** `league/commonmark` 2.10.11 → 2.10.15, `netcarver/textile` 4.1.13 → 4.1.19. `netcarver/textile` 4.1.19 includes the fix for advisory PKSA-5ggd-r87z-3hk2. Constraints state the installed versions as caret ranges. `composer audit` is clean.
+- **Composer Dependencies:** `league/commonmark` 2.10.11 → 2.10.15, `netcarver/textile` 4.1.13 → 4.1.19. `netcarver/textile` 4.1.19 includes the fix for advisory GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2. Constraints state the installed versions as caret ranges. `composer audit` is clean.
 
 ### Fixed
 - **File manager subfolder paste (#410):** cut file IDs are passed to the folder listing again, so the paste action is rendered for subfolders; paste targets are validated server-side (root or an existing, non-trashed folder, and non-admins may only target their own folders).
@@ -15,7 +15,7 @@ New features land on the v1.10-dev branch instead.
 
 ### Security
 - **Textile quadratic backtracking advisory (GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2, medium):** `netcarver/textile` 4.1.13 → 4.1.19 fixes quadratic backtracking in note reference link tag handling (affected versions ≤4.1.16).
-- **Vendor backports for CVE-2026-111234 and CVE-2026-142188:** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.
+- **Vendor backports for GHSA-9fwh-fc64-58p8 (CVE-2026-111234, high) and GHSA-24jr-wwcr-xcgm (CVE-2026-142188, medium):** the shipped SimplePie 1.9.0 is patched locally to reject non-http(s) feed URLs in `File`, `Psr18Client` and `SimplePie::init()` instead of reading local paths, so redirects or feed discovery cannot expose files readable by the web server. The shipped HTMLPurifier 4.19.1 `URI.HostBlacklist` is patched to match host names case-insensitively. Affected upstream versions: SimplePie through 1.9.0 and HTMLPurifier through 4.19.1. No fixed Composer releases exist yet; both changes follow the upstream SimplePie commits and HTMLPurifier PR #504. Backports are covered by `tests/core/test-vendor-security-patches.php` and must be re-applied after `composer update` or `composer install` replaces the vendor tree.
 
 ## [1.9.58] - 2026-12-08
 
