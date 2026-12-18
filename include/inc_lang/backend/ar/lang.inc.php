@@ -1524,6 +1524,7 @@ $BL['be_cnt_label']                = 'التسمية';
 $BL['be_cnt_needed']               = 'إلزامي';
 $BL['be_cnt_delete']               = 'حذف';
 $BL['be_cnt_value']                = 'القيمة';
+$BL['be_cnt_field_value_hint']    = 'تنسيق الإدخال: label-|-value (القيمة اختيارية)';
 $BL['be_cnt_error_text']           = 'نص الخطأ';
 $BL['be_cnt_css_style']            = 'نمط CSS';
 $BL['be_cnt_send_copy_to']         = 'نسخة إلى';

@@ -1661,6 +1661,7 @@ $BL['be_cnt_label']                = 'Silt';
 $BL['be_cnt_needed']               = 'Kohustuslik';
 $BL['be_cnt_delete']               = 'Kustuta';
 $BL['be_cnt_value']                = 'Väärtus';
+$BL['be_cnt_field_value_hint']    = 'Kirje vorming: label-|-value (väärtus on valikuline)';
 $BL['be_cnt_error_text']           = 'Veatekst';
 $BL['be_cnt_css_style']            = 'CSS stiil';
 $BL['be_cnt_access']               = 'Juurdepääs';

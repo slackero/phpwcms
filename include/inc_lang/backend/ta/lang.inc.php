@@ -921,6 +921,7 @@ $BL['be_cnt_label']                = 'லேபிள்';
 $BL['be_cnt_needed']               = 'தேவை';
 $BL['be_cnt_delete']               = 'நீக்கு';
 $BL['be_cnt_value']                = 'மதிப்பு';
+$BL['be_cnt_field_value_hint']    = 'உள்ளீட்டு வடிவம்: label-|-value (மதிப்பு விருப்பத்தேர்வு)';
 $BL['be_cnt_error_text']           = 'பிழை உரை';
 $BL['be_cnt_css_style']            = 'CSS பாணி';
 $BL['be_cnt_css_class']            = 'CSS வகுப்பு';

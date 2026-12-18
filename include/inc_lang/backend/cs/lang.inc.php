@@ -862,6 +862,7 @@ $BL['be_cnt_label']                = 'Jméno';
 $BL['be_cnt_needed']               = 'Vyadovat';
 $BL['be_cnt_delete']               = 'Smazat';
 $BL['be_cnt_value']                = 'Hodnota';
+$BL['be_cnt_field_value_hint']    = 'Formát záznamu: label-|-value (hodnota volitelná)';
 $BL['be_cnt_error_text']           = 'Chybový text';
 $BL['be_cnt_css_style']            = 'CSS styl';
 $BL['be_cnt_field']                = array('text' => 'Text (jednořádkový)', 'email' => 'Email', 'textarea' => 'Textové pole (víceřádkové)', 'hidden' => 'Skryté pole', 'password' => 'Heslo', 'select' => 'Výběrové menu', 'list' => 'Seznam', 'checkbox' => 'Zaškrtávací pole', 'radio' => 'Přepínač (radio)', 'upload' => 'Nahrání souboru', 'submit' => 'Odesílací tlačítko', 'reset' => 'Resetovací tlačítko', 'break' => 'Oddělovač', 'breaktext' => 'Vložený text', 'special' => 'Speciální text', 'tel' => 'Telefon', 'url' => 'URL (webová adresa)', 'number' => 'Číslo', 'date' => 'Datum', 'time' => 'Čas', 'color' => 'Výběr barvy', 'range' => 'Posuvník');$BL['be_cnt_access']               = 'Přístup';

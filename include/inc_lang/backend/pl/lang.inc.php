@@ -877,6 +877,7 @@ $BL['be_cnt_label']                = 'Etykieta';
 $BL['be_cnt_needed']               = 'Wymagana';
 $BL['be_cnt_delete']               = 'Usuni&#281;ta';
 $BL['be_cnt_value']                = 'Warto&#347;&#263;';
+$BL['be_cnt_field_value_hint']    = 'Format wpisu: label-|-value (wartość opcjonalna)';
 $BL['be_cnt_error_text']           = 'Tekst b&#322;&#281;du';
 $BL['be_cnt_css_style']            = 'Styl CSS';
 $BL['be_cnt_css_class']            = 'CSS Klasa';

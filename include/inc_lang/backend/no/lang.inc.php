@@ -859,6 +859,7 @@ $BL['be_cnt_label']                = 'Etikett';
 $BL['be_cnt_needed']               = 'Påkrevd';
 $BL['be_cnt_delete']               = 'Slett';
 $BL['be_cnt_value']                = 'Verdi';
+$BL['be_cnt_field_value_hint']    = 'Oppføringsformat: label-|-value (verdi valgfri)';
 $BL['be_cnt_error_text']           = 'Feilmelding';
 $BL['be_cnt_css_style']            = 'CSS stil';
 $BL['be_cnt_field']                = array('text' => 'Tekst (en linje)', 'email' => 'Email', 'textarea' => 'Tekstområde (flere linjer)', 'hidden' => 'Skjult', 'password' => 'Passord', 'select' => 'Select meny', 'list' => 'Liste', 'checkbox' => 'Avmerkingsboks', 'radio' => 'Radio knapp', 'upload' => 'Fil', 'submit' => 'Sendeknapp', 'reset' => 'Reset knapp', 'break' => 'Linjeskift', 'breaktext' => 'Mellomtekst', 'special' => 'Spesialtekst', 'tel' => 'Telefon', 'url' => 'URL (nettadresse)', 'number' => 'Nummer', 'date' => 'Dato', 'time' => 'Klokkeslett', 'color' => 'Fargevelger', 'range' => 'Glidebryter');$BL['be_cnt_access']               = 'Tilgang';

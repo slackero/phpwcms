@@ -913,6 +913,7 @@ $BL['be_cnt_label']                = 'Nhãn';
 $BL['be_cnt_needed']               = 'Bắt buộc';
 $BL['be_cnt_delete']               = 'Xóa';
 $BL['be_cnt_value']                = 'Giá trị';
+$BL['be_cnt_field_value_hint']    = 'Định dạng mục: label-|-value (giá trị không bắt buộc)';
 $BL['be_cnt_error_text']           = 'Dòng báo lỗi';
 $BL['be_cnt_css_style']            = 'Định dạng CSS';
 $BL['be_article_cnt_button3']      = 'Lưu và đóng lại';

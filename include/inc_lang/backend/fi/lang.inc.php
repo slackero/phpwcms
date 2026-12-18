@@ -1655,6 +1655,7 @@ $BL['be_cnt_label']                = 'Nimike';
 $BL['be_cnt_needed']               = 'Pakollinen';
 $BL['be_cnt_delete']               = 'Poista';
 $BL['be_cnt_value']                = 'Arvo';
+$BL['be_cnt_field_value_hint']    = 'Merkinnän muoto: label-|-value (arvo valinnainen)';
 $BL['be_cnt_error_text']           = 'Virheteksti';
 $BL['be_cnt_css_style']            = 'CSS-tyyli';
 $BL['be_cnt_access']               = 'Käyttöoikeus';

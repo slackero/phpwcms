@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = 'लेबल';
 $BL['be_cnt_needed']               = 'आवश्यक';
 $BL['be_cnt_delete']               = 'हटाएं';
 $BL['be_cnt_value']                = 'मान';
+$BL['be_cnt_field_value_hint']    = 'प्रविष्टि प्रारूप: label-|-value (मान वैकल्पिक है)';
 $BL['be_cnt_error_text']           = 'त्रुटि पाठ';
 $BL['be_cnt_css_style']            = 'CSS शैली';
 $BL['be_cnt_css_class']            = 'CSS वर्ग';

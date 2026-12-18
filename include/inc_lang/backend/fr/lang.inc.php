@@ -863,6 +863,7 @@ $BL['be_cnt_label']                = '&Eacute;tiquette';
 $BL['be_cnt_needed']               = 'Requis';
 $BL['be_cnt_delete']               = 'Effacer';
 $BL['be_cnt_value']                = 'Valeur';
+$BL['be_cnt_field_value_hint']    = 'Format des entrées : label-|-value (valeur facultative)';
 $BL['be_cnt_error_text']           = 'Texte d’erreur';
 $BL['be_cnt_css_style']            = 'Style CSS';
 $BL['be_cnt_field']                = array('text' => 'Texte', 'email' => 'Email', 'textarea' => 'Texte (multi-lignes)', 'hidden' => 'Cach&eacute;', 'password' => 'Mot de passe', 'select' => 'S&eacute;&#142;lectionner le menu', 'list' => 'Menu de la liste', 'checkbox' => 'Checkbox', 'radio' => 'Bouton radio', 'upload' => 'Upload fichier', 'submit' => 'Bouton d’envoi', 'reset' => 'Bouton reset', 'break' => 'S&eacute;parateur', 'breaktext' => 'S&eacute;parateur (texte)', 'special' => 'Texte (sp&eacute;cial)', 'tel' => 'Téléphone', 'url' => 'URL (adresse web)', 'number' => 'Nombre', 'date' => 'Date', 'time' => 'Heure', 'color' => 'Sélecteur de couleur', 'range' => 'Curseur');$BL['be_cnt_access']               = 'Acc&egrave;s';

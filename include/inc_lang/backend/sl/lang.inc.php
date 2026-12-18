@@ -869,6 +869,7 @@ $BL['be_cnt_label']                = 'Oznaka';
 $BL['be_cnt_needed']               = 'Zahtevano';
 $BL['be_cnt_delete']               = 'Izbriši';
 $BL['be_cnt_value']                = 'Vrednost';
+$BL['be_cnt_field_value_hint']    = 'Oblika vnosa: label-|-value (vrednost neobvezna)';
 $BL['be_cnt_error_text']           = 'Tekst ob napaki';
 $BL['be_cnt_css_style']            = 'CSS stil';
 $BL['be_cnt_css_class']            = 'CSS razred';

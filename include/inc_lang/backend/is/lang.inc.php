@@ -923,6 +923,7 @@ $BL['be_cnt_label']                = 'Etiket';
 $BL['be_cnt_needed']               = 'Påkrævet';
 $BL['be_cnt_delete']               = 'Slet';
 $BL['be_cnt_value']                = 'Værdi';
+$BL['be_cnt_field_value_hint']    = 'Snið færslu: label-|-value (gildi valfrjálst)';
 $BL['be_cnt_error_text']           = 'Fejltekst';
 $BL['be_cnt_css_style']            = 'CSS-stil';
 $BL['be_cnt_css_class']            = 'CSS-klasse';

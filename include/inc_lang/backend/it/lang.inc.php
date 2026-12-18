@@ -916,6 +916,7 @@ $BL['be_cnt_label']                = 'Etichetta';
 $BL['be_cnt_needed']               = 'Richiesto';
 $BL['be_cnt_delete']               = 'Elimina';
 $BL['be_cnt_value']                = 'Valore';
+$BL['be_cnt_field_value_hint']    = 'Formato della voce: label-|-value (valore facoltativo)';
 $BL['be_cnt_error_text']           = 'Testo di errore';
 $BL['be_cnt_css_style']            = 'Stile CSS';
 $BL['be_cnt_css_class']            = 'Classe CSS';

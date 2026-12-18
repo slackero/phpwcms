@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = 'ラベル';
 $BL['be_cnt_needed']               = '必須';
 $BL['be_cnt_delete']               = '削除';
 $BL['be_cnt_value']                = '値';
+$BL['be_cnt_field_value_hint']    = '項目の書式：label-|-value（値は省略可能）';
 $BL['be_cnt_error_text']           = 'エラーテキスト';
 $BL['be_cnt_css_style']            = 'CSS スタイル';
 $BL['be_cnt_css_class']            = 'CSS クラス';

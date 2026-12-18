@@ -1587,6 +1587,7 @@ $BL['be_cnt_label']                = 'Etiqueta';
 $BL['be_cnt_needed']               = 'Obrigatório';
 $BL['be_cnt_delete']               = 'Eliminar';
 $BL['be_cnt_value']                = 'Valor';
+$BL['be_cnt_field_value_hint']    = 'Formato da entrada: label-|-value (valor opcional)';
 $BL['be_cnt_error_text']           = 'Texto de erro';
 $BL['be_cnt_access']               = 'Acesso';
 $BL['be_cnt_activated']            = 'Ativado';

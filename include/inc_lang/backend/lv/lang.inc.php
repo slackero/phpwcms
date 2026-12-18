@@ -922,6 +922,7 @@ $BL['be_cnt_label']                = 'Etiketė';
 $BL['be_cnt_needed']               = 'Privaloma';
 $BL['be_cnt_delete']               = 'Ištrinti';
 $BL['be_cnt_value']                = 'Reikšmė';
+$BL['be_cnt_field_value_hint']    = 'Ieraksta formāts: label-|-value (vērtība nav obligāta)';
 $BL['be_cnt_error_text']           = 'Klaidos tekstas';
 $BL['be_cnt_css_style']            = 'CSS stilius';
 $BL['be_cnt_css_class']            = 'CSS klasė';

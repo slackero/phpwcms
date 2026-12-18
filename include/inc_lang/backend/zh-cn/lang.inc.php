@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = '标签';
 $BL['be_cnt_needed']               = '必填';
 $BL['be_cnt_delete']               = '删除';
 $BL['be_cnt_value']                = '值';
+$BL['be_cnt_field_value_hint']    = '条目格式：label-|-value（值可选）';
 $BL['be_cnt_error_text']           = '错误提示文本';
 $BL['be_cnt_css_style']            = 'CSS 样式';
 $BL['be_cnt_css_class']            = 'CSS 类名';

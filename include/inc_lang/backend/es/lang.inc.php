@@ -1053,6 +1053,7 @@ $BL['be_cnt_type']                 = 'Tipo';
 $BL['be_cnt_ullist']               = 'Lista';
 $BL['be_cnt_ullist_desc']          = '~ = 1er nivel, ~~ = 2&ordm; nivel, etc.';
 $BL['be_cnt_value']                = 'Valor';
+$BL['be_cnt_field_value_hint']    = 'Formato de entrada: label-|-value (valor opcional)';
 $BL['be_cnt_vars']                 = 'Variables';
 $BL['be_cnt_write']                = 'Escritura';
 $BL['be_confirm_sending']          = 'Confirmar env&iacute;o';

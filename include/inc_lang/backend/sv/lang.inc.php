@@ -1374,6 +1374,7 @@ $BL['be_cnt_label']                = 'Etikett';
 $BL['be_cnt_needed']               = 'Obligatoriskt';
 $BL['be_cnt_delete']               = 'Ta bort';
 $BL['be_cnt_value']                = 'Värde';
+$BL['be_cnt_field_value_hint']    = 'Postformat: label-|-value (värde valfritt)';
 $BL['be_cnt_error_text']           = 'Feltext';
 $BL['be_cnt_css_style']            = 'CSS-stil';
 $BL['be_cnt_access']               = 'Åtkomst';

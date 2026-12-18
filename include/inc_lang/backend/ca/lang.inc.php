@@ -1662,6 +1662,7 @@ $BL['be_cnt_label']                = 'Etiqueta';
 $BL['be_cnt_needed']               = 'Obligatori';
 $BL['be_cnt_delete']               = 'Suprimeix';
 $BL['be_cnt_value']                = 'Valor';
+$BL['be_cnt_field_value_hint']    = 'Format d’entrada: label-|-value (valor opcional)';
 $BL['be_cnt_error_text']           = 'Text d’error';
 $BL['be_cnt_css_style']            = 'Estil CSS';
 $BL['be_cnt_access']               = 'Accés';

@@ -64,6 +64,9 @@ $BL['be_cnt_field'] = array_merge(
     $BL['be_cnt_field']
 );
 
+// Field types whose value box takes one `label-|-value` pair per line.
+$form_value_hint_types = array('checkbox', 'checkboxcopy', 'radio', 'select', 'selectemail', 'list');
+
 $field_counter = 0;
 $BE['BODY_CLOSE']['custom_js'] = '<script type="text/javascript">
 function initMathSpam(idx) {
@@ -82,6 +85,16 @@ function initMathSpam(idx) {
 
 $(function() {
     $(document).on("change", "select[name^=\'cform_field_type\']", function() {
+        var $card = $(this).closest("li");
+        var hint = $card.find(".cform-field-value-hint");
+        var showHint = (hint.attr("data-hint-types") || "").split(" ").indexOf(this.value) !== -1;
+        var valueField = $card.find("textarea[name^=\'cform_field_value\']");
+        hint.toggleClass("d-none", !showHint);
+        if (showHint) {
+            valueField.attr("aria-describedby", hint.attr("id"));
+        } else {
+            valueField.removeAttr("aria-describedby");
+        }
         if (this.value === "mathspam") {
             const m = this.name.match(/\[(\w+)\]/);
             if (m && m[1]) {
@@ -1029,9 +1042,16 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
             echo "</td></tr>";
             echo "</table></td>";
             echo '<td colspan="1" class="align-top py-2 text-end text-muted">&nbsp;'.$BL['be_cnt_value'].'&nbsp;</td>';
+            $show_value_hint = in_array($field_type, $form_value_hint_types, true);
+            $value_hint_id = 'cform_field_value_hint_'.$field_counter;
             echo '<td colspan="4" class="py-2"><textarea name="cform_field_value['.$field_counter.']" ';
-            echo 'id="cform_field_value_'.$field_counter.'" rows="5" class="form-control form-control-sm font-monospace">';
+            echo 'id="cform_field_value_'.$field_counter.'" rows="5" class="form-control form-control-sm font-monospace"';
+            echo $show_value_hint ? ' aria-describedby="'.$value_hint_id.'"' : '';
+            echo '>';
             echo html($content['form']["fields"][$key]['value']).'</textarea>';
+            echo '<small id="'.$value_hint_id.'" class="form-text text-muted cform-field-value-hint'
+                . ($show_value_hint ? '' : ' d-none')
+                . '" data-hint-types="'.implode(' ', $form_value_hint_types).'">'.$BL['be_cnt_field_value_hint'].'</small>';
 
             // Show "sign up for reCAPCHA API key"
             if($field_type === 'recaptcha' || $field_type === 'recaptchainv') {
@@ -1150,7 +1170,8 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
             <input type="hidden" name="cform_order[__KEY__]" id="cform_order___KEY__" value="__ORDER__" class="cform-order-input" />
           </td>
           <td colspan="1" class="align-top py-2 text-end text-muted">&nbsp;<?php echo $BL['be_cnt_value'] ?>&nbsp;</td>
-          <td colspan="4" class="pt-2"><textarea name="cform_field_value[__KEY__]" id="cform_field_value___KEY__" rows="4" class="form-control form-control-sm font-monospace"></textarea></td>
+          <td colspan="4" class="pt-2"><textarea name="cform_field_value[__KEY__]" id="cform_field_value___KEY__" rows="4" class="form-control form-control-sm font-monospace"></textarea>
+            <small id="cform_field_value_hint___KEY__" class="form-text text-muted cform-field-value-hint d-none" data-hint-types="<?php echo implode(' ', $form_value_hint_types) ?>"><?php echo $BL['be_cnt_field_value_hint'] ?></small></td>
           <td colspan="2" class="align-bottom"></td>
         </tr>
         <tr id="formRow___KEY___2">

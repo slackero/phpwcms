@@ -922,6 +922,7 @@ $BL['be_cnt_label']                = 'Етикет';
 $BL['be_cnt_needed']               = 'Задължително';
 $BL['be_cnt_delete']               = 'Изтрий';
 $BL['be_cnt_value']                = 'Стойност';
+$BL['be_cnt_field_value_hint']    = 'Формат на внес: label-|-value (вредноста е опционална)';
 $BL['be_cnt_error_text']           = 'Текст за грешка';
 $BL['be_cnt_css_style']            = 'CSS стил';
 $BL['be_cnt_css_class']            = 'CSS клас';

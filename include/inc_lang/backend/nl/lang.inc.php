@@ -873,6 +873,7 @@ $BL['be_cnt_label']                = 'Label';
 $BL['be_cnt_needed']               = 'Geeist';
 $BL['be_cnt_delete']               = 'Verwijder';
 $BL['be_cnt_value']                = 'Waarde';
+$BL['be_cnt_field_value_hint']    = 'Invoerformaat: label-|-value (waarde optioneel)';
 $BL['be_cnt_error_text']           = 'Foute tekst';
 $BL['be_cnt_css_style']            = 'CSS-stijl';
 $BL['be_cnt_send_copy_to']         = 'Kopieer naar';

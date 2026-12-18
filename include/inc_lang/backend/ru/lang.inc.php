@@ -1587,6 +1587,7 @@ $BL['be_cnt_label']                = 'Метка';
 $BL['be_cnt_needed']               = 'Обязательно';
 $BL['be_cnt_delete']               = 'Удалить';
 $BL['be_cnt_value']                = 'Значение';
+$BL['be_cnt_field_value_hint']    = 'Формат записи: label-|-value (значение необязательно)';
 $BL['be_cnt_error_text']           = 'Текст ошибки';
 $BL['be_cnt_access']               = 'Доступ';
 $BL['be_cnt_activated']            = 'Активировано';

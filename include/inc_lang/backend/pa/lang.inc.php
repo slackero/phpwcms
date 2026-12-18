@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = 'ਲੇਬਲ';
 $BL['be_cnt_needed']               = 'ਲੋੜੀਂਦਾ';
 $BL['be_cnt_delete']               = 'ਮਿਟਾਓ';
 $BL['be_cnt_value']                = 'ਮੁੱਲ';
+$BL['be_cnt_field_value_hint']    = 'ਐਂਟਰੀ ਦਾ ਫਾਰਮੈਟ: label-|-value (ਮੁੱਲ ਚੋਣਵਾਂ ਹੈ)';
 $BL['be_cnt_error_text']           = 'ਗ਼ਲਤੀ ਟੈਕਸਟ';
 $BL['be_cnt_css_style']            = 'CSS ਸ਼ੈਲੀ';
 $BL['be_cnt_css_class']            = 'CSS ਕਲਾਸ';

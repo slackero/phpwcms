@@ -865,6 +865,7 @@ $BL['be_cnt_label']                = 'Ταμπέλα';
 $BL['be_cnt_needed']               = 'Απαιτούνται';
 $BL['be_cnt_delete']               = 'Διαγραφή';
 $BL['be_cnt_value']                = 'Τιμή';
+$BL['be_cnt_field_value_hint']    = 'Μορφή καταχώρισης: label-|-value (η τιμή είναι προαιρετική)';
 $BL['be_cnt_error_text']           = 'Σφάλμα κείμενο';
 $BL['be_cnt_css_style']            = 'CSS στυλ';
 $BL['be_cnt_send_copy_to']         = 'CC σε';

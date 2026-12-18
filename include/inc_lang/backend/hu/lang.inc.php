@@ -1662,6 +1662,7 @@ $BL['be_cnt_label']                = 'Címke';
 $BL['be_cnt_needed']               = 'Kötelező';
 $BL['be_cnt_delete']               = 'Törlés';
 $BL['be_cnt_value']                = 'Érték';
+$BL['be_cnt_field_value_hint']    = 'Bejegyzésformátum: label-|-value (az érték nem kötelező)';
 $BL['be_cnt_error_text']           = 'Hibaüzenet';
 $BL['be_cnt_css_style']            = 'CSS stílus';
 $BL['be_cnt_access']               = 'Hozzáférés';

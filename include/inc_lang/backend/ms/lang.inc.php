@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = 'Label';
 $BL['be_cnt_needed']               = 'Diperlukan';
 $BL['be_cnt_delete']               = 'Padam';
 $BL['be_cnt_value']                = 'Nilai';
+$BL['be_cnt_field_value_hint']    = 'Format entri: label-|-value (nilai opsional)';
 $BL['be_cnt_error_text']           = 'Teks ralat';
 $BL['be_cnt_css_style']            = 'Gaya CSS';
 $BL['be_cnt_css_class']            = 'Kelas CSS';

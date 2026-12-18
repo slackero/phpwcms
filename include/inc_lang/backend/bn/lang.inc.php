@@ -911,6 +911,7 @@ $BL['be_cnt_label']                = 'লেবেল';
 $BL['be_cnt_needed']               = 'প্রয়োজনীয়';
 $BL['be_cnt_delete']               = 'মুছুন';
 $BL['be_cnt_value']                = 'মান';
+$BL['be_cnt_field_value_hint']    = 'এন্ট্রির বিন্যাস: label-|-value (মান ঐচ্ছিক)';
 $BL['be_cnt_error_text']           = 'ত্রুটি বার্তা';
 $BL['be_cnt_css_style']            = 'CSS শৈলী';
 $BL['be_cnt_css_class']            = 'CSS ক্লাস';

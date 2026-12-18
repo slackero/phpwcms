@@ -916,6 +916,7 @@ $BL['be_cnt_label']                = 'Labela';
 $BL['be_cnt_needed']               = 'Potrebno';
 $BL['be_cnt_delete']               = 'Izbrisi';
 $BL['be_cnt_value']                = 'Vrijednost';
+$BL['be_cnt_field_value_hint']    = 'Format unosa: label-|-value (vrijednost neobavezna)';
 $BL['be_cnt_error_text']           = 'Tekst greske';
 $BL['be_cnt_css_style']            = 'CSS stil';
 $BL['be_cnt_css_class']            = 'CSS klasa';

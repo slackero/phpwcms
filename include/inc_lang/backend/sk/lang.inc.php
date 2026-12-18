@@ -1617,6 +1617,7 @@ $BL['be_cnt_label']                = 'Popisok';
 $BL['be_cnt_needed']               = 'Povinné';
 $BL['be_cnt_delete']               = 'Zmazať';
 $BL['be_cnt_value']                = 'Hodnota';
+$BL['be_cnt_field_value_hint']    = 'Formát záznamu: label-|-value (hodnota voliteľná)';
 $BL['be_cnt_error_text']           = 'Text chyby';
 $BL['be_cnt_css_style']            = 'CSS štýl';
 $BL['be_cnt_access']               = 'Prístup';

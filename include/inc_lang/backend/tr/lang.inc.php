@@ -869,6 +869,7 @@ $BL['be_cnt_label']                = 'Etiket';
 $BL['be_cnt_needed']               = 'Gerekli';
 $BL['be_cnt_delete']               = 'Sil';
 $BL['be_cnt_value']                = 'Değer';
+$BL['be_cnt_field_value_hint']    = 'Giriş biçimi: label-|-value (değer isteğe bağlı)';
 $BL['be_cnt_error_text']           = 'Hata metni';
 $BL['be_cnt_css_style']            = 'CSS stili';
 $BL['be_cnt_send_copy_to']         = 'Kopyası gidecek';

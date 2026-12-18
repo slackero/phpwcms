@@ -908,6 +908,7 @@ $BL['be_cnt_label']                = 'Label';
 $BL['be_cnt_needed']               = 'Zwingend';
 $BL['be_cnt_delete']               = 'L&ouml;schen';
 $BL['be_cnt_value']                = 'Wert';
+$BL['be_cnt_field_value_hint']    = 'Eintragsformat: label-|-value (Wert optional)';
 $BL['be_cnt_error_text']           = 'Fehlertext';
 $BL['be_cnt_css_style']            = 'CSS Stil';
 $BL['be_cnt_css_class']            = 'CSS Klasse';

@@ -907,6 +907,7 @@ $BL['be_cnt_label']                = 'Etiqueta';
 $BL['be_cnt_needed']               = 'Obligatorio';
 $BL['be_cnt_delete']               = 'Eliminar';
 $BL['be_cnt_value']                = 'Valor';
+$BL['be_cnt_field_value_hint']    = 'Sarreraren formatua: label-|-value (balioa aukerakoa)';
 $BL['be_cnt_error_text']           = 'Texto de error';
 $BL['be_cnt_css_style']            = 'Estilo CSS';
 $BL['be_cnt_css_class']            = 'Clase CSS';

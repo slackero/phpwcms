@@ -865,6 +865,7 @@ $BL['be_cnt_label']                = 'Eticheta';
 $BL['be_cnt_needed']               = 'Necesar';
 $BL['be_cnt_delete']               = 'Sterge';
 $BL['be_cnt_value']                = 'Valoare';
+$BL['be_cnt_field_value_hint']    = 'Formatul intrării: label-|-value (valoare opțională)';
 $BL['be_cnt_error_text']           = 'Erroare text';
 $BL['be_cnt_css_style']            = 'Stil CSS';
 $BL['be_cnt_send_copy_to']         = 'CC la';
