@@ -193,17 +193,17 @@ if($_newsletter['pages_total'] > 1) {
 
 			// duplicate
 			echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;duplicate_nl='.$row["newsletter_id"];
-			echo '"><img src="img/button/copy_11x11_0.gif" alt="Duplicate" border="0" style="margin:1px 3px 1px 0" /></a>';
+			echo '"><img src="img/button/copy_11x11_0.svg" alt="Duplicate" border="0" style="margin:1px 3px 1px 0" /></a>';
 
 			// edit
 			echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;s='.$row["newsletter_id"];
-			echo '&amp;edit=1"><img src="img/button/edit_22x13.gif" alt="Edit" border="0" /></a>';
+			echo '&amp;edit=1"><img src="img/button/edit_22x13.svg" alt="Edit" border="0" /></a>';
 
 			// delete
 			echo '<a href="phpwcms.php?do=messages&amp;p=3&amp;s='.$row["newsletter_id"].'&amp;del='.$row["newsletter_id"];
 			echo '" title="delete: '.html($row["newsletter_subject"]);
 			echo '" onclick="return confirm(\'Delete newsletter: '.js_inline_string($row["newsletter_subject"]).'\');">';
-			echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="Delete" /></a>';
+			echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="Delete" /></a>';
 
 			echo "</td>\n</tr>\n";
 

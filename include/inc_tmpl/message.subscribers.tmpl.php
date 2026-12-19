@@ -223,9 +223,9 @@ if($_SESSION['subscriber_page'] > $_userInfo['pages_total']) {
 				<tr>
 
 					<td><input type="checkbox" name="showactive" id="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_active'], 1) ?> /></td>
-					<td><label for="showactive"><img src="img/button/aktiv_12x13_1.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+					<td><label for="showactive"><img src="img/button/aktiv_12x13_1.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 					<td><input type="checkbox" name="showinactive" id="showinactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_inactive'], 1) ?> /></td>
-					<td><label for="showinactive"><img src="img/button/aktiv_12x13_0.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+					<td><label for="showinactive"><img src="img/button/aktiv_12x13_0.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 
 					<td<?php if($_userInfo['list_channel']) echo ' class="channelSelectTd"' ?>><input type="checkbox" name="showchannel" id="showchannel" value="1" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_channel'], 1) ?> /></td>
 					<td<?php if($_userInfo['list_channel']) echo ' class="channelSelectTd"' ?>><label for="showchannel"><img src="img/symbole/newsletter_susbcription.svg" alt="Subscription" style="margin:1px 0 0 1px;" /></label></td>
@@ -387,17 +387,17 @@ foreach($data as $row) {
 	echo '<td align="right" nowrap="nowrap" class="button_td nowrap">';
 
 	echo '<a href="phpwcms.php?do=messages&amp;p=4&amp;s='.$row["address_id"].'&amp;edit=1">';
-	echo '<img src="img/button/edit_22x13.gif" border="0" alt=""></a>';
+	echo '<img src="img/button/edit_22x13.svg" border="0" alt=""></a>';
 
 	echo '<a href="phpwcms.php?do=messages&amp;p=4&amp;s='.$row["address_id"].'&amp;verify=';
 	echo ($row["address_verified"]) ? '0' : '1';
 	echo '" title="set '.$row["address_email"].' verified/not verified">';
-	echo '<img src="img/button/aktiv_12x13_'.$row["address_verified"].'.gif" border="0" alt=""></a>';
+	echo '<img src="img/button/aktiv_12x13_'.$row["address_verified"].'.svg" border="0" alt=""></a>';
 
 	echo '<a href="phpwcms.php?do=messages&amp;p=4&amp;s='.$row["address_id"].'&amp;del='.$row["address_id"];
 	echo '" title="delete: '.html($row["address_email"]).'"';
 	echo ' onclick="return confirm(\'Delete subscriber '.js_inline_string($row["address_email"]).'\');">';
-	echo '<img src="img/button/trash_13x13_1.gif" border="0" alt=""></a>';
+	echo '<img src="img/button/trash_13x13_1.svg" border="0" alt=""></a>';
 
 	echo "</td>\n</tr>\n";
 

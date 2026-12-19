@@ -67,7 +67,7 @@ foreach($result as $key => $data) {
 	echo '<td align="right">', $data["id"], "&nbsp;</td>";
 	echo '<td class="nowrap">', date($BL['default_date'], $data["timestamp"]), "</td>";
 	echo '<td align="right" width="30"><a href="phpwcms.php?do=', $data['link'], '">';
-	echo '<img src="img/button/edit_22x13.gif" alt="" border="0" height="13" width="22" /></a></td></tr>';
+	echo '<img src="img/button/edit_22x13.svg" alt="" border="0" height="13" width="22" /></a></td></tr>';
 
 }
 

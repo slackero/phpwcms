@@ -468,21 +468,21 @@ function createOptionTransferSelectList($id, $leftData, $rightData, $option = ar
     $table .= '</tr>'.LF;
 
     $table .= '<tr>'.LF.'<td>';
-    $table .= '<img src="img/button/list_pos_up.gif" alt="" border="0" onclick="moveOptionUp('.$option['formname'].'.'.$id_left_box.');'.$option_object.'.update();">';
+    $table .= '<img src="img/button/list_pos_up.svg" alt="" border="0" onclick="moveOptionUp('.$option['formname'].'.'.$id_left_box.');'.$option_object.'.update();">';
     $table .= '<img src="img/leer.gif" width="2" height="2" alt="" />';
-    $table .= '<img src="img/button/list_pos_down.gif" alt="" border="0" onclick="moveOptionDown('.$option['formname'].'.'.$id_left_box.');'.$option_object.'.update();">';
+    $table .= '<img src="img/button/list_pos_down.svg" alt="" border="0" onclick="moveOptionDown('.$option['formname'].'.'.$id_left_box.');'.$option_object.'.update();">';
     $table .= '<img src="img/leer.gif" width="4" height="4" alt="" />';
-    $table .= '<img src="img/button/put_right_a.gif" alt="Move selected to right" border="0" onclick="'.$option_object.'.transferRight();" />';
+    $table .= '<img src="img/button/put_right_a.svg" alt="Move selected to right" border="0" onclick="'.$option_object.'.transferRight();" />';
     $table .= '<img src="img/leer.gif" width="2" height="2" alt="" />';
-    $table .= '<img src="img/button/put_right.gif" alt="Move all to right" border="0" onclick="'.$option_object.'.transferAllRight();"/>';
+    $table .= '<img src="img/button/put_right.svg" alt="Move all to right" border="0" onclick="'.$option_object.'.transferAllRight();"/>';
     $table .= '</td>'.LF;
 
     $table .= '<td><img src="img/leer.gif" alt="" width="1" height="1" /></td>'.LF;
 
     $table .= '<td>';
-    $table .= '<img src="img/button/put_left_a.gif" alt="Move selected to left" border="0" onclick="'.$option_object.'.transferLeft();" />';
+    $table .= '<img src="img/button/put_left_a.svg" alt="Move selected to left" border="0" onclick="'.$option_object.'.transferLeft();" />';
     $table .= '<img src="img/leer.gif" width="2" height="2" alt="" />';
-    $table .= '<img src="img/button/put_left.gif" alt="Move all to left" border="0" onclick="'.$option_object.'.transferAllLeft();" />';
+    $table .= '<img src="img/button/put_left.svg" alt="Move all to left" border="0" onclick="'.$option_object.'.transferAllLeft();" />';
     $table .= '</td>'.LF;
 
     $table .= '</tr>'.LF.'</table>'.LF;

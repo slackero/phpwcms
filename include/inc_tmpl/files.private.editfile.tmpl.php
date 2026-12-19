@@ -295,7 +295,7 @@ if($ja) {
 <form action="phpwcms.php?do=files&amp;f=0" method="post" name="editfileinfo" id="editfileinfo">
 <table border="0" cellpadding="0" cellspacing="0" bgcolor="#EBF2F4" summary="">
     <tr>
-        <td rowspan="2" valign="top"><a href="phpwcms.php?do=files&amp;f=0"><img src="img/button/close_reiter.gif" alt="" width="45" height="12" border="0"></a></td>
+        <td rowspan="2" valign="top"><a href="phpwcms.php?do=files&amp;f=0"><img src="img/button/close_reiter.svg" alt="" width="45" height="12" border="0"></a></td>
         <td><img src="img/leer.gif" alt="" width="1" height="6"></td>
     </tr>
     <tr><td class="title"><?php echo $BL['be_fprivedit_title'] ?></td></tr>
@@ -336,9 +336,9 @@ if($ja) {
             $file_href_inline = rel_download($file_hash, $file_name, false, true, true);
             $file_href_attachment = rel_download($file_hash, $file_name, false, true, false);
             echo '<button type="button" onclick="copyToClipboard(\'' . $file_href_inline . '\');return false;" title="' . $BL['copy_to_clipboard'] . ': ' . $file_href_inline . '">';
-            echo '<img src="img/button/copy_11x11_0.gif" alt="" class="tdright5">' . $BL['disposition_inline'] . '</button> ';
+            echo '<img src="img/button/copy_11x11_0.svg" alt="" class="tdright5">' . $BL['disposition_inline'] . '</button> ';
             echo '<button type="button" onclick="copyToClipboard(\'' . $file_href_attachment . '\');return false;" title="' . $BL['copy_to_clipboard'] . ': ' . $file_href_attachment . '">';
-            echo '<img src="img/button/copy_11x11_0.gif" alt="" class="tdright5">' . $BL['disposition_attachment'] . '</button>';
+            echo '<img src="img/button/copy_11x11_0.svg" alt="" class="tdright5">' . $BL['disposition_attachment'] . '</button>';
         ?></td>
     </tr>
 

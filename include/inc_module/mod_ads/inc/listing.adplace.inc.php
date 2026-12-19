@@ -57,20 +57,20 @@ foreach($data as $row) {
 	echo '	<td align="right" nowrap="nowrap" class="button_td nowrap">';
 
 	echo '<a href="'.MODULE_HREF.'&amp;adplace=1&amp;edit='.$row["adplace_id"].'">';
-	echo '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>';
+	echo '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>';
 
 	echo '<a href="'.MODULE_HREF.'&amp;adplace=1&amp;editid='.$row["adplace_id"].'&amp;verify=';
 	echo (($row["adplace_status"]) ? '0' : '1').'">';
-	echo '<img src="img/button/aktiv_12x13_'.$row["adplace_status"].'.gif" border="0" alt="" /></a>';
+	echo '<img src="img/button/aktiv_12x13_'.$row["adplace_status"].'.svg" border="0" alt="" /></a>';
 
 	// check if campaign for place is available - then it's not possible t delete place
 	if(_dbQuery($sql.$row['adplace_id'], 'COUNT')) {
-		echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" class="inactive" />';
+		echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="" class="inactive" />';
 	} else {
 		echo '<a href="'.MODULE_HREF.'&amp;adplace=1&amp;delete='.$row["adplace_id"];
 		echo '" title="delete: '.html($row["adplace_title"]).'"';
 		echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_adplace'].$row["adplace_title"]).'\');">';
-		echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" /></a>';
+		echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="" /></a>';
 	}
 
 	echo "</td>\n</tr>\n";

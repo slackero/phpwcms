@@ -119,9 +119,9 @@ if($_SESSION['detail_page'] > $_entry['pages_total']) {
             <tr>
 
                 <td><input type="checkbox" name="showactive" id="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_active'], 1) ?> /></td>
-                <td><label for="showactive"><img src="img/button/aktiv_12x13_1.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+                <td><label for="showactive"><img src="img/button/aktiv_12x13_1.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
                 <td><input type="checkbox" name="showinactive" id="showinactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_inactive'], 1) ?> /></td>
-                <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+                <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 
 <?php
 if($_entry['pages_total'] > 1) {
@@ -225,15 +225,15 @@ if($data) {
         echo '<td align="right" nowrap="nowrap" class="nowrap button_td">';
 
             echo '<a href="'.$_controller_link.'&amp;edit='.$row["shopprod_id"].'">';
-            echo '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>';
+            echo '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>';
 
             echo '<a href="'.$_controller_link.'&amp;status=' . $row["shopprod_id"] . '-' . $row["shopprod_status"] .'">';
-            echo '<img src="img/button/aktiv_12x13_'.$row["shopprod_status"].'.gif" border="0" alt="" /></a>';
+            echo '<img src="img/button/aktiv_12x13_'.$row["shopprod_status"].'.svg" border="0" alt="" /></a>';
 
             echo '<a href="'.$_controller_link.'&amp;delete='.$row["shopprod_id"];
             echo '" title="delete: '.html_specialchars($row['shopprod_ordernumber'].' / '.$row['shopprod_name1']).'"';
             echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_product'].$row['shopprod_ordernumber'].' / '.$row['shopprod_name1']).'\');">';
-            echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" /></a>';
+            echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="" /></a>';
 
         echo '</td>'.LF;
 

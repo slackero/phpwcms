@@ -54,13 +54,13 @@ if(isset($file_result[0]['f_id'])) {
         echo "<a href=\"include/inc_act/act_file.php?trash=".$file_row["f_id"]."|0".
              "\" title=\"".$BL['be_ftrash_undo'].": ".$filename."\" onclick=\"return confirm('".
              $confirm_restore."');\">".
-             "<img src=\"img/button/cancel_trash_13x13.gif\" border=\"0\"></a>";
+             "<img src=\"img/button/cancel_trash_13x13.svg\" border=\"0\"></a>";
         echo "<img src=\"img/leer.gif\" width=\"5\" height=\"1\">";
 
         echo "<a href=\"include/inc_act/act_file.php?trash=".$file_row["f_id"]."|9".
              "\" title=\"".$BL['be_ftrash_delfinal'].": ".$filename."\" onclick=\"return confirm('".
              $confirm_delete."');\">".
-             "<img src=\"img/button/trash_13x13_1.gif\" border=\"0\"></a>";
+             "<img src=\"img/button/trash_13x13_1.svg\" border=\"0\"></a>";
         echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\">";
         echo "</td>\n";
 

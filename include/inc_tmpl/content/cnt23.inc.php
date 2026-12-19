@@ -497,7 +497,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                     $result_download_link = PHPWCMS_URL . 'include/inc_act/act_export.php?action=exportformresult&amp;fid=' . $content['id'] . '&amp;apikey=' . html($content['form']['direct_download_apikey']);
                     ?>
                     <button type="button" onclick="copyToClipboard('<?php echo $result_download_link; ?>');return false;" title="<?php echo $BL['copy_to_clipboard'] . ': ' . $result_download_link; ?>" id="copy_link_to_clipboard">
-                        <img src="img/button/copy_11x11_0.gif" style="position:relative;top:1px;" alt="" class="tdright5"><?php echo $BL['be_copy_link']; ?>
+                        <img src="img/button/copy_11x11_0.svg" style="position:relative;top:1px;" alt="" class="tdright5"><?php echo $BL['be_copy_link']; ?>
                     </button>
                 </td>
             </tr>
@@ -578,7 +578,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                     echo $for_select;
                     echo '<option value="{REMOTE_IP}">{REMOTE_IP}</option>' . LF;
                     echo '</select></td>';
-                    echo '<td style="padding-right:3px;"><img src="img/button/go04.gif" alt="" width="15" height="15" title="insert field placeholder" border="0" ';
+                    echo '<td style="padding-right:3px;"><img src="img/button/go04.svg" alt="" width="15" height="15" title="insert field placeholder" border="0" ';
                     echo 'onclick="insertAtCursorPos(document.articlecontent.cform_onsuccess, ';
                     echo 'document.articlecontent.successInfo.options[document.articlecontent.successInfo.selectedIndex].value);" style="margin:3px;" /></td>';
                 }
@@ -662,7 +662,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                             echo '<option value="{REMOTE_IP}">{REMOTE_IP}</option>';
                             echo '<option value="{DATE:y/m/d H:i:s}">{DATE:y/m/d H:i:s}</option>';
                             echo '</select></td>';
-                            echo '<td><img src="img/button/go04.gif" width="15" height="15" title="insert field placeholder" border="0" ';
+                            echo '<td><img src="img/button/go04.svg" width="15" height="15" title="insert field placeholder" border="0" ';
                             echo 'onclick="insertAtCursorPos(document.articlecontent.cform_template_doubleoptin, ';
                             echo 'document.articlecontent.phc_doubleoptin.options[document.articlecontent.phc_doubleoptin.selectedIndex].value);" style="margin:3px;" alt="" /></td>';
                         }
@@ -712,7 +712,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                     echo $for_select;
                     echo '<option value="{REMOTE_IP}">{REMOTE_IP}</option>'.LF;
                     echo '</select></td>';
-                    echo '<td style="padding-right:3px;"><img src="img/button/go04.gif" alt="" width="15" height="15" title="insert field placeholder" border="0" ';
+                    echo '<td style="padding-right:3px;"><img src="img/button/go04.svg" alt="" width="15" height="15" title="insert field placeholder" border="0" ';
                     echo 'onclick="insertAtCursorPos(document.articlecontent.cform_onsuccess_doubleoptin, ';
                     echo 'document.articlecontent.successInfo.options[document.articlecontent.successInfo.selectedIndex].value);" style="margin:3px;" /></td>';
                 }
@@ -832,7 +832,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                 <td class="chatlist" title="size/columns" style="padding: 1px">&nbsp;S/C:</td>
                 <td class="chatlist" title="maxlength/rows" style="padding: 1px">&nbsp;M/R:</td>
                 <td align="center" style="padding: 1px"><img src="img/article/fill_in_here.gif" alt="<?php echo $BL['be_cnt_needed'] ?>" title="<?php echo $BL['be_cnt_needed'] ?>" /></td>
-                <td align="center" style="padding: 1px"><img src="img/button/trash_13x13_1.gif" alt="<?php echo $BL['be_cnt_delete'] ?>" title="<?php echo $BL['be_cnt_delete'] ?>" /></td>
+                <td align="center" style="padding: 1px"><img src="img/button/trash_13x13_1.svg" alt="<?php echo $BL['be_cnt_delete'] ?>" title="<?php echo $BL['be_cnt_delete'] ?>" /></td>
             </tr>
             <?php
             if (isset($content['form']["fields"]) && is_array($content['form']["fields"]) && count($content['form']["fields"])) {
@@ -982,7 +982,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
 
                     }
 
-                    echo ')"><img src="img/button/arrow_opened.gif" alt="" border="0" /></a>';
+                    echo ')"><img src="img/button/arrow_opened.svg" alt="" border="0" /></a>';
                     echo '</td><td>';
                     echo '<select name="cform_field_type[' . $field_counter . ']" class="v10" style="width:140px">';
                     echo '<option value="text"' . is_selected('text', $field_type, 0, 0) . '>' . $BL['be_cnt_field']['text'] . '</option>';
@@ -1029,20 +1029,20 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                         echo '<a href="#" onclick="document.articlecontent.cform_order_' . $field_counter . '.value=\'';
                         echo ($field_counter - 1) . '\';document.articlecontent.cform_order_' . ($field_counter - 1);
                         echo '.value=\'' . $field_counter . '\';document.articlecontent.submit();return false;">';
-                        echo '<img src="img/button/sort_top_1.gif" border="0" alt="" width="11" height="11" />';
+                        echo '<img src="img/button/sort_top_1.svg" border="0" alt="" width="11" height="11" />';
                         echo '</a>';
                     } else {
-                        echo '<img src="img/button/sort_top_0.gif" border="0" alt="" width="11" height="11" />';
+                        echo '<img src="img/button/sort_top_0.svg" border="0" alt="" width="11" height="11" />';
                     }
                     echo '<img src="img/leer.gif" width="1" height="1" alt="" />';
                     if ($field_max != $field_counter) {
                         echo '<a href="#" onclick="document.articlecontent.cform_order_' . $field_counter . '.value=\'';
                         echo ($field_counter + 1) . '\';document.articlecontent.cform_order_' . ($field_counter + 1);
                         echo '.value=\'' . $field_counter . '\';document.articlecontent.submit();return false;">';
-                        echo '<img src="img/button/sort_bottom_1.gif" border="0" alt="" width="11" height="11" />';
+                        echo '<img src="img/button/sort_bottom_1.svg" border="0" alt="" width="11" height="11" />';
                         echo '</a>';
                     } else {
-                        echo '<img src="img/button/sort_bottom_0.gif" border="0" alt="" width="11" height="11" />';
+                        echo '<img src="img/button/sort_bottom_0.svg" border="0" alt="" width="11" height="11" />';
                     }
                     echo '<input type="hidden" name="cform_order[' . $field_counter . ']" id="cform_order_' . $field_counter . '" value="' . $field_counter . '">';
                     echo '</td><td class="chatlist" align="right" valign="top"><a name="field_value_' . $field_counter . '"></a>';
@@ -1286,7 +1286,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                     echo '<option value="{REMOTE_IP}">{REMOTE_IP}</option>';
                     echo '<option value="{DATE:y/m/d H:i:s}">{DATE:y/m/d H:i:s}</option>';
                     echo '</select></td>';
-                    echo '<td><img src="img/button/go04.gif" width="15" height="15" title="insert field placeholder" border="0" ';
+                    echo '<td><img src="img/button/go04.svg" width="15" height="15" title="insert field placeholder" border="0" ';
                     echo 'onclick="insertAtCursorPos(document.articlecontent.cform_template, ';
                     echo 'document.articlecontent.ph.options[document.articlecontent.ph.selectedIndex].value);" style="margin:3px;" alt="" /></td>';
                 }
@@ -1371,7 +1371,7 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
                     echo '<option value="{REMOTE_IP}">{REMOTE_IP}</option>';
                     echo '<option value="{DATE:y/m/d H:i:s}">{DATE:y/m/d H:i:s}</option>';
                     echo '</select></td>';
-                    echo '<td><img src="img/button/go04.gif" width="15" height="15" title="insert field placeholder" border="0" ';
+                    echo '<td><img src="img/button/go04.svg" width="15" height="15" title="insert field placeholder" border="0" ';
                     echo 'onclick="insertAtCursorPos(document.articlecontent.cform_template_copy, ';
                     echo 'document.articlecontent.phc.options[document.articlecontent.phc.selectedIndex].value);" style="margin:3px;" alt="" /></td>';
                 }
@@ -1422,7 +1422,7 @@ if ($for_select_2 != '') {
     echo 'onchange="insertAtCursorPos(document.articlecontent.cform_customform, ';
     echo 'document.articlecontent.ph1.options[document.articlecontent.ph1.selectedIndex].value);">';
     echo $for_select_2 . '</select></td>';
-    echo '<td><img src="img/button/go04.gif" width="15" height="15" title="insert field placeholder" border="0" ';
+    echo '<td><img src="img/button/go04.svg" width="15" height="15" title="insert field placeholder" border="0" ';
     echo 'onclick="insertAtCursorPos(document.articlecontent.cform_customform, ';
     echo 'document.articlecontent.ph1.options[document.articlecontent.ph1.selectedIndex].value);" style="margin:3px;" alt="" />';
     echo '</td></tr></table></td></tr>';

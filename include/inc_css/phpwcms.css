@@ -653,7 +653,7 @@
 }
 
 .grey_button {
-    background: #DDD url(../../img/button/bg_button_grey.gif) repeat-x 0 center;
+    background: #DDD url(../../img/button/bg_button_grey.svg) repeat-x 0 center;
     border: 1px solid #707070;
     border-radius: 3px;
     color: #000;
@@ -661,7 +661,7 @@
 }
 
 .grey_button:hover {
-    background-image: url(../../img/button/bg_button_blue.gif);
+    background-image: url(../../img/button/bg_button_blue.svg);
     border-color: #3C7FB1;
     color: #000;
     text-decoration: none;
@@ -1861,7 +1861,7 @@ div.tab .toggle-item {
 }
 
 div.tab em.handle {
-    background: transparent url(../../img/button/sort_up_down.gif) no-repeat center center;
+    background: transparent url(../../img/button/sort_up_down.svg) no-repeat center center;
     cursor: move;
     display: inline-block;
     height: 16px;
@@ -2110,7 +2110,7 @@ div#images a {
 }
 
 div#images em.handle {
-    background: transparent url(../../img/button/sort_up_down.gif) no-repeat left top;
+    background: transparent url(../../img/button/sort_up_down.svg) no-repeat left top;
     cursor: move;
     float: right;
     height: 16px;

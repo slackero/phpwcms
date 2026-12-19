@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- **Backend symbol icons (#423):** the `img/symbole` SVGs are now 1:1 pixel reproductions of the original GIF icons. Same file names and canvas sizes, original colours and contrast, original plus/minus toggles, and only fully transparent or fully opaque pixels. The pale third-party vector recreations are gone; `img/symbole/README.md` documents the rule.
+- **Broken article content visibility button:** `include/inc_tmpl/articlecontent.list.tmpl.php` referenced `img/button/visible_12x13_*.svg`, which never existed. The file is now shipped as a pixel-exact SVG, so the visibility toggle works again.
+- **Backend button and calendar icons:** all `img/button` icons and the `img/dynCal` calendar buttons now use SVG files that are 1:1 pixel reproductions of the existing GIFs. Every reference in the backend, modules, help pages and JavaScript uses the `.svg` files, and the GIFs are removed. Custom templates or CSS that still reference the old `img/button/*.gif` or `img/dynCal/*.gif` paths must switch to `.svg`. `img/button/visible_12x13_*.svg`, which was referenced but never shipped, now exists.
+
 ---
 
 ## CDN-Replaced Libraries (How to host locally)

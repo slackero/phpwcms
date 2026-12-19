@@ -42,12 +42,12 @@ if(!isset($_GET["s"])) {
             echo "</a></td>\n".'<td align="right" class="nowrap" style="padding:2px 3px 0 5px">';
 
             echo '<a href="phpwcms.php?do=admin&amp;p=8&amp;s='.$row["pagelayout_id"].'" title="'.$BL['be_admin_page_edit'].'">';
-            echo '<img src="img/button/edit_22x13.gif" alt="" border="0" /></a>';
+            echo '<img src="img/button/edit_22x13.svg" alt="" border="0" /></a>';
 
             echo '<a href="include/inc_act/act_frontendsetup.php?do=1|'.$row["pagelayout_id"].'" ';
             echo 'title="delete pagelayout: '.html($row["pagelayout_name"]);
             echo '" style="margin-left:3px" onclick="return confirm(\''.html_js_confirm($BL['be_cnt_delete'].': '.$row["pagelayout_name"].'?  ').'\')">';
-            echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" /></a>';
+            echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="" /></a>';
 
             echo "</td>\n</tr>\n";
 

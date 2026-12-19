@@ -194,8 +194,8 @@ if(isset($file_result[0]['f_id'])) {
         <td align="right" class="v10">
             <?php
             //Icons Public/Non-Public
-            echo "<img src=\"img/button/aktiv_12x13_".$file_row["f_aktiv"].".gif\" border=\"0\">";
-            echo "<img src=\"img/button/public_12x13_".$file_row["f_public"].".gif\" border=\"0\">";
+            echo "<img src=\"img/button/aktiv_12x13_".$file_row["f_aktiv"].".svg\" border=\"0\">";
+            echo "<img src=\"img/button/public_12x13_".$file_row["f_public"].".svg\" border=\"0\">";
              ?>&nbsp;
             <input name="ftp_fileid[<?php echo $fx ?>]" type="hidden" value="<?php echo $file_row["f_id"] ?>" />
         </td>

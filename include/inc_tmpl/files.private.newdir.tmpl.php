@@ -96,7 +96,7 @@ if($dir_pid) {
 <form action="phpwcms.php?do=files&amp;f=0" method="post" name="createnewdir" id="createnewdir">
 <table width="538" border="0" cellpadding="0" cellspacing="0" bgcolor='#EBF2F4' summary="">
 	<tr>
-		<td width="67" rowspan="2" valign="top"><a href="phpwcms.php?do=files&amp;f=0"><img src="img/button/close_reiter.gif" alt="" width="45" height="12" border="0" /></a></td>
+		<td width="67" rowspan="2" valign="top"><a href="phpwcms.php?do=files&amp;f=0"><img src="img/button/close_reiter.svg" alt="" width="45" height="12" border="0" /></a></td>
 		<td width="471"><img src="img/leer.gif" alt="" width="1" height="6" /></td>
 	</tr>
 	<tr><td class="title"><?php echo $BL['be_fpriv_title'] ?></td></tr>

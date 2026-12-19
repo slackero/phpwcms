@@ -135,11 +135,11 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
 				<td style="padding:0 10px 0 20px;" class="nowrap">
 					<label>
 						<input type="checkbox" name="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_active'], 1) ?> />
-						<img src="img/button/aktiv_12x13_1.gif" alt="" style="vertical-align:middle;" />
+						<img src="img/button/aktiv_12x13_1.svg" alt="" style="vertical-align:middle;" />
 					</label>
 					<label>
 						<input type="checkbox" name="showinactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_inactive'], 1) ?> />
-						<img src="img/button/aktiv_12x13_0.gif" alt="" style="vertical-align:middle;" />
+						<img src="img/button/aktiv_12x13_0.svg" alt="" style="vertical-align:middle;" />
 					</label>
 				</td>
 <?php
@@ -235,9 +235,9 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
 		echo '		<td style="width:5%">' . $data["views"] . "</td>" . LF;
 		echo '		<td class="nowrap">'.date($BL['default_date'], $data["timestamp"])."</td>" . LF;
 		echo '		<td class="nowrap">';
-		echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;rid='.$data["rid"].'"><img src="img/button/edit_22x13.gif" alt="" border="0" height="13" width="22" /></a>';
+		echo '<a href="phpwcms.php?do=admin&amp;p=14&amp;rid='.$data["rid"].'"><img src="img/button/edit_22x13.svg" alt="" border="0" height="13" width="22" /></a>';
 		echo $data['enable_switch_prefix'];
-		echo '<img src="img/button/aktiv_12x13_'.$data['active'].'.gif" alt="" border="0" height="13" width="12" />';
+		echo '<img src="img/button/aktiv_12x13_'.$data['active'].'.svg" alt="" border="0" height="13" width="12" />';
 		echo $data['enable_switch_suffix'];
 		echo '</td>' . LF . '	</tr>' . LF;
 

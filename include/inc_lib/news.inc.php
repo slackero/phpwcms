@@ -428,16 +428,16 @@ class phpwcmsNews {
                 $list[] = '<td class="column collast nowrap">
 
                     <a href="'.$this->base_url.'&amp;cntid='.$news['cnt_id'].'&amp;action=edit">'.
-                    '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>'.
+                    '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>'.
 
                     '<a href="'.$this->base_url.'&amp;cntid='.$news['cnt_id'].'&amp;status='.
                     ($news['cnt_status'] ? '0' : '1').'">'.
-                    '<img src="img/button/aktiv_12x13_'.$news['cnt_status'].'.gif" border="0" alt="" /></a>'.
+                    '<img src="img/button/aktiv_12x13_'.$news['cnt_status'].'.svg" border="0" alt="" /></a>'.
 
                     '<a href="'.$this->base_url.'&amp;cntid='.$news['cnt_id'].'&amp;status=9'.
                     '" title="'.$this->BL['be_delete_dataset'].' '.html($news['cnt_name']).'" onclick="return confirm(\''.
                     js_inline_string($this->BL['be_delete_dataset']).' \n'.js_inline_string($news['cnt_name']).'\');">'.
-                    '<img src="img/button/trash_13x13_1.gif" border="0" alt=""></a>
+                    '<img src="img/button/trash_13x13_1.svg" border="0" alt=""></a>
 
                 </td>';
 

@@ -98,7 +98,7 @@ function list_public($pid, $vor, $zieldatei, $userID, $phpwcms) {
                     echo "<td width=\"15\" align=\"right\" class=\"msglist\">";
                     echo "<a href=\"include/inc_act/act_download.php?pl=1&dl=".$file_row["f_id"];
                     echo "\" target=\"_blank\" title=\"".$GLOBALS['BL']['be_fprivfunc_dlfile'].": ".$filename."\">";
-                    echo "<img src=\"img/button/download_disc.gif\" border=0></a>"; //target='_blank'
+                    echo "<img src=\"img/button/download_disc.svg\" border=0></a>"; //target='_blank'
                     echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\">"; //Spacer
                     echo "</td>\n";
                     //Ende Aufbau

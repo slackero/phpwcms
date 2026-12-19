@@ -36,13 +36,13 @@ function showHide_CntFormfieldRow(whichLayer, status, rowplus) {
         if(rowplus == 5) {
             innerLink += ', 5';
         }
-        innerLink += ')"><img src="img/button/arrow_opened.gif" alt="" border="0" /></a>';
+        innerLink += ')"><img src="img/button/arrow_opened.svg" alt="" border="0" /></a>';
     } else {
         innerLink += "'block'";
         if(rowplus == 5) {
             innerLink += ', 5';
         }
-        innerLink += ')"><img src="img/button/arrow_closed.gif" alt="" border="0" /></a>';
+        innerLink += ')"><img src="img/button/arrow_closed.svg" alt="" border="0" /></a>';
     }
 
     if (document.getElementById) {

@@ -30,7 +30,7 @@ if($count_user_files) {
     <tr><td colspan="2" bgcolor="#9BBECA"><img src="img/leer.gif" width="1" height="1" alt=""></td><tr>
     <tr><td colspan="2"><img src="img/leer.gif" width="1" height="3" alt=""></td><tr>
     <tr>
-        <td width="19"><img src="img/leer.gif" width="6" height="1" alt=""><img src="img/button/trash_13x13_1.gif" width="13" height="13" alt=""></td>
+        <td width="19"><img src="img/leer.gif" width="6" height="1" alt=""><img src="img/button/trash_13x13_1.svg" width="13" height="13" alt=""></td>
         <td width="519" class="msglist">&nbsp;<strong><?php
 
         echo "<a href=\"include/inc_act/act_file.php?trash=0|9".

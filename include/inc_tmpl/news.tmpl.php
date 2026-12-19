@@ -47,9 +47,9 @@ $news = new phpwcmsNews();
             <td class="tdbottom3"><table border="0" cellpadding="0" cellspacing="0" summary="">
                 <tr>
                     <td><input type="checkbox" name="showactive" id="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, ( $news->filter_status == 0 || $news->filter_status == 1 ) ? 1 : 0 ) ?> /></td>
-                    <td><label for="showactive"><img src="img/button/aktiv_12x13_1.gif" alt="" /></label></td>
+                    <td><label for="showactive"><img src="img/button/aktiv_12x13_1.svg" alt="" /></label></td>
                     <td><input type="checkbox" name="showinactive" id="showinactive" value="1" onclick="this.form.submit();"<?php  is_checked(1, ( $news->filter_status == 0 || $news->filter_status == 2 ) ? 1 : 0 ) ?> /></td>
-                    <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.gif" alt="" /></label></td>
+                    <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.svg" alt="" /></label></td>
                     <td class="chatlist"><?php echo $BL['be_cnt_sorting'] ?>:</td>
                     <td>
                         <select name="sort" onchange="this.form.submit();" class="v11">
@@ -455,8 +455,8 @@ $(function(){
                 <td><label><?php echo $BL['be_cnt_image'] ?></label></td>
                 <td><input type="text" name="cnt_image_name" id="cnt_image_name" value="<?php echo html($news->data['cnt_image']['name']) ?>" class="file" maxlength="250" /></td>
                 <td style="padding:2px 0 0 5px" width="100">
-                    <a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=7');return false;"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /></a>
-                    <a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="setImgIdName();return false;"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /></a>
+                    <a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=7');return false;"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /></a>
+                    <a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="setImgIdName();return false;"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /></a>
                     <input name="cnt_image_id" id="cnt_image_id" type="hidden" value="<?php echo $news->data['cnt_image']['id'] ?>" />
                 </td>
             </tr>
@@ -525,9 +525,9 @@ $(function(){
 ?>
             </select></td>
             <td valign="top" width="20">
-            <a href="#" title="<?php echo $BL['be_cnt_openfilebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=9');return false"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" vspace="2" /></a>
-            <a href="#" title="<?php echo $BL['be_cnt_sortup'] ?>" onclick="moveOptionUp(getObjectById('cfile_list'));return false;"><img src="img/button/image_pos_up.gif" alt="" width="10" height="9" border="0" /></a><a href="#" title="<?php echo $BL['be_cnt_sortdown'] ?>" onclick="moveOptionDown(getObjectById('cfile_list'));return false;"><img src="img/button/image_pos_down.gif" alt="" width="10" height="9" border="0" /></a>
-            <a href="#" onclick="removeSelectedOptions(getObjectById('cfile_list'));return false;" title="<?php echo $BL['be_cnt_delfile'] ?>"><img src="img/button/del_image_button1.gif" alt="" width="20" height="15" border="0" vspace="2" /></a>
+            <a href="#" title="<?php echo $BL['be_cnt_openfilebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=9');return false"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" vspace="2" /></a>
+            <a href="#" title="<?php echo $BL['be_cnt_sortup'] ?>" onclick="moveOptionUp(getObjectById('cfile_list'));return false;"><img src="img/button/image_pos_up.svg" alt="" width="10" height="9" border="0" /></a><a href="#" title="<?php echo $BL['be_cnt_sortdown'] ?>" onclick="moveOptionDown(getObjectById('cfile_list'));return false;"><img src="img/button/image_pos_down.svg" alt="" width="10" height="9" border="0" /></a>
+            <a href="#" onclick="removeSelectedOptions(getObjectById('cfile_list'));return false;" title="<?php echo $BL['be_cnt_delfile'] ?>"><img src="img/button/del_image_button1.svg" alt="" width="20" height="15" border="0" vspace="2" /></a>
             </td>
         </tr>
 

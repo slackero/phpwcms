@@ -478,7 +478,7 @@ if(!empty($count_user_files)) { //Listing in case of user files/folders
                     echo $BL['ADD_ALL_FILES'];
                     echo '">';
                     echo $BL['ADD_ALL_FILES'];
-                    echo '<img src="img/button/add_9x9a.gif" alt="" border="0" /></a></td></tr>';
+                    echo '<img src="img/button/add_9x9a.svg" alt="" border="0" /></a></td></tr>';
                     echo '<tr><td colspan="4" bgcolor="#CDDEE4"><img src="img/leer.gif" alt="" border="0" /></td></tr>';
 
                 }
@@ -494,7 +494,7 @@ if(!empty($count_user_files)) { //Listing in case of user files/folders
                 }
 
                 echo '<a href="#" onclick="'.$js.'return false;" title="'.$BL['TAKE_IMAGE'].'">';
-                echo '<img src="img/button/add_9x9a.gif" alt="" hspace="5" vspace="2" /></a></td>';
+                echo '<img src="img/button/add_9x9a.svg" alt="" hspace="5" vspace="2" /></a></td>';
                 echo '<td><img src="img/leer.gif" alt="" /></td></tr>';
                 echo '<tr><td colspan="4"><img src="img/leer.gif" width="1" height="1" alt="" /></td></tr>';
                 if((!empty($thumb_image[0]) || $file_row['f_svg']) && in_array( $js_aktion, array(0, 1, 3, 5, 6, 7, 8, 10, 11, 17, 18, 19) ) ) {

@@ -287,7 +287,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
                                         href="#"
                                         title="<?php echo $BL['be_cnt_openmediabrowser'] ?>"
                                         onclick="openFileBrowser('filebrowser.php?opt=19&field=<?php echo $custom_field.'_'.$key; ?>&allowed=<?php echo $tab_fieldgroup['fields'][$custom_field]['filetypes']; ?>');return false;"
-                                        ><img src="img/button/open_image_button.gif" alt="" border="0" hspace="3" /></a></td>
+                                        ><img src="img/button/open_image_button.svg" alt="" border="0" hspace="3" /></a></td>
                                     <td><a
                                         href="#"
                                         title="<?php echo $BL['be_cnt_delmedia'] ?>"
@@ -295,7 +295,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
                                             echo $custom_field.'_'.$key; ?>_name').value='';getObjectById('customfield_<?php
                                             echo $custom_field.'_'.$key; ?>_id').value='';getObjectById('customfield_<?php
                                             echo $custom_field.'_'.$key; ?>_description').value='';this.blur();return false;"
-                                        ><img src="img/button/del_image_button.gif" alt="" border="0" /></a></td>
+                                        ><img src="img/button/del_image_button.svg" alt="" border="0" /></a></td>
                                 </tr>
                                 <tr>
                                     <td colspan="3" class="tdtop5">
@@ -463,7 +463,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
             entry += '              href="#"';
             entry += '              title="<?php echo $BL['be_cnt_openmediabrowser'] ?>"';
             entry += '              onclick="openFileBrowser(\'filebrowser.php?opt=19&field=<?php echo $custom_field; ?>_' + entries + '&allowed=<?php echo $tab_fieldgroup['fields'][$custom_field]['filetypes']; ?>\');return false;"';
-            entry += '          ><img src="img/button/open_image_button.gif" alt="" border="0" hspace="3" /><'+'/a><'+'/td>';
+            entry += '          ><img src="img/button/open_image_button.svg" alt="" border="0" hspace="3" /><'+'/a><'+'/td>';
             entry += '      <td><a';
             entry += '              href="#"';
             entry += '              title="<?php echo $BL['be_cnt_delmedia'] ?>"';
@@ -471,7 +471,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
                                         echo $custom_field; ?>_' + entries + '_name\').value=\'\';getObjectById(\'customfield_<?php
                                         echo $custom_field; ?>_' + entries + '_id\').value=\'\';getObjectById(\'customfield_<?php
                                         echo $custom_field; ?>_' + entries + '_description\').value=\'\';this.blur();return false;"';
-            entry += '          ><img src="img/button/del_image_button.gif" alt="" border="0" /><'+'/a><'+'/td>';
+            entry += '          ><img src="img/button/del_image_button.svg" alt="" border="0" /><'+'/a><'+'/td>';
             entry += '  <'+'/tr>';
             entry += '  <tr>';
             entry += '      <td colspan="3" class="tdtop5">';
