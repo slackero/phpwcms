@@ -37,6 +37,9 @@ Use this skill when adding database revision scripts (`rNNN.php`), running `comp
 4. After completing work on a non-v2 branch, run `git checkout v2-dev && make sync` to ensure `/Users/slackero/Sites/dev-phpwcms` is back on `v2-dev`.
 
 ## 5. Self-Update Packaging (`v2-dev`)
+- **Build from the final tag only**: stage every release asset (full zip and incremental zip) with `git archive <tag>` into a clean directory. Never package from the working tree or a mixed/in-progress checkout — that leaked `.update-manifest`, `composer.lock` and a truncated path into the broken `phpwcms-1.12.13.zip`.
+- **Anchor root-only exclude patterns**: `rsync --exclude 'content/'`, `--exclude 'upload/'`, `--exclude '.htaccess'` and `zip -x 'content/*'` match at **any depth** and wiped `include/inc_lib/content/`, `include/inc_tmpl/content/` and `include/inc_front/content/`. Always anchor to root (`/content/`, `/upload/`, `/.htaccess`, `/filearchive/`, `/tests/`); keep nested `.htaccess` protection files.
+- **Verify the package against the tag**: diff `unzip -Z1 <zip>` (files only) against `git ls-tree -r --name-only <tag>` and confirm every missing path is an intended exclusion. No truncated filenames, no unexpected dotfiles/artifacts.
 - Generator script: `bin/build-release-package.php --tag=<tag> [--out=<dir>] [--manifest-only]` (note: `/bin/*` is gitignored except `bin/get-oauth-token.php`). Write output to a repo-local directory (e.g., `build/`), not `/tmp`.
 - Manifest format: `<sha256>  <relative/path>` (two spaces), placed at the zip root as `.update-manifest`.
 - Engine skip lists (never in manifest, never overwritten):
@@ -71,7 +74,8 @@ A pushed tag is not a release. The tag must be published as a GitHub release wit
 3. Flags:
    - `--prerelease` for `2.0.0-beta.x` (the updater skips prereleases).
    - `--latest=false` on the legacy 1.9.x release; `--latest=true` on the stable 1.12.x release, so "Latest" stays on the stable line.
-4. Verify afterwards:
+4. **Test the install package against Docker before publishing**: unpack the built full-install zip into a clean Docker phpwcms setup and run the installer plus a basic frontend/backend check. Do not publish an asset that was only inspected as a file listing. If a published asset is later found broken, rebuild it from the tag with anchored excludes and replace it with `gh release upload <tag> <asset> --clobber`.
+5. Verify afterwards:
 
    ```bash
    gh release list --limit 4                       # Latest / Pre-release columns
