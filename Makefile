@@ -1,9 +1,9 @@
 # Makefile for phpwcms-v2.0 development tasks
 
-.PHONY: phpstan phpstan-analyse phpstan-analyse-86 phpstan-update phpstan-update-86 baseline stacklit help sync minify-sync changed-archive
+.PHONY: all help sync minify-sync changed-archive css-minify css-minify-dev js-minify minify phpstan-analyse phpstan-analyse-86 phpstan-update phpstan-update-86 stacklit-update docker-up docker-down docker-build docker-logs docker-shell
 
-# Default PHP executable (check for php85 in PATH, fallback to MAMP php8.5.13)
-PHP ?= $(shell command -v php85 2>/dev/null || echo /Applications/MAMP/bin/php/php8.5.13/bin/php)
+# Default PHP executable: real php85 in PATH, else newest MAMP PHP 8.5.x
+PHP ?= $(shell command -v php85 2>/dev/null || ls -d /Applications/MAMP/bin/php/php8.5.*/bin/php 2>/dev/null | sort -V | tail -n 1)
 PHPSTAN = $(PHP) -d memory_limit=1G include/vendor/bin/phpstan
 STACKLIT ?= stacklit
 SYNC_TARGET ?= /Users/slackero/Sites/dev-phpwcms
