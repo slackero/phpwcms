@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- **Composer Dependencies:** `league/commonmark` 2.10.15 → 2.11.1, `mklkj/tinymce-i18n` 26.12.15 → 26.12.21, `phpstan/phpstan` 2.4.0 → 2.4.1. Constraints state the installed versions as caret ranges. CommonMark 2.11.1 fixes advisory GHSA-3jp3-hwvj-8g9p / PKSA-pfdn-kcbw-n4m7 (medium; affected >=2.6.0,<2.11.1); `composer audit` is clean.
+
 ### Fixed
 - **Backend symbol icons (#423):** the `img/symbole` SVGs are now 1:1 pixel reproductions of the original GIF icons. Same file names and canvas sizes, original colours and contrast, original plus/minus toggles, and only fully transparent or fully opaque pixels. The pale third-party vector recreations are gone; `img/symbole/README.md` documents the rule.
 - **Broken article content visibility button:** `include/inc_tmpl/articlecontent.list.tmpl.php` referenced `img/button/visible_12x13_*.svg`, which never existed. The file is now shipped as a pixel-exact SVG, so the visibility toggle works again.

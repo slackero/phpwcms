@@ -1,0 +1,13 @@
+{
+  "overrides": [
+    {
+      "files": "langs*/*.js",
+      "options": {
+        "tabWidth": 4,
+        "quoteProps": "preserve",
+        "trailingComma": "none",
+        "printWidth": 2000
+      }
+    }
+  ]
+}

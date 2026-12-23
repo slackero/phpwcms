@@ -713,17 +713,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
-            "version_normalized": "2.10.15.0",
+            "version": "2.11.1",
+            "version_normalized": "2.11.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -757,11 +757,12 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-12-18T04:09:16+00:00",
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "installation-source": "dist",
@@ -1230,20 +1231,21 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "26.12.15",
-            "version_normalized": "26.12.15.0",
+            "version": "26.12.21",
+            "version_normalized": "26.12.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
-                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc"
+                "reference": "71053645d36bd64ab68176037533cb4954866957"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/fa750796c8630e8544d00c608797d3b9731e43cc",
-                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc",
+                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/71053645d36bd64ab68176037533cb4954866957",
+                "reference": "71053645d36bd64ab68176037533cb4954866957",
                 "shasum": ""
             },
-            "time": "2026-12-15T08:46:44+00:00",
+            "time": "2026-12-21T20:02:12+00:00",
+            "published-time": "2026-12-21T20:03:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -1265,7 +1267,7 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.15"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.21"
             },
             "install-path": "../mklkj/tinymce-i18n"
         },
@@ -1869,12 +1871,12 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
-            "version_normalized": "2.4.0.0",
+            "version": "2.4.1",
+            "version_normalized": "2.4.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/bbf7021779e4d878e07921175373886dc8464944",
+                "reference": "bbf7021779e4d878e07921175373886dc8464944",
                 "shasum": ""
             },
             "require": {
@@ -1883,7 +1885,8 @@
             "conflict": {
                 "phpstan/phpstan-shim": "*"
             },
-            "time": "2026-12-04T09:27:29+00:00",
+            "time": "2026-12-21T22:18:31+00:00",
+            "published-time": "2026-12-21T22:18:53+00:00",
             "bin": [
                 "phpstan",
                 "phpstan.phar"
