@@ -326,8 +326,8 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
     // OK get cart post data
     if( isset($_POST['shop_action']) && $_POST['shop_action'] == 'add') {
 
-        $shop_prod_id       = abs(intval($_POST['shop_prod_id']));
-        $shop_prod_amount   = abs(intval($_POST['shop_prod_amount']));
+        $shop_prod_id       = max(0, (int)($_POST['shop_prod_id'] ?? 0));
+        $shop_prod_amount   = max(0, (int)($_POST['shop_prod_amount'] ?? 0));
         $shop_prod_cartadd  = false;
 
         if(!empty($shop_prod_id) && !empty($shop_prod_amount)) {
@@ -401,7 +401,7 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
             foreach($value_opt1 as $opt_1 => $value_opt2) {
                 foreach($value_opt2 as $opt_2 => $prod_qty) {
                     $prod_id    = intval($prod_id);
-                    $prod_qty   = isset($_POST['shop_cart_delete']) ? 0 : abs(intval($prod_qty));
+                    $prod_qty   = isset($_POST['shop_cart_delete']) ? 0 : max(0, (int)$prod_qty);
                     $opt_1      = intval($opt_1);
                     $opt_2      = intval($opt_2);
                     if($prod_qty && isset($_SESSION[CART_KEY]['products'][$prod_id][$opt_1][$opt_2])) {

@@ -79,7 +79,7 @@ if(empty($plugin['data']['calendar_end_date'][1]) || $plugin['data']['calendar_e
 // year
 $plugin['data']['calendar_end_date'][2]	= empty($plugin['data']['calendar_end_date'][2]) ? 0 : intval($plugin['data']['calendar_end_date'][2]);
 if(empty($plugin['data']['calendar_end_date'][2])) {
-	$plugin['data']['calendar_end_date'][0] = gmdate('Y');
+	$plugin['data']['calendar_end_date'][2] = gmdate('Y');
 }
 
 // range dates

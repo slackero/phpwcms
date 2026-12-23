@@ -1,6 +1,11 @@
 FROM php:8.5-fpm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    imagemagick \
+    graphicsmagick \
+    netpbm \
+    ghostscript \
+    libmagickwand-dev \
     libpng-dev \
     libjpeg-dev \
     libwebp-dev \
@@ -13,6 +18,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     msmtp-mta \
     && rm -rf /var/lib/apt/lists/*
 
+# Allow read-only PDF, EPS, PS and XPS processing via Ghostscript in ImageMagick policy
+RUN sed -i 's/rights="none" pattern="PDF"/rights="read" pattern="PDF"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="EPS"/rights="read" pattern="EPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="PS"/rights="read" pattern="PS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="XPS"/rights="read" pattern="XPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true
+
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
         gd \
@@ -21,7 +32,12 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
         intl \
         zip \
         mbstring \
-        bcmath
+        bcmath \
+    && pecl install imagick \
+    && docker-php-ext-enable imagick
+
+COPY include/build/check-imagemagick-policy.php /usr/local/bin/check-imagemagick-policy.php
+RUN php /usr/local/bin/check-imagemagick-policy.php
 
 RUN { \
         echo 'memory_limit = 256M'; \

@@ -461,6 +461,11 @@ if(!empty($_getVar['feedimport']) && is_string($_getVar['feedimport'])) {
 				}
 			}
 
+			// record last import run so cnt_prio throttling works
+			if (_dbUpdate('content', array('cnt_sort' => now()), 'cnt_id=' . (int)$feedimport_result['cnt_id']) === false) {
+				log_message('FEEDIMPORT', 'Could not record last import run for content part ' . (int)$feedimport_result['cnt_id']);
+			}
+
 			// check if status email should be sent
 			if($mail_site_url !== '' && !empty($feedimport_result['cnt_object']['import_status_email']) && is_valid_email($feedimport_result['cnt_object']['import_status_email'])) {
 

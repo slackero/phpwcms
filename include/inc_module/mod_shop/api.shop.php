@@ -237,18 +237,24 @@ if($shop_api_access) {
                 }
 
                 if($item['shopprod_quantity']) {
+                    $base_item_price = (float)$item['shopprod_price'];
                     foreach($item['shopprod_quantity'] as $key => $idval) {
 
                         foreach($idval as $k => $v) {
 
                             $position['quantity'] = $v;
+                            $position['option1'] = '';
+                            $position['ordernum_opt1'] = '';
+                            $position['option2'] = '';
+                            $position['ordernum_opt2'] = '';
+                            $variant_price = $base_item_price;
                             $value_opt1_float = 0;
                             $value_opt2_float = 0;
 
                             //opt_1
                             if(isset($_cart_opt_1[$key][1])) {
                                 if ($_cart_opt_1[$key]['type'] === '=') {
-                                    $item['shopprod_price'] = $_cart_opt_1[$key][1];
+                                    $variant_price = $_cart_opt_1[$key][1];
                                 } else {
                                     $value_opt1_float = $_cart_opt_1[$key][1];
                                 }
@@ -257,17 +263,17 @@ if($shop_api_access) {
                             }
 
                             //opt_2
-                            if(isset($_cart_opt_2[$key][1])) {
-                                if ($_cart_opt_2[$key]['type'] === '=') {
-                                    $item['shopprod_price'] = $_cart_opt_2[$key][1];
+                            if(isset($_cart_opt_2[$k][1])) {
+                                if ($_cart_opt_2[$k]['type'] === '=') {
+                                    $variant_price = $_cart_opt_2[$k][1];
                                 } else {
-                                    $value_opt2_float = $_cart_opt_2[$key][1];
+                                    $value_opt2_float = $_cart_opt_2[$k][1];
                                 }
-                                $position['option2'] = makeCharsetConversion($_cart_opt_2[$key]['option'], PHPWCMS_CHARSET, 'utf-8');
-                                $position['ordernum_opt2'] = $_cart_opt_2[$key][2];
+                                $position['option2'] = makeCharsetConversion($_cart_opt_2[$k]['option'], PHPWCMS_CHARSET, 'utf-8');
+                                $position['ordernum_opt2'] = $_cart_opt_2[$k][2];
                             }
 
-                            $pluginshopprod_price = $item['shopprod_price'] + $value_opt1_float + $value_opt2_float;
+                            $pluginshopprod_price = $variant_price + $value_opt1_float + $value_opt2_float;
 
                             if($item['shopprod_netgross'] == 1) {
                                 $position['item_net']   = $pluginshopprod_price / $vat_factor;
@@ -300,16 +306,19 @@ if($shop_api_access) {
 
         }
 
-    // change order status
+    // change order status (not implemented)
     } elseif($shop_api_action === 'setstatus') {
 
+        $shop_api_data['status'] = 'error';
+        $shop_api_data['code'] = 'api-action-not-implemented';
+        $shop_api_data['message'] = 'The API action \'setStatus\' is not implemented.';
 
     // No valid
     } else {
 
         $shop_api_data['status'] = 'error';
         $shop_api_data['code'] = 'api-action-invalid';
-        $shop_api_data['message'] = 'The API action \''.($shop_api_action === null ? 'NULL' : $shop_api_action).'\' is not valid. Allowed actions: getOrders, setStatus.';
+        $shop_api_data['message'] = 'The API action \''.($shop_api_action === null ? 'NULL' : $shop_api_action).'\' is not valid. Allowed actions: getOrders.';
 
     }
 

@@ -260,6 +260,7 @@ if (!defined('PHPWCMS_ROOT')) {
         }
 
         if($plugin['product']['shopprod_quantity']) {
+            $base_prod_price = (float)$plugin['product']['shopprod_price'];
             foreach($plugin['product']['shopprod_quantity'] as $key => $idval) {
 
                 //loop all opt_2
@@ -269,13 +270,15 @@ if (!defined('PHPWCMS_ROOT')) {
 
                 foreach($plugin['product']['shopprod_quantity'][$key] as $k => $v) {
 
+                    $variant_price = $base_prod_price;
+
                     //opt_1
                     if(isset($_cart_opt_1[$key][1])) {
                         if ($_cart_opt_1[$key]['type'] === '=') {
-                            $plugin['product']['shopprod_price'] = $_cart_opt_1[$key][1];
+                            $variant_price = $_cart_opt_1[$key][1];
                             $value_opt1_float = 0;
                         } else {
-                        $value_opt1_float = $_cart_opt_1[$key][1];
+                            $value_opt1_float = $_cart_opt_1[$key][1];
                         }
                         $opt1_txt = $_cart_opt_1[$key]['option'];
                         $opt1_numbr = $_cart_opt_1[$key][2];
@@ -286,22 +289,22 @@ if (!defined('PHPWCMS_ROOT')) {
                     }
 
                     //opt_2
-                    if(isset($_cart_opt_2[$key][1])) {
-                        if ($_cart_opt_2[$key]['type'] === '=') {
-                            $plugin['product']['shopprod_price'] = $_cart_opt_2[$key][1];
+                    if(isset($_cart_opt_2[$k][1])) {
+                        if ($_cart_opt_2[$k]['type'] === '=') {
+                            $variant_price = $_cart_opt_2[$k][1];
                             $value_opt2_float = 0;
                         } else {
-                        $value_opt2_float = $_cart_opt_2[$key][1];
+                            $value_opt2_float = $_cart_opt_2[$k][1];
                         }
-                        $opt2_txt = $_cart_opt_2[$key]['option'];
-                        $opt2_numbr = $_cart_opt_2[$key][2];
+                        $opt2_txt = $_cart_opt_2[$k]['option'];
+                        $opt2_numbr = $_cart_opt_2[$k][2];
                     } else {
                         $opt2_txt = '';
                         $opt2_numbr = '';
                         $value_opt2_float = 0;
                     }
 
-                    $pluginshopprod_price = $plugin['product']['shopprod_price'] + $value_opt1_float + $value_opt2_float;
+                    $pluginshopprod_price = $variant_price + $value_opt1_float + $value_opt2_float;
 
                     if($plugin['product']['shopprod_netgross'] == 1) {
                         $plugin['price_net']	= $pluginshopprod_price / $plugin['vat_factor'];

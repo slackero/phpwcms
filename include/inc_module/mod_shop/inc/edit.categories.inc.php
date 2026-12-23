@@ -66,7 +66,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
                 echo '<option value="' . $value['cat_id'] . '"';
                 is_selected($plugin['data']['cat_pid'], $value['cat_id']);
-                if($value['cat_status'] = 0) {
+                if((int)$value['cat_status'] === 0) {
                     echo ' style="font-style:italic;"';
                 }
                 echo '>' . html_specialchars($value['cat_name']) . '</option>' . LF;

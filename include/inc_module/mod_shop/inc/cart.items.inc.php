@@ -29,8 +29,8 @@ foreach($cart_data as $item_key => $row) {
 
     $prod_id = $row['shopprod_id'];
 
-    $row_shopprod_price = (float) $row['shopprod_price']; //initial prize
-    $row_shopprod_numbr = $row['shopprod_ordernumber']; //initial odernr
+    $base_shopprod_price = (float) $row['shopprod_price']; //initial price
+    $row_shopprod_numbr = $row['shopprod_ordernumber']; //initial ordernr
 
     foreach($_SESSION[CART_KEY]['products'][$prod_id] as $item_key1 => $value_opt1) {
 
@@ -39,6 +39,7 @@ foreach($cart_data as $item_key => $row) {
         foreach($_SESSION[CART_KEY]['products'][$prod_id][$opt1_id] as $item_key2 => $value_opt2) {
 
             $opt2_id = $item_key2;
+            $row_shopprod_price = $base_shopprod_price;
 
             //order options 1
             $opt1_txt = '';

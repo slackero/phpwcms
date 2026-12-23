@@ -33,6 +33,11 @@ $file_replace           = 0;
 $file_sort              = 0;
 $file_title     = '';
 $file_alt       = '';
+$fileName       = '';
+$fileExt        = '';
+$fileHash       = '';
+$fileType       = '';
+$fileSize       = 0;
 
 // Detect POST Content-Length overflow before form check
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES) && isset($_SERVER['CONTENT_LENGTH']) && (int)$_SERVER['CONTENT_LENGTH'] > 0) {

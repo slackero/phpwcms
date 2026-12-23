@@ -116,6 +116,15 @@ if (isset($_POST['cnt_name'])) {
     if ($plugin['data']['cnt_object-structure_level_id'] == '-2' || $plugin['data']['cnt_object-structure_level_id'] == '-1') {
         $plugin['error']['cnt_structure_level_id'] = $BLM['error_structure_level_id'];
     }
+    if (!empty($plugin['fields_cnt_object-article_template_detail']) && !array_key_exists($plugin['data']['cnt_object-article_template_detail'], $plugin['fields_cnt_object-article_template_detail'])) {
+        $plugin['data']['cnt_object-article_template_detail'] = (string)array_key_first($plugin['fields_cnt_object-article_template_detail']);
+    }
+    if (!empty($plugin['fields_cnt_object-article_template_list']) && !array_key_exists($plugin['data']['cnt_object-article_template_list'], $plugin['fields_cnt_object-article_template_list'])) {
+        $plugin['data']['cnt_object-article_template_list'] = (string)array_key_first($plugin['fields_cnt_object-article_template_list']);
+    }
+    if (!empty($plugin['fields_cnt_object-author_id']) && !array_key_exists($plugin['data']['cnt_object-author_id'], $plugin['fields_cnt_object-author_id'])) {
+        $plugin['data']['cnt_object-author_id'] = (int)array_key_first($plugin['fields_cnt_object-author_id']);
+    }
 
     $plugin['data']['cnt_prio'] = $plugin['data']['cnt_object-feed_cache'] ? $plugin['data']['cnt_object-feed_cache_timeout'] : 0;
 
@@ -282,13 +291,24 @@ if (empty($plugin['data']['cnt_object-feed_cache_timeout'])) {
     $plugin['data']['cnt_object-feed_cache_timeout'] = 14400;
 }
 if (empty($plugin['data']['cnt_object-author_name'])) {
-    [$plugin['data']['cnt_object-author_name']] = explode(' (', current($plugin['fields_cnt_object-author_id']));
+    $author_fields = $plugin['fields_cnt_object-author_id'] ?? [];
+    $author_label = $author_fields[$plugin['data']['cnt_object-author_id'] ?? ''] ?? '';
+    if ($author_label === '' && $author_fields) {
+        $author_label = reset($author_fields);
+    }
+    $author_label = (string)$author_label;
+    $admin_label = $GLOBALS['BL']['be_article_adminuser'] ?? '';
+    $admin_suffix = ' (' . $admin_label . ')';
+    if ($admin_label !== '' && str_ends_with($author_label, $admin_suffix)) {
+        $author_label = substr($author_label, 0, -strlen($admin_suffix));
+    }
+    $plugin['data']['cnt_object-author_name'] = $author_label;
 }
 if (empty($plugin['data']['cnt_object-source_link_text'])) {
-    [$plugin['data']['cnt_object-source_link_text']] = '@@Source@@';
+    $plugin['data']['cnt_object-source_link_text'] = '@@Source@@';
 }
 if (empty($plugin['data']['cnt_object-import_status_email'])) {
-    [$plugin['data']['cnt_object-import_status_email']] = '';
+    $plugin['data']['cnt_object-import_status_email'] = '';
 }
 if (empty($plugin['data']['cnt_object-image_folder_id'])) {
     $plugin['data']['cnt_object-image_folder_id'] = 0;

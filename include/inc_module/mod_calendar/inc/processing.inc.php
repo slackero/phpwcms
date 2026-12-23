@@ -68,7 +68,7 @@ if(isset($_POST['calendar_title'])) {
         $plugin['error']['calendar_title'] = 1;
     }
 
-    if(!isset($glossary['error'])) {
+    if(!isset($plugin['error'])) {
 
         if($plugin['data']['calendar_duplicate']) {
             $plugin['data']['calendar_id'] = 0;

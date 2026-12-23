@@ -66,7 +66,12 @@ if (file_exists($projectRoot . '/include/inc_lib/default.inc.php')) {
     ob_start();
     require_once $projectRoot . '/include/inc_lib/default.inc.php';
     require_once $projectRoot . '/include/inc_lib/helper.session.php';
-    require_once $projectRoot . '/include/inc_lib/dbcon.inc.php';
+    set_error_handler(static fn(int $severity): bool => ($severity & (E_DEPRECATED | E_USER_DEPRECATED | E_NOTICE | E_USER_NOTICE | E_WARNING | E_USER_WARNING)) !== 0);
+    try {
+        require_once $projectRoot . '/include/inc_lib/dbcon.inc.php';
+    } finally {
+        restore_error_handler();
+    }
     require_once $projectRoot . '/include/inc_lib/user.config.inc.php';
     require_once phpwcms_user_config_path('conf.template_default.inc.php');
     require_once phpwcms_user_config_path('conf.indexpage.inc.php');

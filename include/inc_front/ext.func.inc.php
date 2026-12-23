@@ -412,7 +412,7 @@ function showSelectedContent($param='', $cpsql=null, $listmode=false) {
             case 'ASK':     $sort = $priorize.'article_end ASC';        break; // sorted by killdate ascending
             case 'ASKD':    $sort = $priorize.'article_end DESC';       break; // sorted by killdate descending
             case 'ASC':     $sort = $priorize.'article_tstamp ASC';     break; // sorted by change date ascending
-            case 'ASCD':    $sort = $priorize.'article_tspamp DESC';    break; // sorted by change date descending
+            case 'ASCD':    $sort = $priorize.'article_tstamp DESC';    break; // sorted by change date descending
             case 'AST':     $sort = $priorize.'article_keyword ASC';    break; // sorted by keyword ascending
             case 'ASTD':    $sort = $priorize.'article_keyword DESC';   break; // sorted by keyword descending
             case 'ASR':     $sort = 'RAND()';                           break; // random sort

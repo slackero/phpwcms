@@ -20,11 +20,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable PDF, EPS, and PS processing in ImageMagick policy
-RUN sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
-    && sed -i 's/rights="none" pattern="EPS"/rights="read|write" pattern="EPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
-    && sed -i 's/rights="none" pattern="PS"/rights="read|write" pattern="PS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
-    && sed -i 's/rights="none" pattern="XPS"/rights="read|write" pattern="XPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true
+# Allow read-only PDF, EPS, PS and XPS processing via Ghostscript in ImageMagick policy
+RUN sed -i 's/rights="none" pattern="PDF"/rights="read" pattern="PDF"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="EPS"/rights="read" pattern="EPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="PS"/rights="read" pattern="PS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true \
+    && sed -i 's/rights="none" pattern="XPS"/rights="read" pattern="XPS"/' /etc/ImageMagick-*/policy.xml 2>/dev/null || true
 
 # Configure and install PHP extensions and Imagick PECL module.
 # opcache is built into the php:8.5 image and must not be installed again.
@@ -39,6 +39,9 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
         bcmath \
     && pecl install imagick \
     && docker-php-ext-enable imagick
+
+COPY include/build/check-imagemagick-policy.php /usr/local/bin/check-imagemagick-policy.php
+RUN php /usr/local/bin/check-imagemagick-policy.php
 
 # Enable Apache modules required for phpwcms
 RUN a2enmod rewrite headers

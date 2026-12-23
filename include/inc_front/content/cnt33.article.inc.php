@@ -285,9 +285,11 @@ if($news['list_mode']) {
                 }
             }
 
-            $news['total_pages'] = ceil( $news['count_all'] / $news['news_paginate_count'] );
+            $news['news_paginate_count'] = max(1, (int)$news['news_paginate_count']);
+            $news['total_pages'] = (int)ceil($news['count_all'] / $news['news_paginate_count']);
 
-            if($news['current_page'] > $news['total_pages']) {
+            $news['current_page'] = max(1, (int)$news['current_page']);
+            if($news['total_pages'] > 0 && $news['current_page'] > $news['total_pages']) {
                 $news['current_page'] = $news['total_pages'];
             }
 
@@ -308,7 +310,7 @@ if($news['list_mode']) {
 
             // set LIMIT
             $news['sql_limit']  = ' LIMIT ';
-            $news['sql_limit'] .= (($news['current_page'] - 1) *  $news['news_paginate_count']) + $news['news_skip'];
+            $news['sql_limit'] .= max(0, (($news['current_page'] - 1) * $news['news_paginate_count']) + (int)$news['news_skip']);
             $news['sql_limit'] .= ', ' . $news['news_paginate_count'];
 
         }

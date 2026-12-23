@@ -415,7 +415,7 @@ class IPTC {
 			$tz = -$tz;
 		}
 
-		$finalTS = $unixTS + $tz;
+		$finalTS = $unixTS - $tz;
 		$formattedDate = gmdate('Y-m-d H:i:s', $finalTS);
 
 		if ( $dateOnly ) {

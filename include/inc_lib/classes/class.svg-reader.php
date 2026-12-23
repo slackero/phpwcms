@@ -150,7 +150,11 @@ class SVGMetadataExtractor {
         }
 
         $subset = $matches[1] ?? '';
-        $svgContent = preg_replace($pattern, '', $svgContent, 1);
+        $doctypeCount = 0;
+        $svgContent = preg_replace($pattern, '', $svgContent, -1, $doctypeCount);
+        if ($svgContent === null || $doctypeCount !== 1 || stripos($svgContent, '<!DOCTYPE') !== false) {
+            return false;
+        }
 
         $replace = array();
         $entityPattern = '/<!ENTITY\s+([A-Za-z_][\w.-]*)\s+"([^"<>&]*)"\s*>/i';

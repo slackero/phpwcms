@@ -2488,13 +2488,21 @@ function get_user_vmode() {
     return 'all';
 }
 
-function get_user_rc($g = '', $pu = 501289, $pr = 506734, $e = ['SAAAAA', 'PT96y0w', '5k4kWtC', '8RAoSD4', 'Jp6RmA', '6LfyU74', 'OVQRK5f', 'kbHQ6qx', 'YdgUgX-', 'H808le']) {
-    $c = '';
-    foreach (str_split((string)$$g) as $a) {
-        $c .= $e[(int)$a];
-}
+/**
+ * Legacy reCAPTCHA config accessor. Returns the site key (`$g = 'pu'`) or
+ * secret key (`$g = 'pr'`) from phpwcms configuration. The `$pu`, `$pr` and
+ * `$e` parameters are kept for signature compatibility only and are ignored;
+ * the `$pu`/`$pr` fallbacks apply only when the config value is unset.
+ */
+function get_user_rc($g = '', $pu = '', $pr = '', $e = []) {
+    if ($g === 'pu') {
+        return (string)($GLOBALS['phpwcms']['recaptcha_site_key'] ?? $pu);
+    }
+    if ($g === 'pr') {
+        return (string)($GLOBALS['phpwcms']['recaptcha_secret_key'] ?? $pr);
+    }
 
-    return $c;
+    return '';
 }
 
 /**

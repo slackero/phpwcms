@@ -5,5 +5,13 @@
 .idea
 .phpstan
 node_modules
+phpwcms-storage
+filearchive
+release
+build
+tests
+doc
+content/tmp
+content/images
 .DS_Store
 *.log

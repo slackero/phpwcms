@@ -5210,36 +5210,6 @@ parameters:
 			path: ../include/inc_tmpl/files.private.upload.tmpl.php
 
 		-
-			message: '#^Variable \$fileExt might not be defined\.$#'
-			identifier: variable.undefined
-			count: 2
-			path: ../include/inc_tmpl/files.private.upload.tmpl.php
-
-		-
-			message: '#^Variable \$fileHash might not be defined\.$#'
-			identifier: variable.undefined
-			count: 3
-			path: ../include/inc_tmpl/files.private.upload.tmpl.php
-
-		-
-			message: '#^Variable \$fileName might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: ../include/inc_tmpl/files.private.upload.tmpl.php
-
-		-
-			message: '#^Variable \$fileSize might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: ../include/inc_tmpl/files.private.upload.tmpl.php
-
-		-
-			message: '#^Variable \$fileType might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: ../include/inc_tmpl/files.private.upload.tmpl.php
-
-		-
 			message: '#^Variable \$phpwcms might not be defined\.$#'
 			identifier: variable.undefined
 			count: 32

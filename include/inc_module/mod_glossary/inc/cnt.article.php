@@ -137,14 +137,14 @@ if(!empty($GLOBALS['_getVar']['glossaryid'])) {
 
                 if(count($content['glossary']['filters'])) {
 
-                    $content['glossary']['where'] = ' AND ('.implode(' OR ', $content['glossary']['filters']).')';
+                    $content['glossary']['where'] .= ' AND ('.implode(' OR ', $content['glossary']['filters']).')';
 
                 }
 
             }
 
         } elseif($content['glossary']['glossary_filter_active'] !== '*' && strlen($content['glossary']['glossary_filter_active']) == 1) {
-            $content['glossary']['where'] = " AND glossary_title LIKE '".aporeplace($content['glossary']['glossary_filter_active'])."%'";
+            $content['glossary']['where'] .= " AND glossary_title LIKE '".aporeplace($content['glossary']['glossary_filter_active'])."%'";
         }
     }
 
