@@ -20,14 +20,14 @@ if (!defined('PHPWCMS_ROOT')) {
 $_POST['subscribe_email']    = strtolower(clean_slweg($_POST['subscribe_email'] ?? ''));
 $_userInfo['error']['email'] = 1;
 
-if(is_valid_email($_POST['subscribe_email'] ?? '')) {
+if(is_valid_email($_POST['subscribe_email'])) {
 
-  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'] ?? '';
+  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'];
   $_userInfo['error']['email'] = 0;
 
-} elseif($_POST['subscribe_email'] ?? '') {
+} elseif($_POST['subscribe_email']) {
 
-  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'] ?? '';
+  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'];
 
 }
 

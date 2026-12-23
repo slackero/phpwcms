@@ -1969,7 +1969,7 @@ function makeCharsetConversion($string = '', $in_charset = 'utf-8', $out_charset
         $string = \voku\helper\UTF8::encode($out_charset, $string, false, $in_charset);
     }
     if ($entityEncode) {
-        $utf8_str = ($out_charset === 'utf-8') ? $string : \voku\helper\UTF8::to_utf8($string);
+        $utf8_str = ($out_charset === 'utf-8') ? (string)$string : \voku\helper\UTF8::to_utf8((string)$string);
         $string = \voku\helper\UTF8::encode('HTML', $utf8_str);
     }
 

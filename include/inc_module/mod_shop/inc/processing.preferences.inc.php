@@ -78,9 +78,9 @@ if ($action == 'edit') {
         for ($x = 0; $x <= 4; $x++) {
 
             // Weight based
-            $plugin['data']['shop_pref_shipping'][$x]['weight'] = clean_slweg($_POST['pref_shipping_weight'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['net'] = clean_slweg($_POST['pref_shipping_net'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['vat'] = clean_slweg($_POST['pref_shipping_vat'] ?? ''[$x]);
+            $plugin['data']['shop_pref_shipping'][$x]['weight'] = clean_slweg($_POST['pref_shipping_weight'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['net'] = clean_slweg($_POST['pref_shipping_net'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['vat'] = clean_slweg($_POST['pref_shipping_vat'][$x] ?? '');
 
             $plugin['data']['shop_pref_shipping'][$x]['weight'] = str_replace($BLM['thousands_sep'], '', $plugin['data']['shop_pref_shipping'][$x]['weight']);
             $plugin['data']['shop_pref_shipping'][$x]['weight'] = round((float) str_replace($BLM['dec_point'], '.', $plugin['data']['shop_pref_shipping'][$x]['weight']), 3);
@@ -92,9 +92,9 @@ if ($action == 'edit') {
             $plugin['data']['shop_pref_shipping'][$x]['vat'] = round((float) str_replace($BLM['dec_point'], '.', $plugin['data']['shop_pref_shipping'][$x]['vat']), 2);
 
             // Price based
-            $plugin['data']['shop_pref_shipping'][$x]['price'] = clean_slweg($_POST['pref_shipping_price'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['price_net'] = clean_slweg($_POST['pref_shipping_price_net'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['price_vat'] = clean_slweg($_POST['pref_shipping_price_vat'] ?? ''[$x]);
+            $plugin['data']['shop_pref_shipping'][$x]['price'] = clean_slweg($_POST['pref_shipping_price'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['price_net'] = clean_slweg($_POST['pref_shipping_price_net'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['price_vat'] = clean_slweg($_POST['pref_shipping_price_vat'][$x] ?? '');
 
             $plugin['data']['shop_pref_shipping'][$x]['price'] = str_replace($BLM['thousands_sep'], '', $plugin['data']['shop_pref_shipping'][$x]['price']);
             $plugin['data']['shop_pref_shipping'][$x]['price'] = round((float) str_replace($BLM['dec_point'], '.', $plugin['data']['shop_pref_shipping'][$x]['price']), 3);
@@ -106,10 +106,10 @@ if ($action == 'edit') {
             $plugin['data']['shop_pref_shipping'][$x]['price_vat'] = round((float) str_replace($BLM['dec_point'], '.', $plugin['data']['shop_pref_shipping'][$x]['price_vat']), 2);
 
             // Zone based
-            $plugin['data']['shop_pref_shipping'][$x]['zone'] = intval($_POST['pref_shipping_zone'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['zone_net'] = clean_slweg($_POST['pref_shipping_zone_net'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['zone_vat'] = clean_slweg($_POST['pref_shipping_zone_vat'] ?? ''[$x]);
-            $plugin['data']['shop_pref_shipping'][$x]['zone_label'] = clean_slweg($_POST['pref_shipping_zone_label'] ?? ''[$x]);
+            $plugin['data']['shop_pref_shipping'][$x]['zone'] = intval($_POST['pref_shipping_zone'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['zone_net'] = clean_slweg($_POST['pref_shipping_zone_net'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['zone_vat'] = clean_slweg($_POST['pref_shipping_zone_vat'][$x] ?? '');
+            $plugin['data']['shop_pref_shipping'][$x]['zone_label'] = clean_slweg($_POST['pref_shipping_zone_label'][$x] ?? '');
 
             $plugin['data']['shop_pref_shipping'][$x]['zone'] = empty($plugin['data']['shop_pref_shipping'][$x]['zone']) ? '' : intval($plugin['data']['shop_pref_shipping'][$x]['zone']);
 

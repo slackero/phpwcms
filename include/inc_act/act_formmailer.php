@@ -108,10 +108,10 @@ function phpwcms_form_encode($in_str, $charset) {
 
 //check which language to use
 $lang = "EN";
-if(isset($_POST["language"]) && strlen($_POST['language'] ?? '') < 3) {
-    $_POST["language"] = trim(strtoupper($_POST["language"] ?? ''));
+if(isset($_POST["language"]) && strlen($_POST['language']) < 3) {
+    $_POST["language"] = trim(strtoupper($_POST["language"]));
 	if (isset($translate[$_POST["language"]])) {
-	    $lang = $_POST["language"] ?? '';
+	    $lang = $_POST["language"];
 	$translate[$lang] = array_merge($translate['EN'], $translate[$lang]);
 }
     unset($_POST["language"]);
