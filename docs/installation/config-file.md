@@ -228,6 +228,7 @@ See [Cache and performance](../administration/cache-performance.md) for behavior
 | `login_autocomplete` | bool | `true` | Allows the browser to store/autofill backend credentials. |
 | `enable_GDPR` | bool | `true` | Anonymize IPs and other GDPR handling inside phpwcms logging. |
 | `usergroup_support` | bool | `false` | Experimental group feature switch. |
+| `update_manifest_public_key` | string | `''` | Base64 Ed25519 public key; when set, release updates require a valid `.update-manifest.sig` signature. Requires the `sodium` extension. Empty disables signature enforcement. |
 
 ## Files, forms and messaging
 

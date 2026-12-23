@@ -4,5 +4,5 @@
   "upstream_path": "src/voku/helper/data/x*.php",
   "files": 189,
   "representation": "Minified plain PHP array literals written by build/generate.php; keys, values and order identical to the upstream banks (see tests/fixtures/contract.json).",
-  "data_changes": "No mapping values changed during extraction."
+  "data_changes": "No mapping values changed during extraction. Later fixes: x001 U+014A \u014a => NG and U+014B \u014b => ng (upstream had the case swapped); letters that upstream mapped to @ (or 3 for U+018E): U+018E, U+018F => E, U+01DD, U+0259 => e, U+04D8, U+04DA => A, U+04D9, U+04DB => a, U+0629, U+06C3 => h."
 }

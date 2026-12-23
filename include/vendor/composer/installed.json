@@ -824,17 +824,17 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
-            "version_normalized": "2.10.15.0",
+            "version": "2.11.1",
+            "version_normalized": "2.11.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -868,11 +868,12 @@
             "suggest": {
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
-            "time": "2026-12-18T04:09:16+00:00",
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "installation-source": "dist",
@@ -1341,20 +1342,21 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "26.12.15",
-            "version_normalized": "26.12.15.0",
+            "version": "26.12.21",
+            "version_normalized": "26.12.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
-                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc"
+                "reference": "71053645d36bd64ab68176037533cb4954866957"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/fa750796c8630e8544d00c608797d3b9731e43cc",
-                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc",
+                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/71053645d36bd64ab68176037533cb4954866957",
+                "reference": "71053645d36bd64ab68176037533cb4954866957",
                 "shasum": ""
             },
-            "time": "2026-12-15T08:46:44+00:00",
+            "time": "2026-12-21T20:02:12+00:00",
+            "published-time": "2026-12-21T20:03:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -1376,7 +1378,7 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.15"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.21"
             },
             "install-path": "../mklkj/tinymce-i18n"
         },
@@ -2052,12 +2054,12 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
-            "version_normalized": "2.4.0.0",
+            "version": "2.4.1",
+            "version_normalized": "2.4.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/bbf7021779e4d878e07921175373886dc8464944",
+                "reference": "bbf7021779e4d878e07921175373886dc8464944",
                 "shasum": ""
             },
             "require": {
@@ -2066,7 +2068,8 @@
             "conflict": {
                 "phpstan/phpstan-shim": "*"
             },
-            "time": "2026-12-04T09:27:29+00:00",
+            "time": "2026-12-21T22:18:31+00:00",
+            "published-time": "2026-12-21T22:18:53+00:00",
             "bin": [
                 "phpstan",
                 "phpstan.phar"
@@ -3267,17 +3270,17 @@
         },
         {
             "name": "voku/anti-xss",
-            "version": "4.2.1",
-            "version_normalized": "4.2.1.0",
+            "version": "4.2.2",
+            "version_normalized": "4.2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/anti-xss.git",
-                "reference": "40a0113c68424a9f9e40cf0274cbbc0037e49d64"
+                "reference": "eec9fad8f6fd92847114de9de796e3cdb7653de1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/anti-xss/zipball/40a0113c68424a9f9e40cf0274cbbc0037e49d64",
-                "reference": "40a0113c68424a9f9e40cf0274cbbc0037e49d64",
+                "url": "https://api.github.com/repos/voku/anti-xss/zipball/eec9fad8f6fd92847114de9de796e3cdb7653de1",
+                "reference": "eec9fad8f6fd92847114de9de796e3cdb7653de1",
                 "shasum": ""
             },
             "require": {
@@ -3288,7 +3291,8 @@
             "require-dev": {
                 "phpunit/phpunit": "~7.0 || ~8.0 || ~9.0 || ~10.0 || ~11.0 || ~12.0"
             },
-            "time": "2026-12-18T11:03:34+00:00",
+            "time": "2026-12-23T15:36:04+00:00",
+            "published-time": "2026-12-23T15:50:35+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3326,7 +3330,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/anti-xss/issues",
-                "source": "https://github.com/voku/anti-xss/tree/4.2.1"
+                "source": "https://github.com/voku/anti-xss/tree/4.2.2"
             },
             "funding": [
                 {
@@ -3354,22 +3358,22 @@
         },
         {
             "name": "voku/portable-ascii",
-            "version": "3.0.1",
-            "version_normalized": "3.0.1.0",
+            "version": "3.1.2",
+            "version_normalized": "3.1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii.git",
-                "reference": "5fe67d27cbdce851c9b6a362ea011cad78654a85"
+                "reference": "1df2f1195591eee37915f0a5d5e6b6ef4844e116"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/5fe67d27cbdce851c9b6a362ea011cad78654a85",
-                "reference": "5fe67d27cbdce851c9b6a362ea011cad78654a85",
+                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/1df2f1195591eee37915f0a5d5e6b6ef4844e116",
+                "reference": "1df2f1195591eee37915f0a5d5e6b6ef4844e116",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0",
-                "voku/portable-ascii-mapping-data": "^1.0"
+                "voku/portable-ascii-mapping-data": "^1.0.2"
             },
             "require-dev": {
                 "phpunit/phpunit": "~7.5 || ~8.5 || ~9.6 || ~10.5 || ~11.5"
@@ -3377,7 +3381,8 @@
             "suggest": {
                 "ext-intl": "Use Intl for transliterator_transliterate() support"
             },
-            "time": "2026-12-18T11:03:29+00:00",
+            "time": "2026-12-23T17:20:28+00:00",
+            "published-time": "2026-12-23T18:02:51+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3404,7 +3409,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-ascii/issues",
-                "source": "https://github.com/voku/portable-ascii/tree/3.0.1"
+                "source": "https://github.com/voku/portable-ascii/tree/3.1.2"
             },
             "funding": [
                 {
@@ -3432,23 +3437,24 @@
         },
         {
             "name": "voku/portable-ascii-mapping-data",
-            "version": "1.0.1",
-            "version_normalized": "1.0.1.0",
+            "version": "1.0.2",
+            "version_normalized": "1.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii-mapping-data.git",
-                "reference": "4ab28d12cdac029cecb3fd7d2e7586437deaf9aa"
+                "reference": "571f7d032199231736ce97bc101990833b64371d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii-mapping-data/zipball/4ab28d12cdac029cecb3fd7d2e7586437deaf9aa",
-                "reference": "4ab28d12cdac029cecb3fd7d2e7586437deaf9aa",
+                "url": "https://api.github.com/repos/voku/portable-ascii-mapping-data/zipball/571f7d032199231736ce97bc101990833b64371d",
+                "reference": "571f7d032199231736ce97bc101990833b64371d",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.1.0"
             },
-            "time": "2026-12-18T11:04:22+00:00",
+            "time": "2026-12-21T21:52:01+00:00",
+            "published-time": "2026-12-22T07:20:51+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3481,17 +3487,17 @@
         },
         {
             "name": "voku/portable-utf8",
-            "version": "7.0.0",
-            "version_normalized": "7.0.0.0",
+            "version": "7.1.7",
+            "version_normalized": "7.1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-utf8.git",
-                "reference": "8853e2d7e4ecc7aa8f7ad5a9be99f4a1a105aaef"
+                "reference": "5c5b5b6253a03e1ba156058f851779e57ea7bd61"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-utf8/zipball/8853e2d7e4ecc7aa8f7ad5a9be99f4a1a105aaef",
-                "reference": "8853e2d7e4ecc7aa8f7ad5a9be99f4a1a105aaef",
+                "url": "https://api.github.com/repos/voku/portable-utf8/zipball/5c5b5b6253a03e1ba156058f851779e57ea7bd61",
+                "reference": "5c5b5b6253a03e1ba156058f851779e57ea7bd61",
                 "shasum": ""
             },
             "require": {
@@ -3515,7 +3521,8 @@
                 "ext-json": "Use JSON for string detection",
                 "ext-mbstring": "Use Mbstring for best performance"
             },
-            "time": "2026-12-17T11:14:41+00:00",
+            "time": "2026-12-23T17:20:31+00:00",
+            "published-time": "2026-12-23T18:03:10+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3556,7 +3563,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-utf8/issues",
-                "source": "https://github.com/voku/portable-utf8/tree/7.0.0"
+                "source": "https://github.com/voku/portable-utf8/tree/7.1.7"
             },
             "funding": [
                 {

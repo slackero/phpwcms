@@ -23,7 +23,7 @@ Store the backup off the web server — the built-in dumps land under `<storage_
 
 1. Fetches the latest release from the GitHub API (`slackero/phpwcms`), requires the PHP `zip` extension and writable `<storage_path>/backup/`. The path comes from `$phpwcms['storage_path']`; the update form offers a field for it so an install whose storage root is not writable can point at an absolute path before the run.
 2. Dumps the database (pure PHP gzip dump) **before** downloading anything — dump failure aborts the run.
-3. Downloads the release zip from GitHub hosts only, verifies the `.update-manifest` sha256 list per file, and stages the release extract.
+3. Downloads the release zip from GitHub hosts only, verifies the `.update-manifest` sha256 list per file, and stages the release extract. When `$phpwcms['update_manifest_public_key']` is configured, a valid detached Ed25519 signature (`.update-manifest.sig`) is also required; unsigned or tampered packages are rejected.
 4. Checks out a plan of added/modified/deleted files against the previous manifest; skips `include/config/`, `filearchive/`, `content/`, `upload/`, `setup/`, `.htaccess`, `robots.txt`. Your configuration, storage and templates survive every update.
 5. Applies the plan under a maintenance flag (auto-expiring after 15 minutes, clearable in the panel) and writes the new `.update-manifest`.
 6. Runs pending database revisions inline, records the run (status, file count, backup path, error) in `phpwcms_update_log`.

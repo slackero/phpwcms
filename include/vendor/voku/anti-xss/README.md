@@ -559,6 +559,9 @@ Set the option to preserve content inside "pre" and "code" tags.
 <p>
 <br />
 WARNING: Enable this only if you explicitly want literal code-like text in "pre" / "code" blocks to remain untouched.
+<br />
+Only text is preserved: a block with a tag or an attribute that the filter would change, and all blocks behind malformed
+html (e.g. a tag with broken quotes), are sanitized as usual. Use the output only as html content, not in an attribute.
 </p>
 
 **Parameters:**
@@ -576,6 +579,9 @@ Set the option to stripe 4-Byte chars.
 <p>
 <br />
 INFO: use it if your DB (MySQL) can't use "utf8mb4" -> preventing stored XSS-attacks
+<br />
+INFO: The chars (e.g. emojis) are removed from every string, also if no XSS was found. Only removing these chars
+      is no XSS, so "isXssFound()" still returns "false" in this case.
 </p>
 
 **Parameters:**

@@ -18,11 +18,11 @@ rm -rf ./langs8
 
 unzip -q langs7.zip
 mv langs langs7
-./node_modules/.bin/js-beautify -q langs7/*
+./node_modules/.bin/prettier --log-level warn --write langs7
 
 unzip -q langs8.zip
 mv langs langs8
-./node_modules/.bin/js-beautify -q langs8/*
+./node_modules/.bin/prettier --log-level warn --write langs8
 
 # Use correct sed syntax for Linux vs macOS
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -67,7 +67,7 @@ done
 # langs6 - disabled due to mismatch with langs7
 # unzip -q langs6.zip
 # mv langs langs6
-# ./node_modules/.bin/js-beautify -q langs6/*
+# ./node_modules/.bin/prettier --log-level warn --write langs6
 
 # langs5
 # unzip -q langs5.zip

@@ -243,7 +243,7 @@ Required for all features:
 
 Optional:
 
-- `sodium` — signing/verification of whitelabel license keys. Without it the installation runs normally with standard phpwcms branding; whitelabel license entry and validation are disabled.
+- `sodium` — signing/verification of whitelabel license keys and of signed release manifests (`.update-manifest.sig`). Without it the installation runs normally with standard phpwcms branding; whitelabel license entry and validation are disabled, and release manifest signature verification is not available.
 
 Image tooling beyond GD: ImageMagick and GhostScript extend supported input formats (EPS/AI/PS/PDF conversion, sharpening, colorspace control) when configured; see [Image processing](../administration/image-processing.md).
 
@@ -251,7 +251,7 @@ Image tooling beyond GD: ImageMagick and GhostScript extend supported input form
 
 Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, league/oauth2-client with the Google provider. The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
 
-The shipped vendor tree carries local security backports for GHSA-9fwh-fc64-58p8 / CVE-2026-111234 (high; SimplePie through 1.9.0 rejects non-http(s) feed URLs) and GHSA-24jr-wwcr-xcgm / CVE-2026-142188 (medium; HTMLPurifier through 4.19.1 matches the host blacklist case-insensitively) until fixed upstream releases exist. Textile 4.1.19 fixes GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2 (medium; affected ≤4.1.16), and Guzzle 8.8.1 with PSR-7 3.7.0 fixes GHSA-jxpx-53gf-mvvw (high; affected >=7.0.0,<7.19.1 and >=8.0.0,<8.8.1) on the 1.12 and 2.0 lines. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
+The shipped vendor tree carries local security backports for GHSA-9fwh-fc64-58p8 / CVE-2026-111234 (high; SimplePie through 1.9.0 rejects non-http(s) feed URLs) and GHSA-24jr-wwcr-xcgm / CVE-2026-142188 (medium; HTMLPurifier through 4.19.1 matches the host blacklist case-insensitively) until fixed upstream releases exist. Textile 4.1.19 fixes GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2 (medium; affected ≤4.1.16), CommonMark 2.11.1 fixes GHSA-3jp3-hwvj-8g9p / PKSA-pfdn-kcbw-n4m7 (medium; affected >=2.6.0,<2.11.1), and Guzzle 8.8.1 with PSR-7 3.7.0 fixes GHSA-jxpx-53gf-mvvw (high; affected >=7.0.0,<7.19.1 and >=8.0.0,<8.8.1) on the 1.12 and 2.0 lines. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
 ## Client
 
@@ -452,7 +452,7 @@ Store the backup off the web server — the built-in dumps land under `<storage_
 
 1. Fetches the latest release from the GitHub API (`slackero/phpwcms`), requires the PHP `zip` extension and writable `<storage_path>/backup/`. The path comes from `$phpwcms['storage_path']`; the update form offers a field for it so an install whose storage root is not writable can point at an absolute path before the run.
 2. Dumps the database (pure PHP gzip dump) **before** downloading anything — dump failure aborts the run.
-3. Downloads the release zip from GitHub hosts only, verifies the `.update-manifest` sha256 list per file, and stages the release extract.
+3. Downloads the release zip from GitHub hosts only, verifies the `.update-manifest` sha256 list per file, and stages the release extract. When `$phpwcms['update_manifest_public_key']` is configured, a valid detached Ed25519 signature (`.update-manifest.sig`) is also required; unsigned or tampered packages are rejected.
 4. Checks out a plan of added/modified/deleted files against the previous manifest; skips `include/config/`, `filearchive/`, `content/`, `upload/`, `setup/`, `.htaccess`, `robots.txt`. Your configuration, storage and templates survive every update.
 5. Applies the plan under a maintenance flag (auto-expiring after 15 minutes, clearable in the panel) and writes the new `.update-manifest`.
 6. Runs pending database revisions inline, records the run (status, file count, backup path, error) in `phpwcms_update_log`.
@@ -779,6 +779,7 @@ See [Cache and performance](../administration/cache-performance.md) for behavior
 | `login_autocomplete` | bool | `true` | Allows the browser to store/autofill backend credentials. |
 | `enable_GDPR` | bool | `true` | Anonymize IPs and other GDPR handling inside phpwcms logging. |
 | `usergroup_support` | bool | `false` | Experimental group feature switch. |
+| `update_manifest_public_key` | string | `''` | Base64 Ed25519 public key; when set, release updates require a valid `.update-manifest.sig` signature. Requires the `sodium` extension. Empty disables signature enforcement. |
 
 ## Files, forms and messaging
 
@@ -894,7 +895,7 @@ The panel shows:
 | Update history | Table of runs from the `phpwcms_update_log` database table with status badge and file count. |
 | Rollback button | Offered per history row whenever a file backup exists — including rows stuck in `running`. |
 
-A new run is blocked while database migrations are pending or failed (`phpwcms_revision_check_temp()`) and when the installed base version is `<= 2.0.0` — older installs must use [setup/upgrade.php](../installation/updating.md#standalone-upgrade-script) instead.
+A new run is blocked while database migrations are pending or failed (`phpwcms_revision_check_temp()`) and when the installed base version is `<= 2.0.0` — older installs must use [setup/upgrade.php](../installation/updating.md#standalone-upgrade-script) instead. If `$phpwcms['update_manifest_public_key']` is configured, the release manifest must also carry a valid Ed25519 signature (`.update-manifest.sig`).
 
 ### Backup handling
 

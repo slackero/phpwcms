@@ -25,7 +25,7 @@ The panel shows:
 | Update history | Table of runs from the `phpwcms_update_log` database table with status badge and file count. |
 | Rollback button | Offered per history row whenever a file backup exists — including rows stuck in `running`. |
 
-A new run is blocked while database migrations are pending or failed (`phpwcms_revision_check_temp()`) and when the installed base version is `<= 2.0.0` — older installs must use [setup/upgrade.php](../installation/updating.md#standalone-upgrade-script) instead.
+A new run is blocked while database migrations are pending or failed (`phpwcms_revision_check_temp()`) and when the installed base version is `<= 2.0.0` — older installs must use [setup/upgrade.php](../installation/updating.md#standalone-upgrade-script) instead. If `$phpwcms['update_manifest_public_key']` is configured, the release manifest must also carry a valid Ed25519 signature (`.update-manifest.sig`).
 
 ### Backup handling
 

@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- **Optional release manifest signatures:** `build/sign-manifest.php` generates an Ed25519 keypair or signs `.update-manifest`; `build/make-release.sh` signs when `PHPWCMS_SIGNING_KEY` is set. When `update_manifest_public_key` (or `phpwcms_update::MANIFEST_PUBLIC_KEY`) is configured, the in-app updater and `setup/upgrade.php` require a valid `.update-manifest.sig` and fail closed. `.update-manifest.sig` is excluded from the manifest and never installed. `tests/update/test-manifest-signature.php` covers verification; GitHub Actions CI runs lint, core/update tests and PHPStan.
+
+### Changed
+- **Backend dark mode and accessibility:** hard-coded backend colours and Bootstrap 4 classes moved to Bootstrap 5.3 theme classes; TinyMCE skin and content CSS follow runtime theme changes; added skip link, landmark elements, ARIA labels, modal titles and `type="button"` on non-submit buttons. `act_download.php` returns 404 on errors instead of destroying the session, and standalone download links require the CSRF GET token.
+- **Docker image tools:** Apache and FPM images allow read-only PDF/EPS/PS/XPS processing through Ghostscript in the ImageMagick policy (no write rights); a build-time check (`include/build/check-imagemagick-policy.php`) verifies Ghostscript availability and the policy.
+- **Composer Dependencies:** `league/commonmark` 2.10.15 → 2.11.1, `mklkj/tinymce-i18n` 26.12.15 → 26.12.21, `voku/anti-xss` 4.2.1 → 4.2.2, `voku/portable-utf8` 7.0.0 → 7.1.7 (with `voku/portable-ascii` 3.0.1 → 3.1.2), `phpstan/phpstan` 2.4.0 → 2.4.1. Constraints state the installed versions as caret ranges. CommonMark 2.11.1 fixes advisory GHSA-3jp3-hwvj-8g9p / PKSA-pfdn-kcbw-n4m7 (medium; affected >=2.6.0,<2.11.1); `composer audit` is clean.
+
+### Fixed
+- **Shop options:** option variant prices no longer leak into the next variant (`cart.items`, `show.orders`, `api.shop`); option 2 is read by the inner option index; `setStatus` is rejected as not implemented; form values no longer allow negative IDs/quantities.
+- **Feed import:** the last import run is recorded for `cnt_prio` throttling; invalid template/author selections fall back to the first option; default author name uses the selected author and strips only the admin suffix.
+- **Modules and frontend:** glossary filter keeps existing WHERE clauses; calendar end-date year default and error check fixed; IPTC timezone offset sign fixed; SVG DOCTYPE stripping rejects leftovers; `ASCD` sort uses `article_tstamp`; news pagination clamps page/count values; reCAPTCHA keys read from config.
+
 ## [2.0.0-beta.11] - 2026-12-18
 
 ### Added

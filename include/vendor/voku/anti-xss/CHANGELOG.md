@@ -1,5 +1,16 @@
 # Changelog
 
+### 4.2.2 (2026-12-23)
+
+- fix: "setStripe4byteChars(true)" removes the 4-byte chars (e.g. emojis) from every returned string: before, they were kept if no XSS was found, because the original string was returned (this option is disabled by default)
+- fix: a string that starts with "javascript:" (also behind an encoded control char) is only kept as text if the words behind it are no code (a title like "JavaScript: The Good Parts" is still kept)
+- fix: a text like "JavaScript: basics" is kept between html tags (e.g. `<li>JavaScript: basics</li>`), in attributes that are only shown as text (e.g. "title" and "alt") and with punctuation: before, the text and a part of the next tag were removed
+- fix: "xmp", "noembed", "noframes" and "template" tags without an end tag are encoded, otherwise they hide the rest of the page (use "addDoNotCloseHtmlTags()" to keep them)
+- change: the html tags "usermedia", "install" and "fencedframe" are encoded by default (use "removeEvilHtmlTags()" to allow them)
+- fix: "setKeepPreAndCodeTagContent(true)" preserves only the text of "pre" and "code" blocks: a block with a tag or an attribute that the filter would change, and all blocks behind malformed html, are now sanitized as usual (this option is disabled by default)
+- fix: the text of an attribute value stays a part of this value: correctly escaped chars (e.g. `&quot;` or `%22` in a quoted value, `&#32;` or `&gt;` in an unquoted value) were decoded without escaping them again, so that the rest of the text could become new attributes of the tag; the same is fixed for a text that ends with a removed name (e.g. `title="... style="`) and for a text like `data:` or `document.` in another attribute of a link or image
+- change: if something was removed, an unquoted value with encoded chars can be returned in quotes (e.g. `title=a&#32;b` => `title="a&#32;b"`), and a `href` / `src` is no longer emptied because of the text of another attribute
+
 ### 4.2.1 (2026-12-18)
 
 - fix: the Composer dist archive no longer ships "infection.json5.dist" and "phpunit9.xml"
