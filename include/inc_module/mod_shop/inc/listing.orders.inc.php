@@ -44,8 +44,9 @@ if($data) {
 
         if(SHOP_FELANG_SUPPORT) {
             $row['order_data']		= @unserialize($row['order_data'], ['allowed_classes' => false]);
-            $row['shopprod_lang']	= empty($row['order_data']['lang']) ? '' : html_specialchars(strtolower($row['order_data']['lang']));
-            echo '<span class="me-2 flag-icon flag-icon-'.($row['shopprod_lang'] ? $row['shopprod_lang'] : ' fa-solid fa-globe').' mt-1" data-bs-toggle="tooltip" title="'.$row['shopprod_lang'].'"></span>';
+            $row['shopprod_lang']	= empty($row['order_data']['lang']) || !is_string($row['order_data']['lang']) ? '' : strtolower($row['order_data']['lang']);
+            $valid_lang = $row['shopprod_lang'] !== '' && preg_match('/^[a-z]{2,3}(?:-[a-z0-9]+)?$/', $row['shopprod_lang']);
+            echo ($valid_lang ? '<span class="me-2 fi fi-' . html($row['shopprod_lang']) . ' mt-1" data-bs-toggle="tooltip" title="' . html($row['shopprod_lang']) . '"></span>' : '<span class="me-2 fa-solid fa-globe mt-1" aria-hidden="true"></span>');
         }
 
         echo html_specialchars($row['order_number'])."&nbsp;</td>\n";

@@ -1079,6 +1079,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'La liste de diffusion ne peut pas &ec
 $BL['be_msg_opend']                = 'Ouvert';
 $BL['be_admin_group']              = 'Autorisations';
 $BL['be_admin_group_edit']         = 'Modifier autorisations';
+$BL['be_admin_group_system_locked'] = 'Seuls les superadministrateurs peuvent modifier les groupes système ou de module.';
 $BL['be_admin_group_ldel']         = 'Supprimer groupe autorisation';
 $BL['be_imagealias']               = 'Alias d’images';
 $BL['count']                       = ' Entr&eacute;es d&#x27;alias &agrave; mettre &agrave; jour';

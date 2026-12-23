@@ -1584,6 +1584,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Lista mailingowa nie mo&#380;e zosta&
 $BL['be_msg_opend']                = 'Otwarte';
 $BL['be_admin_group']              = 'Uprawnienia';
 $BL['be_admin_group_edit']         = 'Edytuj uprawnienia';
+$BL['be_admin_group_system_locked'] = 'Tylko superadministratorzy mogą modyfikować grupy systemowe lub modułowe.';
 $BL['be_admin_group_ldel']         = 'Usu&#324; grup&#281; uprawnie&#324;';
 $BL['be_imagealias']               = 'Alias obrazu';
 $BL['count']                       = ' Wpis&oacute;w alias&oacute;w wymaga jeszcze aktualizacji';

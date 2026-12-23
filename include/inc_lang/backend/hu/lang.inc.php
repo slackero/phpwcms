@@ -1303,6 +1303,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'A címlista nem törölhető, mert fe
 $BL['be_msg_opend']                = 'Megnyitva';
 $BL['be_admin_group']              = 'Jogosultságok';
 $BL['be_admin_group_edit']         = 'Jogosultságok szerkesztése';
+$BL['be_admin_group_system_locked'] = 'Rendszer- vagy modulcsoportokat csak szuperadminisztrátorok módosíthatnak.';
 $BL['be_admin_group_ldel']         = 'Jogosultsági csoport törlése';
 $BL['be_imagealias']               = 'Képaliasok';
 $BL['count']                       = ' Frissítendő alias bejegyzés maradt';

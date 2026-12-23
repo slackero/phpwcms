@@ -1302,6 +1302,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Postitusloendit ei saa kustutada, kun
 $BL['be_msg_opend']                = 'Avatud';
 $BL['be_admin_group']              = 'Õigused';
 $BL['be_admin_group_edit']         = 'Muuda õigusi';
+$BL['be_admin_group_system_locked'] = 'Süsteemi- või moodulirühmi saavad muuta ainult superadministraatorid.';
 $BL['be_admin_group_ldel']         = 'Kustuta õiguste grupp';
 $BL['be_imagealias']               = 'Pildi aliased';
 $BL['count']                       = ' Järelejäänud aliase kirjet uuendada';

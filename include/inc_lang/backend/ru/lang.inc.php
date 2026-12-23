@@ -1251,6 +1251,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Список рассылки не м
 $BL['be_msg_opend']                = 'Открыто';
 $BL['be_admin_group']              = 'Права доступа';
 $BL['be_admin_group_edit']         = 'Редактировать права доступа';
+$BL['be_admin_group_system_locked'] = 'Только суперадминистраторы могут изменять системные группы или группы модулей.';
 $BL['be_admin_group_ldel']         = 'Удалить группу прав';
 $BL['be_imagealias']               = 'Псевдонимы изображений';
 $BL['count']                       = ' Записей псевдонимов осталось обновить';

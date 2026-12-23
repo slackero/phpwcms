@@ -134,7 +134,12 @@ class SPAF_FormValidator {
     }
 
     public function validRequest(mixed $req): bool {
-        return strtolower((string) $this->getUserTag()) === strtolower((string) $req);
+        $tag = strtolower((string) $this->getUserTag());
+        $input = strtolower(is_string($req) ? $req : '');
+        if ($tag === '' || $input === '') {
+            return false;
+        }
+        return hash_equals($tag, $input);
     }
 
     public function getRandomString(int $chars = 5): string {

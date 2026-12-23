@@ -1156,6 +1156,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Adresatų sąrašo negalima ištrinti
 $BL['be_msg_opend']                = 'Atidaryta';
 $BL['be_admin_group']              = 'Leidimai';
 $BL['be_admin_group_edit']         = 'Redaguoti leidimus';
+$BL['be_admin_group_system_locked'] = 'Sistemos ar modulių grupes gali keisti tik superadministratoriai.';
 $BL['be_admin_group_ldel']         = 'Ištrinti leidimų grupę';
 $BL['be_imagealias']               = 'Paveikslėlių pseudonimai';
 $BL['count']                       = ' Likę pseudonimų įrašai atnaujinimui';

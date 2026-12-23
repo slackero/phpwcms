@@ -1613,6 +1613,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Mailinglisten kan ikke slettes, da de
 $BL['be_msg_opend']                = 'Åbnet';
 $BL['be_admin_group']              = 'Tilladelser';
 $BL['be_admin_group_edit']         = 'Rediger tilladelser';
+$BL['be_admin_group_system_locked'] = 'Aðeins ofurstjórnendur geta breytt kerfis- eða einingahópum.';
 $BL['be_admin_group_ldel']         = 'Slet tilladelsesgruppe';
 $BL['be_imagealias']               = 'Billedaliasser';
 $BL['count']                       = ' Aliasposter tilbage at opdatere';

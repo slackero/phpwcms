@@ -92,7 +92,12 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
 
         // content part custom INI settings override the template CONFIG section and UI options
         if(!empty($phpwcms['shop_cp_config'])) {
-            $_tmpl['config'] = array_merge($_tmpl['config'], parse_ini_str($phpwcms['shop_cp_config'], false));
+            $shop_cp_overrides = parse_ini_str($phpwcms['shop_cp_config'], false);
+            $shop_disallowed_override_keys = ['shop_css', 'order_number_style'];
+            foreach ($shop_disallowed_override_keys as $disallowed_key) {
+                unset($shop_cp_overrides[$disallowed_key]);
+            }
+            $_tmpl['config'] = array_merge($_tmpl['config'], $shop_cp_overrides);
         }
 
         $_tmpl['config']['cat_list_products'] = empty($_tmpl['config']['cat_list_products']) ? false : phpwcms_boolval($_tmpl['config']['cat_list_products']);
@@ -775,9 +780,27 @@ if( $_shop_load_list !== false ) {
     // FE language
     $sql .= SHOP_FELANG_SQL;
 
-    $_tmpl['config']['cat_list_sort_by'] = trim($_tmpl['config']['cat_list_sort_by']);
-    if($_tmpl['config']['cat_list_sort_by'] !== '') {
-        $sql .= ' ORDER BY '._dbEscape($_tmpl['config']['cat_list_sort_by'], false);
+    $_tmpl['config']['cat_list_sort_by'] = trim((string)($_tmpl['config']['cat_list_sort_by'] ?? ''));
+    if ($_tmpl['config']['cat_list_sort_by'] !== '') {
+        $allowed_cat_list_sort_cols = ['cat_name', 'cat_sort', 'cat_id'];
+        $safe_order_parts = [];
+        $all_valid = true;
+        foreach (explode(',', $_tmpl['config']['cat_list_sort_by']) as $part) {
+            if (!preg_match('/^\s*([a-z_]+)(?:\s+(ASC|DESC))?\s*$/i', $part, $m)) {
+                $all_valid = false;
+                break;
+            }
+            $col = strtolower($m[1]);
+            if (!in_array($col, $allowed_cat_list_sort_cols, true)) {
+                $all_valid = false;
+                break;
+            }
+            $dir = isset($m[2]) ? ' ' . strtoupper($m[2]) : '';
+            $safe_order_parts[] = $col . $dir;
+        }
+        if ($all_valid && $safe_order_parts) {
+            $sql .= ' ORDER BY ' . implode(', ', $safe_order_parts);
+        }
     }
 
     $data = _dbQuery($sql);

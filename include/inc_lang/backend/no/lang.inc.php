@@ -1387,6 +1387,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'E-postlisten kan ikke slettes fordi d
 $BL['be_msg_opend']                = 'Åpnet';
 $BL['be_admin_group']              = 'Tillatelser';
 $BL['be_admin_group_edit']         = 'Rediger tillatelser';
+$BL['be_admin_group_system_locked'] = 'Bare superadministratorer kan endre system- eller modulgrupper.';
 $BL['be_admin_group_ldel']         = 'Slett tillatelsesgruppe';
 $BL['be_imagealias']               = 'Bildealiaser';
 $BL['count']                       = ' Aliasoppføringer gjenstår å oppdatere';

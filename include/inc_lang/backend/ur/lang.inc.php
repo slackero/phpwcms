@@ -1612,6 +1612,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'لا يمكن حذف القائمة �
 $BL['be_msg_opend']                = 'مفتوح';
 $BL['be_admin_group']              = 'الصلاحيات';
 $BL['be_admin_group_edit']         = 'تعديل الصلاحيات';
+$BL['be_admin_group_system_locked'] = 'صرف سپر منتظمین سسٹم یا ماڈیول گروپس میں ترمیم کر سکتے ہیں۔';
 $BL['be_admin_group_ldel']         = 'حذف مجموعة الصلاحيات';
 $BL['be_imagealias']               = 'الأسماء المستعارة للصور';
 $BL['count']                       = ' إدخالات أسماء مستعارة متبقية للتحديث';

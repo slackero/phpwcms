@@ -214,7 +214,7 @@ if ($acat_id === 'index' || $acat_id === 0) {
       <div class="col">
         <div class="form-check form-check-inline">
 					<input class="form-check-input lang-default" type="radio" name="acat_lang" id="acat_lang" value="" <?php is_checked('', $acat_lang); ?> />
-					<label class="form-check-label"><span class="flag-icon flag-icon-<?php echo $phpwcms['default_lang'] ?> mt-1" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) ?>"></span><?php echo $lang_default ?></label>
+					<label class="form-check-label"><span class="fi fi-<?php echo $phpwcms['default_lang'] ?> mt-1" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) ?>"></span><?php echo $lang_default ?></label>
         </div>
 
         <?php foreach($phpwcms['allowed_lang'] as $key => $lang):
@@ -226,7 +226,7 @@ if ($acat_id === 'index' || $acat_id === 0) {
 
         <div class="form-check form-check-inline">
 					<input class="form-check-input lang-opt" type="radio" name="acat_lang" id="acat_lang2" value="<?php echo $lang ?>"<?php is_checked($lang, $acat_lang); ?> />
-					<label class="form-check-label"><span class="flag-icon flag-icon-<?php echo $lang ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($lang) ?>"></span></label>
+					<label class="form-check-label"><span class="fi fi-<?php echo $lang ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($lang) ?>"></span></label>
         </div>
 
         <?php endforeach; ?>
@@ -238,7 +238,7 @@ if ($acat_id === 'index' || $acat_id === 0) {
           </div>
           <div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="acat_lang_type" value="article"<?php is_checked('article', $acat_lang_type); ?> />
-						<label class="form-check-label"><?php echo $BL['be_cnt_articles'] ?> ID &nbsp;<span class="flag-icon flag-icon-<?php echo $phpwcms['default_lang'] ?> mt-1" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>"></span></label>
+						<label class="form-check-label"><?php echo $BL['be_cnt_articles'] ?> ID &nbsp;<span class="fi fi-<?php echo $phpwcms['default_lang'] ?> mt-1" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>"></span></label>
           </div>
           <div class="form-check form-check-inline py-2 py-sm-0 px-sm-4">
 						<div class="input-group">

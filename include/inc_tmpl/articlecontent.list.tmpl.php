@@ -83,7 +83,7 @@ $(function() {
             </h4>
             <span class="badge bg-secondary fw-normal">AID: <?php echo $article['article_id']; ?></span>
             <?php if(!empty($phpwcms['allowed_lang']) && count($phpwcms['allowed_lang']) > 0): ?>
-              <span class="ms-2 flag-icon flag-icon-<?php echo ($lang = strtolower(empty($article['article_lang']) ? $phpwcms['default_lang'] : $article['article_lang'])); ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($lang); ?>"></span>
+              <span class="ms-2 fi fi-<?php echo ($lang = strtolower(empty($article['article_lang']) ? $phpwcms['default_lang'] : $article['article_lang'])); ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($lang); ?>"></span>
             <?php endif; ?>
           </div>
           <?php if(!empty($article['article_subtitle'])): ?>
@@ -145,7 +145,8 @@ $(function() {
                   $where = 'article_id = ' . intval($article['article_lang_id']);
                   $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                   if (is_array($adata) && isset($adata[0]['article_id'])) {
-                    $langstr = '<span class="flag-icon flag-icon-de" data-bs-toggle="tooltip" title="' . get_language_name('de') . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                    $default_lang = strtolower($phpwcms['default_lang']);
+                    $langstr = '<span class="fi fi-' . $default_lang . '" data-bs-toggle="tooltip" title="' . get_language_name($default_lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                   } else {
                     $langstr = $BL['be_admin_usr_err'];
                   }
@@ -157,7 +158,7 @@ $(function() {
                     $where = 'article_lang_id = ' . intval($article['article_lang_id']) . ' AND article_lang LIKE ' . _dbEscape($lang);
                     $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                     if (isset($adata[0]['article_id'])) {
-                      $langstr .= '<span class="flag-icon flag-icon-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                       unset($adata);
                     }
                   }
@@ -170,7 +171,7 @@ $(function() {
                     $where = 'article_lang_id = ' . intval($article['article_id']) . ' AND article_lang LIKE ' . _dbEscape($lang);
                     $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                     if (isset($adata[0]['article_id'])) {
-                      $langstr .= '<span class="flag-icon flag-icon-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                       unset($adata);
                     }
                   }

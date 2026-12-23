@@ -1301,6 +1301,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'La llista de distribució no es pot s
 $BL['be_msg_opend']                = 'Obert';
 $BL['be_admin_group']              = 'Permisos';
 $BL['be_admin_group_edit']         = 'Edita permisos';
+$BL['be_admin_group_system_locked'] = 'Només els superadministradors poden modificar grups del sistema o de mòduls.';
 $BL['be_admin_group_ldel']         = 'Suprimeix grup de permisos';
 $BL['be_imagealias']               = 'Àlies d’imatges';
 $BL['count']                       = ' Entrades d’àlies restants per actualitzar';

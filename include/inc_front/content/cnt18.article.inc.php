@@ -135,7 +135,7 @@ if($guestbook['visible']) {
                 if(is_array($guestbook['image']['info'])) {
 
                     // check if it is GIF, JPG or PNG
-                    if($guestbook['image']['info'][2] == 1 || $guestbook['image']['info'][2] == 2 || $guestbook['image']['info'] == 3) {
+                    if($guestbook['image']['info'][2] == 1 || $guestbook['image']['info'][2] == 2 || $guestbook['image']['info'][2] == 3) {
 
                         $guestbook["max_image_filesize"] = return_bytes($guestbook["max_image_filesize"]);
                         if($_FILES['guestbook_image']['size'] > $guestbook["max_image_filesize"]) {
@@ -381,7 +381,7 @@ if($guestbook['visible']) {
             $guestbook['post']['url'] = preg_replace('/(mailto|http|https):{0,1}/i', '', $guestbook['post']['url']);
             list($guestbook['post']['url']) = explode('?', $guestbook['post']['url'], 2);
             $guestbook['post']['url'] = str_replace('//', '', trim($guestbook['post']['url']));
-            if(!empty($content["guestbook"]["gb_urlcheck"])) {
+            if(!empty($guestbook['gb_urlcheck'])) {
                 $gb_check_url = 'http://' . $guestbook['post']['url'];
                 if (phpwcms_safe_http_get($gb_check_url, array('head_only' => true, 'timeout' => 5, 'max_redirects' => 2)) === false) {
                     $guestbook['error']['url'] = 'The given URL could not be verified.';

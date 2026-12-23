@@ -181,7 +181,7 @@ if($_SESSION['newsletter_page'] < 1) {
           echo '</td>'.LF;
 
           echo '<td class="dir"><strong>'.html($row["newsletter_subject"])."</strong></td>\n";
-          echo '<td class="dir">'.(!$row["newsletter_lang"] ? '' : '<span class="flag-icon flag-icon-'.$row["newsletter_lang"].'"></span>')."</td>\n";
+          echo '<td class="dir">'.(!$row["newsletter_lang"] ? '' : '<span class="fi fi-'.$row["newsletter_lang"].'"></span>')."</td>\n";
           // create date
           echo '<td class="v10 text-nowrap">&nbsp;';
           if($row['cdate']) {

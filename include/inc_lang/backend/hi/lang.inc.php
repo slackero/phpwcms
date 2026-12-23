@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'मेलिंग सूची ह�
 $BL['be_msg_opend']                = 'खोलें';
 $BL['be_admin_group']              = 'अनुमतियाँ';
 $BL['be_admin_group_edit']         = 'अनुमतियाँ संपादित करें';
+$BL['be_admin_group_system_locked'] = 'केवल सुपर व्यवस्थापक सिस्टम या मॉड्यूल समूहों को संशोधित कर सकते हैं।';
 $BL['be_admin_group_ldel']         = 'अनुमति समूह हटाएं';
 $BL['be_imagealias']               = 'चित्र उपनाम (Alias)';
 $BL['count']                       = ' उपनाम प्रविष्टियों को अभी भी अद्यतन किया जाना बाकी है';

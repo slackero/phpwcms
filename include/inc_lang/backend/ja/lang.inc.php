@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = '購読者が存在するため、メ�
 $BL['be_msg_opend']                = '開く';
 $BL['be_admin_group']              = '権限';
 $BL['be_admin_group_edit']         = '権限を編集';
+$BL['be_admin_group_system_locked'] = 'システムグループまたはモジュールグループを変更できるのはスーパー管理者のみです。';
 $BL['be_admin_group_ldel']         = '権限グループを削除';
 $BL['be_imagealias']               = '画像エイリアス';
 $BL['count']                       = ' 件のエイリアス項目が未更新です';

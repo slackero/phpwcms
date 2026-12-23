@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Senarai mel tidak boleh dipadamkan ke
 $BL['be_msg_opend']                = 'Buka';
 $BL['be_admin_group']              = 'Kebenaran';
 $BL['be_admin_group_edit']         = 'Sunting kebenaran';
+$BL['be_admin_group_system_locked'] = 'Hanya pentadbir super boleh mengubah kumpulan sistem atau modul.';
 $BL['be_admin_group_ldel']         = 'Padam kumpulan kebenaran';
 $BL['be_imagealias']               = 'Alias Imej';
 $BL['count']                       = ' Entri alias masih perlu dikemas kini';

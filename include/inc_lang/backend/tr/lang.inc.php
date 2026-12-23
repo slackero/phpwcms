@@ -1545,6 +1545,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Abone mevcut olduğundan e-posta list
 $BL['be_msg_opend']                = 'Açıldı';
 $BL['be_admin_group']              = 'İzinler';
 $BL['be_admin_group_edit']         = 'İzinleri düzenle';
+$BL['be_admin_group_system_locked'] = 'Sistem veya modül gruplarını yalnızca süper yöneticiler değiştirebilir.';
 $BL['be_admin_group_ldel']         = 'İzin grubunu sil';
 $BL['be_imagealias']               = 'Resim Takma Adları';
 $BL['count']                       = ' Güncellenecek takma ad girişi kaldı';

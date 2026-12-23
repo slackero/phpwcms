@@ -76,6 +76,8 @@ if (isset($_POST['adcampaign_title'])) {
         $plugin['error']['adcampaign_title'] = 1;
     }
 
+    $ads_htaccess = "<FilesMatch \"(?i)\\.(php[0-9]?|phtml|pht|phar|phps|pl|py|cgi|sh|htaccess)$\">\n<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n</FilesMatch>\n";
+
     // handle media upload
     if ($plugin['data']['adcampaign_id'] && !empty($_FILES['adcampaign_upload_image']['name'])) {
         // image upload
@@ -83,7 +85,7 @@ if (isset($_POST['adcampaign_title'])) {
         if ($plugin['data']['upload']['status']) {
             $plugin['data']['adcampaign_data']['image'] = $plugin['data']['upload']['rename'];
             if (!is_file(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess')) {
-                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', "<Files *.php>\nOrder allow,deny\nDeny from all\n</Files>");
+                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', $ads_htaccess);
             }
             unset($_POST['save']);
         } else {
@@ -96,7 +98,7 @@ if (isset($_POST['adcampaign_title'])) {
         if ($plugin['data']['upload']['status']) {
             $plugin['data']['adcampaign_data']['video'] = $plugin['data']['upload']['rename'];
             if (!is_file(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess')) {
-                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', "<Files *.php>\nOrder allow,deny\nDeny from all\n</Files>");
+                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', $ads_htaccess);
             }
             unset($_POST['save']);
         } else {
@@ -111,20 +113,164 @@ if (isset($_POST['adcampaign_title'])) {
             $zip_file = $target_dir . $plugin['data']['upload']['rename'];
             $html5_folder = cut_ext($plugin['data']['upload']['rename']);
             $extract_path = $target_dir . $html5_folder;
+            $allowed_ext = ['html', 'htm', 'css', 'js', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'woff2', 'json', 'svg'];
+            $max_entries = 200;
+            $max_total_bytes = 20 * 1024 * 1024;
+            $extract_error = '';
+            $index_html_name = '';
 
             if (class_exists('ZipArchive')) {
                 $zip = new ZipArchive();
                 if ($zip->open($zip_file) === true) {
-                    @_mkdir($extract_path);
-                    $zip->extractTo($extract_path);
+                    $num_files = $zip->numFiles;
+                    if ($num_files > $max_entries) {
+                        $extract_error = sprintf($BLM['html5_err_max_files'], $max_entries);
+                    } else {
+                        $total_bytes = 0;
+                        $valid_entries = [];
+                        for ($i = 0; $i < $num_files; $i++) {
+                            $stat = $zip->statIndex($i);
+                            if ($stat === false || !isset($stat['name'])) {
+                                continue;
+                            }
+                            $entry_name = $stat['name'];
+                            if (str_contains($entry_name, "\0") || str_contains($entry_name, '\\') || str_starts_with($entry_name, '/') || preg_match('/^[a-zA-Z]:/', $entry_name)) {
+                                $extract_error = $BLM['html5_err_invalid_path'];
+                                break;
+                            }
+                            $segments = explode('/', $entry_name);
+                            if (in_array('..', $segments, true)) {
+                                $extract_error = $BLM['html5_err_path_traversal'];
+                                break;
+                            }
+                            $opsys = 0;
+                            $ext_attr = 0;
+                            if ($zip->getExternalAttributesIndex($i, $opsys, $ext_attr) && $opsys === ZipArchive::OPSYS_UNIX && (($ext_attr >> 16) & 0170000) === 0120000) {
+                                $extract_error = $BLM['html5_err_symlink'];
+                                break;
+                            }
+                            if (str_ends_with($entry_name, '/')) {
+                                continue;
+                            }
+                            $basename = basename($entry_name);
+                            if (strtolower($basename) === '.htaccess') {
+                                $extract_error = $BLM['html5_err_htaccess'];
+                                break;
+                            }
+                            $ext = strtolower(pathinfo($basename, PATHINFO_EXTENSION));
+                            if (!in_array($ext, $allowed_ext, true)) {
+                                continue;
+                            }
+                            $total_bytes += (int)($stat['size'] ?? 0);
+                            if ($total_bytes > $max_total_bytes) {
+                                $extract_error = $BLM['html5_err_max_size'];
+                                break;
+                            }
+                            $valid_entries[] = ['index' => $i, 'name' => $entry_name, 'ext' => $ext];
+                        }
+
+                        if ($extract_error === '') {
+                            @_mkdir($extract_path);
+                            $real_base = realpath($extract_path);
+                            $svg_sanitizer = null;
+                            $rejected_svgs = [];
+                            $written_bytes = 0;
+                            if ($real_base !== false) {
+                                foreach ($valid_entries as $entry) {
+                                    $remaining_bytes = $max_total_bytes - $written_bytes;
+                                    $stream = $zip->getStreamIndex($entry['index']);
+                                    if ($stream === false) {
+                                        continue;
+                                    }
+                                    $content = '';
+                                    $empty_reads = 0;
+                                    while (!feof($stream) && strlen($content) <= $remaining_bytes) {
+                                        $chunk = fread($stream, min(8192, $remaining_bytes + 1 - strlen($content)));
+                                        if ($chunk === false) {
+                                            break;
+                                        }
+                                        if ($chunk === '') {
+                                            if (feof($stream) || ++$empty_reads > 1) {
+                                                break;
+                                            }
+                                            continue;
+                                        }
+                                        $empty_reads = 0;
+                                        $content .= $chunk;
+                                    }
+                                    fclose($stream);
+                                    if (strlen($content) > $remaining_bytes) {
+                                        $extract_error = $BLM['html5_err_max_size'];
+                                        break;
+                                    }
+                                    $written_bytes += strlen($content);
+                                    if ($entry['ext'] === 'svg') {
+                                        if ($svg_sanitizer === null && class_exists('\enshrined\svgSanitize\Sanitizer')) {
+                                            $svg_sanitizer = new \enshrined\svgSanitize\Sanitizer();
+                                            $svg_sanitizer->removeRemoteReferences(true);
+                                        }
+                                        if ($svg_sanitizer === null) {
+                                            $rejected_svgs[] = basename($entry['name']);
+                                            continue;
+                                        }
+                                        $sanitized = $svg_sanitizer->sanitize($content);
+                                        if ($sanitized === false || $sanitized === '') {
+                                            $rejected_svgs[] = basename($entry['name']);
+                                            continue;
+                                        }
+                                        $content = $sanitized;
+                                    }
+                                    $dest_file = $real_base . '/' . ltrim($entry['name'], '/');
+                                    $dest_dir = dirname($dest_file);
+                                    if (!is_dir($dest_dir)) {
+                                        @_mkdir($dest_dir);
+                                    }
+                                    $real_dest_dir = realpath($dest_dir);
+                                    if ($real_dest_dir !== false && ($real_dest_dir === $real_base || str_starts_with($real_dest_dir, $real_base . DIRECTORY_SEPARATOR))) {
+                                        if (@file_put_contents($real_dest_dir . '/' . basename($dest_file), $content) !== false && strtolower(ltrim($entry['name'], '/')) === 'index.html') {
+                                            $index_html_name = ltrim($entry['name'], '/');
+                                        }
+                                    }
+                                }
+                            }
+                            if ($extract_error === '' && $rejected_svgs) {
+                                $extract_error = sprintf($BLM['html5_err_svg_rejected'], implode(', ', $rejected_svgs));
+                            } elseif ($extract_error === '' && $index_html_name === '') {
+                                $extract_error = $BLM['html5_err_no_index'];
+                            }
+                        }
+                    }
                     $zip->close();
+                } else {
+                    $extract_error = $BLM['html5_err_open_failed'];
                 }
+            } else {
+                $extract_error = $BLM['html5_err_no_zip'];
             }
-            $plugin['data']['adcampaign_data']['html5'] = $html5_folder . '/index.html';
-            if (!is_file(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess')) {
-                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', "<Files *.php>\nOrder allow,deny\nDeny from all\n</Files>");
+            @unlink($zip_file);
+            if ($extract_error !== '') {
+                if (is_dir($extract_path)) {
+                    $rm_it = new RecursiveIteratorIterator(
+                        new RecursiveDirectoryIterator($extract_path, FilesystemIterator::SKIP_DOTS),
+                        RecursiveIteratorIterator::CHILD_FIRST
+                    );
+                    foreach ($rm_it as $rm_item) {
+                        if ($rm_item->isDir() && !$rm_item->isLink()) {
+                            @rmdir($rm_item->getPathname());
+                        } else {
+                            @unlink($rm_item->getPathname());
+                        }
+                    }
+                    @rmdir($extract_path);
+                }
+                $plugin['error']['html5'] = $extract_error;
+            } else {
+                $plugin['data']['adcampaign_data']['html5'] = $html5_folder . '/' . $index_html_name;
+                if (!is_file(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess')) {
+                    @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', $ads_htaccess);
+                }
+                unset($_POST['save']);
             }
-            unset($_POST['save']);
         } else {
             $plugin['error']['html5'] = $plugin['data']['upload']['error'];
         }
@@ -135,7 +281,7 @@ if (isset($_POST['adcampaign_title'])) {
         if ($plugin['data']['upload']['status']) {
             $plugin['data']['adcampaign_data']['css'] = $plugin['data']['upload']['rename'];
             if (!is_file(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess')) {
-                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', "<Files *.php>\nOrder allow,deny\nDeny from all\n</Files>");
+                @file_put_contents(PHPWCMS_CONTENT . PHPWCMS_ADS_DIR . '/' . $plugin['data']['adcampaign_id'] . '/.htaccess', $ads_htaccess);
             }
             unset($_POST['save']);
         } else {

@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = '由于存在订阅者，无法删除�
 $BL['be_msg_opend']                = '展开';
 $BL['be_admin_group']              = '权限';
 $BL['be_admin_group_edit']         = '编辑权限';
+$BL['be_admin_group_system_locked'] = '只有超级管理员可以修改系统组或模块组。';
 $BL['be_admin_group_ldel']         = '删除权限组';
 $BL['be_imagealias']               = '图片别名';
 $BL['count']                       = ' 个别名条目仍需更新';

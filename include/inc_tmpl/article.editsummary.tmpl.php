@@ -140,7 +140,7 @@ $langstr = '';
                        <input class="me-1" name="article_lang_type" id="article_lang_type_article" type="radio" value="article"<?php is_checked('article', $article['article_lang_type']); ?><?php if ($article['article_lang'] === ''): ?> disabled<?php endif; ?> />
                         <label class="form-check-label text-nowrap mb-0" for="article_lang_type_article">
                           <?php echo $BL['be_cnt_articles'] ?> ID
-                          <span class="flag-icon flag-icon-<?php echo $phpwcms['default_lang'] ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>"></span>
+                          <span class="fi fi-<?php echo $phpwcms['default_lang'] ?>" data-bs-toggle="tooltip" title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>"></span>
                         </label>
                    </div>
                    <input name="article_lang_id" type="number" id="article_lang_id" class="form-control form-control-sm" style="max-width: 100px;" value="<?php echo $article['article_lang_id'] ?: ''; ?>" maxlength="10" onfocus="this.blur()"<?php if ($article['article_lang'] === ''): ?> disabled<?php endif; ?> />
@@ -181,7 +181,7 @@ $langstr = '';
                       $where = 'article_lang_id = '.$article['article_lang_id'].' AND article_lang LIKE '._dbEscape($lang);
                       $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                       if (isset($adata[0]['article_id'])) {
-                          $article_lang_data[] = '<span class="flag-icon flag-icon-'.$lang.' mt-1" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&aktion=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] .'</a>';
+                          $article_lang_data[] = '<span class="fi fi-'.$lang.' mt-1" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&aktion=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] .'</a>';
                           unset($adata);
                       }
                   }
@@ -194,7 +194,7 @@ $langstr = '';
                       $where = 'article_lang_id = '.$article['article_id'].' AND article_lang LIKE '._dbEscape($lang);
                       $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                       if (isset($adata[0]['article_id'])) {
-                          $article_lang_data[] = '<span class="flag-icon flag-icon-'.$lang.'" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&aktion=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] .'</a>';
+                          $article_lang_data[] = '<span class="fi fi-'.$lang.'" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&aktion=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] .'</a>';
                           unset($adata);
                       }
                   }

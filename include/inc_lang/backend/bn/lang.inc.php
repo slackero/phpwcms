@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'গ্রাহক বিদ্যম
 $BL['be_msg_opend']                = 'খুলুন';
 $BL['be_admin_group']              = 'অনুমতিসমূহ';
 $BL['be_admin_group_edit']         = 'অনুমতি সম্পাদনা করুন';
+$BL['be_admin_group_system_locked'] = 'শুধুমাত্র সুপার অ্যাডমিনিস্ট্রেটররা সিস্টেম বা মডিউল গোষ্ঠী পরিবর্তন করতে পারেন।';
 $BL['be_admin_group_ldel']         = 'অনুমতি গ্রুপ মুছুন';
 $BL['be_imagealias']               = 'ছবির উপনাম (Alias)';
 $BL['count']                       = ' টি উপনাম এন্ট্রি এখনও আপডেট করা বাকি';

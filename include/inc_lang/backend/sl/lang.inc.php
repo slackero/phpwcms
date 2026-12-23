@@ -1552,6 +1552,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Poštnega seznama ni mogoče izbrisat
 $BL['be_msg_opend']                = 'Odprto';
 $BL['be_admin_group']              = 'Dovoljenja';
 $BL['be_admin_group_edit']         = 'Uredi dovoljenja';
+$BL['be_admin_group_system_locked'] = 'Sistemske ali moduleske skupine lahko spreminjajo samo superadministratorji.';
 $BL['be_admin_group_ldel']         = 'Izbriši skupino dovoljenj';
 $BL['be_imagealias']               = 'Vzdevki slik';
 $BL['count']                       = ' Preostalih vnosov vzdevkov za posodobitev';

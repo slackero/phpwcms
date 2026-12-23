@@ -1248,6 +1248,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Списъкът не може да �
 $BL['be_msg_opend']                = 'Отворено';
 $BL['be_admin_group']              = 'Права за достъп';
 $BL['be_admin_group_edit']         = 'Редактирай правата';
+$BL['be_admin_group_system_locked'] = 'Само старши администратори могат да променят системни или модулни групи.';
 $BL['be_admin_group_ldel']         = 'Изтрий групата права';
 $BL['be_imagealias']               = 'Псевдоними на изображения';
 $BL['count']                       = ' Оставащи записа на псевдоними за обновяване';

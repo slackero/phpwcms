@@ -1584,6 +1584,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Impossibile eliminare la mailing list
 $BL['be_msg_opend']                = 'Aperto';
 $BL['be_admin_group']              = 'Permessi';
 $BL['be_admin_group_edit']         = 'Modifica permessi';
+$BL['be_admin_group_system_locked'] = 'Solo i superamministratori possono modificare gruppi di sistema o di modulo.';
 $BL['be_admin_group_ldel']         = 'Elimina gruppo permessi';
 $BL['be_imagealias']               = 'Alias immagini';
 $BL['count']                       = ' Voci di alias ancora da aggiornare';

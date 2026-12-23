@@ -1347,6 +1347,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Postituslistaa ei voi poistaa, koska 
 $BL['be_msg_opend']                = 'Avattu';
 $BL['be_admin_group']              = 'Käyttöoikeudet';
 $BL['be_admin_group_edit']         = 'Muokkaa käyttöoikeuksia';
+$BL['be_admin_group_system_locked'] = 'Vain superylläpitäjät voivat muokata järjestelmä- tai moduuliryhmiä.';
 $BL['be_admin_group_ldel']         = 'Poista käyttöoikeusryhmä';
 $BL['be_imagealias']               = 'Kuvien aliakset';
 $BL['count']                       = ' Jäljellä olevaa alias-tietuetta päivitettävänä';

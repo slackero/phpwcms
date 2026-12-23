@@ -1588,6 +1588,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'La lista de distribuci&oacute;n no se
 $BL['be_msg_opend']                = 'Abierto';
 $BL['be_admin_group']              = 'Permisos';
 $BL['be_admin_group_edit']         = 'Editar permisos';
+$BL['be_admin_group_system_locked'] = 'Superadministratzaileek soilik aldatu ditzakete sistema- edo modulu-taldeak.';
 $BL['be_admin_group_ldel']         = 'Eliminar grupo de permisos';
 $BL['be_imagealias']               = 'Alias de im&aacute;genes';
 $BL['count']                       = ' Entradas de alias a&uacute;n por actualizar';

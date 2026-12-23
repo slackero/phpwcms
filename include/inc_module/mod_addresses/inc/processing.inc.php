@@ -79,7 +79,7 @@ if(isset($_POST['detail_firstname'])) {
                 break;
 
             case 'FILES':
-                $plugin['data'][$key] = isset($_POST[$key]) && is_array($_POST[$key]) && count($_POST[$key]) ? $_POST[$key] : array();
+                $plugin['data'][$key] = isset($_POST[$key]) && is_array($_POST[$key]) && count($_POST[$key]) ? array_values(array_filter(array_map('intval', $_POST[$key]))) : array();
                 $plugin_file_description = empty($_POST[$key.'_description']) ? array() : explode("\n", rtrim($_POST[$key.'_description']));
                 if(count($plugin_file_description)) {
                     foreach($plugin_file_description as $fs_key => $fs_item) {

@@ -90,7 +90,7 @@ if(!isset($plugin['data']['shopprod_overwrite_meta'])) {
           $lang = strtolower($lang);
     ?><div class="form-check form-check-inline">
         <input class="form-check-input" type="radio" name="shopprod_lang" id="shopprod_lang_<?php echo $lang ?>" value="<?php echo $lang ?>"<?php is_checked(strtolower($plugin['data']['shopprod_lang']), $lang) ?> />
-        <label class="form-check-label" for="shopprod_lang_<?php echo $lang ?>"><span class="flag-icon flag-icon-<?php echo $lang; $lang = strtoupper($lang); ?> mt-1" data-bs-toggle="tooltip" title="<?php echo $lang ?>"></span></label>
+        <label class="form-check-label" for="shopprod_lang_<?php echo $lang ?>"><span class="fi fi-<?php echo $lang; $lang = strtoupper($lang); ?> mt-1" data-bs-toggle="tooltip" title="<?php echo $lang ?>"></span></label>
       </div>
   <?php endforeach; ?>
     </div>

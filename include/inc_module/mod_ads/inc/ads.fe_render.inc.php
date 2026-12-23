@@ -183,7 +183,7 @@ function renderAds($match) {
 					$_sep = (strpos($_html5_src, '?') !== false) ? '&amp;' : '?';
 					$_iframe_src = $_html5_src . $_sep . 'clickTag=' . urlencode($_click_url);
 
-					$ad_media .= '<iframe src="'.html_specialchars($_iframe_src).'" style="width:'.$ad['adplace_width'].'px;height:'.$ad['adplace_height'].'px;border:0;overflow:hidden;" scrolling="no" frameborder="0"></iframe>';
+					$ad_media .= '<iframe src="'.html_specialchars($_iframe_src).'" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:'.$ad['adplace_width'].'px;height:'.$ad['adplace_height'].'px;border:0;overflow:hidden;" scrolling="no" frameborder="0"></iframe>';
 				} elseif(!empty($ad['adcampaign_data']['image']) && is_file($ad['dir'].$ad['adcampaign_data']['image'])) {
 					$ad_imgsrc = html_specialchars($ad_imgsrc);
 					$ad_media .= '<a href="index.php?adclickval='.$ad['adcampaign_id'].'&amp;url='.urlencode($ad['adcampaign_data']['url']).$ad_urldata.'"';

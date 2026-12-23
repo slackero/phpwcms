@@ -1156,6 +1156,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'E-postlistan kan inte tas bort efters
 $BL['be_msg_opend']                = 'Öppnad';
 $BL['be_admin_group']              = 'Behörigheter';
 $BL['be_admin_group_edit']         = 'Redigera behörigheter';
+$BL['be_admin_group_system_locked'] = 'Endast superadministratörer kan ändra system- eller modulgrupper.';
 $BL['be_admin_group_ldel']         = 'Ta bort behörighetsgrupp';
 $BL['be_imagealias']               = 'Bildalias';
 $BL['count']                       = ' Aliasposter kvar att uppdatera';

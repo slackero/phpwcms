@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Milis tidak dapat dihapus karena pela
 $BL['be_msg_opend']                = 'Buka';
 $BL['be_admin_group']              = 'Izin';
 $BL['be_admin_group_edit']         = 'Edit izin';
+$BL['be_admin_group_system_locked'] = 'Hanya super administrator yang dapat mengubah grup sistem atau modul.';
 $BL['be_admin_group_ldel']         = 'Hapus grup izin';
 $BL['be_imagealias']               = 'Alias Gambar';
 $BL['count']                       = ' Entri alias masih harus diperbarui';

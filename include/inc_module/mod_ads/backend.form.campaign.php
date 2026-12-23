@@ -339,7 +339,7 @@ $BE['HEADER']['ads.js']				= getJavaScriptSourceLink($phpwcms['modules'][$module
 				<?php if(isset($plugin['error']['html5'])): ?>
 					<div class="form-group row">
 						<div class="col-sm-9 offset-sm-3 text-danger">
-							<?php echo $plugin['error']['html5'] ?>
+							<?php echo html($plugin['error']['html5']) ?>
 						</div>
 					</div>
 				<?php endif; ?>

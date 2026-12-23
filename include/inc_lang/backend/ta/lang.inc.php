@@ -1634,6 +1634,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'சந்தாதாரர்கள�
 $BL['be_msg_opend']                = 'திற';
 $BL['be_admin_group']              = 'அனுமதிகள்';
 $BL['be_admin_group_edit']         = 'அனுமதிகளைத் திருத்து';
+$BL['be_admin_group_system_locked'] = 'சூப்பர் நிர்வாகிகளால் மட்டுமே கணினி அல்லது தொகுதிக் குழுக்களை மாற்ற முடியும்.';
 $BL['be_admin_group_ldel']         = 'அனுமதிக் குழுவை நீக்கு';
 $BL['be_imagealias']               = 'பட மாற்றுப்பெயர் (Alias)';
 $BL['count']                       = ' மாற்றுப்பெயர் உள்ளீடுகள் இன்னும் புதுப்பிக்கப்பட வேண்டும்';

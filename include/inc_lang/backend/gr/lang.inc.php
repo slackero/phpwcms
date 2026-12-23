@@ -1407,6 +1407,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Η λίστα παραληπτών δ
 $BL['be_msg_opend']                = 'Ανοιχτό';
 $BL['be_admin_group']              = 'Δικαιώματα';
 $BL['be_admin_group_edit']         = 'Επεξεργασία δικαιωμάτων';
+$BL['be_admin_group_system_locked'] = 'Μόνο οι υπερδιαχειριστές μπορούν να τροποποιήσουν ομάδες συστήματος ή μονάδων.';
 $BL['be_admin_group_ldel']         = 'Διαγραφή ομάδας δικαιωμάτων';
 $BL['be_imagealias']               = 'Ψευδώνυμα εικόνων';
 $BL['count']                       = ' Εγγραφές ψευδωνύμων απομένουν προς ενημέρωση';

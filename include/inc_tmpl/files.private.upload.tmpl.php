@@ -407,7 +407,7 @@ if (exifFileInput) {
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item">
         <a class="nav-link active" data-bs-toggle="tab" href="#<?php echo $phpwcms['default_lang'] ?>"  title="<?php echo get_language_name($phpwcms['default_lang']) . ' ('.$BL['be_admin_tmpl_default'].')' ?>" role="tab">
-          <span class="flag-icon flag-icon-<?php echo $phpwcms['default_lang'] ?>"></span> <?php echo $BL['be_admin_tmpl_default'] ?>
+          <span class="fi fi-<?php echo $phpwcms['default_lang'] ?>"></span> <?php echo $BL['be_admin_tmpl_default'] ?>
         </a>
       </li>
         <?php foreach($phpwcms['allowed_lang'] as $lang):
@@ -418,7 +418,7 @@ if (exifFileInput) {
         ?>
       <li class="nav-item">
         <a href="#<?php echo $lang ?>" data-bs-toggle="tab" title="<?php echo get_language_name($lang) ?>" class="nav-link" role="tab">
-            <span class="flag-icon flag-icon-<?php echo $lang ?>"></span> <?php echo strtoupper($lang) ?>
+            <span class="fi fi-<?php echo $lang ?>"></span> <?php echo strtoupper($lang) ?>
         </a>
       </li>
         <?php   endforeach; ?>

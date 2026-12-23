@@ -183,7 +183,7 @@ if($data) {
     echo '<td class="dir">';
     if(SHOP_FELANG_SUPPORT) {
       $row['shopprod_lang'] = html_specialchars(strtolower($row['shopprod_lang']));
-      echo '<span class="flag-icon flag-icon-'.($row['shopprod_lang'] ? $row['shopprod_lang'] : ' fa-solid fa-globe').' mt-1" data-bs-toggle="tooltip" title="'.$row['shopprod_lang'].'"></span>';
+      echo ($row['shopprod_lang'] ? '<span class="fi fi-' . html($row['shopprod_lang']) . ' mt-1" data-bs-toggle="tooltip" title="' . html($row['shopprod_lang']) . '"></span>' : '<span class="fa-solid fa-globe mt-1" aria-hidden="true"></span>');
     }
     echo '&nbsp;' . html_specialchars($row['shopprod_ordernumber']) . "</td>\n";
     echo '<td class="dir">&nbsp;'.html_specialchars($row['shopprod_model'])."</td>\n";

@@ -20,8 +20,19 @@ if (is_file($root_path . '/include/config/conf.inc.php')) {
 
 if (is_file($base_path . '/setup.conf.inc.php')) {
 
+	defined('PHPWCMS_SETUP_SESSION') || define('PHPWCMS_SETUP_SESSION', true);
+	require_once $base_path . '/inc/session.inc.php';
 	require_once $base_path . '/inc/setup.func.inc.php';
 	require_once $base_path . '/setup.conf.inc.php';
+
+	$expected_token = isset($_SESSION['setup_conf_dl_token']) && is_string($_SESSION['setup_conf_dl_token']) ? $_SESSION['setup_conf_dl_token'] : '';
+	$provided_token = isset($_GET['token']) && is_string($_GET['token']) ? $_GET['token'] : '';
+	if ($expected_token === '' || $provided_token === '' || !hash_equals($expected_token, $provided_token)) {
+		http_response_code(403);
+		header('Content-Type: text/plain; charset=utf-8');
+		echo 'Forbidden: invalid or missing setup download token.';
+		exit();
+	}
 
 	if (empty($NO_ACCESS)) {
 

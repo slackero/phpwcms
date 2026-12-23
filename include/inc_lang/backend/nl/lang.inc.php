@@ -1584,6 +1584,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Mailinglijst kan niet worden verwijde
 $BL['be_msg_opend']                = 'Geopend';
 $BL['be_admin_group']              = 'Rechten';
 $BL['be_admin_group_edit']         = 'Rechten bewerken';
+$BL['be_admin_group_system_locked'] = 'Alleen superbeheerders kunnen systeem- of modulegroepen wijzigen.';
 $BL['be_admin_group_ldel']         = 'Rechtengroep verwijderen';
 $BL['be_imagealias']               = 'Afbeeldingsaliassen';
 $BL['count']                       = ' Aliasingaven nog bij te werken';

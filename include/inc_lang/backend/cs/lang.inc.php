@@ -1390,6 +1390,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Distribuční skupinu nelze smazat, p
 $BL['be_msg_opend']                = 'Otevřeno';
 $BL['be_admin_group']              = 'Oprávnění';
 $BL['be_admin_group_edit']         = 'Upravit oprávnění';
+$BL['be_admin_group_system_locked'] = 'Systémové nebo modulové skupiny mohou upravovat pouze super administrátoři.';
 $BL['be_admin_group_ldel']         = 'Smazat skupinu oprávnění';
 $BL['be_imagealias']               = 'Aliasy obrázků';
 $BL['count']                       = ' Zbývajících záznamů aliasů k aktualizaci';

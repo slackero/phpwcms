@@ -1545,6 +1545,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Mailing lista se ne može obrisati je
 $BL['be_msg_opend']                = 'Otvoreno';
 $BL['be_admin_group']              = 'Dozvole';
 $BL['be_admin_group_edit']         = 'Uredi dozvole';
+$BL['be_admin_group_system_locked'] = 'Samo super administratori mogu mijenjati sistemske ili grupe modula.';
 $BL['be_admin_group_ldel']         = 'Obriši grupu dozvola';
 $BL['be_imagealias']               = 'Aliasi slika';
 $BL['count']                       = ' Preostalih unosa aliasa za ažuriranje';

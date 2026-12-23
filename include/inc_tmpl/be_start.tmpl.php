@@ -116,7 +116,7 @@ $_last10_article = _dbQuery($_asql_1);
           echo '  <td class="text-nowrap home-date">&nbsp;'.$value['article_date'].'&nbsp;</td>';
           echo '  <td class="text-end text-nowrap home-actions">';
           if(count($phpwcms['allowed_lang'])) {
-              echo '<span class="me-3 flag-icon flag-icon-' . ($lang = strtolower(empty($value["article_lang"]) ? $phpwcms['default_lang'] : $value["article_lang"])) . '" title="' . get_language_name($lang) . '"></span>';
+              echo '<span class="me-3 fi fi-' . ($lang = strtolower(empty($value["article_lang"]) ? $phpwcms['default_lang'] : $value["article_lang"])) . '" title="' . get_language_name($lang) . '"></span>';
           }
           echo '<div class="btn-group btn-group-sm" role="group" aria-label="home-article-'.$value['article_id'].'">';
           echo '<button id="abtnarticle'.$value['article_id'].'" class="btn fa btn-sm visible '.($value['article_aktiv'] == 0 ? 'btn-warning' : 'btn-success').'" data-id="'.$value['article_id'].'" data-type="article" data-table="article" data-field="article_aktiv" data-fieldid="article_id" data-bs-toggle="tooltip" title="'.html($BL['be_tooltip_visibility']).'"><i class="fa-solid '.($value['article_aktiv'] == 0 ? 'fa-eye-slash' : 'fa-eye').' fa-fw" aria-hidden="true"></i></button>';

@@ -116,12 +116,12 @@ initJsAutocompleter();
             echo ' checked="checked"';
           }
         ?> />
-        <label class="form-check-label me-2" title="<?php echo $BL['be_admin_tmpl_default'] ?>"><?php echo '<span class="flag-icon flag-icon-eu mt-1" data-bs-toggle="tooltip" title="'. $BL['be_admin_tmpl_default'].'"></span> '; ?>&nbsp;</label>
+        <label class="form-check-label me-2" title="<?php echo $BL['be_admin_tmpl_default'] ?>"><?php echo '<span class="fi fi-eu mt-1" data-bs-toggle="tooltip" title="'. $BL['be_admin_tmpl_default'].'"></span> '; ?>&nbsp;</label>
 				<?php foreach($phpwcms['allowed_lang'] as $key => $lang):
 					$lang = strtolower($lang);
 				?>
         <input class="form-check-input allowedLang lang-opt" type="checkbox" name="news_lang[]" value="<?php echo $lang ?>"<?php if(in_array($lang, $content['news']['news_lang'])): ?> checked="checked"<?php endif; ?> />
-        <label class="form-check-label me-2" title="<?php echo get_language_name($lang) ?>"><?php echo '<span class="flag-icon flag-icon-'.$lang.' mt-1" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span>'; ?>&nbsp;</label>
+        <label class="form-check-label me-2" title="<?php echo get_language_name($lang) ?>"><?php echo '<span class="fi fi-'.$lang.' mt-1" data-bs-toggle="tooltip" title="'. get_language_name($lang).'"></span>'; ?>&nbsp;</label>
       <?php endforeach; ?>
     </div>
   </div>

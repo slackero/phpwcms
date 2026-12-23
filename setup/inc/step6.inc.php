@@ -131,7 +131,12 @@ $user_config = $result
         <?php if ($result): ?>
             <div class="alert alert-success"><i class="fa fa-check-circle"></i> The configuration file <code>conf.inc.php</code> was successfully written to <code>include/config/</code>.</div>
         <?php else: ?>
-            <div class="alert alert-warning"><i class="fa fa-exclamation-triangle"></i> Automated configuration file writing failed. Download <a href="get_conf_file.php" class="alert-link">conf.inc.php</a> manually and place it into <code>include/config/conf.inc.php</code>.</div>
+            <?php
+            if (empty($_SESSION['setup_conf_dl_token'])) {
+                $_SESSION['setup_conf_dl_token'] = bin2hex(random_bytes(32));
+            }
+            ?>
+            <div class="alert alert-warning"><i class="fa fa-exclamation-triangle"></i> Automated configuration file writing failed. Download <a href="get_conf_file.php?token=<?php echo rawurlencode($_SESSION['setup_conf_dl_token']); ?>" class="alert-link">conf.inc.php</a> manually and place it into <code>include/config/conf.inc.php</code>.</div>
         <?php endif; ?>
 
         <?php if (!empty($user_config['failed'])): ?>

@@ -1624,6 +1624,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'ਮੇਲਿੰਗ ਸੂਚੀ ਨ�
 $BL['be_msg_opend']                = 'ਖੋਲ੍ਹੋ';
 $BL['be_admin_group']              = 'ਇਜਾਜ਼ਤਾਂ';
 $BL['be_admin_group_edit']         = 'ਇਜਾਜ਼ਤਾਂ ਸੰਪਾਦਿਤ ਕਰੋ';
+$BL['be_admin_group_system_locked'] = 'ਸਿਰਫ਼ ਸੁਪਰ ਪ੍ਰਬੰਧਕ ਸਿਸਟਮ ਜਾਂ ਮਾਡਿਊਲ ਸਮੂਹਾਂ ਨੂੰ ਸੋਧ ਸਕਦੇ ਹਨ।';
 $BL['be_admin_group_ldel']         = 'ਇਜਾਜ਼ਤ ਗਰੁੱਪ ਮਿਟਾਓ';
 $BL['be_imagealias']               = 'ਤਸਵੀਰ ਉਪਨਾਮ (Alias)';
 $BL['count']                       = ' ਉਪਨਾਮ ਇੰਦਰਾਜਾਂ ਨੂੰ ਅਜੇ ਵੀ ਅੱਪਡੇਟ ਕੀਤਾ ਜਾਣਾ ਬਾਕੀ ਹੈ';

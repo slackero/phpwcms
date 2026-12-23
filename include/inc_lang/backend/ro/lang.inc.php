@@ -1411,6 +1411,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Lista de distribuție nu poate fi șt
 $BL['be_msg_opend']                = 'Deschis';
 $BL['be_admin_group']              = 'Permisiuni';
 $BL['be_admin_group_edit']         = 'Editează permisiunile';
+$BL['be_admin_group_system_locked'] = 'Doar superadministratorii pot modifica grupurile de sistem sau de modul.';
 $BL['be_admin_group_ldel']         = 'Șterge grupul de permisiuni';
 $BL['be_imagealias']               = 'Aliasuri de imagini';
 $BL['count']                       = ' Intrări de alias rămase de actualizat';

@@ -87,7 +87,7 @@ function struct_levellist($struct, $key, $counter, $copy_article_content, $cut_a
     $a .= $an . '</a></strong></div>' . LF;
     $a .= '<div class="struct-row-actions text-nowrap text-end">' . LF;
     if (!empty($struct[$key]['acat_lang'])) {
-        $a .= '<span class="me-3 flag-icon flag-icon-' . $struct[$key]['acat_lang'] . '" data-bs-toggle="tooltip" title="' . $struct[$key]['acat_lang'] . '"></span>';
+        $a .= '<span class="me-3 fi fi-' . $struct[$key]['acat_lang'] . '" data-bs-toggle="tooltip" title="' . $struct[$key]['acat_lang'] . '"></span>';
     }
 
     $a .= listmode_edits($listmode, $struct, $key, $struct[$key]["acat_name"], $copy_article_content, $cut_article_content, $copy_article, $copy_id, $cut_article, $cut_id, $forbid_cut, $forbid_copy, $count_row, $child_sort);
@@ -259,7 +259,7 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         $a .= $at . '</a></div>' . LF;
         $a .= '<div class="struct-row-actions text-nowrap text-end">';
         if (!empty($article[$akey]["article_lang"])) {
-            $a .= '<span class="me-3 flag-icon flag-icon-' . $article[$akey]["article_lang"] . '" data-bs-toggle="tooltip" title="' . $article[$akey]["article_lang"] . '"></span>';
+            $a .= '<span class="me-3 fi fi-' . $article[$akey]["article_lang"] . '" data-bs-toggle="tooltip" title="' . $article[$akey]["article_lang"] . '"></span>';
         }
         if($cut_article_content) {
             $a .= '<a class="btn btn-sm btn-warning me-1" href="include/inc_act/act_structure.php?do='.rawurlencode('7|'.$cut_article_content.'|'.$article[$akey]["article_id"].'|-10');

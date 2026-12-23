@@ -1268,6 +1268,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Distribučnú skupinu nie je možné 
 $BL['be_msg_opend']                = 'Otvorené';
 $BL['be_admin_group']              = 'Oprávnenia';
 $BL['be_admin_group_edit']         = 'Upraviť oprávnenia';
+$BL['be_admin_group_system_locked'] = 'Systémové alebo modulové skupiny môžu upraviť iba superadministrátori.';
 $BL['be_admin_group_ldel']         = 'Zmazať skupinu oprávnení';
 $BL['be_imagealias']               = 'Aliasy obrázkov';
 $BL['count']                       = ' Zostávajúcich záznamov aliasov na aktualizáciu';

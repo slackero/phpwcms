@@ -15,10 +15,10 @@ if (function_exists('phpwcms_storage_ensure')) {
 }
 $spaf_obj->work_dir	= PHPWCMS_TEMP;
 $spaf_obj->tag_ttl	= 5;
-$spaf_char_num		= empty($_GET['length']) ? false : intval($_GET['length']);
+$spaf_char_num		= !isset($_GET['length']) || !is_scalar($_GET['length']) || $_GET['length'] === '' ? false : (int)$_GET['length'];
 
-if($spaf_char_num) {
-	$spaf_obj->char_num	= $spaf_char_num > 15 ? 15 : $spaf_char_num;
+if($spaf_char_num !== false) {
+	$spaf_obj->char_num	= max(1, min(15, $spaf_char_num));
 }
 
 $spaf_obj->streamImage();

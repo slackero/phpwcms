@@ -70,23 +70,25 @@ if(isset($_SESSION['download_filter']) && is_array($_SESSION['download_filter'])
     $_entry['query'] .= $_SESSION['download_filter'];
 
 }
-if(isset($_SESSION['list_search'])) {
-    $_entry['sort'] = empty($_SESSION['list_search']) ? 'f_dlstart' : $_SESSION['list_search'];
+$allowed_download_sorts = ['f_dlstart', 'f_name', 'f_size', 'f_created'];
+if(isset($_SESSION['list_search']) && in_array($_SESSION['list_search'], $allowed_download_sorts, true)) {
+    $_entry['sort'] = $_SESSION['list_search'];
 } else {
     $_SESSION['list_search'] = 'f_dlstart';
     $_entry['sort'] = 'f_dlstart';
 }
 
 // paginating values
+$list_per_page = max(1, (int)($_SESSION['list_user_count'] ?? 25));
 $_entry['count_total'] = _dbCount('SELECT COUNT(*) FROM '.DB_PREPEND.'file WHERE '.$_entry['query']);
-$_entry['pages_total'] = ceil($_entry['count_total'] / $_SESSION['list_user_count']);
+$_entry['pages_total'] = ceil($_entry['count_total'] / $list_per_page);
 if($_SESSION['downloads_page'] > $_entry['pages_total']) {
     $_SESSION['downloads_page'] = empty($_entry['pages_total']) ? 1 : $_entry['pages_total'];
 }
 
 // now retrieve all downloads
 $sql  = "SELECT * FROM ".DB_PREPEND."file WHERE ".$_entry['query']." ORDER BY ".$_entry['sort']." DESC";
-$sql .= ' LIMIT '.(($_SESSION['downloads_page']-1) * $_SESSION['list_user_count']).','.$_SESSION['list_user_count'];
+$sql .= ' LIMIT '.(($_SESSION['downloads_page']-1) * $list_per_page).','.$list_per_page;
 $result = _dbQuery($sql);
 ?>
 

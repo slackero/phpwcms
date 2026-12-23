@@ -1426,6 +1426,7 @@ $BL['be_mailinglist_cannotdelete_list'] = 'Không thể xóa danh sách gửi th
 $BL['be_msg_opend']                = 'Đã mở';
 $BL['be_admin_group']              = 'Quyền';
 $BL['be_admin_group_edit']         = 'Chỉnh sửa quyền';
+$BL['be_admin_group_system_locked'] = 'Chỉ quản trị viên cấp cao mới có thể sửa đổi nhóm hệ thống hoặc nhóm mô-đun.';
 $BL['be_admin_group_ldel']         = 'Xóa nhóm quyền';
 $BL['be_imagealias']               = 'Bí danh hình ảnh';
 $BL['count']                       = ' Mục bí danh còn lại cần cập nhật';

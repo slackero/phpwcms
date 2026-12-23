@@ -98,13 +98,25 @@ if(isset($_GET["create_group"]) || isset($_GET["u"])) {
       $group["value"]     = clean_slweg($_POST["group_value"]);
       $group["trash"]     = empty($_POST["group_trash"]) ? 0 : intval($_POST["group_trash"]);
       $group["active"]    = empty($_POST["group_active"]) ? 0 : 1;
-      $group["active"]    = isset($_POST["group_syskey"]) && (strlen ($_POST["group_syskey"])> 1) ? 1 : $group["active"];
 
-      if(empty($group["name"])) {
+      $existing_group = null;
+      if ($group["id"]) {
+          $existing_res = _dbQuery('SELECT group_syskey, group_modkey, group_active, group_trash FROM ' . DB_PREPEND . 'usergroup WHERE group_id=' . $group["id"] . ' LIMIT 1');
+          $existing_group = $existing_res[0] ?? null;
+      }
+      $is_system_group = $existing_group !== null && (!empty($existing_group['group_syskey']) || !empty($existing_group['group_modkey']));
+      $is_superadmin = !empty($_SESSION['wcs_user_admin']);
 
+      if ($is_system_group && !$is_superadmin) {
+          http_response_code(403);
+          $group["error"] = 2;
+      } elseif (empty($group["name"])) {
           $group["error"] = 1;
-
       } else {
+          if ($is_system_group) {
+              $group["active"] = 1;
+              $group["trash"] = 0;
+          }
 
           $data = array(
               'group_name'    => $group["name"],
@@ -131,7 +143,7 @@ if(isset($_GET["create_group"]) || isset($_GET["u"])) {
 <form action="phpwcms.php?do=admin&amp;p=1&amp;create_group=1" method="post" name="editsitestructure" id="editsitestructure" onsubmit="selectAllOptions(this.acat_access);selectAllOptions(this.acat_cp);var x = wordcount(this.acat_name.value);if(x&lt;1) {alert('<?php echo html($BL['be_admin_group_err']) ?> \n\n('+x+' words total)');this.acat_name.focus();return false;}">
 
 	<?php if(!empty($group["error"])) { ?>
-	<div class="alert alert-danger"><?php echo $BL['be_admin_usr_err'] ?>: <?php echo $BL['be_fpriv_name'] ?></div>
+	<div class="alert alert-danger"><?php echo ($group["error"] === 2 ? html($BL['be_admin_group_system_locked']) : $BL['be_admin_usr_err'] . ': ' . $BL['be_fpriv_name']) ?></div>
 	<?php } ?>
 
 	<fieldset>

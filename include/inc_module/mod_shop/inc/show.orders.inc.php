@@ -43,7 +43,7 @@ if (!defined('PHPWCMS_ROOT')) {
                 echo '<label class="col-sm-auto col-sm-2 col-form-label text-end">'.$BL['be_profile_label_lang'].':</label> ';
                 echo '<div class="col">';
 
-                echo '<span class="flag-icon flag-icon-';
+                echo '<span class="fi fi-';
                 echo $order_lang ? $order_lang : 'all';
                 echo ' mt-1" data-bs-toggle="tooltip" title="'.$order_lang.'"></span>';
 

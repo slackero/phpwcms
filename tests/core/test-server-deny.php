@@ -139,4 +139,8 @@ check($http_test !== '', 'tests/web/path-protection.sh exists');
 check(str_contains($http_test, 'formfile.php'), 'HTTP test probes the form controller');
 check(str_contains($http_test, '8080') && str_contains($http_test, '8082'), 'HTTP test defaults to the v2 ports');
 
+foreach ($configs as $name => $source) {
+    check(str_contains($source, 'cmsimage|random_image|mapimage|captcha|blank'), "$name allows active img PHP endpoints");
+}
+
 exit($failures === 0 ? 0 : 1);

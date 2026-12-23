@@ -1146,16 +1146,23 @@ $formAll = str_replace( array("'", "\r", "\n", '<'), array("\'", '', " ", "<'+'"
         initPhpwcmsTheme();
     }
 </script>
-<?php if(!empty($phpwcms['browser_check']['be'])):
+<?php if (!empty($phpwcms['browser_check']['be'])):
     $buoop = array('insecure' => isset($phpwcms['browser_check']['insecure']) ? boolval($phpwcms['browser_check']['insecure']) : true);
-    if(!empty($phpwcms['browser_check']['vs'])) {
+    if (!empty($phpwcms['browser_check']['vs'])) {
         $buoop['vs'] = $phpwcms['browser_check']['vs'];
     }
-    if(!empty($phpwcms['browser_check']['required'])) {
-        $buoop['required'] = '{' . trim($phpwcms['browser_check']['required'], '{}') . '}';
+    if (!empty($phpwcms['browser_check']['required'])) {
+        $raw_required = '{' . trim((string)$phpwcms['browser_check']['required'], '{}') . '}';
+        $decoded_required = json_decode($raw_required, true);
+        if (is_array($decoded_required)) {
+            $buoop['required'] = $decoded_required;
+        }
     }
 ?>
+<script>
     var $buoop = <?php echo json_encode($buoop); ?>;
-</script><script src="https://browser-update.org/update.min.js"><?php endif; ?></script>
+</script>
+<script src="https://browser-update.org/update.min.js" crossorigin="anonymous"></script>
+<?php endif; ?>
 </body>
 </html>

@@ -16,7 +16,7 @@ require_once $root.'/include/config/conf.inc.php';
 require_once $root.'/include/inc_lib/default.inc.php';
 
 // first check
-if(!empty($_GET['t']) && isset($_GET['u']) && $_GET['u'] == PHPWCMS_USER_KEY) {
+if(!empty($_GET['t']) && is_string($_GET['t']) && isset($_GET['u']) && is_string($_GET['u']) && hash_equals(PHPWCMS_USER_KEY, $_GET['u'])) {
 
 	$ads = explode(',', $_GET['t']);
 	$ads = array_map('intval', $ads);
@@ -30,14 +30,21 @@ if(!empty($_GET['t']) && isset($_GET['u']) && $_GET['u'] == PHPWCMS_USER_KEY) {
 		require PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 
 		$ads_userip		= PHPWCMS_GDPR_MODE ? getAnonymizedIp() : getRemoteIP();
-		$ads_useragent	= $_SERVER['HTTP_USER_AGENT'];
-		$ads_ref		= isset($_GET['r']) ? trim($_GET['r']) : '';
+		$ads_useragent	= substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 500);
+		$ads_ref		= isset($_GET['r']) && is_string($_GET['r']) ? substr(trim($_GET['r']), 0, 1024) : '';
 		$ads_cat		= empty($_GET['c']) ? 0 : intval($_GET['c']);
 		$ads_article	= empty($_GET['a']) ? 0 : intval($_GET['a']);
 
-		if(empty($_COOKIE['phpwcmsAdsUserId']) || !preg_match('/^[0-9a-f]{32}$/', ($ads_userid = $_COOKIE['phpwcmsAdsUserId']) ) ) {
-			$ads_userid	= md5($ads_userip.microtime());
-			setcookie('phpwcmsAdsUserId', $ads_userid, time()+63072000, '/', getCookieDomain(), PHPWCMS_SSL, true);
+		if(empty($_COOKIE['phpwcmsAdsUserId']) || !is_string($_COOKIE['phpwcmsAdsUserId']) || !preg_match('/^[0-9a-f]{32}$/', ($ads_userid = $_COOKIE['phpwcmsAdsUserId']) ) ) {
+			$ads_userid	= bin2hex(random_bytes(16));
+			setcookie('phpwcmsAdsUserId', $ads_userid, [
+				'expires' => time() + 63072000,
+				'path' => '/',
+				'domain' => getCookieDomain(),
+				'secure' => PHPWCMS_SSL,
+				'httponly' => true,
+				'samesite' => 'Lax',
+			]);
 		}
 
 		$t = array();

@@ -20,16 +20,19 @@ validate_csrf_tokens();
 require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 
 if (has_admin_permission('admugroup')) {
+    $is_superadmin = !empty($_SESSION['wcs_user_admin']);
+    $group_scope = $is_superadmin ? '' : " AND group_syskey = '' AND group_modkey = ''";
+
     if (isset($_GET['del'])) {
         $gi = explode(':', clean_slweg($_GET['del']));
         $gi = (int)$gi[0];
         if ($gi) {
-            _dbUpdate('usergroup', ['group_active' => 9], 'group_id=' . $gi);
+            _dbUpdate('usergroup', ['group_active' => 9], 'group_id=' . $gi . $group_scope);
         }
     }
 
     if (isset($_GET['aktiv'])) {
-        $sql = 'UPDATE ' . DB_PREPEND . 'usergroup SET group_active= (CASE group_active WHEN 1 THEN 0 ELSE 1 END) WHERE group_id=' . (int)$_GET['aktiv'];
+        $sql = 'UPDATE ' . DB_PREPEND . 'usergroup SET group_active= (CASE group_active WHEN 1 THEN 0 ELSE 1 END) WHERE group_id=' . (int)$_GET['aktiv'] . $group_scope;
         _dbQuery($sql, 'UPDATE');
     }
 }

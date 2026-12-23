@@ -21,12 +21,15 @@ if (isset($_GET['delete'])) {
 }
 
 if (isset($_GET['blacklist'])) {
-    $sql = 'DELETE FROM ' . DB_PREPEND . 'log WHERE log_msg LIKE ' . _dbEscapeLike($_GET['blacklist'], true, '%', '');
-    @_dbQuery($sql, 'DELETE');
-    $sql = 'DELETE FROM ' . DB_PREPEND . 'address WHERE address_email = ' . _dbEscape($_GET['blacklist']) . ' AND address_verified=0';
-    @_dbQuery($sql, 'DELETE');
-    $sql = 'INSERT INTO ' . DB_PREPEND . "blacklist (blacklist_email, blacklist_tstamp) VALUES (" . _dbEscape($_GET['blacklist']) . ", '" . date('Y-m-d H:i:s') . "')";
-    @_dbQuery($sql, 'INSERT');
+    $blacklist_email = is_string($_GET['blacklist']) ? trim($_GET['blacklist']) : '';
+    if ($blacklist_email !== '' && is_valid_email($blacklist_email)) {
+        $sql = 'DELETE FROM ' . DB_PREPEND . 'log WHERE log_msg LIKE ' . _dbEscapeLike($blacklist_email, true, '%', '');
+        @_dbQuery($sql, 'DELETE');
+        $sql = 'DELETE FROM ' . DB_PREPEND . 'address WHERE address_email = ' . _dbEscape($blacklist_email) . ' AND address_verified=0';
+        @_dbQuery($sql, 'DELETE');
+        $sql = 'INSERT INTO ' . DB_PREPEND . "blacklist (blacklist_email, blacklist_tstamp) VALUES (" . _dbEscape($blacklist_email) . ", '" . date('Y-m-d H:i:s') . "')";
+        @_dbQuery($sql, 'INSERT');
+    }
 }
 $_controller_link =  statistic_url('controller=subscriptions');
 ?>
