@@ -21,34 +21,34 @@ $plugin['id'] = isset($_GET['edit']) ? intval($_GET['edit']) : 0;
 if(isset($_POST['calendar_title'])) {
 
     $plugin['data'] = array(
-        'calendar_id'           => intval($_POST['calendar_id']),
-        'calendar_title'        => clean_slweg($_POST['calendar_title']),
+        'calendar_id'           => intval($_POST['calendar_id'] ?? ''),
+        'calendar_title'        => clean_slweg($_POST['calendar_title'] ?? ''),
         'calendar_created'      => date('Y-m-d H:i:s'),
         'calendar_changed'      => date('Y-m-d H:i:s'),
-        'calendar_tag'          => clean_slweg($_POST['calendar_tag']),
-        'calendar_lang'         => isset($_POST['calendar_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['calendar_lang'])) : '',
-        'calendar_teaser'       => clean_slweg($_POST['calendar_teaser']),
-        'calendar_text'         => clean_wysiwyg_html($_POST['calendar_text']),
+        'calendar_tag'          => clean_slweg($_POST['calendar_tag'] ?? ''),
+        'calendar_lang'         => isset($_POST['calendar_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['calendar_lang'] ?? '')) : '',
+        'calendar_teaser'       => clean_slweg($_POST['calendar_teaser'] ?? ''),
+        'calendar_text'         => clean_wysiwyg_html($_POST['calendar_text'] ?? ''),
         'calendar_object'       => array(),
         'calendar_status'       => empty($_POST['calendar_status']) ? 0 : 1,
-        'calendar_start_date'   => clean_slweg($_POST['calendar_start_date']),
-        'calendar_start_time'   => clean_slweg($_POST['calendar_start_time']),
-        'calendar_end_date'     => clean_slweg($_POST['calendar_end_date']),
-        'calendar_end_time'     => clean_slweg($_POST['calendar_end_time']),
+        'calendar_start_date'   => clean_slweg($_POST['calendar_start_date'] ?? ''),
+        'calendar_start_time'   => clean_slweg($_POST['calendar_start_time'] ?? ''),
+        'calendar_end_date'     => clean_slweg($_POST['calendar_end_date'] ?? ''),
+        'calendar_end_time'     => clean_slweg($_POST['calendar_end_time'] ?? ''),
         'calendar_allday'       => empty($_POST['calendar_allday']) ? 0 : 1,
-        'calendar_range'        => intval($_POST['calendar_range']),
-        'calendar_where'        => clean_slweg($_POST['calendar_where']),
-        'calendar_refid'        => clean_slweg($_POST['calendar_refid']),
+        'calendar_range'        => intval($_POST['calendar_range'] ?? ''),
+        'calendar_where'        => clean_slweg($_POST['calendar_where'] ?? ''),
+        'calendar_refid'        => clean_slweg($_POST['calendar_refid'] ?? ''),
         'calendar_duplicate'    => empty($_POST['calendar_duplicate']) ? 0 : 1,
-        'calendar_rangestart'   => clean_slweg($_POST['calendar_range_start']),
-        'calendar_rangeend'     => clean_slweg($_POST['calendar_range_end']),
+        'calendar_rangestart'   => clean_slweg($_POST['calendar_range_start'] ?? ''),
+        'calendar_rangeend'     => clean_slweg($_POST['calendar_range_end'] ?? ''),
         'calendar_image'        => array(
-            'id'        => intval($_POST['cnt_image_id']),
-            'name'      => clean_slweg($_POST['cnt_image_name']),
+            'id'        => intval($_POST['cnt_image_id'] ?? ''),
+            'name'      => clean_slweg($_POST['cnt_image_name'] ?? ''),
             'zoom'      => empty($_POST['cnt_image_zoom']) ? 0 : 1,
             'lightbox'  => empty($_POST['cnt_image_lightbox']) ? 0 : 1,
-            'caption'   => clean_slweg($_POST['cnt_image_caption']),
-            'link'      =>clean_slweg($_POST['cnt_image_link'])
+            'caption'   => clean_slweg($_POST['cnt_image_caption'] ?? ''),
+            'link'      =>clean_slweg($_POST['cnt_image_link'] ?? '')
         )
     );
 

@@ -36,7 +36,7 @@ if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update
     $user_var['selected_cp'] = $_SESSION["wcs_user_cp"];
     $user_var['allowed_cp'] = $_SESSION["wcs_allowed_cp"];
 
-    $new_username = slweg($_POST["form_loginname"]);
+    $new_username = slweg($_POST["form_loginname"] ?? '');
     if($new_username != $_SESSION["wcs_user"]) {
         $sql = "SELECT COUNT(usr_login) FROM ".DB_PREPEND."user WHERE usr_login="._dbEscape($new_username);
         if(($result = _dbQuery($sql, 'COUNT'))) {
@@ -45,13 +45,13 @@ if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update
     }
     if (($_POST["form_password"] ?? '') === ($_POST["form_password2"] ?? '')) {
         if(strlen((string)($_POST["form_password"] ?? '')) > 0) {
-            $new_password = (string)$_POST["form_password"];
+            $new_password = (string)($_POST["form_password"] ?? '');
             if ( strlen($new_password) < 5) $err .= str_replace('{VAL}', (string)strlen($new_password), $BL['be_profile_account_err2'])."\n";
         }
     } else {
         $err .= $BL['be_profile_account_err3']."\n";
     }
-    $new_email = slweg(trim($_POST["form_useremail"]));
+    $new_email = slweg(trim($_POST["form_useremail"] ?? ''));
     if ($new_email != $_SESSION["wcs_user_email"]) {
         if( !is_valid_email($new_email) ) {
             $err .= str_replace('{VAL}', html($new_email), $BL['be_profile_account_err4'])."\n";
@@ -59,7 +59,7 @@ if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update
     }
 
     $lang_aliases = ['cz' => 'cs', 'se' => 'sv', 'vn' => 'vi', 'el' => 'gr'];
-    $new_language = isset($_POST['form_lang']) ? strtolower(trim(slweg($_POST['form_lang']))) : strtolower($phpwcms['default_lang']);
+    $new_language = isset($_POST['form_lang']) ? strtolower(trim(slweg($_POST['form_lang'] ?? ''))) : strtolower($phpwcms['default_lang']);
     if (isset($lang_aliases[$new_language])) {
         $new_language = $lang_aliases[$new_language];
     }
@@ -71,19 +71,19 @@ if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update
         $new_language = is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$default_lang.'/lang.inc.php') ? $default_lang : 'en';
     }
 
-    $new_wysiwyg = isset($_POST['form_wysiwyg']) ? (int)$_POST['form_wysiwyg'] : 0;
+    $new_wysiwyg = isset($_POST['form_wysiwyg']) ? (int)($_POST['form_wysiwyg'] ?? 0) : 0;
     if (!in_array($new_wysiwyg, array(-1, 0, 1, 2), true)) {
         $new_wysiwyg = 0;
     }
-    $new_theme = isset($_POST['form_theme']) && in_array($_POST['form_theme'], array('auto', 'light', 'dark'), true) ? $_POST['form_theme'] : 'auto';
-    $user_var['template'] = empty($_POST['form_wysiwyg_template']) ? '' : clean_slweg($_POST['form_wysiwyg_template']);
+    $new_theme = isset($_POST['form_theme']) && in_array($_POST['form_theme'] ?? '', array('auto', 'light', 'dark'), true) ? $_POST['form_theme'] ?? '' : 'auto';
+    $user_var['template'] = empty($_POST['form_wysiwyg_template']) ? '' : clean_slweg($_POST['form_wysiwyg_template'] ?? '');
     $user_var['theme'] = $new_theme;
 
     $user_var['selected_cp'] = array();
     if(isset($_POST['profile_cp_total'])) {
 
-        $profile_cp_total           = intval($_POST['profile_cp_total']);
-        $profile_account_cp_total   = isset($_POST['profile_account_cp']) && is_array($_POST['profile_account_cp']) ? count($_POST['profile_account_cp']) : 0;
+        $profile_cp_total           = intval($_POST['profile_cp_total'] ?? '');
+        $profile_account_cp_total   = isset($_POST['profile_account_cp']) && is_array($_POST['profile_account_cp'] ?? []) ? count($_POST['profile_account_cp'] ?? []) : 0;
 
         if($profile_account_cp_total && $profile_account_cp_total !== $profile_cp_total) {
             foreach ($_POST['profile_account_cp'] as $cp) {
@@ -195,7 +195,7 @@ if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update
 // -----------------------------------------------------------------------------
 // Two-Factor Authentication Enable Handler
 // -----------------------------------------------------------------------------
-if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST['form_aktion'] === 'enable_2fa') {
+if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && ($_POST['form_aktion'] ?? '') === 'enable_2fa') {
 
     $verify_code = trim((string)($_POST['verify_2fa_code'] ?? ''));
     $pending_secret = $_SESSION['pending_2fa_secret'] ?? '';
@@ -242,7 +242,7 @@ if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST
 // -----------------------------------------------------------------------------
 // Two-Factor Authentication Disable Handler
 // -----------------------------------------------------------------------------
-if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST['form_aktion'] === 'disable_2fa') {
+if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && ($_POST['form_aktion'] ?? '') === 'disable_2fa') {
 
     $pass_check = (string)($_POST['disable_2fa_password'] ?? '');
 

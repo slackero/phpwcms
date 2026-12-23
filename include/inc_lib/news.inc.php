@@ -259,11 +259,11 @@ class phpwcmsNews {
 
             $active     = !empty($_POST['showactive']);
             $inactive   = !empty($_POST['showinactive']);
-            $filter     = clean_slweg($_POST['filter']);
-            $page       = empty($_POST['page']) ? 0 : intval($_POST['page']);
-            $sort       = empty($_POST['sort']) || !isset($this->sort_options[$_POST['sort']]) ? 'start_desc' : $_POST['sort'];
-            $lang       = empty($_POST['lang']) ? '' : $_POST['lang'];
-            $keyword    = clean_slweg($_POST['keyword']);
+            $filter     = clean_slweg($_POST['filter'] ?? '');
+            $page       = empty($_POST['page']) ? 0 : intval($_POST['page'] ?? '');
+            $sort       = empty($_POST['sort']) || !isset($this->sort_options[$_POST['sort']]) ? 'start_desc' : $_POST['sort'] ?? '';
+            $lang       = empty($_POST['lang']) ? '' : $_POST['lang'] ?? '';
+            $keyword    = clean_slweg($_POST['keyword'] ?? '');
 
             if($active && $inactive) {
                 $status = 0;
@@ -733,13 +733,13 @@ class phpwcmsNews {
 
         $post['cnt_status']         = empty($_POST['cnt_status']) ? 0 : 1;
         $post['cnt_archive_status'] = empty($_POST['cnt_archive_status']) ? 0 : 1;
-        $post['cnt_prio']           = empty($_POST['cnt_prio']) ? 0 : intval($_POST['cnt_prio']);
+        $post['cnt_prio']           = empty($_POST['cnt_prio']) ? 0 : intval($_POST['cnt_prio'] ?? '');
 
         if (empty($_POST['calendar_start_date'])) {
             $post['cnt_livedate'] = null;
         } else {
-            $temp_date = _getDate($_POST['calendar_start_date']);
-            $temp_time = isset($_POST['calendar_start_time']) ? _getTime($_POST['calendar_start_time']) : '';
+            $temp_date = _getDate($_POST['calendar_start_date'] ?? '');
+            $temp_time = isset($_POST['calendar_start_time']) ? _getTime($_POST['calendar_start_time'] ?? '') : '';
             if ($temp_date === '0000-00-00') {
                 $post['cnt_livedate'] = null;
             } else {
@@ -750,8 +750,8 @@ class phpwcmsNews {
         if (empty($_POST['calendar_end_date'])) {
             $post['cnt_killdate'] = null;
         } else {
-            $temp_date = _getDate($_POST['calendar_end_date']);
-            $temp_time = isset($_POST['calendar_end_time']) ? _getTime($_POST['calendar_end_time']) : '';
+            $temp_date = _getDate($_POST['calendar_end_date'] ?? '');
+            $temp_time = isset($_POST['calendar_end_time']) ? _getTime($_POST['calendar_end_time'] ?? '') : '';
             if ($temp_date === '0000-00-00') {
                 $post['cnt_killdate'] = null;
             } else {
@@ -759,12 +759,12 @@ class phpwcmsNews {
             }
         }
 
-        $temp_time                  = isset($_POST['sort_time']) ? _getTime($_POST['sort_time']) : '';
-        $temp_date                  = isset($_POST['sort_date']) ? _getDate($_POST['sort_date']) : '';
+        $temp_time                  = isset($_POST['sort_time']) ? _getTime($_POST['sort_time'] ?? '') : '';
+        $temp_date                  = isset($_POST['sort_date']) ? _getDate($_POST['sort_date'] ?? '') : '';
         $post['cnt_sort']           = intval( strtotime($temp_date.' '.$temp_time) );
 
-        $post['cnt_name']           = isset($_POST['cnt_name']) ? clean_slweg($_POST['cnt_name']) : '';
-        $post['cnt_title']          = isset($_POST['cnt_title']) ? clean_slweg($_POST['cnt_title']) : '';
+        $post['cnt_name']           = isset($_POST['cnt_name']) ? clean_slweg($_POST['cnt_name'] ?? '') : '';
+        $post['cnt_title']          = isset($_POST['cnt_title']) ? clean_slweg($_POST['cnt_title'] ?? '') : '';
 
         if($post['cnt_name'] == '' && $post['cnt_title'] != '') {
             $post['cnt_name'] = $post['cnt_title'];
@@ -772,7 +772,7 @@ class phpwcmsNews {
             $post['cnt_title'] = $post['cnt_name'];
         }
 
-        $post['cnt_alias']          = isset($_POST['cnt_alias']) ? clean_slweg($_POST['cnt_alias']) : '';
+        $post['cnt_alias']          = isset($_POST['cnt_alias']) ? clean_slweg($_POST['cnt_alias'] ?? '') : '';
         if(empty($this->phpwcms['allow_empty_alias']) && $post['cnt_alias'] == '') {
             $post['cnt_alias'] = empty($post['cnt_title']) ? $post['cnt_name'] : $post['cnt_title'];
         }
@@ -783,28 +783,28 @@ class phpwcmsNews {
             $post['cnt_alias']      = proof_alias($this->newsId, $post['cnt_alias'], 'CONTENT');
         }
 
-        $post['cnt_subtitle']       = isset($_POST['cnt_subtitle']) ? clean_slweg($_POST['cnt_subtitle']) : '';
-        $post['cnt_editor']         = isset($_POST['cnt_editor']) ? clean_slweg($_POST['cnt_editor']) : '';
-        $post['cnt_place']          = isset($_POST['cnt_place']) ? clean_slweg($_POST['cnt_place']) : '';
-        $post['cnt_teasertext']     = isset($_POST['cnt_teasertext']) ? clean_slweg($_POST['cnt_teasertext']) : '';
-        $post['cnt_text']           = isset($_POST['cnt_text']) ? clean_wysiwyg_html($_POST['cnt_text']) : '';
+        $post['cnt_subtitle']       = isset($_POST['cnt_subtitle']) ? clean_slweg($_POST['cnt_subtitle'] ?? '') : '';
+        $post['cnt_editor']         = isset($_POST['cnt_editor']) ? clean_slweg($_POST['cnt_editor'] ?? '') : '';
+        $post['cnt_place']          = isset($_POST['cnt_place']) ? clean_slweg($_POST['cnt_place'] ?? '') : '';
+        $post['cnt_teasertext']     = isset($_POST['cnt_teasertext']) ? clean_slweg($_POST['cnt_teasertext'] ?? '') : '';
+        $post['cnt_text']           = isset($_POST['cnt_text']) ? clean_wysiwyg_html($_POST['cnt_text'] ?? '') : '';
 
-        $category                   = isset($_POST['cnt_category']) ? decode_entities(clean_slweg($_POST['cnt_category'])) : '';
+        $category                   = isset($_POST['cnt_category']) ? decode_entities(clean_slweg($_POST['cnt_category'] ?? '')) : '';
         $category                   = trim( trim( preg_replace('/\s+/', ' ', $category), ',' ) );
 
-        $post['cnt_lang']           = isset($_POST['cnt_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['cnt_lang'])) : '';
+        $post['cnt_lang']           = isset($_POST['cnt_lang']) ? preg_replace('/[^a-z\-]/', '', strtolower($_POST['cnt_lang'] ?? '')) : '';
         $post['cnt_opengraph']      = empty($_POST['cnt_opengraph']) ? 0 : 1;
 
         $file_binding_uid = (int)($_SESSION['wcs_user_id'] ?? 0);
         $file_binding_all = phpwcms_file_binding_can_access_all();
-        $news_image_id    = isset($_POST['cnt_image_id']) ? (int)$_POST['cnt_image_id'] : '';
-        $news_image_name  = isset($_POST['cnt_image_name']) ? clean_slweg($_POST['cnt_image_name']) : '';
+        $news_image_id    = isset($_POST['cnt_image_id']) ? (int)($_POST['cnt_image_id'] ?? 0) : '';
+        $news_image_name  = isset($_POST['cnt_image_name']) ? clean_slweg($_POST['cnt_image_name'] ?? '') : '';
         if ($news_image_id && !phpwcms_is_file_binding_allowed((int)$news_image_id, $file_binding_uid, $file_binding_all)) {
             $news_image_id   = '';
             $news_image_name = '';
         }
-        $news_file_ids = isset($_POST['cnt_files']) && is_array($_POST['cnt_files']) && count($_POST['cnt_files'])
-            ? phpwcms_filter_accessible_file_ids($_POST['cnt_files'], $file_binding_uid, $file_binding_all)
+        $news_file_ids = isset($_POST['cnt_files']) && is_array($_POST['cnt_files'] ?? []) && count($_POST['cnt_files'] ?? [])
+            ? phpwcms_filter_accessible_file_ids($_POST['cnt_files'] ?? '', $file_binding_uid, $file_binding_all)
             : array();
 
         $post['cnt_object']         = array(
@@ -814,22 +814,22 @@ class phpwcmsNews {
                 'name'      => $news_image_name,
                 'zoom'      => empty($_POST['cnt_image_zoom']) ? 0 : 1,
                 'lightbox'  => empty($_POST['cnt_image_lightbox']) ? 0 : 1,
-                'caption'   => isset($_POST['cnt_image_caption']) ? clean_slweg($_POST['cnt_image_caption']) : '',
-                'link'      => isset($_POST['cnt_image_link']) ? clean_slweg($_POST['cnt_image_link']) : ''
+                'caption'   => isset($_POST['cnt_image_caption']) ? clean_slweg($_POST['cnt_image_caption'] ?? '') : '',
+                'link'      => isset($_POST['cnt_image_link']) ? clean_slweg($_POST['cnt_image_link'] ?? '') : ''
             ),
 
             'cnt_files' => array(
                 'id'                => $news_file_ids,
-                'caption'           => isset($_POST['cnt_file_caption']) ? clean_slweg($_POST['cnt_file_caption'], 0, false) : '',
+                'caption'           => isset($_POST['cnt_file_caption']) ? clean_slweg($_POST['cnt_file_caption'] ?? '', 0, false) : '',
                 'gallery'           => empty($_POST['cnt_file_gallery']) ? 0 : 1,
                 'gallery_download'  => empty($_POST['cnt_file_gallery_download']) ? 0 : 1
             ),
 
-            'cnt_link'          => isset($_POST['cnt_link']) ? clean_slweg($_POST['cnt_link']) : '',
-            'cnt_linktext'      => isset($_POST['cnt_linktext']) ? clean_slweg($_POST['cnt_linktext']) : '',
+            'cnt_link'          => isset($_POST['cnt_link']) ? clean_slweg($_POST['cnt_link'] ?? '') : '',
+            'cnt_linktext'      => isset($_POST['cnt_linktext']) ? clean_slweg($_POST['cnt_linktext'] ?? '') : '',
             'cnt_category'      => $category,
             'cnt_readmore'      => empty($_POST['cnt_readmore']) ? 0 : 1,
-            'cnt_textformat'    => isset($_POST['cnt_textformat']) ? clean_slweg($_POST['cnt_textformat']) : 'plain',
+            'cnt_textformat'    => isset($_POST['cnt_textformat']) ? clean_slweg($_POST['cnt_textformat'] ?? '') : 'plain',
             'cnt_searchoff'     => empty($_POST['cnt_searchoff']) ? 0 : 1,
 
         );

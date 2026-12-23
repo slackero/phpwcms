@@ -23,15 +23,15 @@ if(!isset($_POST["file_search"]) && isset($_SESSION['file_search_query'])) {
 //Search
 if(isset($_POST["file_search"])) {
 
-    $_POST["file_search"] = clean_slweg($_POST["file_search"]);
+    $_POST["file_search"] = clean_slweg($_POST["file_search"] ?? '');
 
     $_SESSION['file_search_query'] = array(
-        "file_search" => $_POST["file_search"],
-        "file_andor" => $_POST["file_andor"],
-        "file_which" => $_POST["file_which"]
+        "file_search" => $_POST["file_search"] ?? '',
+        "file_andor" => $_POST["file_andor"] ?? '',
+        "file_which" => $_POST["file_which"] ?? ''
     );
 
-    $search_string  = explode(" ", $_POST["file_search"]);
+    $search_string  = explode(" ", $_POST["file_search"] ?? '');
     if(count($search_string)) {
         foreach($search_string as $key => $value) {
             if(($value = trim($value))) {
@@ -41,8 +41,8 @@ if(isset($_POST["file_search"])) {
         unset($search_string);
         if(isset($search["key"]) && sizeof($search["key"])) {
         //check for AND or OR
-            $search["andor"] = (intval($_POST["file_andor"])) ? 1 : 0;
-            $search["which"] = intval($_POST["file_which"]);
+            $search["andor"] = (intval($_POST["file_andor"] ?? '')) ? 1 : 0;
+            $search["which"] = intval($_POST["file_which"] ?? '');
             switch($search["which"]) {
                 case 0: $search["which"]="f_uid=".$_SESSION["wcs_user_id"]; break;
                 case 1: $search["which"]="f_public=1"; break;

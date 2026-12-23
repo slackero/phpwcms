@@ -41,7 +41,7 @@ function act_guestbook_can_manage(int $cid): bool {
 }
 
 $get_cid = isset($_GET['cid']) ? (int)$_GET['cid'] : 0;
-$post_cid = isset($_POST['gbcid']) ? (int)$_POST['gbcid'] : 0;
+$post_cid = isset($_POST['gbcid']) ? (int)($_POST['gbcid'] ?? 0) : 0;
 if (($get_cid && $post_cid && $get_cid !== $post_cid) || ($get_cid && !act_guestbook_can_manage($get_cid)) || ($post_cid && !act_guestbook_can_manage($post_cid))) {
     headerRedirect('', 403);
     die('Sorry, access forbidden');
@@ -60,16 +60,16 @@ if(isset($_GET['edit']) && intval($_GET['edit'])) {
     $gberror = '';
 
     if(isset($_POST['gbsubmit'])) {
-        $gbemail    = clean_slweg(remove_unsecure_rptags($_POST['gbemail']));
-        $gbname     = clean_slweg(remove_unsecure_rptags($_POST['gbname']));
-        $gburl      = clean_slweg(remove_unsecure_rptags($_POST['gburl']));
-        $gbmsg      = clean_slweg(remove_unsecure_rptags($_POST['gbmsg']));
-        $gbshow     = intval($_POST['gbshow']);
+        $gbemail    = clean_slweg(remove_unsecure_rptags($_POST['gbemail'] ?? ''));
+        $gbname     = clean_slweg(remove_unsecure_rptags($_POST['gbname'] ?? ''));
+        $gburl      = clean_slweg(remove_unsecure_rptags($_POST['gburl'] ?? ''));
+        $gbmsg      = clean_slweg(remove_unsecure_rptags($_POST['gbmsg'] ?? ''));
+        $gbshow     = intval($_POST['gbshow'] ?? '');
         if($gbshow > 2) {
             $gbshow = 0;
         }
-        $gbid       = intval($_POST['gbid']);
-        $gbcid      = intval($_POST['gbcid']);
+        $gbid       = intval($_POST['gbid'] ?? '');
+        $gbcid      = intval($_POST['gbcid'] ?? '');
 
         if(!$gbemail || !$gbname) {
             $gberror = 'Old values recovered - no changes made';

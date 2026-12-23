@@ -46,13 +46,13 @@ if(isset($_GET['open'])) {
         $sendbutton = $BL['be_admin_fcat_button2'];
     }
 
-    if(isset($_POST["fcat_aktion"]) && intval($_POST["fcat_aktion"])) { //Formular zum Bearbeiten der Dateikategorie-Namen
+    if(isset($_POST["fcat_aktion"]) && intval($_POST["fcat_aktion"] ?? '')) { //Formular zum Bearbeiten der Dateikategorie-Namen
 
-        $fcat["name"]   = clean_slweg($_POST["fcat_name"], 250);
-        $fcat["id"]     = intval($_POST["fcat_id"]);
+        $fcat["name"]   = clean_slweg($_POST["fcat_name"] ?? '', 250);
+        $fcat["id"]     = intval($_POST["fcat_id"] ?? '');
         $fcat["active"] = empty($_POST["fcat_active"]) ? 0 : 1;
         $fcat["needed"] = empty($_POST["fcat_needed"]) ? 0 : 1;
-        $fcat["sort"]   = empty($_POST["fcat_sort"]) ? 0 : intval($_POST["fcat_sort"]);
+        $fcat["sort"]   = empty($_POST["fcat_sort"]) ? 0 : intval($_POST["fcat_sort"] ?? '');
 
         if(empty($fcat["name"])) {
             $fcat["error"] = 1;
@@ -154,11 +154,11 @@ if(isset($_GET['open'])) {
 
     if(!empty($_POST["fkey_aktion"])) { //Formular zum Bearbeiten der Dateischlssel-Namen
 
-        $fkey["name"]   = clean_slweg($_POST["fkey_name"], 250);
-        $fkey["id"]     = intval($_POST["fkey_id"]);
-        $fkey["active"] = intval($_POST["fkey_active"]);
-        $fkey["cid"]    = intval($_POST["fkey_cid"]);
-        $fkey["sort"]   = empty($_POST["fkey_sort"]) ? 0 : intval($_POST["fkey_sort"]);
+        $fkey["name"]   = clean_slweg($_POST["fkey_name"] ?? '', 250);
+        $fkey["id"]     = intval($_POST["fkey_id"] ?? '');
+        $fkey["active"] = intval($_POST["fkey_active"] ?? '');
+        $fkey["cid"]    = intval($_POST["fkey_cid"] ?? '');
+        $fkey["sort"]   = empty($_POST["fkey_sort"]) ? 0 : intval($_POST["fkey_sort"] ?? '');
 
         if(empty($fkey["name"])) {
 

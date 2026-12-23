@@ -324,7 +324,7 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
     }
 
     // OK get cart post data
-    if( isset($_POST['shop_action']) && $_POST['shop_action'] == 'add') {
+    if( isset($_POST['shop_action']) && ($_POST['shop_action'] ?? '') == 'add') {
 
         $shop_prod_id       = max(0, (int)($_POST['shop_prod_id'] ?? 0));
         $shop_prod_amount   = max(0, (int)($_POST['shop_prod_amount'] ?? 0));
@@ -336,8 +336,8 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
             // check for selections in $_POST
             // the session var is now prod id|opt1 id|opt2 id
             // addings with no options result in: prod id|0|0
-            $opt_1 = isset($_POST['prod_opt1']) ? intval($_POST['prod_opt1']) : 0;
-            $opt_2 = isset($_POST['prod_opt2']) ? intval($_POST['prod_opt2']) : 0;
+            $opt_1 = isset($_POST['prod_opt1']) ? intval($_POST['prod_opt1'] ?? '') : 0;
+            $opt_2 = isset($_POST['prod_opt2']) ? intval($_POST['prod_opt2'] ?? '') : 0;
 
             // Test against product options
             if(!isset($_POST['prod_opt1']) && !isset($_POST['prod_opt2'])) {
@@ -393,7 +393,7 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
 
         }
 
-    } elseif( isset($_POST['shop_prod_amount']) && is_array($_POST['shop_prod_amount']) ) {
+    } elseif( isset($_POST['shop_prod_amount']) && is_array($_POST['shop_prod_amount'] ?? []) ) {
 
         // wr begin changed 29.06.12
         // loop through options to get the amount
@@ -433,19 +433,19 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
         // handle invoice address -> checkout
 
         $_SESSION[CART_KEY]['step1'] = array(
-            'INV_SALUTATION'    => isset($_POST['shop_inv_salutation']) ? clean_slweg($_POST['shop_inv_salutation']) : '',
-            'INV_TITLE'         => isset($_POST['shop_inv_title']) ? clean_slweg($_POST['shop_inv_title']) : '',
-            'INV_COMPANY'       => isset($_POST['shop_inv_company']) ? clean_slweg($_POST['shop_inv_company']) : '',
-            'INV_FIRSTNAME'     => isset($_POST['shop_inv_firstname']) ? clean_slweg($_POST['shop_inv_firstname']) : '',
-            'INV_NAME'          => isset($_POST['shop_inv_name']) ? clean_slweg($_POST['shop_inv_name']) : '',
-            'INV_ADDRESS'       => isset($_POST['shop_inv_address']) ? clean_slweg($_POST['shop_inv_address']) : '',
-            'INV_ADDRESS2'      => isset($_POST['shop_inv_address2']) ? clean_slweg($_POST['shop_inv_address2']) : '',
-            'INV_ZIP'           => isset($_POST['shop_inv_zip']) ? clean_slweg($_POST['shop_inv_zip']) : '',
-            'INV_CITY'          => isset($_POST['shop_inv_city']) ? clean_slweg($_POST['shop_inv_city']) : '',
-            'INV_REGION'        => isset($_POST['shop_inv_region']) ? clean_slweg($_POST['shop_inv_region']) : '',
-            'INV_COUNTRY'       => isset($_POST['shop_inv_country']) ? clean_slweg($_POST['shop_inv_country']) : '',
-            'EMAIL'             => isset($_POST['shop_email']) ? clean_slweg($_POST['shop_email']) : '',
-            'PHONE'             => isset($_POST['shop_phone']) ? clean_slweg($_POST['shop_phone']) : ''
+            'INV_SALUTATION'    => isset($_POST['shop_inv_salutation']) ? clean_slweg($_POST['shop_inv_salutation'] ?? '') : '',
+            'INV_TITLE'         => isset($_POST['shop_inv_title']) ? clean_slweg($_POST['shop_inv_title'] ?? '') : '',
+            'INV_COMPANY'       => isset($_POST['shop_inv_company']) ? clean_slweg($_POST['shop_inv_company'] ?? '') : '',
+            'INV_FIRSTNAME'     => isset($_POST['shop_inv_firstname']) ? clean_slweg($_POST['shop_inv_firstname'] ?? '') : '',
+            'INV_NAME'          => isset($_POST['shop_inv_name']) ? clean_slweg($_POST['shop_inv_name'] ?? '') : '',
+            'INV_ADDRESS'       => isset($_POST['shop_inv_address']) ? clean_slweg($_POST['shop_inv_address'] ?? '') : '',
+            'INV_ADDRESS2'      => isset($_POST['shop_inv_address2']) ? clean_slweg($_POST['shop_inv_address2'] ?? '') : '',
+            'INV_ZIP'           => isset($_POST['shop_inv_zip']) ? clean_slweg($_POST['shop_inv_zip'] ?? '') : '',
+            'INV_CITY'          => isset($_POST['shop_inv_city']) ? clean_slweg($_POST['shop_inv_city'] ?? '') : '',
+            'INV_REGION'        => isset($_POST['shop_inv_region']) ? clean_slweg($_POST['shop_inv_region'] ?? '') : '',
+            'INV_COUNTRY'       => isset($_POST['shop_inv_country']) ? clean_slweg($_POST['shop_inv_country'] ?? '') : '',
+            'EMAIL'             => isset($_POST['shop_email']) ? clean_slweg($_POST['shop_email'] ?? '') : '',
+            'PHONE'             => isset($_POST['shop_phone']) ? clean_slweg($_POST['shop_phone'] ?? '') : ''
         );
 
         // retrieve all custom field POST data
@@ -459,7 +459,7 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
 
         $payment_options = get_payment_options();
         if(!empty($_POST['shopping_payment']) && isset($payment_options[$_POST['shopping_payment']])) {
-            $_SESSION[CART_KEY]['payby'] = $_POST['shopping_payment'];
+            $_SESSION[CART_KEY]['payby'] = $_POST['shopping_payment'] ?? '';
         } else {
             $ERROR['inv_address']['payment'] = true;
         }

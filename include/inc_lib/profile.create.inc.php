@@ -24,24 +24,24 @@ $sql =  "INSERT INTO ".DB_PREPEND."userdetail (".
         "detail_mobile, detail_signature, detail_prof, detail_notes, ".
         "detail_public, detail_newsletter) VALUES (".
         $_SESSION["wcs_user_id"].", '".
-        getpostvar($_POST["form_title"])."', '".
-        getpostvar($_POST["form_firstname"])."', '".
-        getpostvar($_POST["form_lastname"])."', '".
-        getpostvar($_POST["form_company"])."', '".
-        getpostvar($_POST["form_street"])."', '".
-        getpostvar($_POST["form_add"])."', '".
-        getpostvar($_POST["form_city"])."', '".
-        getpostvar($_POST["form_zip"])."', '".
-        getpostvar($_POST["form_region"])."', '".
-        getpostvar($_POST["form_country"])."', '".
-        getpostvar($_POST["form_fon"])."', '".
-        getpostvar($_POST["form_fax"])."', '".
-        getpostvar($_POST["form_mobile"])."', '".
-        getpostvar(mb_substr($_POST["form_signature"],0,250))."', '".
-        getpostvar($_POST["form_prof"])."', '".
-        getpostvar(mb_substr($_POST["form_notes"],0,3000))."', ".
-        check_checkbox($_POST["form_public"]).", ".
-        check_checkbox($_POST["form_newsletter"]).
+        getpostvar($_POST["form_title"] ?? '')."', '".
+        getpostvar($_POST["form_firstname"] ?? '')."', '".
+        getpostvar($_POST["form_lastname"] ?? '')."', '".
+        getpostvar($_POST["form_company"] ?? '')."', '".
+        getpostvar($_POST["form_street"] ?? '')."', '".
+        getpostvar($_POST["form_add"] ?? '')."', '".
+        getpostvar($_POST["form_city"] ?? '')."', '".
+        getpostvar($_POST["form_zip"] ?? '')."', '".
+        getpostvar($_POST["form_region"] ?? '')."', '".
+        getpostvar($_POST["form_country"] ?? '')."', '".
+        getpostvar($_POST["form_fon"] ?? '')."', '".
+        getpostvar($_POST["form_fax"] ?? '')."', '".
+        getpostvar($_POST["form_mobile"] ?? '')."', '".
+        getpostvar(mb_substr($_POST["form_signature"] ?? '',0,250))."', '".
+        getpostvar($_POST["form_prof"] ?? '')."', '".
+        getpostvar(mb_substr($_POST["form_notes"] ?? '',0,3000))."', ".
+        check_checkbox($_POST["form_public"] ?? '').", ".
+        check_checkbox($_POST["form_newsletter"] ?? '').
         ")";
 
 $result = _dbQuery($sql, 'INSERT');

@@ -68,91 +68,91 @@ if(!isset($_GET["s"])) {
     if(isset($_POST["layout_id"])) {
 
         // read the full pagelayout values
-        $pagelayout["id"]                         = intval($_POST["layout_id"]);
-        $pagelayout["layout_name"]                = empty($_POST["layout_name"]) ? $BL['be_subnav_admin_pagelayout'].' ('.date('Ymd-His', now()).')' : clean_slweg($_POST["layout_name"], 200);
-        $pagelayout["layout_default"]             = isset($_POST["layout_default"]) ? intval($_POST["layout_default"]) : 0;
+        $pagelayout["id"]                         = intval($_POST["layout_id"] ?? '');
+        $pagelayout["layout_name"]                = empty($_POST["layout_name"]) ? $BL['be_subnav_admin_pagelayout'].' ('.date('Ymd-His', now()).')' : clean_slweg($_POST["layout_name"] ?? '', 200);
+        $pagelayout["layout_default"]             = isset($_POST["layout_default"]) ? intval($_POST["layout_default"] ?? '') : 0;
 
-        $pagelayout["layout_align"]               = intval($_POST["layout_align"]);
-        $pagelayout["layout_type"]                = intval($_POST["layout_type"]);
+        $pagelayout["layout_align"]               = intval($_POST["layout_align"] ?? '');
+        $pagelayout["layout_type"]                = intval($_POST["layout_type"] ?? '');
 
-        $pagelayout["layout_border_top"]          = intval($_POST["layout_border_top"]);
-        $pagelayout["layout_border_bottom"]       = intval($_POST["layout_border_bottom"]);
-        $pagelayout["layout_border_left"]         = intval($_POST["layout_border_left"]);
-        $pagelayout["layout_border_right"]        = intval($_POST["layout_border_right"]);
+        $pagelayout["layout_border_top"]          = intval($_POST["layout_border_top"] ?? '');
+        $pagelayout["layout_border_bottom"]       = intval($_POST["layout_border_bottom"] ?? '');
+        $pagelayout["layout_border_left"]         = intval($_POST["layout_border_left"] ?? '');
+        $pagelayout["layout_border_right"]        = intval($_POST["layout_border_right"] ?? '');
         $pagelayout["layout_noborder"]            = isset($_POST["layout_noborder"]) ? 1 : 0;
 
-        $pagelayout["layout_border_top"]          = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_top"]);
-        $pagelayout["layout_border_bottom"]       = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_bottom"]);
-        $pagelayout["layout_border_left"]         = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_left"]);
-        $pagelayout["layout_border_right"]        = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_right"]);
+        $pagelayout["layout_border_top"]          = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_top"] ?? '');
+        $pagelayout["layout_border_bottom"]       = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_bottom"] ?? '');
+        $pagelayout["layout_border_left"]         = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_left"] ?? '');
+        $pagelayout["layout_border_right"]        = ($pagelayout["layout_noborder"]) ? "" : strval($_POST["layout_border_right"] ?? '');
 
-        $pagelayout["layout_title"]               = clean_slweg($_POST["layout_title"]);
-        $pagelayout["layout_title_order"]         = intval($_POST["layout_title_order"]);
-        $pagelayout["layout_title_spacer"]        = slweg($_POST["layout_title_spacer"], 0, false);
+        $pagelayout["layout_title"]               = clean_slweg($_POST["layout_title"] ?? '');
+        $pagelayout["layout_title_order"]         = intval($_POST["layout_title_order"] ?? '');
+        $pagelayout["layout_title_spacer"]        = slweg($_POST["layout_title_spacer"] ?? '', 0, false);
 
-        $pagelayout["layout_bgcolor"]             = clean_slweg($_POST["layout_bgcolor"],7);
-        $pagelayout["layout_bgimage"]             = clean_slweg($_POST["layout_bgimage"]);
+        $pagelayout["layout_bgcolor"]             = clean_slweg($_POST["layout_bgcolor"] ?? '',7);
+        $pagelayout["layout_bgimage"]             = clean_slweg($_POST["layout_bgimage"] ?? '');
 
-        $pagelayout["layout_jsonload"]            = slweg($_POST["layout_jsonload"]);
+        $pagelayout["layout_jsonload"]            = slweg($_POST["layout_jsonload"] ?? '');
 
-        $pagelayout["layout_textcolor"]           = clean_slweg($_POST["layout_textcolor"],7);
-        $pagelayout["layout_linkcolor"]           = clean_slweg($_POST["layout_linkcolor"],7);
-        $pagelayout["layout_vcolor"]              = clean_slweg($_POST["layout_vcolor"],7);
-        $pagelayout["layout_acolor"]              = clean_slweg($_POST["layout_acolor"],7);
+        $pagelayout["layout_textcolor"]           = clean_slweg($_POST["layout_textcolor"] ?? '',7);
+        $pagelayout["layout_linkcolor"]           = clean_slweg($_POST["layout_linkcolor"] ?? '',7);
+        $pagelayout["layout_vcolor"]              = clean_slweg($_POST["layout_vcolor"] ?? '',7);
+        $pagelayout["layout_acolor"]              = clean_slweg($_POST["layout_acolor"] ?? '',7);
 
-        $pagelayout["layout_all_width"]           = get_pix_or_percent($_POST["layout_all_width"]);
-        $pagelayout["layout_all_bgcolor"]         = clean_slweg($_POST["layout_all_bgcolor"],7);
-        $pagelayout["layout_all_bgimage"]         = clean_slweg($_POST["layout_all_bgimage"]);
-        $pagelayout["layout_all_class"]           = clean_slweg($_POST["layout_all_class"]);
+        $pagelayout["layout_all_width"]           = get_pix_or_percent($_POST["layout_all_width"] ?? '');
+        $pagelayout["layout_all_bgcolor"]         = clean_slweg($_POST["layout_all_bgcolor"] ?? '',7);
+        $pagelayout["layout_all_bgimage"]         = clean_slweg($_POST["layout_all_bgimage"] ?? '');
+        $pagelayout["layout_all_class"]           = clean_slweg($_POST["layout_all_class"] ?? '');
 
-        $pagelayout["layout_content_width"]       = get_pix_or_percent($_POST["layout_content_width"]);
-        $pagelayout["layout_content_bgcolor"]     = clean_slweg($_POST["layout_content_bgcolor"],7);
-        $pagelayout["layout_content_bgimage"]     = clean_slweg($_POST["layout_content_bgimage"]);
-        $pagelayout["layout_content_class"]       = clean_slweg($_POST["layout_content_class"]);
+        $pagelayout["layout_content_width"]       = get_pix_or_percent($_POST["layout_content_width"] ?? '');
+        $pagelayout["layout_content_bgcolor"]     = clean_slweg($_POST["layout_content_bgcolor"] ?? '',7);
+        $pagelayout["layout_content_bgimage"]     = clean_slweg($_POST["layout_content_bgimage"] ?? '');
+        $pagelayout["layout_content_class"]       = clean_slweg($_POST["layout_content_class"] ?? '');
 
-        $pagelayout["layout_left_width"]          = get_pix_or_percent($_POST["layout_left_width"]);
-        $pagelayout["layout_left_bgcolor"]        = clean_slweg($_POST["layout_left_bgcolor"],7);
-        $pagelayout["layout_left_bgimage"]        = clean_slweg($_POST["layout_left_bgimage"]);
-        $pagelayout["layout_left_class"]          = clean_slweg($_POST["layout_left_class"]);
+        $pagelayout["layout_left_width"]          = get_pix_or_percent($_POST["layout_left_width"] ?? '');
+        $pagelayout["layout_left_bgcolor"]        = clean_slweg($_POST["layout_left_bgcolor"] ?? '',7);
+        $pagelayout["layout_left_bgimage"]        = clean_slweg($_POST["layout_left_bgimage"] ?? '');
+        $pagelayout["layout_left_class"]          = clean_slweg($_POST["layout_left_class"] ?? '');
 
-        $pagelayout["layout_right_width"]         = get_pix_or_percent($_POST["layout_right_width"]);
-        $pagelayout["layout_right_bgcolor"]       = clean_slweg($_POST["layout_right_bgcolor"],7);
-        $pagelayout["layout_right_bgimage"]       = clean_slweg($_POST["layout_right_bgimage"]);
-        $pagelayout["layout_right_class"]         = clean_slweg($_POST["layout_right_class"]);
+        $pagelayout["layout_right_width"]         = get_pix_or_percent($_POST["layout_right_width"] ?? '');
+        $pagelayout["layout_right_bgcolor"]       = clean_slweg($_POST["layout_right_bgcolor"] ?? '',7);
+        $pagelayout["layout_right_bgimage"]       = clean_slweg($_POST["layout_right_bgimage"] ?? '');
+        $pagelayout["layout_right_class"]         = clean_slweg($_POST["layout_right_class"] ?? '');
 
-        $pagelayout["layout_leftspace_width"]     = get_pix_or_percent($_POST["layout_leftspace_width"]);
-        $pagelayout["layout_leftspace_bgcolor"]   = clean_slweg($_POST["layout_leftspace_bgcolor"],7);
-        $pagelayout["layout_leftspace_bgimage"]   = clean_slweg($_POST["layout_leftspace_bgimage"]);
-        $pagelayout["layout_leftspace_class"]     = clean_slweg($_POST["layout_leftspace_class"]);
+        $pagelayout["layout_leftspace_width"]     = get_pix_or_percent($_POST["layout_leftspace_width"] ?? '');
+        $pagelayout["layout_leftspace_bgcolor"]   = clean_slweg($_POST["layout_leftspace_bgcolor"] ?? '',7);
+        $pagelayout["layout_leftspace_bgimage"]   = clean_slweg($_POST["layout_leftspace_bgimage"] ?? '');
+        $pagelayout["layout_leftspace_class"]     = clean_slweg($_POST["layout_leftspace_class"] ?? '');
 
-        $pagelayout["layout_rightspace_width"]    = get_pix_or_percent($_POST["layout_rightspace_width"]);
-        $pagelayout["layout_rightspace_bgcolor"]  = clean_slweg($_POST["layout_rightspace_bgcolor"],7);
-        $pagelayout["layout_rightspace_bgimage"]  = clean_slweg($_POST["layout_rightspace_bgimage"]);
-        $pagelayout["layout_rightspace_class"]    = clean_slweg($_POST["layout_rightspace_class"]);
+        $pagelayout["layout_rightspace_width"]    = get_pix_or_percent($_POST["layout_rightspace_width"] ?? '');
+        $pagelayout["layout_rightspace_bgcolor"]  = clean_slweg($_POST["layout_rightspace_bgcolor"] ?? '',7);
+        $pagelayout["layout_rightspace_bgimage"]  = clean_slweg($_POST["layout_rightspace_bgimage"] ?? '');
+        $pagelayout["layout_rightspace_class"]    = clean_slweg($_POST["layout_rightspace_class"] ?? '');
 
-        $pagelayout["layout_header_height"]       = get_pix_or_percent($_POST["layout_header_height"]);
-        $pagelayout["layout_header_bgcolor"]      = clean_slweg($_POST["layout_header_bgcolor"],7);
-        $pagelayout["layout_header_bgimage"]      = clean_slweg($_POST["layout_header_bgimage"]);
-        $pagelayout["layout_header_class"]        = clean_slweg($_POST["layout_header_class"]);
+        $pagelayout["layout_header_height"]       = get_pix_or_percent($_POST["layout_header_height"] ?? '');
+        $pagelayout["layout_header_bgcolor"]      = clean_slweg($_POST["layout_header_bgcolor"] ?? '',7);
+        $pagelayout["layout_header_bgimage"]      = clean_slweg($_POST["layout_header_bgimage"] ?? '');
+        $pagelayout["layout_header_class"]        = clean_slweg($_POST["layout_header_class"] ?? '');
 
-        $pagelayout["layout_topspace_height"]     = get_pix_or_percent($_POST["layout_topspace_height"]);
-        $pagelayout["layout_topspace_bgcolor"]    = clean_slweg($_POST["layout_topspace_bgcolor"],7);
-        $pagelayout["layout_topspace_bgimage"]    = clean_slweg($_POST["layout_topspace_bgimage"]);
-        $pagelayout["layout_topspace_class"]      = clean_slweg($_POST["layout_topspace_class"]);
+        $pagelayout["layout_topspace_height"]     = get_pix_or_percent($_POST["layout_topspace_height"] ?? '');
+        $pagelayout["layout_topspace_bgcolor"]    = clean_slweg($_POST["layout_topspace_bgcolor"] ?? '',7);
+        $pagelayout["layout_topspace_bgimage"]    = clean_slweg($_POST["layout_topspace_bgimage"] ?? '');
+        $pagelayout["layout_topspace_class"]      = clean_slweg($_POST["layout_topspace_class"] ?? '');
 
-        $pagelayout["layout_bottomspace_height"]  = get_pix_or_percent($_POST["layout_bottomspace_height"]);
-        $pagelayout["layout_bottomspace_bgcolor"] = clean_slweg($_POST["layout_bottomspace_bgcolor"],7);
-        $pagelayout["layout_bottomspace_bgimage"] = clean_slweg($_POST["layout_bottomspace_bgimage"]);
-        $pagelayout["layout_bottomspace_class"]   = clean_slweg($_POST["layout_bottomspace_class"]);
+        $pagelayout["layout_bottomspace_height"]  = get_pix_or_percent($_POST["layout_bottomspace_height"] ?? '');
+        $pagelayout["layout_bottomspace_bgcolor"] = clean_slweg($_POST["layout_bottomspace_bgcolor"] ?? '',7);
+        $pagelayout["layout_bottomspace_bgimage"] = clean_slweg($_POST["layout_bottomspace_bgimage"] ?? '');
+        $pagelayout["layout_bottomspace_class"]   = clean_slweg($_POST["layout_bottomspace_class"] ?? '');
 
-        $pagelayout["layout_footer_height"]       = get_pix_or_percent($_POST["layout_footer_height"]);
-        $pagelayout["layout_footer_bgcolor"]      = clean_slweg($_POST["layout_footer_bgcolor"],7);
-        $pagelayout["layout_footer_bgimage"]      = clean_slweg($_POST["layout_footer_bgimage"]);
-        $pagelayout["layout_footer_class"]        = clean_slweg($_POST["layout_footer_class"]);
+        $pagelayout["layout_footer_height"]       = get_pix_or_percent($_POST["layout_footer_height"] ?? '');
+        $pagelayout["layout_footer_bgcolor"]      = clean_slweg($_POST["layout_footer_bgcolor"] ?? '',7);
+        $pagelayout["layout_footer_bgimage"]      = clean_slweg($_POST["layout_footer_bgimage"] ?? '');
+        $pagelayout["layout_footer_class"]        = clean_slweg($_POST["layout_footer_class"] ?? '');
 
-        $pagelayout["layout_render"]              = intval($_POST["layout_render"]);
+        $pagelayout["layout_render"]              = intval($_POST["layout_render"] ?? '');
 
-        $pagelayout["layout_customblocks"]      = phpwcms_remove_accents(str_replace(' ', ',', strtoupper(clean_slweg($_POST['layout_customblocks']))));
+        $pagelayout["layout_customblocks"]      = phpwcms_remove_accents(str_replace(' ', ',', strtoupper(clean_slweg($_POST['layout_customblocks'] ?? ''))));
         $pagelayout["layout_customblocks"]      = convertStringToArray($pagelayout["layout_customblocks"]);
         if(is_array($pagelayout["layout_customblocks"]) && count($pagelayout["layout_customblocks"])) {
 

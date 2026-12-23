@@ -92,11 +92,11 @@ if(isset($_GET["create_group"]) || isset($_GET["u"])) {
 
   if(!empty($_POST["group_aktion"])) {
 
-      $group["id"]        = intval($_POST["group_id"]);
-      $group["name"]      = clean_slweg($_POST["group_name"], 250);
-      $group["member"]    = isset($_POST["acat_access"]) && is_array($_POST["acat_access"]) ? implode(',', sanitize_int_array($_POST["acat_access"])) : '';
-      $group["value"]     = clean_slweg($_POST["group_value"]);
-      $group["trash"]     = empty($_POST["group_trash"]) ? 0 : intval($_POST["group_trash"]);
+      $group["id"]        = intval($_POST["group_id"] ?? '');
+      $group["name"]      = clean_slweg($_POST["group_name"] ?? '', 250);
+      $group["member"]    = isset($_POST["acat_access"]) && is_array($_POST["acat_access"] ?? []) ? implode(',', sanitize_int_array($_POST["acat_access"] ?? [])) : '';
+      $group["value"]     = clean_slweg($_POST["group_value"] ?? '');
+      $group["trash"]     = empty($_POST["group_trash"]) ? 0 : intval($_POST["group_trash"] ?? '');
       $group["active"]    = empty($_POST["group_active"]) ? 0 : 1;
 
       $existing_group = null;

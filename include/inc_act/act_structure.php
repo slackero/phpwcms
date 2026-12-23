@@ -79,12 +79,12 @@ if(has_admin_permission('artstruc')) { // Only for admin users
 
     }
 
-    $acat_class = empty($_POST["acat_class"]) ? '' : preg_replace('/[^a-zA-Z0-9_\- ]/', '', clean_slweg($_POST["acat_class"], 150));
+    $acat_class = empty($_POST["acat_class"]) ? '' : preg_replace('/[^a-zA-Z0-9_\- ]/', '', clean_slweg($_POST["acat_class"] ?? '', 150));
 
     if(empty($_POST["acat_keywords"])) {
         $acat_keywords = '';
     } else {
-        $acat_keywords = substr( implode(', ', convertStringToArray( clean_slweg($_POST["acat_keywords"], 255) ) ), 0, 255);
+        $acat_keywords = substr( implode(', ', convertStringToArray( clean_slweg($_POST["acat_keywords"] ?? '', 255) ) ), 0, 255);
     }
 
     $acat_breadcrumb = 0;
@@ -106,19 +106,19 @@ if(has_admin_permission('artstruc')) { // Only for admin users
         $sql .= "// Fallback only: once the articlecat row with acat_id=0 exists, it is the\n";
         $sql .= "// source of truth and this file is just a readable mirror. Hand edits here\n";
         $sql .= "// are ignored then.\n";
-        $sql .= "\$indexpage['acat_name'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_name"], 2000))."';\n";
-        $sql .= "\$indexpage['acat_title'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_title"], 2000))."';\n";
-        $sql .= "\$indexpage['acat_info'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_info"], 32000))."';\n";
+        $sql .= "\$indexpage['acat_name'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_name"] ?? '', 2000))."';\n";
+        $sql .= "\$indexpage['acat_title'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_title"] ?? '', 2000))."';\n";
+        $sql .= "\$indexpage['acat_info'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_info"] ?? '', 32000))."';\n";
         $sql .= "\$indexpage['acat_alias'] = '". $acat_index_alias."';\n";
         $sql .= "\$indexpage['acat_aktiv'] = ". (isset($_POST["acat_aktiv"]) ? 1 : 0).";\n";
-        $sql .= "\$indexpage['acat_template'] = ". intval($_POST["acat_template"]).";\n";
+        $sql .= "\$indexpage['acat_template'] = ". intval($_POST["acat_template"] ?? 0).";\n";
         $sql .= "\$indexpage['acat_hidden'] = ". $acat_hidden.";\n";
         $sql .= "\$indexpage['acat_ssl'] = ". (isset($_POST["acat_ssl"]) ? 1 : 0).";\n";
         $sql .= "\$indexpage['acat_regonly'] = ". (isset($_POST["acat_regonly"]) ? 1 : 0).";\n";
-        $sql .= "\$indexpage['acat_topcount'] = ". intval($_POST["acat_topcount"]).";\n";
-        $sql .= "\$indexpage['acat_maxlist'] = ". intval($_POST["acat_maxlist"]).";\n";
-        $sql .= "\$indexpage['acat_redirect'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_redirect"]))."';\n";
-        $cache_timeout = clean_slweg($_POST["acat_timeout"]);
+        $sql .= "\$indexpage['acat_topcount'] = ". intval($_POST["acat_topcount"] ?? 0).";\n";
+        $sql .= "\$indexpage['acat_maxlist'] = ". intval($_POST["acat_maxlist"] ?? 0).";\n";
+        $sql .= "\$indexpage['acat_redirect'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_redirect"] ?? ''))."';\n";
+        $cache_timeout = clean_slweg($_POST["acat_timeout"] ?? '');
         if(isset($_POST['acat_cacheoff']) && intval($_POST['acat_cacheoff'])) $cache_timeout = 0; //check if cache = Off
         $sql .= "\$indexpage['acat_timeout'] = '". sanitize_quote_backslash($cache_timeout)."';\n";
         $sql .= "\$indexpage['acat_nosearch'] = '". ((isset($_POST['acat_nosearch']) && intval($_POST['acat_nosearch'])) ? '1' : '')."';\n";
@@ -126,16 +126,16 @@ if(has_admin_permission('artstruc')) { // Only for admin users
         $sql .= "\$indexpage['acat_order'] = ". set_correct_ordersort() .";\n";
         $sql .= "\$indexpage['acat_permit'] = '". sanitize_quote_backslash($acat_permit)."';\n";
         $sql .= "\$indexpage['acat_cntpart'] = '". sanitize_quote_backslash($acat_cntpart)."';\n";
-        $sql .= "\$indexpage['acat_pagetitle'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_pagetitle"]))."';\n";
+        $sql .= "\$indexpage['acat_pagetitle'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_pagetitle"] ?? ''))."';\n";
         $sql .= "\$indexpage['acat_paginate'] = ". (isset($_POST["acat_paginate"]) ? 1 : 0).";\n";
-        $sql .= "\$indexpage['acat_overwrite'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_overwrite"]))."';\n";
+        $sql .= "\$indexpage['acat_overwrite'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_overwrite"] ?? ''))."';\n";
         $sql .= "\$indexpage['acat_archive'] = ". (empty($_POST["acat_archive"]) ? 0 : 1) .";\n";
         $sql .= "\$indexpage['acat_class'] = '". sanitize_quote_backslash($acat_class)."';\n";
         $sql .= "\$indexpage['acat_keywords'] = '". sanitize_quote_backslash($acat_keywords)."';\n";
-        $sql .= "\$indexpage['acat_cpdefault'] = ". intval($_POST["acat_cpdefault"]).";\n";
+        $sql .= "\$indexpage['acat_cpdefault'] = ". intval($_POST["acat_cpdefault"] ?? 0).";\n";
         $sql .= "\$indexpage['acat_disable301'] = ". (empty($_POST["acat_disable301"]) ? 0 : 1).";\n";
         $sql .= "\$indexpage['acat_opengraph'] = ". (empty($_POST["acat_opengraph"]) ? 0 : 1).";\n";
-        $sql .= "\$indexpage['acat_canonical'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_canonical"], 2000))."';\n";
+        $sql .= "\$indexpage['acat_canonical'] = '". sanitize_quote_backslash(clean_slweg($_POST["acat_canonical"] ?? '', 2000))."';\n";
         $sql .= "\$indexpage['acat_breadcrumb'] = ". $acat_breadcrumb .";\n";
         $sql .= "\$indexpage['acat_onepage'] = ". $acat_onepage .";\n";
 
@@ -204,19 +204,19 @@ if(has_admin_permission('artstruc')) { // Only for admin users
     }
 
     $acat_sort_fallback = isset($_POST["acat_sort"]) ? intval(trim($_POST["acat_sort"])) : 0;
-    $acat_sort_temp     = isset($_POST["acat_sort_temp"]) ? intval($_POST["acat_sort_temp"]) : 0;
-    $acat_lang          = empty($_POST["acat_lang"]) ? '' : clean_slweg($_POST["acat_lang"]);
+    $acat_sort_temp     = isset($_POST["acat_sort_temp"]) ? intval($_POST["acat_sort_temp"] ?? 0) : 0;
+    $acat_lang          = empty($_POST["acat_lang"]) ? '' : clean_slweg($_POST["acat_lang"] ?? '');
     $acat_lang_type     = $acat_lang === '' || empty($_POST["acat_lang_type"]) ? '' : (in_array($_POST["acat_lang_type"], array('category', 'article')) ? $_POST["acat_lang_type"] : '');
-    $acat_lang_id       = $acat_lang_type == '' || empty($_POST["acat_lang_id"]) ? 0 : intval($_POST["acat_lang_id"]);
+    $acat_lang_id       = $acat_lang_type == '' || empty($_POST["acat_lang_id"]) ? 0 : intval($_POST["acat_lang_id"] ?? 0);
 
     if($acat_sort_fallback === 0 && $acat_sort_temp > 0) {
         $acat_sort_fallback = $acat_sort_temp;
     }
 
-    if(isset($_POST["acat_new"]) && intval($_POST["acat_new"]) == 1 && !intval($_POST["acat_id"]) && $_POST["acat_id"] !== 'index') {
-        if(trim($_POST["acat_name"])) {
+    if(isset($_POST["acat_new"]) && intval($_POST["acat_new"] ?? 0) == 1 && !intval($_POST["acat_id"] ?? 0) && $_POST["acat_id"] !== 'index') {
+        if(trim($_POST["acat_name"] ?? '')) {
 
-            $cache_timeout = clean_slweg($_POST["acat_timeout"]);
+            $cache_timeout = clean_slweg($_POST["acat_timeout"] ?? '');
             if(isset($_POST['acat_cacheoff']) && intval($_POST['acat_cacheoff'])) {
                 $cache_timeout = 0; //check if cache = Off
             }
@@ -226,28 +226,28 @@ if(has_admin_permission('artstruc')) { // Only for admin users
                 "acat_redirect, acat_order, acat_cache, acat_nosearch, acat_nositemap, acat_permit, acat_maxlist, ".
                 "acat_cntpart, acat_pagetitle, acat_paginate, acat_overwrite, acat_archive, acat_class, acat_keywords, ".
                 "acat_cpdefault, acat_lang, acat_lang_type, acat_lang_id, acat_disable301, acat_opengraph, acat_canonical, acat_breadcrumb, acat_onepage) VALUES ('".
-                getpostvar($_POST["acat_name"], 2000)."','".
-                getpostvar($_POST["acat_title"], 2000)."','".
-                getpostvar($_POST["acat_info"], 32000)."',".
+                getpostvar($_POST["acat_name"] ?? '', 2000)."','".
+                getpostvar($_POST["acat_title"] ?? '', 2000)."','".
+                getpostvar($_POST["acat_info"] ?? '', 32000)."',".
                 (isset($_POST["acat_aktiv"]) ? 1 : 0).",".
                 (isset($_POST["acat_ssl"]) ? 1 : 0).",".
                 (isset($_POST["acat_regonly"]) ? 1 : 0).",".
-                intval($_POST["acat_struct"]).",".
-                intval($_POST["acat_template"]).",".
+                intval($_POST["acat_struct"] ?? 0).",".
+                intval($_POST["acat_template"] ?? 0).",".
                 $acat_sort_fallback.",".
                 $_SESSION["wcs_user_id"].",'".
-                phpwcms_alias_resolve($_POST["acat_id"], $_POST["acat_alias"] ?? '', 'CATEGORY', intval($_POST["acat_struct"]))."',".
+                phpwcms_alias_resolve($_POST["acat_id"], $_POST["acat_alias"] ?? '', 'CATEGORY', intval($_POST["acat_struct"] ?? 0))."',".
                 $acat_hidden.", ".
-                intval($_POST["acat_topcount"]).",'".
-                getpostvar($_POST["acat_redirect"])."', ".
+                intval($_POST["acat_topcount"] ?? 0).",'".
+                getpostvar($_POST["acat_redirect"] ?? '')."', ".
                 set_correct_ordersort().", ".
                 _dbEscape($cache_timeout).", "._dbEscape(isset($_POST['acat_nosearch']) ? 1 : '').", ".
                 (isset($_POST["acat_nositemap"]) ? 1 : 0).",".
-                _dbEscape($acat_permit).", ".intval($_POST["acat_maxlist"]).", "._dbEscape($acat_cntpart).",'".
-                getpostvar($_POST["acat_pagetitle"])."', ".(isset($_POST["acat_paginate"]) ? 1 : 0).", '".getpostvar($_POST["acat_overwrite"])."',".
-                (empty($_POST["acat_archive"]) ? 0 : 1).", "._dbEscape($acat_class).", "._dbEscape($acat_keywords).", ".intval($_POST["acat_cpdefault"]).",".
+                _dbEscape($acat_permit).", ".intval($_POST["acat_maxlist"] ?? 0).", "._dbEscape($acat_cntpart).",'".
+                getpostvar($_POST["acat_pagetitle"] ?? '')."', ".(isset($_POST["acat_paginate"]) ? 1 : 0).", '".getpostvar($_POST["acat_overwrite"] ?? '')."',".
+                (empty($_POST["acat_archive"]) ? 0 : 1).", "._dbEscape($acat_class).", "._dbEscape($acat_keywords).", ".intval($_POST["acat_cpdefault"] ?? 0).",".
                 _dbEscape($acat_lang).','._dbEscape($acat_lang_type).','._dbEscape($acat_lang_id).','.(empty($_POST["acat_disable301"]) ? '0' : '1').','.
-                (empty($_POST["acat_opengraph"]) ? 0 : 1).', '._dbEscape(clean_slweg($_POST["acat_canonical"], 2000)).','.
+                (empty($_POST["acat_opengraph"]) ? 0 : 1).', '._dbEscape(clean_slweg($_POST["acat_canonical"] ?? '', 2000)).','.
                 $acat_breadcrumb.', '.$acat_onepage.')';
 
             $result = _dbQuery($sql, 'INSERT');
@@ -257,16 +257,16 @@ if(has_admin_permission('artstruc')) { // Only for admin users
         }
     }
 
-    if(isset($_POST["acat_new"]) && isset($_POST["acat_id"]) && intval($_POST["acat_new"]) == 0 && intval($_POST["acat_id"])) {
-        if(trim($_POST["acat_name"])) {
+    if(isset($_POST["acat_new"]) && isset($_POST["acat_id"]) && intval($_POST["acat_new"] ?? 0) == 0 && intval($_POST["acat_id"] ?? 0)) {
+        if(trim($_POST["acat_name"] ?? '')) {
 
-            $cache_timeout = clean_slweg($_POST["acat_timeout"]);
+            $cache_timeout = clean_slweg($_POST["acat_timeout"] ?? '');
             if(isset($_POST['acat_cacheoff']) && intval($_POST['acat_cacheoff'])) {
                 $cache_timeout = 0; //check if cache = Off
             }
 
-            $acat_update_id     = (int)$_POST["acat_id"];
-            $acat_update_parent = (int)$_POST["acat_struct"];
+            $acat_update_id     = (int)($_POST["acat_id"] ?? 0);
+            $acat_update_parent = (int)($_POST["acat_struct"] ?? 0);
             $acat_old_path      = '';
             $acat_path_changed  = true;
             if (phpwcms_alias_auto_path_enabled()) {
@@ -280,43 +280,43 @@ if(has_admin_permission('artstruc')) { // Only for admin users
             }
 
             $sql = "UPDATE ".DB_PREPEND."articlecat SET ".
-                "acat_name='".getpostvar($_POST["acat_name"], 2000)."', ".
-                "acat_title='".getpostvar($_POST["acat_title"], 2000)."', ".
-                "acat_info='".getpostvar($_POST["acat_info"], 32000)."', ".
+                "acat_name='".getpostvar($_POST["acat_name"] ?? '', 2000)."', ".
+                "acat_title='".getpostvar($_POST["acat_title"] ?? '', 2000)."', ".
+                "acat_info='".getpostvar($_POST["acat_info"] ?? '', 32000)."', ".
                 "acat_alias="._dbEscape($acat_new_alias).", ".
                 "acat_aktiv=".(isset($_POST["acat_aktiv"]) ? 1 : 0).", ".
                 "acat_struct=".$acat_update_parent.", ".
-                "acat_template=".intval($_POST["acat_template"]).", ".
+                "acat_template=".intval($_POST["acat_template"] ?? 0).", ".
                 "acat_sort=".$acat_sort_fallback.", ".
                 "acat_uid=".$_SESSION["wcs_user_id"].", ".
                 "acat_hidden=".$acat_hidden.", ".
                 "acat_ssl=".(isset($_POST["acat_ssl"]) ? 1 : 0).", ".
                 "acat_regonly=".(isset($_POST["acat_regonly"]) ? 1 : 0).", ".
-                "acat_topcount=".intval($_POST["acat_topcount"]).", ".
-                "acat_redirect='".getpostvar($_POST["acat_redirect"])."',".
+                "acat_topcount=".intval($_POST["acat_topcount"] ?? 0).", ".
+                "acat_redirect='".getpostvar($_POST["acat_redirect"] ?? '')."',".
                 "acat_order=".set_correct_ordersort().", ".
                 "acat_cache="._dbEscape($cache_timeout).", ".
                 "acat_nosearch='".(isset($_POST['acat_nosearch']) ? 1 : '')."', ".
                 "acat_nositemap=".(isset($_POST["acat_nositemap"]) ? 1 : 0).", ".
                 "acat_permit="._dbEscape($acat_permit).", ".
-                "acat_maxlist=".intval($_POST["acat_maxlist"]).", ".
+                "acat_maxlist=".intval($_POST["acat_maxlist"] ?? 0).", ".
                 "acat_cntpart="._dbEscape($acat_cntpart).", ".
-                "acat_pagetitle='".getpostvar($_POST["acat_pagetitle"])."', ".
+                "acat_pagetitle='".getpostvar($_POST["acat_pagetitle"] ?? '')."', ".
                 "acat_paginate=".(isset($_POST["acat_paginate"]) ? 1 : 0).", ".
-                "acat_overwrite='".getpostvar($_POST["acat_overwrite"])."', ".
+                "acat_overwrite='".getpostvar($_POST["acat_overwrite"] ?? '')."', ".
                 "acat_archive=".(empty($_POST["acat_archive"]) ? 0 : 1).", ".
                 "acat_class="._dbEscape($acat_class).", ".
                 "acat_keywords="._dbEscape($acat_keywords).",".
-                "acat_cpdefault=".intval($_POST["acat_cpdefault"]).','.
+                "acat_cpdefault=".intval($_POST["acat_cpdefault"] ?? 0).','.
                 "acat_lang="._dbEscape($acat_lang).','.
                 "acat_lang_type="._dbEscape($acat_lang_type).','.
                 "acat_lang_id="._dbEscape($acat_lang_id).','.
                 "acat_disable301=".(empty($_POST["acat_disable301"]) ? '0' : '1').','.
                 "acat_opengraph=".(empty($_POST["acat_opengraph"]) ? '0' : '1').','.
-                "acat_canonical="._dbEscape(clean_slweg($_POST["acat_canonical"], 2000)).','.
+                "acat_canonical="._dbEscape(clean_slweg($_POST["acat_canonical"] ?? '', 2000)).','.
                 "acat_breadcrumb=".$acat_breadcrumb.','.
                 "acat_onepage=".$acat_onepage.
-            " WHERE acat_id=".intval($_POST["acat_id"]);
+            " WHERE acat_id=".intval($_POST["acat_id"] ?? 0);
 
             _dbQuery($sql, 'UPDATE');
 
@@ -752,8 +752,8 @@ function copy_level_to_level($do) {
 function set_correct_ordersort() {
 
     // but why not - should be possible too based on new sorting
-    $val  = empty($_POST["acat_order"]) ? 0 : intval($_POST["acat_order"]);
-    $val += empty($_POST["acat_ordersort"]) ? 0 : intval($_POST["acat_ordersort"]);
+    $val  = empty($_POST["acat_order"]) ? 0 : intval($_POST["acat_order"] ?? 0);
+    $val += empty($_POST["acat_ordersort"]) ? 0 : intval($_POST["acat_ordersort"] ?? 0);
 
     return $val;
 }

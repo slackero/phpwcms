@@ -28,28 +28,28 @@ if(isset($_POST['adcampaign_title'])) {
 
     $plugin['data'] = array(
 
-        'adcampaign_id'         => intval($_POST['adcampaign_id']),
-        'adcampaign_title'      => clean_slweg($_POST['adcampaign_title']),
+        'adcampaign_id'         => intval($_POST['adcampaign_id'] ?? ''),
+        'adcampaign_title'      => clean_slweg($_POST['adcampaign_title'] ?? ''),
         'adcampaign_created'    => date('Y-m-d H:i:s'),
         'adcampaign_changed'    => date('Y-m-d H:i:s'),
-        'adcampaign_comment'    => clean_slweg($_POST['adcampaign_comment']),
+        'adcampaign_comment'    => clean_slweg($_POST['adcampaign_comment'] ?? ''),
         'adcampaign_data'       => array(
 
-            'max_views'         => intval($_POST['adcampaign_max_views']),
-            'max_click'         => intval($_POST['adcampaign_max_click']),
-            'width'             => intval($_POST['adcampaign_width']),
-            'height'            => intval($_POST['adcampaign_height']),
+            'max_views'         => intval($_POST['adcampaign_max_views'] ?? ''),
+            'max_click'         => intval($_POST['adcampaign_max_click'] ?? ''),
+            'width'             => intval($_POST['adcampaign_width'] ?? ''),
+            'height'            => intval($_POST['adcampaign_height'] ?? ''),
             'unique'            => empty($_POST['adcampaign_unique']) ? 0 : 1,
-            'url'               => clean_slweg($_POST['adcampaign_url']),
-            'target'            => clean_slweg($_POST['adcampaign_target'])
+            'url'               => clean_slweg($_POST['adcampaign_url'] ?? ''),
+            'target'            => clean_slweg($_POST['adcampaign_target'] ?? '')
 
         ),
         'adcampaign_status'     => empty($_POST['adcampaign_status']) ? 0 : 1,
-        'adcampaign_date_start' => clean_slweg($_POST['adcampaign_date_start']),
-        'adcampaign_date_end'   => clean_slweg($_POST['adcampaign_date_end']),
-        'adcampaign_time_start' => clean_slweg($_POST['adcampaign_time_start']),
-        'adcampaign_time_end'   => clean_slweg($_POST['adcampaign_time_end']),
-        'adcampaign_format'     => intval($_POST['adcampaign_format'])
+        'adcampaign_date_start' => clean_slweg($_POST['adcampaign_date_start'] ?? ''),
+        'adcampaign_date_end'   => clean_slweg($_POST['adcampaign_date_end'] ?? ''),
+        'adcampaign_time_start' => clean_slweg($_POST['adcampaign_time_start'] ?? ''),
+        'adcampaign_time_end'   => clean_slweg($_POST['adcampaign_time_end'] ?? ''),
+        'adcampaign_format'     => intval($_POST['adcampaign_format'] ?? '')
     );
 
 

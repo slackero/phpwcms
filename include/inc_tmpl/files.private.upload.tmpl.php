@@ -52,23 +52,23 @@ if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) == 1) {
         set_time_limit(0);
     }
 
-    $file_pid               = intval($_POST["file_pid"]);
+    $file_pid               = intval($_POST["file_pid"] ?? 0);
     if(!phpwcms_is_valid_file_dir($file_pid)) {
         $file_error["file"] = $BL['be_fprivup_err3'];
     }
     $file_aktiv             = empty($_POST["file_aktiv"]) ? 0 : 1;
     $file_public            = empty($_POST["file_public"]) ? 0 : 1;
-    $file_shortinfo         = clean_slweg($_POST["file_shortinfo"]);
-    $file_longinfo          = slweg($_POST["file_longinfo"]);
-    $file_copyright         = clean_slweg($_POST["file_copyright"]);
-    $file_tags              = trim(clean_slweg($_POST["file_tags"]), ',');
+    $file_shortinfo         = clean_slweg($_POST["file_shortinfo"] ?? '');
+    $file_longinfo          = slweg($_POST["file_longinfo"] ?? '');
+    $file_copyright         = clean_slweg($_POST["file_copyright"] ?? '');
+    $file_tags              = trim(clean_slweg($_POST["file_tags"] ?? ''), ',');
     $file_granted           = empty($_POST["file_granted"]) ? 0 : 1;
     $file_gallerydownload   = empty($_POST["file_gallerydownload"]) ? 0 : 1;
     $file_replace           = empty($_POST["file_replace"]) ? 0 : 1;
     $file_keys              = '';
-    $file_sort              = intval($_POST["file_sort"]);
-    $file_title             = clean_slweg($_POST["file_title"]);
-    $file_alt               = clean_slweg($_POST["file_alt"]);
+    $file_sort              = intval($_POST["file_sort"] ?? 0);
+    $file_title             = clean_slweg($_POST["file_title"] ?? '');
+    $file_alt               = clean_slweg($_POST["file_alt"] ?? '');
     $file_is_uploaded       = isset($_FILES["file"]["tmp_name"]) && is_uploaded_file($_FILES["file"]["tmp_name"]);
     $file_iptc_info         = null;
     $file_image_size        = null;

@@ -17,28 +17,28 @@ if (!defined('PHPWCMS_ROOT')) {
 
 
 //check email 1st
-$_POST['subscribe_email']    = strtolower(clean_slweg($_POST['subscribe_email']));
+$_POST['subscribe_email']    = strtolower(clean_slweg($_POST['subscribe_email'] ?? ''));
 $_userInfo['error']['email'] = 1;
 
-if(is_valid_email($_POST['subscribe_email'])) {
+if(is_valid_email($_POST['subscribe_email'] ?? '')) {
 
-  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'];
+  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'] ?? '';
   $_userInfo['error']['email'] = 0;
 
-} elseif($_POST['subscribe_email']) {
+} elseif($_POST['subscribe_email'] ?? '') {
 
-  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'];
+  $_userInfo['subscriber_data']['address_email'] = $_POST['subscribe_email'] ?? '';
 
 }
 
 // user name
-$_userInfo['subscriber_data']['address_name'] = clean_slweg($_POST['subscribe_name']);
+$_userInfo['subscriber_data']['address_name'] = clean_slweg($_POST['subscribe_name'] ?? '');
 
 // verification
 $_userInfo['subscriber_data']['address_verified'] = empty($_POST['subscribe_active']) ? 0 : 1;
 
 // now run through subscriptions
-if(empty($_POST['subscribe_all']) && !empty($_POST['subscribe_to']) && is_array($_POST['subscribe_to']) && count($_POST['subscribe_to'])) {
+if(empty($_POST['subscribe_all']) && !empty($_POST['subscribe_to']) && is_array($_POST['subscribe_to'] ?? []) && count($_POST['subscribe_to'] ?? [])) {
 
   // check special subscriptions
   $_userInfo['subscriber_data']['address_subscription'] = array();

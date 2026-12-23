@@ -203,35 +203,35 @@ if(!isset($_GET["s"])) {
 
     if(isset($_POST["template_id"])) {
 
-        $createcopy = empty($_POST["c"]) ? 0 : intval($_POST["c"]); // ERICH COPY TEMPLATE 08.06.2005
+        $createcopy = empty($_POST["c"]) ? 0 : intval($_POST["c"] ?? ''); // ERICH COPY TEMPLATE 08.06.2005
 
         // read the create or edit template form data
-        $template["id"] = intval($_POST["template_id"]);
+        $template["id"] = intval($_POST["template_id"] ?? '');
         $template["default"] = empty($_POST["template_setdefault"]) ? 0 : 1;
-        $template["layout"] = intval($_POST["template_layout"]);
-        $template["name"] = clean_slweg($_POST["template_name"], 150);
+        $template["layout"] = intval($_POST["template_layout"] ?? '');
+        $template["name"] = clean_slweg($_POST["template_name"] ?? '', 150);
         if(empty($template["name"])) {
             $template["name"] = "template_".generic_string(3);
         }
-        $template["css"] = isset($_POST["template_css"]) && is_array($_POST["template_css"]) ? $_POST["template_css"] : [];
-        $template["htmlhead"] = slweg($_POST["template_htmlhead"]);
-        $template["htmlhead_file"] = clean_slweg($_POST["template_htmlhead_file"]);
-        $template["jsonload"] = slweg($_POST["template_jsonload"]);
-        $template["headertext"] = slweg($_POST["template_block_header"]);
-        $template["headertext_file"] = clean_slweg($_POST["template_block_header_file"]);
-        $template["maintext"] = slweg($_POST["template_block_main"]);
-        $template["maintext_file"] = clean_slweg($_POST["template_block_main_file"]);
-        $template["footertext"] = slweg($_POST["template_block_footer"]);
-        $template["footertext_file"] = clean_slweg($_POST["template_block_footer_file"]);
-        $template["lefttext"] = slweg($_POST["template_block_left"]);
-        $template["lefttext_file"] = clean_slweg($_POST["template_block_left_file"]);
-        $template["righttext"] = slweg($_POST["template_block_right"]);
-        $template["righttext_file"] = clean_slweg($_POST["template_block_right_file"]);
-        $template["errortext"] = slweg($_POST["template_block_error"]);
-        $template["errortext_file"] = clean_slweg($_POST["template_block_error_file"]);
-        $template["feloginurl"] = slweg($_POST["template_felogin_url"]);
-        $template["overwrite"] = clean_slweg($_POST["template_overwrite"]);
-        $template['jslib'] = clean_slweg($_POST["template_jslib"]);
+        $template["css"] = isset($_POST["template_css"]) && is_array($_POST["template_css"] ?? []) ? $_POST["template_css"] ?? [] : [];
+        $template["htmlhead"] = slweg($_POST["template_htmlhead"] ?? '');
+        $template["htmlhead_file"] = clean_slweg($_POST["template_htmlhead_file"] ?? '');
+        $template["jsonload"] = slweg($_POST["template_jsonload"] ?? '');
+        $template["headertext"] = slweg($_POST["template_block_header"] ?? '');
+        $template["headertext_file"] = clean_slweg($_POST["template_block_header_file"] ?? '');
+        $template["maintext"] = slweg($_POST["template_block_main"] ?? '');
+        $template["maintext_file"] = clean_slweg($_POST["template_block_main_file"] ?? '');
+        $template["footertext"] = slweg($_POST["template_block_footer"] ?? '');
+        $template["footertext_file"] = clean_slweg($_POST["template_block_footer_file"] ?? '');
+        $template["lefttext"] = slweg($_POST["template_block_left"] ?? '');
+        $template["lefttext_file"] = clean_slweg($_POST["template_block_left_file"] ?? '');
+        $template["righttext"] = slweg($_POST["template_block_right"] ?? '');
+        $template["righttext_file"] = clean_slweg($_POST["template_block_right_file"] ?? '');
+        $template["errortext"] = slweg($_POST["template_block_error"] ?? '');
+        $template["errortext_file"] = clean_slweg($_POST["template_block_error_file"] ?? '');
+        $template["feloginurl"] = slweg($_POST["template_felogin_url"] ?? '');
+        $template["overwrite"] = clean_slweg($_POST["template_overwrite"] ?? '');
+        $template['jslib'] = clean_slweg($_POST["template_jslib"] ?? '');
         $template['jslibload'] = empty($_POST["template_jslibload"]) ? 0 : 1;
         $template['frontendjs'] = empty($_POST["template_frontendjs"]) ? 0 : 1;
         $template['googleapi'] = empty($_POST["template_googleapi"]) ? 0 : 1;
@@ -241,66 +241,66 @@ if(!isset($_GET["s"])) {
         // cookie consent v2
         $template['cookie_consent']['enable'] = empty($_POST['template_cookie_consent']) ? 0 : 1;
         if(!empty($_POST['cookie_consent_message'])) {
-            $template['cookie_consent']['message'] = slweg($_POST['cookie_consent_message']);
+            $template['cookie_consent']['message'] = slweg($_POST['cookie_consent_message'] ?? '');
         }
         if(!empty($_POST['cookie_consent_dismiss'])) {
-            $template['cookie_consent']['dismiss'] = slweg($_POST['cookie_consent_dismiss']);
+            $template['cookie_consent']['dismiss'] = slweg($_POST['cookie_consent_dismiss'] ?? '');
         }
         if(!empty($_POST['cookie_consent_more'])) {
-            $template['cookie_consent']['more'] = slweg($_POST['cookie_consent_more']);
+            $template['cookie_consent']['more'] = slweg($_POST['cookie_consent_more'] ?? '');
         }
         if(!empty($_POST['cookie_consent_link'])) {
-            $template['cookie_consent']['link'] = slweg($_POST['cookie_consent_link']);
+            $template['cookie_consent']['link'] = slweg($_POST['cookie_consent_link'] ?? '');
         }
         if(isset($_POST['cookie_consent_theme'])) {
-            $template['cookie_consent']['theme'] = clean_slweg($_POST['cookie_consent_theme']);
+            $template['cookie_consent']['theme'] = clean_slweg($_POST['cookie_consent_theme'] ?? '');
         }
 
         // cookie consent v3
         $template['cc_v3']['enable'] = empty($_POST['template_cc_v3']) ? 0 : 1;
         if(!empty($_POST['cc_v3_title'])) {
-            $template['cc_v3']['title'] = slweg($_POST['cc_v3_title']);
+            $template['cc_v3']['title'] = slweg($_POST['cc_v3_title'] ?? '');
         }
         if(!empty($_POST['cc_v3_description'])) {
-            $template['cc_v3']['description'] = slweg($_POST['cc_v3_description']);
+            $template['cc_v3']['description'] = slweg($_POST['cc_v3_description'] ?? '');
         }
         if(!empty($_POST['cc_v3_accept_all'])) {
-            $template['cc_v3']['accept_all'] = slweg($_POST['cc_v3_accept_all']);
+            $template['cc_v3']['accept_all'] = slweg($_POST['cc_v3_accept_all'] ?? '');
         }
         if(!empty($_POST['cc_v3_accept_necessary'])) {
-            $template['cc_v3']['accept_necessary'] = slweg($_POST['cc_v3_accept_necessary']);
+            $template['cc_v3']['accept_necessary'] = slweg($_POST['cc_v3_accept_necessary'] ?? '');
         }
         if(!empty($_POST['cc_v3_accept_selected'])) {
-            $template['cc_v3']['accept_selected'] = slweg($_POST['cc_v3_accept_selected']);
+            $template['cc_v3']['accept_selected'] = slweg($_POST['cc_v3_accept_selected'] ?? '');
         }
         if(!empty($_POST['cc_v3_reject_all'])) {
-            $template['cc_v3']['reject_all'] = slweg($_POST['cc_v3_reject_all']);
+            $template['cc_v3']['reject_all'] = slweg($_POST['cc_v3_reject_all'] ?? '');
         }
         if(!empty($_POST['cc_v3_customize'])) {
-            $template['cc_v3']['customize'] = slweg($_POST['cc_v3_customize']);
+            $template['cc_v3']['customize'] = slweg($_POST['cc_v3_customize'] ?? '');
         }
         if(!empty($_POST['cc_v3_link'])) {
-            $template['cc_v3']['link'] = slweg($_POST['cc_v3_link']);
+            $template['cc_v3']['link'] = slweg($_POST['cc_v3_link'] ?? '');
         }
         if(!empty($_POST['cc_v3_more'])) {
-            $template['cc_v3']['more'] = slweg($_POST['cc_v3_more']);
+            $template['cc_v3']['more'] = slweg($_POST['cc_v3_more'] ?? '');
         }
         if(!empty($_POST['cc_v3_theme'])) {
-            $template['cc_v3']['theme'] = slweg($_POST['cc_v3_theme']);
+            $template['cc_v3']['theme'] = slweg($_POST['cc_v3_theme'] ?? '');
         }
         if(!empty($_POST['cc_v3_consent_layout'])) {
-            $template['cc_v3']['gui']['consent']['layout'] = slweg($_POST['cc_v3_consent_layout']);
+            $template['cc_v3']['gui']['consent']['layout'] = slweg($_POST['cc_v3_consent_layout'] ?? '');
         }
         if(!empty($_POST['cc_v3_consent_position'])) {
-            $template['cc_v3']['gui']['consent']['position'] = slweg($_POST['cc_v3_consent_position']);
+            $template['cc_v3']['gui']['consent']['position'] = slweg($_POST['cc_v3_consent_position'] ?? '');
         }
         $template['cc_v3']['gui']['consent']['btn_flip'] = empty($_POST['cc_v3_consent_flip']) ? 0 : 1;
         $template['cc_v3']['gui']['consent']['btn_equal'] = empty($_POST['cc_v3_consent_equal']) ? 0 : 1;
         if(!empty($_POST['cc_v3_preferences_layout'])) {
-            $template['cc_v3']['gui']['preferences']['layout'] = slweg($_POST['cc_v3_preferences_layout']);
+            $template['cc_v3']['gui']['preferences']['layout'] = slweg($_POST['cc_v3_preferences_layout'] ?? '');
         }
         if(!empty($_POST['cc_v3_preferences_position'])) {
-            $template['cc_v3']['gui']['preferences']['position'] = slweg($_POST['cc_v3_preferences_position']);
+            $template['cc_v3']['gui']['preferences']['position'] = slweg($_POST['cc_v3_preferences_position'] ?? '');
         }
         $template['cc_v3']['gui']['preferences']['btn_flip'] = empty($_POST['cc_v3_preferences_flip']) ? 0 : 1;
         $template['cc_v3']['gui']['preferences']['btn_equal'] = empty($_POST['cc_v3_preferences_equal']) ? 0 : 1;
@@ -318,8 +318,8 @@ if(!isset($_GET["s"])) {
         }
 
         $template['tracking_ga']['enable'] = empty($_POST['template_ga']) ? 0 : 1;
-        $template['tracking_ga']['id'] = clean_slweg($_POST['template_ga_id']);
-        $template['tracking_ga']['custom_properties'] = trim(clean_slweg($_POST['template_ga_custom_properties']), " \t\n\r\0\x0B{},");
+        $template['tracking_ga']['id'] = clean_slweg($_POST['template_ga_id'] ?? '');
+        $template['tracking_ga']['custom_properties'] = trim(clean_slweg($_POST['template_ga_custom_properties'] ?? ''), " \t\n\r\0\x0B{},");
         $template['tracking_ga']['anonymize'] = empty($_POST['template_ga_anonymize']) ? 0 : 1;
         $template['tracking_ga']['optout'] = empty($_POST['template_ga_optout']) ? 0 : 1;
         $template['tracking_ga']['cookie_flags'] = empty($_POST['template_ga_cookie_flags']) ? 0 : 1;
@@ -327,13 +327,13 @@ if(!isset($_GET["s"])) {
             $template['tracking_ga']['enable'] = 0;
         }
         $template['tracking_gtm']['enable'] = empty($_POST['template_gtm']) ? 0 : 1;
-        $template['tracking_gtm']['id'] = clean_slweg($_POST['template_gtm_id']);
+        $template['tracking_gtm']['id'] = clean_slweg($_POST['template_gtm_id'] ?? '');
         if(empty($template['tracking_gtm']['id'])) {
             $template['tracking_gtm']['enable'] = 0;
         }
         $template['tracking_piwik']['enable'] = empty($_POST['template_piwik']) ? 0 : 1;
-        $template['tracking_piwik']['id'] = intval($_POST['template_piwik_id']);
-        $template['tracking_piwik']['url'] = clean_slweg($_POST['template_piwik_url']);
+        $template['tracking_piwik']['id'] = intval($_POST['template_piwik_id'] ?? '');
+        $template['tracking_piwik']['url'] = clean_slweg($_POST['template_piwik_url'] ?? '');
         if(!empty($template['tracking_piwik']['url'])) {
             $template['tracking_piwik']['url'] = trim(preg_replace('/.*?:\/\//i', '', trim($template['tracking_piwik']['url'], '/')));
         }
@@ -343,13 +343,13 @@ if(!isset($_GET["s"])) {
         $template['donottrack'] = empty($_POST['template_donottrack']) ? 0 : 1;
         $template['require_consent'] = [
             'enable' => empty($_POST['template_require_consent']) ? 0 : 1,
-            'cookie_name' => clean_slweg($_POST['template_require_cookie_name']),
-            'cookie_value' => clean_slweg($_POST['template_require_cookie_value'])
+            'cookie_name' => clean_slweg($_POST['template_require_cookie_name'] ?? ''),
+            'cookie_value' => clean_slweg($_POST['template_require_cookie_value'] ?? '')
         ];
 
         // now browse custom blocks if available
         if(!empty($_POST['customblock'])) {
-            $template['customblock'] = clean_slweg($_POST['customblock']);
+            $template['customblock'] = clean_slweg($_POST['customblock'] ?? '');
             $temp_customblock = explode(',', $template['customblock']);
             foreach($temp_customblock as $value) {
                 $template['customblock_'.$value] = slweg($_POST['template_customblock_'.$value]);

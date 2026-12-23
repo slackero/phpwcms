@@ -108,10 +108,10 @@ function phpwcms_form_encode($in_str, $charset) {
 
 //check which language to use
 $lang = "EN";
-if(isset($_POST["language"]) && strlen($_POST['language']) < 3) {
-    $_POST["language"] = trim(strtoupper($_POST["language"]));
+if(isset($_POST["language"]) && strlen($_POST['language'] ?? '') < 3) {
+    $_POST["language"] = trim(strtoupper($_POST["language"] ?? ''));
 	if (isset($translate[$_POST["language"]])) {
-	    $lang = $_POST["language"];
+	    $lang = $_POST["language"] ?? '';
 	$translate[$lang] = array_merge($translate['EN'], $translate[$lang]);
 }
     unset($_POST["language"]);
@@ -120,7 +120,7 @@ if(isset($_POST["language"]) && strlen($_POST['language']) < 3) {
 //charset — allowlist known safe charsets to prevent header injection
 $charset = 'utf-8';
 if(isset($_POST["charset"])) {
-	$candidate_charset = strtolower(trim((string)$_POST["charset"]));
+	$candidate_charset = strtolower(trim((string)($_POST["charset"] ?? '')));
 	$allowed_charsets = array('utf-8', 'iso-8859-1', 'iso-8859-2', 'iso-8859-15', 'windows-1252');
 	if (in_array($candidate_charset, $allowed_charsets, true)) {
 		$charset = $candidate_charset;
@@ -131,7 +131,7 @@ $content_type = 'Content-Type: text/plain; charset='.$charset."\n";
 
 //getting the required fields list
 if(isset($_POST["required"])) {
-	$req_key = explode(",", trim($_POST["required"]));
+	$req_key = explode(",", trim($_POST["required"] ?? ''));
 	if(count($req_key)) {
 		$err_num=0;
 		foreach($req_key as $value) {
@@ -148,7 +148,7 @@ if(isset($_POST["required"])) {
 if(isset($_POST["Captcha_Validation"])) {
 	include_once PHPWCMS_ROOT.'/include/inc_ext/SPAF_FormValidator.class.php';
 	$spaf_obj = new SPAF_FormValidator();
-	if($spaf_obj->validRequest($_POST["Captcha_Validation"])) {
+	if($spaf_obj->validRequest($_POST["Captcha_Validation"] ?? '')) {
 		$spaf_obj->destroy();
 		unset($_POST["Captcha_Validation"]);
 	} else {
@@ -157,7 +157,7 @@ if(isset($_POST["Captcha_Validation"])) {
 }
 //getting the label fields list
 if(isset($_POST["label"])) {
-	$label = explode(',', trim($_POST["label"]));
+	$label = explode(',', trim($_POST["label"] ?? ''));
 	if($label) {
 		foreach($label as $value) {
 			list($field_name, $field_label) = explode('|', $value);
@@ -182,12 +182,12 @@ if(!is_valid_email($recipient)) { //if recipient mail address is invalid
 	$form_error[100] = $translate[$lang]["error100"];
 }
 if(isset($_POST["recipient_name"])) {
-	$recipient_name = cleanUpFormMailerPostValue($_POST["recipient_name"]);
+	$recipient_name = cleanUpFormMailerPostValue($_POST["recipient_name"] ?? '');
 	unset($_POST["recipient_name"]);
 }
 //subject:
 if(isset($_POST["subject"])) {
-	$subject = cleanUpFormMailerPostValue($_POST["subject"]);
+	$subject = cleanUpFormMailerPostValue($_POST["subject"] ?? '');
 	$subject_encoded = phpwcms_form_encode($subject, $charset);
 	unset($_POST["subject"]);
 }
@@ -196,8 +196,8 @@ if(empty($subject)) { //if recipient mail address is invalid
 }
 //send copy to form sender
 if(isset($_POST["send_copy"])) {
-	if(!empty($phpwcms["formmailer_set"]['allow_send_copy']) && intval($_POST["send_copy"])) {
-		$send_copy_to = cleanUpFormMailerPostValue($_POST["email"]);
+	if(!empty($phpwcms["formmailer_set"]['allow_send_copy']) && intval($_POST["send_copy"] ?? '')) {
+		$send_copy_to = cleanUpFormMailerPostValue($_POST["email"] ?? '');
 		if(!is_valid_email($send_copy_to)) {
 			$form_error[300] = $translate[$lang]["error300"];
 			unset($send_copy_to);
@@ -208,19 +208,19 @@ if(isset($_POST["send_copy"])) {
 
 //get values for redirecting
 if(isset($_POST["redirect"])) {
-	$redirect = sanitize_form_redirect($_POST["redirect"]);
+	$redirect = sanitize_form_redirect($_POST["redirect"] ?? '');
 	unset($_POST["redirect"]);
 }
 if(isset($_POST["redirect_template"])) {
-	$redirect_template = trim($_POST["redirect_template"]);
+	$redirect_template = trim($_POST["redirect_template"] ?? '');
 	unset($_POST["redirect_template"]);
 }
 if(isset($_POST["redirect_error"])) {
-	$redirect_error = sanitize_form_redirect($_POST["redirect_error"]);
+	$redirect_error = sanitize_form_redirect($_POST["redirect_error"] ?? '');
 	unset($_POST["redirect_error"]);
 }
 if(isset($_POST["redirect_error_template"])) {
-	$redirect_error_template = trim($_POST["redirect_error_template"]);
+	$redirect_error_template = trim($_POST["redirect_error_template"] ?? '');
 	unset($_POST["redirect_error_template"]);
 }
 

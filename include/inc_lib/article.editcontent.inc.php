@@ -34,7 +34,7 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
     );
 
     // check if in POST mode (form submitted) and NOT add new article
-    if((!isset($_POST['article_update']) || !intval($_POST['article_update'])) && !isset($_GET['struct'])) {
+    if((!isset($_POST['article_update']) || !intval($_POST['article_update'] ?? '')) && !isset($_GET['struct'])) {
 
         $read_done = false;
 
@@ -205,8 +205,8 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         // Take article Post data
         $article_err = array();
 
-        $article["article_catid"] = intval($_POST["article_cid"]);
-        $article["article_title"] = clean_slweg($_POST["article_title"], 2000);
+        $article["article_catid"] = intval($_POST["article_cid"] ?? '');
+        $article["article_title"] = clean_slweg($_POST["article_title"] ?? '', 2000);
         $article_alias_input = phpwcms_alias_sanitize($_POST["article_alias"] ?? '', 'ARTICLE');
         $article_alias_path  = phpwcms_alias_path_candidate($_POST["article_alias"] ?? '', 'ARTICLE', $article["article_catid"]);
         if(phpwcms_alias_too_long($article_alias_input) || ($article_alias_path !== '' && phpwcms_alias_too_long($article_alias_path))) {
@@ -215,42 +215,42 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         } else {
             $article["article_alias"] = phpwcms_alias_resolve($article["article_id"], $_POST["article_alias"] ?? '', 'ARTICLE', $article["article_catid"]);
         }
-        $article["article_subtitle"] = clean_slweg($_POST["article_subtitle"], 2000);
-        $article["article_menutitle"] = clean_slweg($_POST["article_menutitle"], 2000);
-        $article["article_description"] = clean_slweg($_POST["article_description"]);
-        $article["article_summary"] = clean_wysiwyg_html($_POST["article_summary"]);
+        $article["article_subtitle"] = clean_slweg($_POST["article_subtitle"] ?? '', 2000);
+        $article["article_menutitle"] = clean_slweg($_POST["article_menutitle"] ?? '', 2000);
+        $article["article_description"] = clean_slweg($_POST["article_description"] ?? '');
+        $article["article_summary"] = clean_wysiwyg_html($_POST["article_summary"] ?? '');
         $article["article_notitle"] = empty($_POST["article_notitle"]) ? 0 : 1;
         $article["article_hidesummary"] = empty($_POST["article_hidesummary"]) ? 0 : 1;
         $article["article_aktiv"] = empty($_POST["article_aktiv"]) ? 0 : 1;
-        $article["article_begin"] = clean_slweg($_POST["article_begin"]);
-        $article["article_end"] = clean_slweg($_POST["article_end"]);
-        $article["article_keyword"] = implode(', ', convertStringToArray( clean_slweg($_POST["article_keyword"]) , ',') );
-        $article["article_lang"] = isset($_POST["article_lang"]) ? clean_slweg($_POST["article_lang"]) : '';
-        $article['article_lang_type'] = $article["article_lang"] === '' || empty($_POST["article_lang_type"]) ? '' : (in_array($_POST["article_lang_type"], array('category', 'article')) ? $_POST["article_lang_type"] : '');
-        $article['article_lang_id'] = $article['article_lang_type'] == '' || empty($_POST["article_lang_id"]) ? 0 : intval($_POST["article_lang_id"]);
-        $article["article_redirect"] = clean_slweg($_POST["article_redirect"]);
+        $article["article_begin"] = clean_slweg($_POST["article_begin"] ?? '');
+        $article["article_end"] = clean_slweg($_POST["article_end"] ?? '');
+        $article["article_keyword"] = implode(', ', convertStringToArray( clean_slweg($_POST["article_keyword"] ?? '') , ',') );
+        $article["article_lang"] = isset($_POST["article_lang"]) ? clean_slweg($_POST["article_lang"] ?? '') : '';
+        $article['article_lang_type'] = $article["article_lang"] === '' || empty($_POST["article_lang_type"]) ? '' : (in_array($_POST["article_lang_type"] ?? '', array('category', 'article')) ? $_POST["article_lang_type"] ?? '' : '');
+        $article['article_lang_id'] = $article['article_lang_type'] == '' || empty($_POST["article_lang_id"]) ? 0 : intval($_POST["article_lang_id"] ?? '');
+        $article["article_redirect"] = clean_slweg($_POST["article_redirect"] ?? '');
         $set_begin = empty($_POST["set_begin"]) ? 0 : 1;
         $set_end = empty($_POST["set_end"]) ? 0 : 1;
         $article['article_nosearch'] = empty($_POST['article_nosearch']) ? '' : 1;
         $article['article_nositemap'] = empty($_POST['article_nositemap']) ? 0 : 1;
-        $article['article_aliasid'] = intval($_POST["article_aliasid"]);
+        $article['article_aliasid'] = intval($_POST["article_aliasid"] ?? '');
         $article['article_headerdata'] = empty($_POST["article_headerdata"]) ? 0 : 1;
         $article['article_morelink'] = empty($_POST["article_morelink"]) ? 0 : 1;
         $article['article_noteaser'] = empty($_POST["article_noteaser"]) ? 0 : 1;
-        $article["article_pagetitle"] = clean_slweg($_POST["article_pagetitle"]);
+        $article["article_pagetitle"] = clean_slweg($_POST["article_pagetitle"] ?? '');
         $article['article_paginate'] = empty($_POST["article_paginate"]) ? 0 : 1;
-        $article['article_sort'] = empty($_POST["article_sort"]) ? 0 : intval($_POST["article_sort"]);
-        $article['article_priorize'] = empty($_POST["article_priorize"]) ? 0 : intval($_POST["article_priorize"]);
+        $article['article_sort'] = empty($_POST["article_sort"]) ? 0 : intval($_POST["article_sort"] ?? '');
+        $article['article_priorize'] = empty($_POST["article_priorize"]) ? 0 : intval($_POST["article_priorize"] ?? '');
         $article['article_norss'] = empty($_POST["article_norss"]) ? 0 : 1;
         $article['article_archive_status'] = empty($_POST["article_archive"]) ? 0 : 1;
-        $article["article_timeout"] = clean_slweg($_POST["article_timeout"]);
+        $article["article_timeout"] = clean_slweg($_POST["article_timeout"] ?? '');
         $article['article_opengraph'] = empty($_POST["article_opengraph"]) ? 0 : 1;
-        $article['article_canonical'] = clean_slweg($_POST["article_canonical"], 2000);
-        $article['article_meta']['class'] = clean_slweg($_POST["article_meta_class"], 250);
+        $article['article_canonical'] = clean_slweg($_POST["article_canonical"] ?? '', 2000);
+        $article['article_meta']['class'] = clean_slweg($_POST["article_meta_class"] ?? '', 250);
         $article['article_meta']['noindex'] = empty($_POST["article_meta_noindex"]) ? 0 : 1;
         $article['article_meta']['nofollow'] = empty($_POST["article_meta_nofollow"]) ? 0 : 1;
 
-        if(isset($_POST['article_cacheoff']) && intval($_POST['article_cacheoff'])) {
+        if(isset($_POST['article_cacheoff']) && intval($_POST['article_cacheoff'] ?? '')) {
             $article["article_timeout"] = 0; //check if cache = Off
         }
         // Editing never transfers ownership. Only an admin may select another
@@ -266,7 +266,7 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         if(empty($article["article_uid"])) {
             $article["article_uid"] = $_SESSION["wcs_user_id"];
         }
-        $article["article_username"] = clean_slweg($_POST["article_username"], 200);
+        $article["article_username"] = clean_slweg($_POST["article_username"] ?? '', 200);
         if(!$article["article_username"]) {
             $article["article_username"] = $_SESSION["wcs_user_name"];
         }
@@ -300,30 +300,30 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
         //End Check Date
 
         $article['image'] = array(
-            'tmpllist' => sanitize_template_name(slweg($_POST["article_tmpllist"])),
-            'tmplfull' => sanitize_template_name(slweg($_POST["article_tmplfull"])),
+            'tmpllist' => sanitize_template_name(slweg($_POST["article_tmpllist"] ?? '')),
+            'tmplfull' => sanitize_template_name(slweg($_POST["article_tmplfull"] ?? '')),
 
         	// get summary image info for article detail
-            'name' => clean_slweg($_POST["cimage_name"]),
-            'id' => intval($_POST["cimage_id"]),
-            'width' => intval($_POST["cimage_width"]) ?: '',
-            'height' => intval($_POST["cimage_height"]) ?: '',
-            'caption' => clean_slweg($_POST["cimage_caption"]),
+            'name' => clean_slweg($_POST["cimage_name"] ?? ''),
+            'id' => intval($_POST["cimage_id"] ?? ''),
+            'width' => intval($_POST["cimage_width"] ?? '') ?: '',
+            'height' => intval($_POST["cimage_height"] ?? '') ?: '',
+            'caption' => clean_slweg($_POST["cimage_caption"] ?? ''),
             'caption_suppress' => empty($_POST["cimage_caption_suppress"]) ? 0 : 1,
             'zoom' => empty($_POST["cimage_zoom"]) ? 0 : 1,
             'lightbox' => empty($_POST["cimage_lightbox"]) ? 0 : 1,
 
             // get list image for article
             'list_usesummary' => empty($_POST["cimage_usesummary"]) ? 0 : 1,
-            'list_name' => clean_slweg($_POST["cimage_list_name"]),
-            'list_id' => intval($_POST["cimage_list_id"]),
-            'list_width' => intval($_POST["cimage_list_width"]) ?: '',
-            'list_height' => intval($_POST["cimage_list_height"]) ?: '',
-            'list_caption' => clean_slweg($_POST["cimage_list_caption"]),
+            'list_name' => clean_slweg($_POST["cimage_list_name"] ?? ''),
+            'list_id' => intval($_POST["cimage_list_id"] ?? ''),
+            'list_width' => intval($_POST["cimage_list_width"] ?? '') ?: '',
+            'list_height' => intval($_POST["cimage_list_height"] ?? '') ?: '',
+            'list_caption' => clean_slweg($_POST["cimage_list_caption"] ?? ''),
             'list_caption_suppress' => empty($_POST["cimage_list_caption_suppress"]) ? 0 : 1,
             'list_zoom' => empty($_POST["cimage_list_zoom"]) ? 0 : 1,
             'list_lightbox' => empty($_POST["cimage_list_lightbox"]) ? 0 : 1,
-            'list_maxwords' => empty($_POST["article_listmaxwords"]) ? 0 : intval($_POST["article_listmaxwords"])
+            'list_maxwords' => empty($_POST["article_listmaxwords"]) ? 0 : intval($_POST["article_listmaxwords"] ?? '')
         );
 
         if((!RESPONSIVE_MODE && $article['image']['width'] > $phpwcms["content_width"]) || $article['image']['width'] === '') {
@@ -638,7 +638,7 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
 
             if(isset($_POST["ctype"])) {
 
-                $content["type"] = explode(':', $_POST["ctype"]);
+                $content["type"] = explode(':', $_POST["ctype"] ?? '');
                 $content["module"] = empty($content["type"][1]) ? '' : trim($content["type"][1]);
                 $content["type"] = intval($content["type"][0]);
 
@@ -651,13 +651,13 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
 
             $content["sorting"] = 10;
             if(isset($_POST["csorting"])) {
-                $content["sorting"] += intval($_POST["csorting"]);
+                $content["sorting"] += intval($_POST["csorting"] ?? '');
             }
         }
         //list($content["category"], $content["article"], $content["template_id"]) = explode("#|#", $_SESSION["article_path"]);
 
         //if form posted
-        if(isset($_POST["caktion"]) && intval($_POST["caktion"])) {
+        if(isset($_POST["caktion"]) && intval($_POST["caktion"] ?? '')) {
 
             include_once PHPWCMS_ROOT."/include/inc_lib/article.readform.inc.php"; //get posted values from form
 
@@ -781,8 +781,8 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
                         phpwcms_mark_content_files_used($content["id"]);
                         if(empty($_POST['SubmitClose'])) {
                             // cnt teaser has some special filter options
-                            if(isset($_POST['teaser_filter_category']) && is_intval($_POST['teaser_filter_category'])) {
-                                $_SESSION['teaser_filter_category'] = intval($_POST['teaser_filter_category']);
+                            if(isset($_POST['teaser_filter_category']) && is_intval($_POST['teaser_filter_category'] ?? '')) {
+                                $_SESSION['teaser_filter_category'] = intval($_POST['teaser_filter_category'] ?? '');
                             }
                             if(!empty($_POST['teaser_filter_category_by_tags'])) {
                                 $_SESSION['teaser_filter_category_by_tags'] = true;

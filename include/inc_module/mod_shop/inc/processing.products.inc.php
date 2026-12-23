@@ -29,20 +29,20 @@ if($action == 'edit') {
 
         $plugin['data']['shopprod_changedate']		= time();
 
-        $plugin['data']['shopprod_name1']			= clean_slweg($_POST['shopprod_name1']);
-        $plugin['data']['shopprod_name2']			= clean_slweg($_POST['shopprod_name2']);
+        $plugin['data']['shopprod_name1']			= clean_slweg($_POST['shopprod_name1'] ?? '');
+        $plugin['data']['shopprod_name2']			= clean_slweg($_POST['shopprod_name2'] ?? '');
 
-        $plugin['data']['shopprod_ordernumber']		= clean_slweg($_POST['shopprod_ordernumber']);
-        $plugin['data']['shopprod_model']			= clean_slweg($_POST['shopprod_model']);
+        $plugin['data']['shopprod_ordernumber']		= clean_slweg($_POST['shopprod_ordernumber'] ?? '');
+        $plugin['data']['shopprod_model']			= clean_slweg($_POST['shopprod_model'] ?? '');
 
-        $plugin['data']['shopprod_price']			= clean_slweg($_POST['shopprod_price']);
-        $plugin['data']['shopprod_vat']				= abs(floatval($_POST['shopprod_vat']));
-        $plugin['data']['shopprod_weight']			= clean_slweg($_POST['shopprod_weight']);
-        $plugin['data']['shopprod_unit']			= clean_slweg($_POST['shopprod_unit']);
-        $plugin['data']['shopprod_inventory']		= intval($_POST['shopprod_inventory']);
+        $plugin['data']['shopprod_price']			= clean_slweg($_POST['shopprod_price'] ?? '');
+        $plugin['data']['shopprod_vat']				= abs(floatval($_POST['shopprod_vat'] ?? ''));
+        $plugin['data']['shopprod_weight']			= clean_slweg($_POST['shopprod_weight'] ?? '');
+        $plugin['data']['shopprod_unit']			= clean_slweg($_POST['shopprod_unit'] ?? '');
+        $plugin['data']['shopprod_inventory']		= intval($_POST['shopprod_inventory'] ?? '');
 
-        $plugin['data']['shopprod_size']			= clean_slweg($_POST['shopprod_size']);
-        $plugin['data']['shopprod_color']			= clean_slweg($_POST['shopprod_color']);
+        $plugin['data']['shopprod_size']			= clean_slweg($_POST['shopprod_size'] ?? '');
+        $plugin['data']['shopprod_color']			= clean_slweg($_POST['shopprod_color'] ?? '');
 
         $plugin['data']['shopprod_size']			= explode(LF, $plugin['data']['shopprod_size']);
         if(count($plugin['data']['shopprod_size']) > 3) {
@@ -65,22 +65,22 @@ if($action == 'edit') {
 
         $plugin['data']['shopprod_netgross']		= empty($_POST['shopprod_netgross']) ? 0 : 1; //0 = net, 1 = gross
 
-        $plugin['data']['shopprod_description0']	= clean_wysiwyg_html($_POST['shopprod_description0']);
-        $plugin['data']['shopprod_description1']	= clean_wysiwyg_html($_POST['shopprod_description1']);
-        $plugin['data']['shopprod_description2']	= clean_slweg($_POST['shopprod_description2']);
-        $plugin['data']['shopprod_description3']	= clean_slweg($_POST['shopprod_description3']);
+        $plugin['data']['shopprod_description0']	= clean_wysiwyg_html($_POST['shopprod_description0'] ?? '');
+        $plugin['data']['shopprod_description1']	= clean_wysiwyg_html($_POST['shopprod_description1'] ?? '');
+        $plugin['data']['shopprod_description2']	= clean_slweg($_POST['shopprod_description2'] ?? '');
+        $plugin['data']['shopprod_description3']	= clean_slweg($_POST['shopprod_description3'] ?? '');
 
-        $plugin['data']['shopprod_url']				= clean_slweg($_POST['shopprod_url']);
+        $plugin['data']['shopprod_url']				= clean_slweg($_POST['shopprod_url'] ?? '');
 
         // Shop product language
-        $plugin['data']['shopprod_lang']			= empty($_POST['shopprod_lang']) ? '' : strtolower(clean_slweg($_POST['shopprod_lang']));
+        $plugin['data']['shopprod_lang']			= empty($_POST['shopprod_lang']) ? '' : strtolower(clean_slweg($_POST['shopprod_lang'] ?? ''));
 
         $plugin['data']['shopprod_status']			= empty($_POST['shopprod_status']) ? 0 : 1;
         $plugin['data']['shopprod_listall']			= empty($_POST['shopprod_listall']) ? 0 : 1;
         $plugin['data']['shopprod_overwrite_meta']	= empty($_POST['shopprod_overwrite_meta']) ? 0 : 1;
         $plugin['data']['shopprod_opengraph']		= empty($_POST['shopprod_opengraph']) ? 0 : 1;
 
-        $plugin['data']['shopprod_category']		= isset($_POST['shopprod_category']) && is_array($_POST['shopprod_category']) ? $_POST['shopprod_category'] : array();
+        $plugin['data']['shopprod_category']		= isset($_POST['shopprod_category']) && is_array($_POST['shopprod_category'] ?? []) ? $_POST['shopprod_category'] ?? [] : array();
 
         if(!$plugin['data']['shopprod_name1']) {
             $plugin['error']['shopprod_name1'] = 'No name';
@@ -108,14 +108,14 @@ if($action == 'edit') {
         $plugin['data']['shopprod_weight']			= str_replace($BLM['dec_point'], '.', $plugin['data']['shopprod_weight']);
         $plugin['data']['shopprod_weight']			= floatval($plugin['data']['shopprod_weight']);
 
-        $plugin['data']['shopprod_tag']				= strtolower( preg_replace('/[^0-9a-z, \-_]/i', '', phpwcms_remove_accents($_POST['shopprod_tag']) ) );
+        $plugin['data']['shopprod_tag']				= strtolower( preg_replace('/[^0-9a-z, \-_]/i', '', phpwcms_remove_accents($_POST['shopprod_tag'] ?? '') ) );
         $plugin['data']['shopprod_tag']				= implode(', ', convertStringToArray($plugin['data']['shopprod_tag']));
 
         // Images
-        $plugin['data']['shopprod_caption']			= clean_slweg($_POST["shopprod_caption"], 0 , false);
+        $plugin['data']['shopprod_caption']			= clean_slweg($_POST["shopprod_caption"] ?? '', 0 , false);
         $plugin['data']['shopprod_caption'] 		= explode(LF, $plugin['data']['shopprod_caption']);
 
-        $plugin['data']['shopprod_images']			= isset($_POST['shopprod_images']) && is_array($_POST['shopprod_images']) ? $_POST['shopprod_images'] : array();
+        $plugin['data']['shopprod_images']			= isset($_POST['shopprod_images']) && is_array($_POST['shopprod_images'] ?? []) ? $_POST['shopprod_images'] ?? [] : array();
 
         if(is_array($plugin['data']['shopprod_images']) && count($plugin['data']['shopprod_images'])) {
 
@@ -159,10 +159,10 @@ if($action == 'edit') {
         }
 
         // Attachments
-        $plugin['data']['shopprod_filecaption']		= clean_slweg($_POST["shopprod_filecaption"], 0 , false);
+        $plugin['data']['shopprod_filecaption']		= clean_slweg($_POST["shopprod_filecaption"] ?? '', 0 , false);
         $plugin['data']['shopprod_filecaption'] 	= explode(LF, $plugin['data']['shopprod_filecaption']);
 
-        $plugin['data']['shopprod_files']			= isset($_POST['shopprod_files']) && is_array($_POST['shopprod_files']) ? $_POST['shopprod_files'] : array();
+        $plugin['data']['shopprod_files']			= isset($_POST['shopprod_files']) && is_array($_POST['shopprod_files'] ?? []) ? $_POST['shopprod_files'] ?? [] : array();
 
         if(is_array($plugin['data']['shopprod_files']) && count($plugin['data']['shopprod_files'])) {
 
@@ -209,7 +209,7 @@ if($action == 'edit') {
         $plugin['data']['shopprod_duplicate'] = empty($_POST['shopprod_duplicate']) ? 0 : 1;
 
         $plugin['data']['shopprod_on_request'] = empty($_POST['shopprod_on_request']) ? 0 : 1;;
-        $plugin['data']['shopprod_on_request_url'] = clean_slweg($_POST['shopprod_on_request_url']);
+        $plugin['data']['shopprod_on_request_url'] = clean_slweg($_POST['shopprod_on_request_url'] ?? '');
 
         if(empty($plugin['error'] )) {
 

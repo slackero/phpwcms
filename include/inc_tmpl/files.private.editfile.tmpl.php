@@ -37,32 +37,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES) && 
 }
 
 //Auswerten des Formulars
-if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) === 2) {
-	$file_id                = intval($_POST["file_id"]);
-	$file_pid               = intval($_POST["file_pid"]);
+if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"] ?? '') === 2) {
+	$file_id                = intval($_POST["file_id"] ?? '');
+	$file_pid               = intval($_POST["file_pid"] ?? '');
 	if(!phpwcms_is_valid_file_dir($file_pid)) {
 		$file_pid = phpwcms_get_file_parent($file_id);
 	}
 	$file_aktiv             = empty($_POST["file_aktiv"]) ? 0 : 1;
 	$file_public            = empty($_POST["file_public"]) ? 0 : 1;
-	$file_name              = clean_slweg($_POST["file_name"]);
-	$file_alias             = clean_slweg($_POST["file_alias"]);
-	$file_alias_old         = clean_slweg($_POST["file_alias_old"]);
-	$file_ext               = clean_slweg($_POST["file_ext"]);
-	$file_shortinfo         = clean_slweg($_POST["file_shortinfo"]);
-	$file_longinfo          = slweg($_POST["file_longinfo"]);
-	$file_copyright         = clean_slweg($_POST["file_copyright"]);
-	$file_tags              = trim( clean_slweg($_POST["file_tags"]), ',' );
+	$file_name              = clean_slweg($_POST["file_name"] ?? '');
+	$file_alias             = clean_slweg($_POST["file_alias"] ?? '');
+	$file_alias_old         = clean_slweg($_POST["file_alias_old"] ?? '');
+	$file_ext               = clean_slweg($_POST["file_ext"] ?? '');
+	$file_shortinfo         = clean_slweg($_POST["file_shortinfo"] ?? '');
+	$file_longinfo          = slweg($_POST["file_longinfo"] ?? '');
+	$file_copyright         = clean_slweg($_POST["file_copyright"] ?? '');
+	$file_tags              = trim( clean_slweg($_POST["file_tags"] ?? ''), ',' );
 	$file_granted           = empty($_POST["file_granted"]) ? 0 : 1;
 	$file_gallerydownload   = empty($_POST["file_gallerydownload"]) ? 0 : 1;
-	$file_sort              = intval($_POST["file_sort"]);
-	$file_title             = clean_slweg($_POST["file_title"]);
-	$file_alt               = clean_slweg($_POST["file_alt"]);
+	$file_sort              = intval($_POST["file_sort"] ?? '');
+	$file_title             = clean_slweg($_POST["file_title"] ?? '');
+	$file_alt               = clean_slweg($_POST["file_alt"] ?? '');
 
     // Set file info based on IPTC for all languages
     if(!empty($_POST['file_iptc_as_caption']) && !empty($_POST['file_image_iptc'])) {
 
-        $file_image_iptc = unserialize(base64_decode($_POST['file_image_iptc']), ['allowed_classes' => false]);
+        $file_image_iptc = unserialize(base64_decode($_POST['file_image_iptc'] ?? ''), ['allowed_classes' => false]);
         $file_iptc_info = render_iptc_fileinfo($file_image_iptc);
 
         if($file_title === '') {
@@ -134,8 +134,8 @@ if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) === 2) {
     }
 
     $file_keys = '';
-    if(isset($_POST["file_keywords"]) && is_array($_POST["file_keywords"]) && count($_POST["file_keywords"])) {
-        $file_keywords = $_POST["file_keywords"];
+    if(isset($_POST["file_keywords"]) && is_array($_POST["file_keywords"] ?? []) && count($_POST["file_keywords"] ?? [])) {
+        $file_keywords = $_POST["file_keywords"] ?? '';
         foreach($file_keywords as $key => $value) {
             unset($file_keywords[$key]);
             $key = intval($key);
@@ -247,7 +247,7 @@ if($file_id) {
         $file_ext       = $row["f_ext"];
         $file_hash      = $row["f_hash"];
 
-        if(empty($_POST["file_aktion"]) || intval($_POST["file_aktion"]) != 2) {
+        if(empty($_POST["file_aktion"]) || intval($_POST["file_aktion"] ?? '') != 2) {
             $file_pid               = $row["f_pid"];
             $file_name              = $row["f_name"];
             $file_alias             = $row["f_alias"];

@@ -45,29 +45,29 @@ if(!empty($_GET["del"]) && intval($_GET["del"]) == $newsletter["newsletter_id"])
 
 if(isset($_POST["newsletter_id"])) {
     // read the create or edit subscription form data
-    $newsletter["newsletter_id"]                    = intval($_POST["newsletter_id"]);
-    $newsletter["newsletter_subject"]               = clean_slweg($_POST["newsletter_subject"]);
-    $newsletter["newsletter_pub"]                   = date('Y-m-d', strtotime($_POST["newsletter_pub"]));
-    $newsletter["newsletter_lang"]                  = clean_slweg($_POST["newsletter_lang"]);
+    $newsletter["newsletter_id"]                    = intval($_POST["newsletter_id"] ?? '');
+    $newsletter["newsletter_subject"]               = clean_slweg($_POST["newsletter_subject"] ?? '');
+    $newsletter["newsletter_pub"]                   = date('Y-m-d', strtotime($_POST["newsletter_pub"] ?? ''));
+    $newsletter["newsletter_lang"]                  = clean_slweg($_POST["newsletter_lang"] ?? '');
     if(!$newsletter["newsletter_subject"])  $newsletter['error']['subject'] = 1;
 
-    $newsletter['newsletter_vars']['from_name']     = clean_slweg($_POST["newsletter_fromname"]);
-    $newsletter['newsletter_vars']['from_email']    = clean_slweg($_POST["newsletter_fromemail"]);
+    $newsletter['newsletter_vars']['from_name']     = clean_slweg($_POST["newsletter_fromname"] ?? '');
+    $newsletter['newsletter_vars']['from_email']    = clean_slweg($_POST["newsletter_fromemail"] ?? '');
     if(!is_valid_email($newsletter['newsletter_vars']['from_email'])) {
         $newsletter['error']['from_email']          = 1;
     }
-    $newsletter['newsletter_vars']['replyto']       = clean_slweg($_POST["newsletter_replyto"]);
+    $newsletter['newsletter_vars']['replyto']       = clean_slweg($_POST["newsletter_replyto"] ?? '');
     if(!is_valid_email($newsletter['newsletter_vars']['replyto'])) {
         $newsletter['error']['replyto']             = 1;
     }
 
-    $newsletter['newsletter_vars']['html']          = clean_wysiwyg_html($_POST["newsletter_html"]);
-    $newsletter['newsletter_vars']['text']          = clean_slweg($_POST["newsletter_text"]);
-    $newsletter["newsletter_vars"]['template']      = clean_slweg($_POST["newsletter_template"]);
+    $newsletter['newsletter_vars']['html']          = clean_wysiwyg_html($_POST["newsletter_html"] ?? '');
+    $newsletter['newsletter_vars']['text']          = clean_slweg($_POST["newsletter_text"] ?? '');
+    $newsletter["newsletter_vars"]['template']      = clean_slweg($_POST["newsletter_template"] ?? '');
 
     $newsletter['newsletter_active']                = empty($_POST['newsletter_active']) ? 0 : 1;
 
-    if(!empty($_POST['newsletter_subscription']) && count($_POST['newsletter_subscription'])) {
+    if(!empty($_POST['newsletter_subscription']) && count($_POST['newsletter_subscription'] ?? [])) {
         foreach($_POST['newsletter_subscription'] as $value) {
             $value = intval($value);
             if($value) {

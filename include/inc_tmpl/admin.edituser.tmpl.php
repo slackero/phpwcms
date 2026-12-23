@@ -17,7 +17,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
 if(isset($_GET["u"]) && intval($_GET["u"])) {
 
-    if(empty($_POST["form_aktion"]) || $_POST["form_aktion"] != "edit_account") {
+    if(empty($_POST["form_aktion"]) || ($_POST["form_aktion"] ?? '') != "edit_account") {
         $new_user_id = intval($_GET["u"]);
         $sql = "SELECT * FROM ".DB_PREPEND."user WHERE usr_id=".$new_user_id." AND usr_aktiv<>9";
         $result = _dbQuery($sql);
@@ -37,22 +37,22 @@ if(isset($_GET["u"]) && intval($_GET["u"])) {
 
     $set_allowed_cp = isset($set_user_var['allowed_cp']) && is_array($set_user_var['allowed_cp']) ? $set_user_var['allowed_cp'] : array();
 
-    if(isset($_POST["form_aktion"]) && $_POST["form_aktion"] == "edit_account") {
+    if(isset($_POST["form_aktion"]) && ($_POST["form_aktion"] ?? '') == "edit_account") {
 
         // Handle account data
 
-        $new_user_id = intval($_POST["form_uid"]);
-        $new_login = slweg($_POST["form_newloginname"]);
-        $new_password = slweg($_POST["form_newpassword"]);
-        $new_email = clean_slweg($_POST["form_newemail"]);
-        $new_name = clean_slweg($_POST["form_newrealname"]);
+        $new_user_id = intval($_POST["form_uid"] ?? '');
+        $new_login = slweg($_POST["form_newloginname"] ?? '');
+        $new_password = slweg($_POST["form_newpassword"] ?? '');
+        $new_email = clean_slweg($_POST["form_newemail"] ?? '');
+        $new_name = clean_slweg($_POST["form_newrealname"] ?? '');
         $set_user_aktiv = isset($_POST["form_active"]) ? 1 : 0;
         $is_superadmin  = !empty($_SESSION['wcs_user_admin']);
         $set_user_admin = ($is_superadmin && isset($_POST["form_admin"])) ? 1 : 0;
-        $set_user_fe = isset($_POST["form_feuser"]) ? intval($_POST["form_feuser"]) : 0;
-        $set_allowed_cp = isset($_POST["allowed_cp"]) && is_array($_POST["allowed_cp"]) && count($_POST["allowed_cp"]) ? $_POST["allowed_cp"] : array();
+        $set_user_fe = isset($_POST["form_feuser"]) ? intval($_POST["form_feuser"] ?? '') : 0;
+        $set_allowed_cp = isset($_POST["allowed_cp"]) && is_array($_POST["allowed_cp"] ?? []) && count($_POST["allowed_cp"] ?? []) ? $_POST["allowed_cp"] ?? [] : array();
         $set_allowed_cp_total = count($set_allowed_cp);
-        $cp_total = empty($_POST["cp_total"]) ? 0 : intval($_POST["cp_total"]);
+        $cp_total = empty($_POST["cp_total"]) ? 0 : intval($_POST["cp_total"] ?? '');
         if(!$set_allowed_cp_total || $cp_total == $set_allowed_cp_total) {
             $set_allowed_cp = array();
         }

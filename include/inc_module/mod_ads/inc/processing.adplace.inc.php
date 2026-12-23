@@ -30,16 +30,16 @@ if(isset($_POST['adplace_title'])) {
 
     $plugin['data'] = array(
 
-                'adplace_id'            => intval($_POST['adplace_id']),
-                'adplace_title'         => clean_slweg($_POST['adplace_title']),
+                'adplace_id'            => intval($_POST['adplace_id'] ?? ''),
+                'adplace_title'         => clean_slweg($_POST['adplace_title'] ?? ''),
                 'adplace_created'       => date('Y-m-d H:i:s'),
                 'adplace_changed'       => date('Y-m-d H:i:s'),
                 'adplace_status'        => empty($_POST['adplace_status']) ? 0 : 1,
-                'adplace_format'        => intval($_POST['adplace_format']),
-                'adplace_width'         => intval($_POST['adplace_width']),
-                'adplace_height'        => intval($_POST['adplace_height']),
-                'adplace_prefix'        => slweg($_POST['adplace_prefix']),
-                'adplace_suffix'        => slweg($_POST['adplace_suffix'])
+                'adplace_format'        => intval($_POST['adplace_format'] ?? ''),
+                'adplace_width'         => intval($_POST['adplace_width'] ?? ''),
+                'adplace_height'        => intval($_POST['adplace_height'] ?? ''),
+                'adplace_prefix'        => slweg($_POST['adplace_prefix'] ?? ''),
+                'adplace_suffix'        => slweg($_POST['adplace_suffix'] ?? '')
 
                             );
 

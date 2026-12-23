@@ -117,20 +117,20 @@ if(!$ftp['error']) {
         require_once PHPWCMS_ROOT.'/include/inc_lib/classes/class.iptc.php';
     }
 
-    $ftp['dir']         = (int)$_POST['file_dir'];
+    $ftp['dir']         = (int)($_POST['file_dir'] ?? 0);
     if ($ftp['dir'] > 0 && function_exists('phpwcms_is_valid_file_dir') && !phpwcms_is_valid_file_dir($ftp['dir'])) {
         $ftp['dir'] = 0;
     }
-    $ftp['dir_new']     = empty($_POST['file_dir_new']) ? '' : clean_slweg($_POST['file_dir_new']);
-    $ftp['short_info']  = clean_slweg($_POST['file_shortinfo']);
-    $ftp['title']       = clean_slweg($_POST['file_title']);
-    $ftp['alt']         = clean_slweg($_POST['file_alt']);
+    $ftp['dir_new']     = empty($_POST['file_dir_new']) ? '' : clean_slweg($_POST['file_dir_new'] ?? '');
+    $ftp['short_info']  = clean_slweg($_POST['file_shortinfo'] ?? '');
+    $ftp['title']       = clean_slweg($_POST['file_title'] ?? '');
+    $ftp['alt']         = clean_slweg($_POST['file_alt'] ?? '');
     $ftp['aktiv']       = empty($_POST['file_aktiv']) ? 0 : 1;
     $ftp['public']      = empty($_POST['file_public']) ? 0 : 1;
     $ftp['replace']     = empty($_POST['file_replace']) ? 0 : 1;
-    $ftp['long_info']   = slweg($_POST['file_longinfo']);
-    $ftp['copyright']   = slweg($_POST['file_copyright']);
-    $ftp['tags']        = trim( trim( clean_slweg($_POST['file_tags']), ',') );
+    $ftp['long_info']   = slweg($_POST['file_longinfo'] ?? '');
+    $ftp['copyright']   = slweg($_POST['file_copyright'] ?? '');
+    $ftp['tags']        = trim( trim( clean_slweg($_POST['file_tags'] ?? ''), ',') );
     $ftp['keywords']    = $_POST['file_keywords'] ?? [];
     $ftp['keys']        = '';
     $ftp['file_vars']   = [];

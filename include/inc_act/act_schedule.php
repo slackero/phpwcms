@@ -24,16 +24,16 @@ if(empty($_SESSION['REFERER_URL'])) {
     $ref = empty($_SESSION['REFERER_URL']) ? PHPWCMS_URL.'phpwcms.php?'.get_token_get_string() : $_SESSION['REFERER_URL'];
 }
 
-if(has_admin_permission('adm') && trim($_POST["scat_name"])) {
+if(has_admin_permission('adm') && trim($_POST["scat_name"] ?? '')) {
 
-    if(intval($_POST["scat_new"]) === 1 && intval($_POST["scat_id"]) === 0 ) {
+    if(intval($_POST["scat_new"] ?? '') === 1 && intval($_POST["scat_id"] ?? '') === 0 ) {
 
         $sql =  "INSERT INTO ".DB_PREPEND."schedulecat (".
                 "scat_name, scat_info, scat_aktiv, scat_uid) ".
                 "VALUES ('".
-                getpostvar($_POST["scat_name"])."','".
-                getpostvar($_POST["scat_info"])."',".
-                intval($_POST["scat_aktiv"]).",".
+                getpostvar($_POST["scat_name"] ?? '')."','".
+                getpostvar($_POST["scat_info"] ?? '')."',".
+                intval($_POST["scat_aktiv"] ?? '').",".
                 $_SESSION["wcs_user_id"].")";
 
         $result = _dbQuery($sql, 'INSERT');
@@ -41,14 +41,14 @@ if(has_admin_permission('adm') && trim($_POST["scat_name"])) {
             $ref .= "&cat=".$result['INSERT_ID'];
         }
 
-    } elseif(!empty($_POST["scat_new"]) && intval($_POST["scat_id"])) {
+    } elseif(!empty($_POST["scat_new"]) && intval($_POST["scat_id"] ?? '')) {
 
         $sql =  "UPDATE ".DB_PREPEND."schedulecat SET ".
-                "scat_name='".getpostvar($_POST["scat_name"])."', ".
-                "scat_info='".getpostvar($_POST["scat_info"])."', ".
-                "scat_aktiv=".intval($_POST["scat_aktiv"]).", ".
+                "scat_name='".getpostvar($_POST["scat_name"] ?? '')."', ".
+                "scat_info='".getpostvar($_POST["scat_info"] ?? '')."', ".
+                "scat_aktiv=".intval($_POST["scat_aktiv"] ?? '').", ".
                 "scat_uid=".$_SESSION["wcs_user_id"].
-                " WHERE scat_id=".intval($_POST["scat_id"]);
+                " WHERE scat_id=".intval($_POST["scat_id"] ?? '');
         _dbQuery($sql, 'UPDATE');
 
     }

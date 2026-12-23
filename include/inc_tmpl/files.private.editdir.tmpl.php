@@ -19,15 +19,15 @@ $dir_error = 0;
 $dir_pid   = 0;
 
 //Auswerten des Formulars
-if(isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"]) == 2) {
-    $dir_id         = abs(intval($_POST["dir_id"]));
+if(isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"] ?? '') == 2) {
+    $dir_id         = abs(intval($_POST["dir_id"] ?? ''));
     $dir_aktiv      = empty($_POST["dir_aktiv"]) ? 0 : 1;
     $dir_public     = empty($_POST["dir_public"]) ? 0 : 1;
-    $dir_newname    = clean_slweg($_POST["dir_newname"]);
-    $dir_longinfo   = clean_slweg($_POST["dir_longinfo"]);
-    $dir_gallery    = empty($_POST["dir_gallery"]) ? 0 : intval($_POST["dir_gallery"]);
-    $dir_sort       = intval($_POST["dir_sort"]);
-    $dir_pid        = abs(intval($_POST['dir_pid']));
+    $dir_newname    = clean_slweg($_POST["dir_newname"] ?? '');
+    $dir_longinfo   = clean_slweg($_POST["dir_longinfo"] ?? '');
+    $dir_gallery    = empty($_POST["dir_gallery"]) ? 0 : intval($_POST["dir_gallery"] ?? '');
+    $dir_sort       = intval($_POST["dir_sort"] ?? '');
+    $dir_pid        = abs(intval($_POST['dir_pid'] ?? ''));
 
     switch($dir_gallery) {
 
@@ -88,7 +88,7 @@ if($dir_id) {
         $dir_oldname = html($result[0]['f_name']);
         $dir_id      = intval($result[0]['f_id']);
 
-        if(empty($_POST["dir_aktion"]) || (isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"]) != 2)) {
+        if(empty($_POST["dir_aktion"]) || (isset($_POST["dir_aktion"]) && intval($_POST["dir_aktion"] ?? '') != 2)) {
             $dir_newname    = $dir_oldname;
             $dir_aktiv      = $result[0]['f_aktiv'];
             $dir_public     = $result[0]['f_public'];

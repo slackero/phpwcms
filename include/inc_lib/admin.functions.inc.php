@@ -603,15 +603,15 @@ function update_404redirect() {
     $data = array(
         'error' => array(),
         'data'  => array(
-            'rid'       => intval($_POST['rid']),
-            'alias'     => clean_slweg($_POST['alias']),
-            'id'        => trim($_POST['id']) === '' ? '' : intval($_POST['id']),
-            'aid'       => trim($_POST['aid']) === '' || !intval($_POST['aid']) ? '' : intval($_POST['aid']),
-            'type'      => empty($_POST['type']) || !in_array($_POST['type'], array('alias', 'id', 'aid', 'link')) ? '' : clean_slweg($_POST['type']),
+            'rid'       => intval($_POST['rid'] ?? ''),
+            'alias'     => clean_slweg($_POST['alias'] ?? ''),
+            'id'        => trim($_POST['id'] ?? '') === '' ? '' : intval($_POST['id'] ?? ''),
+            'aid'       => trim($_POST['aid'] ?? '') === '' || !intval($_POST['aid'] ?? '') ? '' : intval($_POST['aid'] ?? ''),
+            'type'      => empty($_POST['type']) || !in_array($_POST['type'] ?? '', array('alias', 'id', 'aid', 'link')) ? '' : clean_slweg($_POST['type'] ?? ''),
             'active'    => empty($_POST['active']) ? 0 : 1,
             'shortcut'  => empty($_POST['shortcut']) ? 0 : 1,
-            'code'      => empty($_POST['code']) || !in_array($_POST['code'], array('301', '307', '404', '401', '503')) ? '' : clean_slweg($_POST['code']),
-            'target'    => clean_slweg($_POST['target']),
+            'code'      => empty($_POST['code']) || !in_array($_POST['code'] ?? '', array('301', '307', '404', '401', '503')) ? '' : clean_slweg($_POST['code'] ?? ''),
+            'target'    => clean_slweg($_POST['target'] ?? ''),
             'changed'   => date('Y-m-d H:i:s')
         )
     );
