@@ -11,7 +11,7 @@
         "algo26-matthias/idna-convert": "^3.2.1",
         "enshrined/svg-sanitize": "^1.1.1",
         "netcarver/textile": "^4.1.19",
-        "league/commonmark": "^2.10.15",
+        "league/commonmark": "^2.11.1",
         "ezyang/htmlpurifier": "^4.19.1",
         "openpsa/universalfeedcreator": "^1.9.0",
         "phpmailer/phpmailer": "^7.5.0",
