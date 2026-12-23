@@ -283,8 +283,8 @@ A native `Makefile` is included to streamline development, code quality, and tes
 
 ```bash
 make help             # Display all available make targets
-make phpstan-analyse  # Run PHPStan Level 5 static analysis against PHP 8.5 (100% passing)
-make phpstan-update   # Regenerate the PHP 8.5 PHPStan baseline file
+make phpstan-analyse  # Run PHPStan Level 6 static analysis against PHP 8.5 (100% passing)
+make phpstan-update   # Regenerate the PHP 8.5 PHPStan level 6 baseline file
 make phpstan-analyse-86 # Run PHPStan analysis against PHP 8.6
 make phpstan-update-86  # Regenerate the PHP 8.6 PHPStan baseline file
 make minify           # Compile and minify CSS and JS frontend/backend bundles

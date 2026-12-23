@@ -1,9 +1,10 @@
 includes:
     - phpstan-baseline.neon
     - phpstan-baseline-php85.neon
+    - phpstan-baseline-level6.neon
 
 parameters:
-    level: 5
+    level: 6
     phpVersion: 80500
     paths:
         - ../

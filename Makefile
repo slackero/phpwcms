@@ -25,7 +25,7 @@ help:
 	@echo "  make minify          - Build all minified CSS and JS assets"
 	@echo "  make phpstan-analyse - Run phpstan analysis (PHP 8.5)"
 	@echo "  make phpstan-analyse-86 - Run phpstan analysis against PHP 8.6"
-	@echo "  make phpstan-update  - Update phpstan baseline file (PHP 8.5)"
+	@echo "  make phpstan-update  - Update the PHP 8.5 PHPStan level 6 baseline file"
 	@echo "  make phpstan-update-86 - Update the PHP 8.6 phpstan baseline file"
 	@echo "  make stacklit-update - Update stacklit index and CLAUDE.md map"
 	@echo "  make docker-up       - Start Docker testing containers (web, db, phpmyadmin)"
@@ -81,7 +81,7 @@ phpstan-analyse-86:
 	$(PHPSTAN) analyse -c .phpstan/phpstan-php86.neon
 
 phpstan-update:
-	$(PHPSTAN) analyse -c .phpstan/phpstan.neon --generate-baseline=.phpstan/phpstan-baseline.neon
+	$(PHPSTAN) analyse -c .phpstan/phpstan.neon --generate-baseline=.phpstan/phpstan-baseline-level6.neon
 
 phpstan-update-86:
 	$(PHPSTAN) analyse -c .phpstan/phpstan-php86.neon --generate-baseline=.phpstan/phpstan-baseline-php86.neon
