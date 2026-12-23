@@ -379,3 +379,98 @@ function template_lang_save_file($lang_code, array $tokens) {
 
 	return false;
 }
+
+/**
+ * Replace the binary of an existing active file with the same name.
+ *
+ * The existing file row keeps its ID and hash while its size, type, image
+ * dimensions, SVG flag and change date are updated. The uploaded row is kept
+ * as trashed replacement record (f_trash = 5) pointing at the replaced file.
+ *
+ * @param string $fileName
+ * @param int    $filePid
+ * @param int    $newFileId
+ * @param string $newStorage
+ * @param string $fileExt
+ * @param string $fileType
+ * @param int    $fileSize
+ * @param mixed  $fileImageWidth
+ * @param mixed  $fileImageHeight
+ * @param int    $fileSvg
+ * @param string $useruploadpath
+ *
+ * @return int Replaced file ID, or 0 when no file was replaced
+ */
+function phpwcms_replace_file($fileName, $filePid, $newFileId, $newStorage, $fileExt, $fileType, $fileSize, $fileImageWidth, $fileImageHeight, $fileSvg, $useruploadpath) {
+    $rsql  = 'SELECT * FROM ' . DB_PREPEND . 'file WHERE ';
+    $rsql .= 'f_name=' . _dbEscape($fileName) . ' AND f_kid=1 ';
+    $rsql .= 'AND f_pid=' . (int)$filePid . ' AND f_trash=0 AND f_id != ' . (int)$newFileId;
+    if (empty($_SESSION['wcs_user_admin']) && !has_admin_permission('filecent')) {
+        $rsql .= ' AND f_uid=' . (int)$_SESSION['wcs_user_id'];
+    }
+    $rsql .= ' LIMIT 1';
+    $rrow = _dbQuery($rsql);
+    if (!isset($rrow[0]['f_id'])) {
+        return 0;
+    }
+
+    $rrow           = $rrow[0];
+    $oldFileID      = (int)$rrow['f_id'];
+    $oldFileHash    = $rrow['f_hash'];
+    $oldFileExt     = !empty($rrow['f_ext']) ? '.' . $rrow['f_ext'] : '';
+    $newFileExt     = $fileExt !== '' ? '.' . strtolower((string)$fileExt) : '';
+    if (strtolower($oldFileExt) !== $newFileExt) {
+        return 0;
+    }
+    $oldFileNewHash = md5($fileName . microtime() . time());
+    $oldStorage     = $useruploadpath . $oldFileHash . $oldFileExt;
+    $oldArchive     = $useruploadpath . $oldFileNewHash . $oldFileExt;
+    $swapped_old    = is_file($oldStorage) && @rename($oldStorage, $oldArchive);
+    $swapped_new    = $swapped_old && @rename($newStorage, $oldStorage);
+
+    if ($swapped_old && $swapped_new) {
+        $nsql  = 'UPDATE ' . DB_PREPEND . 'file SET ';
+        $nsql .= 'f_refid=' . $oldFileID . ', f_trash=5, f_size=' . _dbEscape($rrow['f_size']) . ', ';
+        $nsql .= 'f_type=' . _dbEscape($rrow['f_type']) . ', f_changed=' . now() . ', ';
+        $nsql .= 'f_hash=' . _dbEscape($oldFileNewHash) . ' WHERE f_id=' . (int)$newFileId;
+        if (_dbQuery($nsql, 'UPDATE')) {
+            $updated = _dbUpdate('file', [
+                'f_type' => $fileType,
+                'f_size' => $fileSize,
+                'f_changed' => now(),
+                'f_image_width' => $fileImageWidth,
+                'f_image_height' => $fileImageHeight,
+                'f_svg' => $fileSvg,
+            ], 'f_id=' . $oldFileID);
+            if ($updated === false) {
+                log_message('ERROR', 'File replace metadata update failed for file ID ' . $oldFileID);
+            }
+            if ($fileExt === 'svg') {
+                $filter_by_ext = 'svg';
+            } elseif (in_array($fileExt, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+                $filter_by_ext = $fileExt;
+                if (PHPWCMS_WEBP) {
+                    $filter_by_ext .= ',webp';
+                }
+            } else {
+                $filter_by_ext = 'jpg';
+                if (PHPWCMS_WEBP) {
+                    $filter_by_ext .= ',webp';
+                }
+            }
+            $thumbnails = returnFileListAsArray(PHPWCMS_THUMB, $filter_by_ext);
+            if (is_array($thumbnails) && count($thumbnails)) {
+                foreach ($thumbnails as $thumbnail) {
+                    @unlink(PHPWCMS_THUMB . $thumbnail['filename']);
+                }
+            }
+            return $oldFileID;
+        }
+        @rename($oldStorage, $newStorage);
+        @rename($oldArchive, $oldStorage);
+    } elseif ($swapped_old) {
+        @rename($oldArchive, $oldStorage);
+    }
+
+    return 0;
+}

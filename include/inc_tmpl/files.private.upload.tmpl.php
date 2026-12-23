@@ -29,6 +29,7 @@ $file_copyright         = '';
 $file_tags              = '';
 $file_granted           = 0;
 $file_gallerydownload   = 0;
+$file_replace           = 0;
 $file_sort              = 0;
 $file_title     = '';
 $file_alt       = '';
@@ -58,6 +59,7 @@ if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) == 1) {
     $file_tags              = trim(clean_slweg($_POST["file_tags"]), ',');
     $file_granted           = empty($_POST["file_granted"]) ? 0 : 1;
     $file_gallerydownload   = empty($_POST["file_gallerydownload"]) ? 0 : 1;
+    $file_replace           = empty($_POST["file_replace"]) ? 0 : 1;
     $file_keys              = '';
     $file_sort              = intval($_POST["file_sort"]);
     $file_title             = clean_slweg($_POST["file_title"]);
@@ -293,9 +295,28 @@ if(isset($_POST["file_aktion"]) && intval($_POST["file_aktion"]) == 1) {
             if(is_file($usernewfile)) {
                 @chmod($usernewfile, 0666);
             }
+            $replaced_file_id = $file_replace && empty($file_error["upload"]) ? phpwcms_replace_file(
+                $fileName,
+                $file_pid,
+                $new_fileId,
+                $usernewfile,
+                $fileExt,
+                $fileType,
+                $fileSize,
+                empty($file_image_size[0]) ? '' : $file_image_size[0],
+                empty($file_image_size[1]) ? '' : $file_image_size[1],
+                $file_svg,
+                $useruploadpath
+            ) : 0;
             if(empty($file_error["upload"])) {
                 // store tags
-                _dbSaveCategories($file_tags, 'file', $new_fileId, ',');
+                if ($replaced_file_id) {
+                    if ($file_tags !== '') {
+                        _dbSaveCategories($file_tags, 'file', $replaced_file_id, ',');
+                    }
+                } else {
+                    _dbSaveCategories($file_tags, 'file', $new_fileId, ',');
+                }
 
                 //after successful upload go back to clear post (form) var
                 headerRedirect(PHPWCMS_URL.'phpwcms.php?'.get_token_get_string().'&do=files&f=0&uploaded=1');
@@ -601,6 +622,10 @@ if (exifFileInput) {
             <div class="form-check form-switch">
                 <input class="form-check-input" name="file_gallerydownload" type="checkbox" role="switch" id="file_gallerydownload" value="1"<?php is_checked(1, $file_gallerydownload); ?> />
                 <label class="form-check-label" for="file_gallerydownload"><?php echo $BL['be_gallerydownload']; ?></label>
+            </div>
+            <div class="form-check form-switch ms-3">
+                <input class="form-check-input" name="file_replace" type="checkbox" role="switch" id="file_replace" value="1"<?php is_checked(1, $file_replace); ?> />
+                <label class="form-check-label" for="file_replace"><?php echo $BL['be_file_replace']; ?></label>
             </div>
         </div>
     </div>

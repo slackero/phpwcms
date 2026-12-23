@@ -1831,6 +1831,7 @@ The single-file upload form (`f=0&upload=0` or `&upload=<folder_id>`) posts one 
 | Granted download (`file_granted`) | switch | 0 | See download protection below. |
 | Public (`file_public`) | switch | `set_file_active` config | File appears in the public tab / public listing. |
 | Gallery download (`file_gallerydownload`) | switch | 0 | Marks the file for gallery download handling. |
+| Replace eponymous files (`file_replace`) | switch | 0 | When an active file with the same name exists in the target folder, replaces its binary: the existing row keeps its ID/hash/URL and gets new `f_size`, `f_type` and `f_changed`; the uploaded row is kept as `f_trash = 5` with `f_refid` pointing at the replaced file. Thumbnails for the file type are cleared. |
 
 Forbidden names (`.htaccess`, `web.config`, `lighttpd.conf`, `nginx.conf`, leading dot) and non-whitelisted extensions (`allowed_upload_ext`) are rejected; SVG dimensions are read by an SVG metadata parser.
 

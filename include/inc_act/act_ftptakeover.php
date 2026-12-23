@@ -412,64 +412,20 @@ if(!$ftp['error']) {
             if(empty($file_error['upload'])) {
 
                 // now try to find 1st file having same named and replace it if related mark is set
-                if($ftp['replace']) {
-
-                    $rsql  = 'SELECT * FROM ' .DB_PREPEND. 'file WHERE ';
-                    $rsql .= 'f_name=' ._dbEscape($file_name). ' AND f_kid=1 ';
-                    $rsql .= 'AND f_pid=' .$ftp['dir']. ' AND f_trash=0 AND f_id != ' .$new_fileId;
-                    if (empty($_SESSION['wcs_user_admin']) && !has_admin_permission('filecent')) {
-                        $rsql .= ' AND f_uid=' . (int)$_SESSION['wcs_user_id'];
-                    }
-                    $rsql .= ' LIMIT 1';
-
-                    $rrow = _dbQuery($rsql);
-
-                    if(isset($rrow[0]['f_id'])) {
-
-                        $rrow = $rrow[0];
-
-                        $oldFileID      = $rrow['f_id'];
-                        $oldFileHash    = $rrow['f_hash'];
-                        $oldFileNewHash = md5( $file_name . microtime() . time() );
-
-                        // now update new file by old file information of same named
-                        $nsql  = 'UPDATE ' .DB_PREPEND. 'file SET ';
-                        $nsql .= 'f_refid=' .$oldFileID. ', f_trash=5, f_size=' .$rrow['f_size'].', ';
-                        $nsql .= 'f_type=' ._dbEscape($rrow['f_type']). ', f_changed=' .now().', ';
-                        $nsql .= 'f_hash=' ._dbEscape($oldFileNewHash). ' WHERE f_id=' .$new_fileId;
-
-                        if(_dbQuery($nsql, 'UPDATE')) {
-
-                            // yepp both files are updated in db
-                            // now change hash of file storage files
-                            rename($useruploadpath.$oldFileHash.$_file_extension, $useruploadpath.$oldFileNewHash.$_file_extension);
-                            rename($usernewfile, $useruploadpath.$oldFileHash.$_file_extension);
-
-                            // update file size of old file with new filesize
-                            _dbUpdate('file', ['f_type'=>$file_type, 'f_size'=>$file_size, 'f_changed'=>now()], 'f_id='.$oldFileID);
-
-                            // empty temp images directory
-                            if ($file_ext === 'svg') {
-                                $filter_by_ext  = 'svg';
-                            } elseif (in_array($file_ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
-                                $filter_by_ext = $file_ext;
-                                if (PHPWCMS_WEBP) {
-                                    $filter_by_ext .= ',webp';
-                                }
-                            } else {
-                                $filter_by_ext = 'jpg';
-                                if (PHPWCMS_WEBP) {
-                                    $filter_by_ext .= ',webp';
-                                }
-                            }
-                            $thumbnails = returnFileListAsArray(PHPWCMS_THUMB, $filter_by_ext);
-                            if(is_array($thumbnails) && count($thumbnails)) {
-                                foreach($thumbnails as $thumbnail) {
-                                    @unlink(PHPWCMS_THUMB.$thumbnail['filename']);
-                                }
-                            }
-                        }
-                    }
+                if ($ftp['replace']) {
+                    phpwcms_replace_file(
+                        $file_name,
+                        $ftp['dir'],
+                        $new_fileId,
+                        $usernewfile,
+                        $file_ext,
+                        $file_type,
+                        $file_size,
+                        empty($file_check[0]) ? '' : $file_check[0],
+                        empty($file_check[1]) ? '' : $file_check[1],
+                        $file_svg,
+                        $useruploadpath
+                    );
                 }
 
                 flush();
