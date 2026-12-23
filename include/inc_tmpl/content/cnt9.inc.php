@@ -70,7 +70,7 @@ if(is_array($tmpllist) && count($tmpllist)) {
 <div class="form-group align-items-center row g-2">
   <label class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_mediatype'] ?></label>
   <div class="col-sm-10">
-    <div class="card card-body bg-light p-2">
+    <div class="card card-body bg-body-tertiary p-2">
       <div class="row g-2 align-items-center">
         <div class="col-auto">
           <div class="form-check form-check-inline">

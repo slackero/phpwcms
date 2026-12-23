@@ -77,6 +77,7 @@ if($file_id) {
 <head>
     <title><?php echo $BL['FILEINFO_TITLE'] ?>: <?php echo $filename ?></title>
     <meta charset="<?php echo PHPWCMS_CHARSET ?>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Expires" content="0" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="cache-control" content="no-cache" />
@@ -97,38 +98,39 @@ if($file_id) {
     </script>
 </head>
 
-<body>
-<table width="100%" align="center" bgcolor="#C1D2E2">
-  <tr bgcolor="#C1D2E2">
+<body class="bg-body text-body">
+<table class="table table-sm table-borderless w-100 mb-0">
+  <tr class="bg-body-secondary">
     <td width="10"></td>
     <td width="20"><i class="fa fa-fw fa-<?php echo extimg($row["f_ext"]) ?> text-secondary"></i></td>
     <td width="518" class="h14b"><strong><?php echo $filename ?></strong></td>
     <td width="10"></td>
   </tr>
-  <tr>
-    <td bgcolor="#F5F8F9"></td>
-    <td bgcolor="#F5F8F9"></td>
-    <td bgcolor="#F5F8F9"><table width="518">
+  <tr class="bg-body-tertiary">
+    <td></td>
+    <td></td>
+    <td><table class="w-100">
       <tr>
         <td width="422"><?php echo $BL['CREATED'] ?>: <strong><?php echo date($BL['DATE_FORMAT'], intval($row["f_created"])) ?></strong>&nbsp;&nbsp;&nbsp;&nbsp;<?php echo $BL['SIZE'] ?>: <strong><?php echo fsizelong($row["f_size"]) ?></strong></td>
         <td width="96" align="right"><?php
         if(!$row["f_trash"]) {
         ?><a href="include/inc_act/act_download.php?dl=<?php
 
-            echo $row["f_id"];
+            echo (int)$row["f_id"];
             //download public file too
             if($public) {
                 echo '&amp;pl=1';
             }
+            echo '&amp;' . get_token_get_string();
 
-        ?>" target="_blank" title="<?php echo $BL['DOWNLOAD_FILE'].": ".$filename ?>"><i class="fas fa-download text-primary mr-2" title="<?php echo $BL['DOWNLOAD_FILE'] ?>"></i></a><?php
+        ?>" target="_blank" rel="noopener noreferrer" title="<?php echo $BL['DOWNLOAD_FILE'].": ".$filename ?>"><i class="fa-solid fa-download text-primary me-2" title="<?php echo $BL['DOWNLOAD_FILE'] ?>"></i></a><?php
         } else {
-            echo '<i class="fas fa-trash-alt text-danger mr-2" title="'.$BL['FILE_IN_TRASH'].'"></i>';
+            echo '<i class="fa-solid fa-trash-alt text-danger me-2" title="'.$BL['FILE_IN_TRASH'].'"></i>';
         }
-        ?><i class="fas fa-check-circle <?php echo $row["f_aktiv"] ? 'text-success' : 'text-muted' ?> mr-1" title="Active"></i><i class="fas fa-eye <?php echo $row["f_public"] ? 'text-info' : 'text-muted' ?>" title="Public"></i></td>
+        ?><i class="fa-solid fa-check-circle <?php echo $row["f_aktiv"] ? 'text-success' : 'text-muted' ?> me-1" title="Active"></i><i class="fa-solid fa-eye <?php echo $row["f_public"] ? 'text-info' : 'text-muted' ?>" title="Public"></i></td>
       </tr>
     </table></td>
-    <td bgcolor="#F5F8F9"></td>
+    <td></td>
   </tr>
 
   <tr>
@@ -141,16 +143,16 @@ if($file_id) {
 <?php
     if(!empty($thumb_image) || !empty($row["f_svg"])) {
 ?>
-  <tr>
-    <td bgcolor="#F5F8F9"></td>
-    <td colspan="2" align="center" bgcolor="#F5F8F9"><?php
+  <tr class="bg-body-tertiary">
+    <td></td>
+    <td colspan="2" align="center"><?php
     if(empty($row["f_svg"])) {
-        echo '<img src="'.PHPWCMS_IMAGES . $thumb_image[0] .'" border="0" '.$thumb_image[3].'>';
+        echo '<img src="'.PHPWCMS_IMAGES . $thumb_image[0] .'" alt="' . $filename . '" '.$thumb_image[3].'>';
     } else {
-        echo'<img src="'.PHPWCMS_RESIZE_IMAGE.'/538x538/'.$row['f_hash'].'.'.$row['f_ext'].'" alt="" style="max-width:538px;height:auto;">';
+        echo'<img src="'.PHPWCMS_RESIZE_IMAGE.'/538x538/'.$row['f_hash'].'.'.$row['f_ext'].'" alt="' . $filename . '" style="max-width:538px;height:auto;">';
     }
     ?></td>
-    <td bgcolor="#F5F8F9"></td>
+    <td></td>
   </tr>
 
 <?php
@@ -178,17 +180,17 @@ if($file_id) {
       $crow["acontent_files"]   = explode(':', $crow['acontent_files']);
       foreach($crow["acontent_files"] as $fkey => $value) {
         if(intval($value) == intval($file_id) ) {
-          $frows .= '<a href="phpwcms.php?' . get_token_get_string() . '&amp;do=articles&amp;p=2&amp;s=1&amp;id=' . (int)$crow['article_id'] . '" target="_blank">' . html($crow['article_title']) . '</a><br />';
+          $frows .= '<a href="phpwcms.php?' . get_token_get_string() . '&amp;do=articles&amp;p=2&amp;s=1&amp;id=' . (int)$crow['article_id'] . '" target="_blank" rel="noopener noreferrer">' . html($crow['article_title']) . '</a><br />';
         }
       }
     }
   }
   ?>
-  <tr>
-      <td bgcolor="#F5F8F9"></td>
-      <td bgcolor="#F5F8F9"></td>
-      <td bgcolor="#F5F8F9" >Published in:<br /><?php echo $frows ?></td>
-      <td bgcolor="#F5F8F9"></td>
+  <tr class="bg-body-tertiary">
+      <td></td>
+      <td></td>
+      <td>Published in:<br /><?php echo $frows ?></td>
+      <td></td>
     </tr>
 
 </table>

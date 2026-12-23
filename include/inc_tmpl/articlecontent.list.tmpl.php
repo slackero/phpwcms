@@ -146,7 +146,7 @@ $(function() {
                   $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                   if (is_array($adata) && isset($adata[0]['article_id'])) {
                     $default_lang = strtolower($phpwcms['default_lang']);
-                    $langstr = '<span class="fi fi-' . $default_lang . '" data-bs-toggle="tooltip" title="' . get_language_name($default_lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                    $langstr = '<span class="fi fi-' . $default_lang . '" data-bs-toggle="tooltip" title="' . get_language_name($default_lang) . '"></span> <a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id=' . $adata[0]['article_id'] . '" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                   } else {
                     $langstr = $BL['be_admin_usr_err'];
                   }
@@ -158,7 +158,7 @@ $(function() {
                     $where = 'article_lang_id = ' . intval($article['article_lang_id']) . ' AND article_lang LIKE ' . _dbEscape($lang);
                     $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                     if (isset($adata[0]['article_id'])) {
-                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id=' . $adata[0]['article_id'] . '" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                       unset($adata);
                     }
                   }
@@ -171,7 +171,7 @@ $(function() {
                     $where = 'article_lang_id = ' . intval($article['article_id']) . ' AND article_lang LIKE ' . _dbEscape($lang);
                     $adata = _dbGet('article', 'article_id, article_alias, article_title', $where, '', '', 1);
                     if (isset($adata[0]['article_id'])) {
-                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata[0]['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
+                      $langstr .= '<span class="fi fi-' . $lang . '" data-bs-toggle="tooltip" title="' . get_language_name($lang) . '"></span> <a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id=' . $adata[0]['article_id'] . '" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" title="' . html($adata[0]['article_title']) . '">' . html($adata[0]['article_alias']) . $phpwcms['rewrite_ext'] . '</a><br>';
                       unset($adata);
                     }
                   }
@@ -187,7 +187,7 @@ $(function() {
                 if (!empty($article['article_keyword'])) {
                     $keywords = convertStringToArray($article['article_keyword'], ',');
                     foreach ($keywords as $keyword) {
-                        echo '<span class="badge bg-light border fw-normal me-1">' . html($keyword) . '</span>';
+                        echo '<span class="badge bg-body-tertiary text-body border fw-normal me-1">' . html($keyword) . '</span>';
                     }
                 } else {
                     echo '<span class="text-muted">–</span>';
@@ -203,7 +203,7 @@ $(function() {
               <?php if(!empty($article['article_redirect'])): ?>
                 <tr>
                   <td class="text-secondary text-nowrap fw-bold"><?php echo $BL['be_article_cnt_redirect']; ?>:</td>
-                  <td><a href="<?php echo html($article['article_redirect']); ?>" target="_blank"><?php echo html($article['article_redirect']); ?></a></td>
+                  <td><a href="<?php echo html($article['article_redirect']); ?>" target="_blank" rel="noopener noreferrer"><?php echo html($article['article_redirect']); ?></a></td>
                 </tr>
               <?php endif; ?>
               <?php
@@ -291,11 +291,11 @@ $(function() {
               </tr>
               <tr>
                 <td class="text-secondary text-nowrap fw-bold"><?php echo $BL['be_cnt_sortvalue']; ?>:</td>
-                <td><span class="badge bg-light border"><?php echo (int) $article['article_sort']; ?></span></td>
+                <td><span class="badge bg-body-tertiary text-body border"><?php echo (int) $article['article_sort']; ?></span></td>
               </tr>
               <tr>
                 <td class="text-secondary text-nowrap fw-bold"><?php echo $BL['be_priorize']; ?>:</td>
-                <td><span class="badge bg-light border"><?php echo (int) $article['article_priorize']; ?></span></td>
+                <td><span class="badge bg-body-tertiary text-body border"><?php echo (int) $article['article_priorize']; ?></span></td>
               </tr>
             </table>
           </div>

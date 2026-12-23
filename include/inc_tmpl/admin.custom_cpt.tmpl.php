@@ -300,7 +300,7 @@ $usage_count = !empty($edit_cpt['cpt_key']) && function_exists('get_custom_cpt_u
             <div class="card-body p-0">
               <div class="table-responsive">
                 <table class="table table-striped table-hover table-valign-middle mb-0" id="fieldsTable">
-                  <thead class="table-light">
+                  <thead class="bg-body-tertiary">
                     <tr>
                       <th style="width: 25px;"></th>
                       <th style="width: 20%;"><?php echo html($BL['be_admin_custom_cpt_field_key'] ?? 'Key (Tag)'); ?></th>
@@ -779,7 +779,7 @@ $usage_count = !empty($edit_cpt['cpt_key']) && function_exists('get_custom_cpt_u
           <div class="card-body p-0">
             <div class="table-responsive">
               <table class="table table-hover table-striped table-valign-middle mb-0">
-                <thead class="table-light">
+                <thead class="bg-body-tertiary">
                   <tr>
                     <th style="width: 40px;" class="text-center"><?php echo html($BL['be_admin_custom_cpt_status'] ?? 'Status'); ?></th>
                     <th><?php echo html($BL['be_admin_custom_cpt_title'] ?? 'Title'); ?></th>
@@ -813,7 +813,7 @@ $usage_count = !empty($edit_cpt['cpt_key']) && function_exists('get_custom_cpt_u
                         </td>
                         <td class="font-monospace text-muted"><?php echo html($cpt['cpt_key']); ?></td>
                         <td>
-                          <span class="badge text-bg-light border"><?php echo html($cpt['cpt_mode'] ?? 'repeater'); ?></span>
+                          <span class="badge bg-body-tertiary text-body border"><?php echo html($cpt['cpt_mode'] ?? 'repeater'); ?></span>
                         </td>
                         <td>
                           <span class="badge rounded-pill text-bg-secondary"><?php echo count($cpt['fields'] ?? []); ?></span>

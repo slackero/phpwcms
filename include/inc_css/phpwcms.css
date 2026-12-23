@@ -283,7 +283,7 @@ label a:focus,
     width: 100%;
     position: relative;
     background: var(--pw-container-bg);
-    overflow: hidden;
+    overflow-x: clip;
 }
 
 #column-left, #content, #footer {
@@ -640,11 +640,11 @@ label a:focus,
     justify-content: center;
 }
 
-/* Distinct pastel amber/orange styling for inactive/invisible status toggle buttons */
+/* Distinct amber styling with WCAG-compliant dark text for inactive/invisible status toggle buttons */
 .visible.btn-danger,
 .public.btn-danger,
 .btn-group > .btn-danger:not([title*="Delete"]):not([onclick*="delete"]):not([onclick*="confirm"]):not([href*="delete"]):not([href*="trash"]) {
-    color: #fff !important;
+    color: #212529 !important;
     background-color: #f0ad4e !important;
     border-color: #eea236 !important;
 }
@@ -652,7 +652,7 @@ label a:focus,
 .visible.btn-danger:hover,
 .public.btn-danger:hover,
 .btn-group > .btn-danger:not([title*="Delete"]):not([onclick*="delete"]):not([onclick*="confirm"]):not([href*="delete"]):not([href*="trash"]):hover {
-    color: #fff !important;
+    color: #212529 !important;
     background-color: #ec971f !important;
     border-color: #d58512 !important;
 }
@@ -663,7 +663,7 @@ label a:focus,
 }
 
 .fa-folder {
-    color: #f4c017;
+    color: #b8860b;
 }
 
 a.filein {
@@ -1016,7 +1016,8 @@ a.filein {
         display: none !important;
     }
 
-    html.sidebar-collapsed #side-menu > li:hover > ul.submenu {
+    html.sidebar-collapsed #side-menu > li:hover > ul.submenu,
+    html.sidebar-collapsed #side-menu > li:focus-within > ul.submenu {
         display: block !important;
         position: absolute;
         left: 46px;
@@ -1034,11 +1035,13 @@ a.filein {
         animation: none;
     }
 
-    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li {
+    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li,
+    html.sidebar-collapsed #side-menu > li:focus-within > ul.submenu li {
         list-style: none !important;
     }
 
-    html.sidebar-collapsed #side-menu > li:hover > ul.submenu .submenu-title {
+    html.sidebar-collapsed #side-menu > li:hover > ul.submenu .submenu-title,
+    html.sidebar-collapsed #side-menu > li:focus-within > ul.submenu .submenu-title {
         display: block !important;
         font-weight: 700;
         font-size: 0.8rem;
@@ -1052,7 +1055,8 @@ a.filein {
         list-style: none !important;
     }
 
-    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li a {
+    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li a,
+    html.sidebar-collapsed #side-menu > li:focus-within > ul.submenu li a {
         padding: 6px 14px;
         display: flex;
         align-items: center;
@@ -1060,7 +1064,8 @@ a.filein {
         white-space: nowrap;
     }
 
-    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li a::before {
+    html.sidebar-collapsed #side-menu > li:hover > ul.submenu li a::before,
+    html.sidebar-collapsed #side-menu > li:focus-within > ul.submenu li a::before {
         content: "\f105";
         font-size: 10px;
         font-family: "Font Awesome 7 Free";
@@ -1287,55 +1292,75 @@ li.sortme {
 }
 
 .input-group > .input-group-text.success {
-    color: rgb(255, 255, 255);
-    background-color: rgb(92, 184, 92);
-    border-color: rgb(76, 174, 76);
+    color: #fff;
+    background-color: #198754;
+    border-color: #146c43;
 }
 
 .input-group > .input-group-text.danger {
-    color: rgb(255, 255, 255);
-    background-color: rgb(217, 83, 79);
-    border-color: rgb(212, 63, 58);
+    color: #fff;
+    background-color: #bb2d3b;
+    border-color: #b02a37;
 }
 
 .fa-file {
-    color: #7D7E7D;
+    color: #6c757d;
 }
 
 .fa-file-pdf {
-    color: #E00000;
+    color: #c92a2a;
 }
 
 .fa-file-excel {
-    color: #009C00;
+    color: #198754;
 }
 
 .fa-file-alt {
-    color: #FF5800;
+    color: #d9480f;
 }
 
 .fa-file-code {
-    color: #8C0000;
+    color: #8c0000;
 }
 
 .fa-file-image {
-    color: #A70067;
+    color: #a70067;
 }
 
 .fa-file-archive {
-    color: #FFEB00;
+    color: #9c7400;
 }
 
 .fa-file-word {
-    color: #0800A0;
+    color: #0800a0;
 }
 
 .fa-file-audio {
-    color: #0099FF;
+    color: #0b7285;
 }
 
 .fa-file-video {
-    color: #0065D2;
+    color: #0065d2;
+}
+
+[data-bs-theme="dark"] .fa-file-code {
+    color: #ff8787;
+}
+
+[data-bs-theme="dark"] .fa-file-image {
+    color: #f783ac;
+}
+
+[data-bs-theme="dark"] .fa-file-archive {
+    color: #ffd43b;
+}
+
+[data-bs-theme="dark"] .fa-file-word {
+    color: #74c0fc;
+}
+
+[data-bs-theme="dark"] .fa-folder {
+    color: #fcc419;
 }
 
 /* Creates a vertical nav starting at 768px (sm) */
@@ -1355,7 +1380,7 @@ li.sortme {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     #header .navbar-nav .nav-link {
         line-height: 45px;
     }
@@ -2138,24 +2163,28 @@ body.filebrowser table img,
         background-color: var(--pw-menu-active-bg);
     }
 
-    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu {
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu,
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:focus-within > ul.submenu {
         background-color: var(--pw-menu-bg);
         border-color: var(--pw-menu-border);
         box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.7);
     }
 
-    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu .submenu-title {
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu .submenu-title,
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:focus-within > ul.submenu .submenu-title {
         color: #adbac7;
         background-color: var(--pw-menu-active-bg);
         border-bottom-color: var(--pw-menu-border);
     }
 
-    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu li a {
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu li a,
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:focus-within > ul.submenu li a {
         color: var(--pw-menu-link) !important;
         border-bottom-color: #22272e;
     }
 
-    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu li:hover > a {
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:hover > ul.submenu li:hover > a,
+    [data-bs-theme="dark"].sidebar-collapsed #side-menu > li:focus-within > ul.submenu li:hover > a {
         background-color: var(--pw-menu-sub-hover-bg);
         color: var(--pw-text-bright) !important;
     }

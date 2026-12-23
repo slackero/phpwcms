@@ -278,7 +278,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead class="bg-body-tertiary">
                     <tr>
                         <th style="width: 25%;"><?php echo html($BL['be_admin_mail_name'] ?? 'Template Name'); ?></th>
                         <th style="width: 40%;"><?php echo html($BL['be_admin_mail_subject'] ?? 'Subject'); ?></th>
@@ -289,7 +289,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                     <?php foreach ($definitions as $key => $def): ?>
                         <?php if ($key === 'mail_layout'): ?>
                 </tbody>
-                <thead class="table-light">
+                <thead class="bg-body-tertiary">
                     <tr>
                         <th style="width: 25%;"><?php echo html($BL['be_admin_mail_template'] ?? 'Email Template'); ?></th>
                         <th style="width: 40%;"></th>
@@ -334,7 +334,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                                     </div>
                                 <?php else: ?>
                                     <div class="d-inline-flex align-items-center">
-                                        <span class="badge text-bg-light border text-muted d-inline-flex align-items-center justify-content-center" style="height: 24px; font-size: 0.75rem;"><i class="fa-solid fa-code me-1"></i> <?php echo html($BL['be_admin_tmpl_default'] ?? 'System Default'); ?></span>
+                                        <span class="badge bg-body-tertiary text-body border d-inline-flex align-items-center justify-content-center" style="height: 24px; font-size: 0.75rem;"><i class="fa-solid fa-code me-1"></i> <?php echo html($BL['be_admin_tmpl_default'] ?? 'System Default'); ?></span>
                                     </div>
                                 <?php endif; ?>
                             </td>
@@ -412,7 +412,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                         <i class="fa-solid fa-rotate-left me-1"></i> <?php echo html($BL['be_admin_mail_reset_default'] ?? 'Reset to Default'); ?>
                     </a>
                 <?php else: ?>
-                    <span class="badge text-bg-light border text-muted d-inline-flex align-items-center justify-content-center" style="height: 28px; font-size: 0.8rem;"><i class="fa-solid fa-code me-1"></i> <?php echo html($BL['be_admin_tmpl_default'] ?? 'System Default'); ?></span>
+                    <span class="badge bg-body-tertiary text-body border d-inline-flex align-items-center justify-content-center" style="height: 28px; font-size: 0.8rem;"><i class="fa-solid fa-code me-1"></i> <?php echo html($BL['be_admin_tmpl_default'] ?? 'System Default'); ?></span>
                 <?php endif; ?>
             </div>
         </div>
@@ -440,7 +440,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                 <div class="form-group row g-2 mb-3">
                     <label class="col-sm-2 col-form-label text-end fw-bold text-muted"><?php echo html($BL['be_admin_mail_placeholders'] ?? 'Placeholders'); ?></label>
                     <div class="col-sm-10">
-                        <div class="card bg-light border-light p-2 small">
+                        <div class="card bg-body-tertiary border p-2 small">
                             <div class="row g-2">
                                 <?php foreach ($curr_def['placeholders'] as $ph => $ph_desc): ?>
                                     <div class="col-md-6">
@@ -486,7 +486,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                             </li>
                         </ul>
 
-                        <div class="tab-content border border-top-0 rounded-bottom p-3 bg-white" id="mailTplTabsContent">
+                        <div class="tab-content border border-top-0 rounded-bottom p-3 bg-body" id="mailTplTabsContent">
                             <div class="tab-pane fade show active" id="html-panel" role="tabpanel" aria-labelledby="html-tab">
                                 <div class="mb-2 text-muted small">
                                     <?php

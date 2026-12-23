@@ -361,12 +361,12 @@ function insertNewsletterPlaceholder(tag) {
         <textarea name="newsletter_text" id="newsletter_text" rows="8" data-mode="plain" data-min-lines="8" data-max-lines="45" wrap="off" class="code-editor form-control form-control-sm"><?php echo html($newsletter["newsletter_vars"]['text']) ?></textarea>
         <p class="mt-2 mb-0">
           <strong><?php echo $BL['be_newsletter_placeholder'] ?>:</strong>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###RECIPIENT_NAME###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###RECIPIENT_NAME###</a>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###RECIPIENT_EMAIL###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###RECIPIENT_EMAIL###</a>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###VERIFY_LINK###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###VERIFY_LINK###</a>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###DELETE_LINK###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###DELETE_LINK###</a>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###SITE_URL###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###SITE_URL###</a>
-          <a href="#" class="badge text-bg-light border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###OPENER###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###OPENER###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###RECIPIENT_NAME###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###RECIPIENT_NAME###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###RECIPIENT_EMAIL###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###RECIPIENT_EMAIL###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###VERIFY_LINK###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###VERIFY_LINK###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###DELETE_LINK###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###DELETE_LINK###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###SITE_URL###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###SITE_URL###</a>
+          <a href="#" class="badge bg-body-tertiary text-body border font-monospace badge-align nl-placeholder-btn p-1 me-1 mb-1" data-placeholder="###OPENER###" title="<?php echo $BL['be_newsletter_placeholder_insert'] ?>">###OPENER###</a>
         </p>
     </div>
 

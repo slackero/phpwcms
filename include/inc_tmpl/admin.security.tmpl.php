@@ -82,7 +82,7 @@ $security_intro = sprintf(
 <?php endif; ?>
 
 <div class="card mb-4 border">
-  <div class="card-header bg-light fw-bold"><?php echo html($BL['be_security_results'] ?? 'Findings'); ?></div>
+  <div class="card-header bg-body-tertiary fw-bold"><?php echo html($BL['be_security_results'] ?? 'Findings'); ?></div>
   <div class="list-group list-group-flush">
     <?php foreach ($security_checks as $security_row): ?>
       <div class="list-group-item d-flex justify-content-between align-items-start gap-3 py-2">

@@ -132,7 +132,7 @@ $msg_get["folder"]  = "&f=".$msg_folder;
                             $do_move = 1;
                         }
       ?>
-      <div class="card bg-light mb-4">
+      <div class="card bg-body-tertiary mb-4">
         <div class="card-header bg-warning fw-bold d-flex justify-content-between align-items-center py-2">
             <span><?php echo $BL['be_msg_from']; ?>: <?php echo gib_part($msg_user_list[$msgdetail["msg_from"]], 1, "###")." (".gib_part($msg_user_list[$msgdetail["msg_from"]], 0, "###").")"; ?></span>
             <span class="small"><?php echo $BL['be_msg_date']; ?>: <?php echo $msgdetail["msg_date"]; ?></span>
@@ -168,7 +168,7 @@ $msg_get["folder"]  = "&f=".$msg_folder;
             <h6 class="fw-bold text-primary mb-2"><?php echo $BL['be_msg_unread']; ?></h6>
             <div class="table-responsive mb-4">
                 <table class="table table-sm table-hover mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-body-tertiary">
                         <tr>
                             <th scope="col"><?php echo $BL['be_msg_from']; ?></th>
                             <th scope="col"><?php echo $BL['be_msg_subject']; ?></th>
@@ -222,7 +222,7 @@ $msg_get["folder"]  = "&f=".$msg_folder;
             <h6 class="fw-bold text-muted mb-2"><?php echo str_replace('{VAL}', (string) $msg_list, $BL['be_msg_lastread']); ?></h6>
             <div class="table-responsive mb-4">
                 <table class="table table-sm table-hover mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-body-tertiary">
                         <tr>
                             <th scope="col"><?php echo $BL['be_msg_from']; ?></th>
                             <th scope="col"><?php echo $BL['be_msg_subject']; ?></th>
@@ -275,7 +275,7 @@ $msg_get["folder"]  = "&f=".$msg_folder;
             <h6 class="fw-bold text-muted mb-2"><?php echo str_replace('{VAL}', (string) $msg_list, $BL['be_msg_lastsent']); ?></h6>
             <div class="table-responsive mb-4">
                 <table class="table table-sm table-hover mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-body-tertiary">
                         <tr>
                             <th scope="col"><?php echo $BL['be_msg_from']; ?></th>
                             <th scope="col"><?php echo $BL['be_msg_subject']; ?></th>
@@ -327,7 +327,7 @@ $msg_get["folder"]  = "&f=".$msg_folder;
             <h6 class="fw-bold text-muted mb-2"><?php echo $BL['be_msg_marked']; ?></h6>
             <div class="table-responsive mb-4">
                 <table class="table table-sm table-hover mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-body-tertiary">
                         <tr>
                             <th scope="col"><?php echo $BL['be_msg_from']; ?></th>
                             <th scope="col"><?php echo $BL['be_msg_subject']; ?></th>

@@ -94,6 +94,11 @@ switch($js_aktion) {
         $filetype   = $BL['MEDIA_FILES'];
         break;
 
+    default:
+        $titel      = $BL['FILE_TITLE'];
+        $filetype   = $BL['FILES'];
+        break;
+
 }
 
 $folder = array();
@@ -137,6 +142,7 @@ $count_user_files = _dbQuery($sql, 'COUNT');
     <title><?php echo $titel ?></title>
     <meta charset="<?php echo PHPWCMS_CHARSET ?>" />
     <?php echo get_theme_boot_script(); ?>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="include/inc_css/backend.min.css" rel="stylesheet" type="text/css">
     <link href="include/inc_css/tom-select.bootstrap5.css" rel="stylesheet" type="text/css">
     <link href="include/inc_css/dropzone.min.css" rel="stylesheet" type="text/css">
@@ -159,7 +165,7 @@ $count_user_files = _dbQuery($sql, 'COUNT');
 <body class="filebrowser">
 
 <div class="d-flex align-items-center justify-content-between mb-3">
-  <h2 class="m-0"><?php echo ($js_aktion == 16) ? $BL['be_article_title'] : $BL['FILE_TITLE']; ?></h2>
+  <h2 class="m-0"><?php echo html($titel); ?></h2>
   <button type="button" class="btn btn-blue btn-sm" id="showuploader"><i class="fas fa-cloud-upload-alt me-1"></i><?php echo $BL['be_file_multiple_upload'] ?></button>
 </div>
 	<div class="uploader filebrowser-uploader" id="filebrowser-uploader" style="display:none">
@@ -168,7 +174,7 @@ $count_user_files = _dbQuery($sql, 'COUNT');
         <input type="hidden" name="csrf_token_value" value="<?php echo html(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>" />
       </form>
       <div id="dropzone-errors" class="mb-3"></div>
-      <div class="filebrowser-form card card-body bg-light p-3 mb-3">
+      <div class="filebrowser-form card card-body bg-body-tertiary p-3 mb-3">
 			<div class="form-group mb-2">
 				<label class="fw-bold small mb-1" for="file_longinfo"><?php echo $BL['be_ftptakeover_longinfo'] ?></label>
 				<textarea cols="40" rows="2" id="file_longinfo" class="form-control form-control-sm"></textarea>
@@ -475,7 +481,7 @@ if(!empty($count_user_files)) { //Listing in case of user files/folders
 
                 $js_attr = html($js);
 
-                if($js_aktion != 4 && $js_aktion != 10 && $js_aktion != 16) {
+                if($js_aktion != 4 && $js_aktion != 10 && $js_aktion != 16 && $js_aktion != 17) {
                     echo $filename.'</td><td class="text-end filebrowser-take-col">';
                 } else if($js_aktion == 16 || $js_aktion == 17) {
                   echo '<a href="#" onclick="' . $js_attr . 'tmt_winControl(\'self\',\'close()\');">' . $filename . '</a></td><td class="text-end filebrowser-take-col">';

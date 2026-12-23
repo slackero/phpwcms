@@ -819,16 +819,16 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
     </div>
 
     <table class="table w-100 mb-1" style="position: relative;">
-    <tr class="bg-light">
+    <tr class="bg-body-tertiary">
         <th class="px-1 text-center" style="width: 30px"><i class="fa-solid fa-grip-vertical text-muted"></i></th>
         <th class="px-1 text-center" style="width: 30px"><i class="fa-solid fa-caret-down text-muted"></i></th>
         <th class="px-1" style="width: 25%;"><?php echo $BL['be_cnt_type'] ?></th>
         <th class="px-1" style="width: 25%;"><?php echo $BL['be_admin_tmpl_name'] ?></th>
         <th class="px-1" style="width: 15%;"><?php echo $BL['be_cnt_label'] ?></th>
-        <th class="px-1" style="width: 15%;"><div data-bs-toggle="tooltip" data-placement="top" title="size/columns">S/C</div></th>
-        <th class="px-1" style="width: auto;"><div data-bs-toggle="tooltip" data-placement="top" title="maxlength/rows">M/R</div></th>
-        <th class="px-0 text-center" style="width: 30px;"><i class="fa-solid fa-exclamation text-danger" data-bs-toggle="tooltip" data-placement="top" title="<?php echo $BL['be_cnt_needed'] ?>" alt="<?php echo $BL['be_cnt_needed'] ?>"></i></th>
-        <th class="px-0 text-center" style="width: 30px;"><i class="fa-solid fa-trash text-danger" data-bs-toggle="tooltip" data-placement="top" title="<?php echo $BL['be_cnt_delete'] ?>" alt="<?php echo $BL['be_cnt_delete'] ?>"></i></th>
+        <th class="px-1" style="width: 15%;"><div data-bs-toggle="tooltip" data-bs-placement="top" title="size/columns">S/C</div></th>
+        <th class="px-1" style="width: auto;"><div data-bs-toggle="tooltip" data-bs-placement="top" title="maxlength/rows">M/R</div></th>
+        <th class="px-0 text-center" style="width: 30px;"><i class="fa-solid fa-exclamation text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo $BL['be_cnt_needed'] ?>" aria-hidden="true"></i></th>
+        <th class="px-0 text-center" style="width: 30px;"><i class="fa-solid fa-trash text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="<?php echo $BL['be_cnt_delete'] ?>" aria-hidden="true"></i></th>
     </tr>
     </table>
 
@@ -1067,7 +1067,7 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
             // Show "sign up for reCAPCHA API key"
             if($field_type === 'recaptcha' || $field_type === 'recaptchainv') {
                 echo '<a href="https://www.google.com/recaptcha/admin"
-                    target="_blank"
+                    target="_blank" rel="noopener noreferrer"
                     class="d-inline-block text-primary fw-bold my-2"><i class="fa-solid fa-external-link-alt me-1"></i>'.$BL['be_cnt_field']['recaptcha_signapikey'].'</a>';
             }
 
@@ -1445,7 +1445,7 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
                     <button id="cform_result_download" class="btn btn-success text-nowrap" onclick="window.open('<?php echo $result_download_link; ?>', '_new');" class="p-3">
                         <i class="fa-solid fa-file-excel text-light"></i>
                         <?php echo $BL['be_cnt_download']; ?>
-                        <span class="badge rounded-pill bg-light"><?php echo $entries; ?></span>
+                        <span class="badge rounded-pill bg-body-tertiary text-body border"><?php echo $entries; ?></span>
                     </button>
                     <?php if(!empty($_SESSION['wcs_user_admin'])): ?>
                     <button id="cform_result_delete" class="btn btn-danger text-nowrap" type="button" data-form-id="<?php echo (int)$content['id']; ?>" onclick="deleteCurrentFormResults(this);">

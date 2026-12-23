@@ -40,5 +40,6 @@ CKEDITOR.editorConfig = function( config ) {
     config.image2_altRequired = true;
     config.image2_alignClasses = ['image-left', 'image-center', 'image-right'];
     config.image2_captionedClass = 'image-captioned';
+    config.versionCheck = false;
 
 };

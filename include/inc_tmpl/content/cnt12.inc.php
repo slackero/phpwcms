@@ -157,7 +157,7 @@ if (!defined('PHPWCMS_ROOT')) {
   <div class="col">
     <textarea name="cnewsletter_recaptcha_config" rows="3" class="form-control form-control-sm" placeholder="site_key = &#10;secret_key = &#10;type = image"><?php echo html($content["newsletter"]["recaptcha_config"]); ?></textarea>
     <div class="mt-2">
-      <a href="https://www.google.com/recaptcha/admin" target="_blank" style="text-decoration:underline;"><?php echo $BL['be_cnt_field']['recaptcha_signapikey']; ?></a>
+      <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;"><?php echo $BL['be_cnt_field']['recaptcha_signapikey']; ?></a>
     </div>
   </div>
 </div>

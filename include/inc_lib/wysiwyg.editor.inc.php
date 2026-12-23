@@ -57,14 +57,17 @@ if($wysiwyg_editor['editor']) {
 		echo html($wysiwyg_editor['value'], true).'</textarea>';
 
 		echo '<script type="text/javascript">' . LF;
-		echo 'tinymce.init({' . LF;
+		echo '(function() {' . LF;
+		echo '	var cfg = {' . LF;
 		echo '	license_key: "gpl",' . LF;
 		echo '	selector: "#' . $wysiwyg_editor['id'] . '",' . LF;
 		echo '	width: "' . $wysiwyg_editor['width'] . '",' . LF;
 		echo '	height: "' . $wysiwyg_editor['height'] . '",' . LF;
-		echo '	plugins: "advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table code help wordcount",' . LF;
+		echo '	plugins: "advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount",' . LF;
 		echo '	menubar: false,' . LF;
 		echo '	toolbar: "undo redo | blocks | bold italic underline forecolor backcolor | link image media table | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | fontfamily fontsize | code fullscreen",' . LF;
+		echo '	skin: (document.documentElement.getAttribute("data-bs-theme") === "dark" ? "oxide-dark" : "oxide"),' . LF;
+		echo '	content_css: (document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "default"),' . LF;
 		$tinymce_lang = $wysiwyg_editor['lang'];
 		$tinymce_lang_file = 'include/vendor/mklkj/tinymce-i18n/langs/' . $tinymce_lang . '.js';
 		if ($tinymce_lang !== 'en' && is_file(PHPWCMS_ROOT . '/' . $tinymce_lang_file)) {
@@ -86,7 +89,11 @@ if($wysiwyg_editor['editor']) {
 		}
 		echo '	branding: false,' . LF;
 		echo '	promotion: false' . LF;
-		echo '});' . LF;
+		echo '	};' . LF;
+		echo '	window.phpwcmsTinymceConfigs = window.phpwcmsTinymceConfigs || [];' . LF;
+		echo '	window.phpwcmsTinymceConfigs.push(cfg);' . LF;
+		echo '	tinymce.init(cfg);' . LF;
+		echo '})();' . LF;
 		echo '</script>';
 	} else {
 		$BE['HEADER']['ckeditor.js'] = getJavaScriptSourceLink('include/inc_ext/ckeditor/ckeditor.js');

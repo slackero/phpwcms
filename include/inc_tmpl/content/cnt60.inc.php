@@ -134,7 +134,7 @@ if ($cpt_mode === 'single' && empty($content['custom_form']['custom_elements']))
 <?php if ($cpt_mode === 'single'): // SINGLE ITEM MODE ?>
 
   <div class="card my-3 shadow-sm">
-    <div class="card-header bg-light fw-bold">
+    <div class="card-header bg-body-tertiary fw-bold">
       <i class="fa-solid fa-sliders-h"></i> <?php echo html($active_cpt['cpt_title'] ?? 'Fields'); ?>
     </div>
     <div class="card-body">
@@ -168,7 +168,7 @@ if ($cpt_mode === 'single' && empty($content['custom_form']['custom_elements']))
         $item_fields = $element_data['custom_fields'] ?? array();
     ?>
       <li id="custom_element_<?php echo $key; ?>" class="card my-3 p-0 sortme shadow-sm">
-        <div class="card-header p-2 bg-light border-bottom" role="tab" id="heading_<?php echo $key; ?>">
+        <div class="card-header p-2 bg-body-tertiary border-bottom" role="tab" id="heading_<?php echo $key; ?>">
           <div class="row align-items-center">
             <div class="col-auto pe-0">
               <span class="handle text-muted"><i class="fa-solid fa-grip-vertical"></i></span>
@@ -212,7 +212,7 @@ if ($cpt_mode === 'single' && empty($content['custom_form']['custom_elements']))
   <!-- Template for adding new repeater items dynamically -->
   <template id="custom_element_template">
     <li id="custom_element___INDEX__" class="card my-3 p-0 sortme shadow-sm">
-      <div class="card-header p-2 bg-light border-bottom" role="tab">
+      <div class="card-header p-2 bg-body-tertiary border-bottom" role="tab">
         <div class="row align-items-center">
           <div class="col-auto pe-0">
             <span class="handle text-muted"><i class="fa-solid fa-grip-vertical"></i></span>

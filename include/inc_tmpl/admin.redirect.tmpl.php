@@ -187,14 +187,14 @@ if(!isset($_GET['rid']) || isset($_GET['active'])) {
       </div>
 
       <div class="col-12 col-sm-auto text-end">
-        <select class="form-select form-select-sm">
-          <option selected><?php echo $BL['be_article_rendering'] ?></option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=10'">10</option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=25'">25</option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=50'">50</option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=100'">100</option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=250'">250</option>
-            <option onClick="window.location = 'phpwcms.php?do=admin&amp;p=14&amp;c=all'"><?php echo $BL['be_ftptakeover_all'] ?></option>
+        <select class="form-select form-select-sm" onchange="if (this.value) window.location = this.value;">
+          <option value="" selected><?php echo $BL['be_article_rendering'] ?></option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=10">10</option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=25">25</option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=50">50</option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=100">100</option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=250">250</option>
+            <option value="phpwcms.php?do=admin&amp;p=14&amp;c=all"><?php echo $BL['be_ftptakeover_all'] ?></option>
         </select>
       </div>
     </div>

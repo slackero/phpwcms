@@ -116,7 +116,7 @@ if(isset($_GET['import']) && $_GET['import'] === '1') {
 
 // create paginating for users
 if(isset($_GET['c'])) {
-  $_SESSION['list_user_count'] = (trim($_GET['c']) == 'all') ? '99999' : intval($_GET['c']);
+  $_SESSION['list_subscriber_count'] = (trim($_GET['c']) == 'all') ? 99999 : max(1, intval($_GET['c']));
 }
 if(isset($_GET['page'])) {
   $_SESSION['subscriber_page'] = intval($_GET['page']);
@@ -124,8 +124,8 @@ if(isset($_GET['page'])) {
 
 
 // set default values for paginating
-if(empty($_SESSION['list_user_count'])) {
-  $_SESSION['list_user_count'] = 25;
+if(empty($_SESSION['list_subscriber_count'])) {
+  $_SESSION['list_subscriber_count'] = 25;
 }
 
 // get filter and paginating form values
@@ -190,7 +190,7 @@ if(isset($_SESSION['filter_subscriber']) && count($_SESSION['filter_subscriber']
 
 // paginating values
 $_userInfo['count_total'] = _dbQuery("SELECT COUNT(*) FROM ".DB_PREPEND."address".$_userInfo['where_query'], 'COUNT');
-$_userInfo['pages_total'] = ceil($_userInfo['count_total'] / $_SESSION['list_user_count']);
+$_userInfo['pages_total'] = ceil($_userInfo['count_total'] / $_SESSION['list_subscriber_count']);
 if($_SESSION['subscriber_page'] > $_userInfo['pages_total']) {
   $_SESSION['subscriber_page'] = empty($_userInfo['pages_total']) ? 1 : $_userInfo['pages_total'];
 }
@@ -204,8 +204,8 @@ if($_SESSION['subscriber_page'] > $_userInfo['pages_total']) {
     <div class="mb-3 text-center text-sm-start">
         <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="phpwcms.php?do=messages&amp;p=4&amp;s=0&amp;edit=1"><i class="fa-solid fa-user-plus"></i> <?php echo $BL['be_cnt_new_recipient'] ?></a>
         <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="phpwcms.php?do=messages&amp;p=4&amp;duplicate=remove" data-confirm-type="danger" data-confirm-action="<?php echo $BL['be_cnt_delete_duplicates'] ?>" data-confirm="<?php echo $BL['be_cnt_delete_duplicates'] ?>"><i class="fa-regular fa-trash-alt"></i> <?php echo $BL['be_cnt_delete_duplicates'] ?></a>
-        <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="phpwcms.php?do=messages&amp;p=4&amp;import=1" target="_blank"><i class="fa-solid fa-download" aria-hidden="true"></i> <?php echo $BL['be_newsletter_newimport'] ?></a>
-        <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="include/inc_act/act_export.php?<?php echo CSRF_GET_TOKEN; ?>&amp;action=exportsubscriber" target="_blank" ><i class="fa-solid fa-upload" aria-hidden="true"></i> <?php echo $BL['be_cnt_export_selection'] ?></a>
+        <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="phpwcms.php?do=messages&amp;p=4&amp;import=1" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download" aria-hidden="true"></i> <?php echo $BL['be_newsletter_newimport'] ?></a>
+        <a class="btn btn-sm btn-blue my-1 my-md-0" role="button" href="include/inc_act/act_export.php?<?php echo CSRF_GET_TOKEN; ?>&amp;action=exportsubscriber" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-upload" aria-hidden="true"></i> <?php echo $BL['be_cnt_export_selection'] ?></a>
     </div>
 
     <hr />
@@ -267,14 +267,14 @@ if($_SESSION['subscriber_page'] > $_userInfo['pages_total']) {
       <?php endif; ?>
 
     <div class="col-12 col-sm-auto text-end">
-        <select class="form-select form-select-sm">
-            <option <?php echo ($_SESSION['list_user_count'] == '') ? 'selected ' : ''; ?>><?php echo $BL['be_article_rendering'] ?></option>
-            <option <?php echo ($_SESSION['list_user_count'] == '5') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=5'">5</option>
-            <option <?php echo ($_SESSION['list_user_count'] == '10') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=10'">10</option>
-            <option <?php echo ($_SESSION['list_user_count'] == '25') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=25'">25</option>
-            <option <?php echo ($_SESSION['list_user_count'] == '50') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=50'">50</option>
-            <option <?php echo ($_SESSION['list_user_count'] == '100') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=100'">100</option>
-            <option <?php echo ($_SESSION['list_user_count'] == '99999') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=4&amp;c=all'"><?php echo $BL['be_ftptakeover_all'] ?></option>
+        <select class="form-select form-select-sm" onchange="if (this.value) window.location = this.value;">
+            <option value=""><?php echo $BL['be_article_rendering'] ?></option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=5"<?php echo ($_SESSION['list_subscriber_count'] == '5') ? ' selected' : ''; ?>>5</option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=10"<?php echo ($_SESSION['list_subscriber_count'] == '10') ? ' selected' : ''; ?>>10</option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=25"<?php echo ($_SESSION['list_subscriber_count'] == '25') ? ' selected' : ''; ?>>25</option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=50"<?php echo ($_SESSION['list_subscriber_count'] == '50') ? ' selected' : ''; ?>>50</option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=100"<?php echo ($_SESSION['list_subscriber_count'] == '100') ? ' selected' : ''; ?>>100</option>
+            <option value="phpwcms.php?do=messages&amp;p=4&amp;c=all"<?php echo ($_SESSION['list_subscriber_count'] == '99999') ? ' selected' : ''; ?>><?php echo $BL['be_ftptakeover_all'] ?></option>
         </select>
     </div>
 </div>
@@ -334,7 +334,7 @@ if($_userInfo['list_channel']) {
 	$row_count = 0;
 
 	$sql  = "SELECT * FROM ".DB_PREPEND."address".$_userInfo['where_query']." ";
-	$sql .= "LIMIT ".(($_SESSION['subscriber_page']-1) * $_SESSION['list_user_count']).','.$_SESSION['list_user_count'];
+	$sql .= "LIMIT ".(($_SESSION['subscriber_page']-1) * $_SESSION['list_subscriber_count']).','.$_SESSION['list_subscriber_count'];
 	$data = _dbQuery($sql);
 
 	foreach($data as $row) {

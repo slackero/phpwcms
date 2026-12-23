@@ -63,16 +63,16 @@ function bsConfirm(confirmType, message, callback, customConfirmText, customCanc
     let $modal = $('#' + modalId);
     if ($modal.length === 0) {
         const modalHtml =
-            '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 2000;">' +
+            '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="' + modalId + 'Message" aria-hidden="true" style="z-index: 2000;">' +
             '  <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">' +
             '    <div class="modal-content border-0 bg-transparent">' +
             '      <div class="alert shadow-lg mb-0 p-4 alert-container" role="alert" style="border-radius: 8px;">' +
             '        <div class="d-flex align-items-start">' +
             '          <div class="me-3 icon-container" style="font-size: 2rem; line-height: 1;">' +
-            '            <i></i>' +
+            '            <i aria-hidden="true"></i>' +
             '          </div>' +
             '          <div style="flex: 1; min-width: 0;">' +
-            '            <p class="confirm-message mb-3 text-dark fw-bold" style="font-size: 1.1rem;"></p>' +
+            '            <p id="' + modalId + 'Message" class="confirm-message mb-3 fw-bold" style="font-size: 1.1rem;"></p>' +
             '            <div class="d-flex justify-content-end">' +
             '              <button type="button" class="btn btn-secondary me-2 cancel-btn" data-bs-dismiss="modal"></button>' +
             '              <button type="button" class="btn confirm-btn fw-bold"></button>' +
@@ -121,9 +121,8 @@ function bsConfirm(confirmType, message, callback, customConfirmText, customCanc
     }
 
     $modal.find('.alert-container')
-        .removeClass('alert-warning alert-danger alert-primary alert-info alert-success')
-        .addClass('alert-light')
-        .css('border', '1px solid #dee2e6');
+        .removeClass('alert-warning alert-danger alert-primary alert-info alert-success alert-light')
+        .addClass('bg-body text-body border');
 
     $modal.find('.icon-container')
         .removeClass('text-warning text-danger text-primary text-info text-success')
@@ -295,16 +294,16 @@ function bsAlert(message, callback) {
     let $modal = $('#' + modalId);
     if ($modal.length === 0) {
         const modalHtml =
-            '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 2000;">' +
+            '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="' + modalId + 'Message" aria-hidden="true" style="z-index: 2000;">' +
             '  <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">' +
             '    <div class="modal-content border-0 bg-transparent">' +
-            '      <div class="alert alert-light shadow-lg mb-0 p-4" role="alert" style="border-radius: 8px; border: 1px solid #dee2e6;">' +
+            '      <div class="alert bg-body text-body border shadow-lg mb-0 p-4" role="alert" style="border-radius: 8px;">' +
             '        <div class="d-flex align-items-start">' +
             '          <div class="me-3 text-primary" style="font-size: 2rem; line-height: 1;">' +
-            '            <i class="fa-solid fa-info-circle"></i>' +
+            '            <i class="fa-solid fa-info-circle" aria-hidden="true"></i>' +
             '          </div>' +
             '          <div style="flex: 1; min-width: 0;">' +
-            '            <p class="confirm-message mb-3 text-dark fw-bold" style="font-size: 1.1rem;"></p>' +
+            '            <p id="' + modalId + 'Message" class="confirm-message mb-3 fw-bold" style="font-size: 1.1rem;"></p>' +
             '            <div class="d-flex justify-content-end">' +
             '              <button type="button" class="btn btn-primary confirm-btn text-white fw-bold" data-bs-dismiss="modal">OK</button>' +
             '            </div>' +
@@ -804,7 +803,7 @@ $(function () {
                     if (href && href !== '#') {
                         const target = $el.attr('target');
                         if (target && target !== '_self') {
-                            window.open(href, target);
+                            window.open(href, target, 'noopener,noreferrer');
                         } else {
                             window.location.href = href;
                         }
@@ -827,7 +826,7 @@ $(function () {
                     $el.click();
                     $el.attr('onclick', onclickStr);
                 }
-            }, action, confirmType);
+            }, action);
         }
     });
 
@@ -952,9 +951,9 @@ $(function () {
         if (typeof CSRF_GET_TOKEN !== 'undefined' && CSRF_GET_TOKEN && src.indexOf('csrftoken=') === -1) {
             src += (src.indexOf('?') === -1 ? '?' : '&') + CSRF_GET_TOKEN;
         }
-        const modaltitle = $this.attr('alt') || $this.attr('title') || '';
+        const modaltitle = $this.attr('alt') || $this.attr('title') || $modalHeader.attr('data-default-title') || '';
 
-        $iframe.attr({'src': src, 'height': '100%', 'width': '100%'});
+        $iframe.attr({'src': src, 'height': '100%', 'width': '100%', 'title': modaltitle});
         $modalHeader.text(modaltitle);
     });
 
@@ -1399,7 +1398,15 @@ let phpwcmsThemeInitialized = false;
 
 function initPhpwcmsTheme() {
     function getStoredTheme() {
-        return localStorage.getItem('phpwcms_theme') || document.documentElement.getAttribute('data-theme') || 'auto';
+        const serverTheme = document.documentElement.getAttribute('data-theme');
+        if (serverTheme) {
+            return serverTheme;
+        }
+        try {
+            return localStorage.getItem('phpwcms_theme') || 'auto';
+        } catch (e) {
+            return 'auto';
+        }
     }
 
     function updateThemeUI(theme) {
@@ -1455,6 +1462,7 @@ function initPhpwcmsTheme() {
         document.cookie = 'phpwcmsBETheme=' + encodeURIComponent(theme) + '; path=/; max-age=31536000; SameSite=Lax';
         updateThemeUI(theme);
         updatePhpwcmsAceThemes();
+        updatePhpwcmsTinymceThemes();
 
         if (saveRemote && typeof $ !== 'undefined' && (!document.body || document.body.id !== 'login')) {
             $.post('include/inc_act/ajax_connector.php', {
@@ -1514,6 +1522,112 @@ function updatePhpwcmsAceThemes() {
         if (ed && typeof ed.setTheme === 'function') {
             ed.setTheme(theme);
         }
+    });
+}
+
+function initPhpwcmsTinymceTheme(id, cfg, onSettle) {
+    const settle = ok => {
+        if (typeof onSettle === 'function') onSettle(ok);
+    };
+    let pending;
+    try {
+        pending = tinymce.init(cfg);
+    } catch (e) {
+        settle(false);
+        return;
+    }
+    if (!pending || typeof pending.then !== 'function') {
+        settle(true);
+        return;
+    }
+    window.phpwcmsTinymcePending[id] = pending;
+    const clear = () => {
+        if (window.phpwcmsTinymcePending[id] === pending) {
+            window.phpwcmsTinymcePending[id] = null;
+        }
+    };
+    pending.then(() => {
+        clear();
+        settle(true);
+    }, () => {
+        clear();
+        settle(false);
+    });
+}
+
+function applyPhpwcmsTinymceTheme(id) {
+    const cfg = (window.phpwcmsTinymceConfigs || []).find(c => String(c.selector || '').replace(/^#/, '') === id);
+    const wanted = window.phpwcmsTinymceWanted ? window.phpwcmsTinymceWanted[id] : null;
+    if (!cfg || !wanted) return;
+    if (window.phpwcmsTinymcePending && window.phpwcmsTinymcePending[id]) return;
+    if (window.phpwcmsTinymceRetry && window.phpwcmsTinymceRetry[id]) return;
+    if (window.phpwcmsTinymceFailed && window.phpwcmsTinymceFailed[id] === wanted.skin) return;
+    if (cfg.skin === wanted.skin && cfg.content_css === wanted.contentCss) return;
+    const ed = tinymce.get(id);
+    if (!ed) {
+        // initial editor creation still in flight: wait until it finishes initializing
+        if (!window.phpwcmsTinymceAddEditorBound && typeof tinymce.on === 'function') {
+            window.phpwcmsTinymceAddEditorBound = true;
+            tinymce.on('AddEditor', function(e) {
+                const editor = e && e.editor;
+                if (!editor || !editor.id) return;
+                if (editor.initialized) {
+                    applyPhpwcmsTinymceTheme(editor.id);
+                } else if (typeof editor.once === 'function') {
+                    editor.once('init', () => applyPhpwcmsTinymceTheme(editor.id));
+                }
+            });
+        }
+        return;
+    }
+    if (!ed.initialized) {
+        if (typeof ed.once === 'function') {
+            ed.once('init', () => applyPhpwcmsTinymceTheme(id));
+        }
+        return;
+    }
+    const content = ed.getContent();
+    const el = document.getElementById(id);
+    if (el) el.value = content;
+    const prevSkin = cfg.skin;
+    const prevContentCss = cfg.content_css;
+    ed.destroy();
+    cfg.skin = wanted.skin;
+    cfg.content_css = wanted.contentCss;
+    initPhpwcmsTinymceTheme(id, cfg, ok => {
+        if (ok) {
+            applyPhpwcmsTinymceTheme(id);
+            return;
+        }
+        // re-init failed: restore previous theme and bring the editor back once
+        cfg.skin = prevSkin;
+        cfg.content_css = prevContentCss;
+        window.phpwcmsTinymceRetry[id] = true;
+        initPhpwcmsTinymceTheme(id, cfg, () => {
+            window.phpwcmsTinymceRetry[id] = false;
+            // block automatic retry of the skin that just failed; a later theme
+            // switch resets this and may try again
+            window.phpwcmsTinymceFailed[id] = wanted.skin;
+            applyPhpwcmsTinymceTheme(id);
+        });
+    });
+}
+
+function updatePhpwcmsTinymceThemes() {
+    if (!window.tinymce || !window.phpwcmsTinymceConfigs || !window.phpwcmsTinymceConfigs.length) return;
+    const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+    const skin = isDark ? 'oxide-dark' : 'oxide';
+    const contentCss = isDark ? 'dark' : 'default';
+    window.phpwcmsTinymcePending = window.phpwcmsTinymcePending || {};
+    window.phpwcmsTinymceWanted = window.phpwcmsTinymceWanted || {};
+    window.phpwcmsTinymceRetry = window.phpwcmsTinymceRetry || {};
+    window.phpwcmsTinymceFailed = window.phpwcmsTinymceFailed || {};
+    window.phpwcmsTinymceConfigs.forEach(cfg => {
+        const id = String(cfg.selector || '').replace(/^#/, '');
+        if (!id) return;
+        window.phpwcmsTinymceWanted[id] = { skin: skin, contentCss: contentCss };
+        window.phpwcmsTinymceFailed[id] = null;
+        applyPhpwcmsTinymceTheme(id);
     });
 }
 

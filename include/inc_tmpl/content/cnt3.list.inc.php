@@ -37,7 +37,7 @@ $cinfo_result = implode(' / ', $cinfo);
 
 echo '<div class="col-12">';
 if ($content['link'] !== '') {
-    echo '<a class="me-2" href="' . html($content['link']) . '" target="_blank" title="' . html($content['link']) . '">';
+    echo '<a class="me-2" href="' . html($content['link']) . '" target="_blank" rel="noopener noreferrer" title="' . html($content['link']) . '">';
     echo '<i class="fa-solid fa-external-link-alt"></i>';
     echo '</a>';
 }

@@ -73,6 +73,29 @@ if (preg_match('/<body>(.*?)<\/body>/s', $phpinfo_raw, $matches)) {
     table-layout: fixed;
     word-wrap: break-word;
 }
+[data-bs-theme="dark"] .phpinfo-wrapper {
+    color: var(--bs-body-color);
+}
+[data-bs-theme="dark"] .phpinfo-wrapper td,
+[data-bs-theme="dark"] .phpinfo-wrapper th {
+    border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .phpinfo-wrapper .e {
+    background-color: #2c3e50;
+    color: #e6edf3;
+}
+[data-bs-theme="dark"] .phpinfo-wrapper .v {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+[data-bs-theme="dark"] .phpinfo-wrapper .h {
+    background-color: #1f3347;
+    color: #e6edf3;
+}
+[data-bs-theme="dark"] .phpinfo-wrapper hr {
+    background-color: var(--bs-border-color);
+    color: var(--bs-border-color);
+}
 </style>
 
 <div class="phpinfo-wrapper">

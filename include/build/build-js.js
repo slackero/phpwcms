@@ -30,6 +30,7 @@ async function buildJs() {
         { src: '../../node_modules/dropzone/dist/min/dropzone.min.js', dest: 'inc_js/dropzone.min.js' },
         { src: '../../node_modules/flatpickr/dist/flatpickr.min.js', dest: 'inc_js/flatpickr.min.js' },
         { src: '../../node_modules/dayjs/dayjs.min.js', dest: 'inc_js/dayjs.min.js' },
+        { src: '../../node_modules/tom-select/dist/js/tom-select.complete.min.js', dest: 'inc_js/jquery/tom-select.complete.min.js' },
         // Backend ships jQuery 3.8; the frontend offers 3.7.1, 3.8.0 and 4.1.0.
         // Older lines (1.x, 2.x, 3.0-3.4) are EOL and carry the XSS advisories,
         // so they are not shipped any more.

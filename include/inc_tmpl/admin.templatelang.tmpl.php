@@ -282,7 +282,7 @@ $default_flag_img = get_language_flag_img($default_lang, 'me-1');
             </div>
         <?php else: ?>
             <table class="table table-striped table-sm table-hover table-valign-middle mb-0">
-                <thead class="table-light">
+                <thead class="bg-body-tertiary">
                     <tr>
                         <th style="width: 40%;"><?php echo html($BL['be_admin_template_lang_token'] ?? 'Token / Default Text'); ?></th>
                         <th style="width: 52%;"><?php echo html($BL['be_admin_template_lang_trans'] ?? 'Translation'); ?> (<?php echo $current_flag_img; ?><?php echo html($current_lang_upper . ($current_lang_name !== '' ? ' - ' . $current_lang_name : '')); ?>)</th>
@@ -303,7 +303,7 @@ $default_flag_img = get_language_flag_img($default_lang, 'me-1');
                                 </div>
                                 <?php if ($current_lang !== $default_lang && isset($default_tokens[$t_key])): ?>
                                     <div class="small text-muted text-break mt-1">
-                                        <span class="badge text-bg-light border me-1 badge-align"><?php echo $default_flag_img; ?><?php echo html($default_lang_upper . ($default_lang_name !== '' ? ' - ' . $default_lang_name : '')); ?></span> <?php echo html($default_tokens[$t_key]); ?>
+                                        <span class="badge bg-body-tertiary text-body border me-1 badge-align"><?php echo $default_flag_img; ?><?php echo html($default_lang_upper . ($default_lang_name !== '' ? ' - ' . $default_lang_name : '')); ?></span> <?php echo html($default_tokens[$t_key]); ?>
                                     </div>
                                 <?php endif; ?>
                             </td>

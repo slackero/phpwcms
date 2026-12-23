@@ -30,7 +30,7 @@ if(empty($content["alias"]['alias_ID'])) {
         } else {
             $content['alias_link'] .= '<a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;id=';
             $content['alias_link'] .= $cntresult[0]['acontent_aid'].'&amp;acid='.$content["alias"]['alias_ID'];
-            $content['alias_link'] .= '" target="_blank" class="btn btn-blue btn-sm">'.$wcs_content_type[$cntresult[0]['acontent_type']].'</a>';
+            $content['alias_link'] .= '" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">'.$wcs_content_type[$cntresult[0]['acontent_type']].'</a>';
         }
         $content['alias_link'] .= '</div>';
     }

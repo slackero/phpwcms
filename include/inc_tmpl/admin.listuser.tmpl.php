@@ -123,7 +123,7 @@ if($_SESSION['list_user_page'] > $_userInfo['pages_total']) {
                               <input name="showadmin" id="showadmin" value="1" type="checkbox" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_admin'], 1) ?> />
                           
                       </div>
-                      <label for="showadmin" class="form-control form-control-sm mb-0 cursor-pointer bg-light"><?php echo $BL['be_article_adminuser'] ?? 'Admin User'; ?></label>
+                      <label for="showadmin" class="form-control form-control-sm mb-0 cursor-pointer bg-body-tertiary"><?php echo $BL['be_article_adminuser'] ?? 'Admin User'; ?></label>
                   </div>
               </div>
               <div class="col-sm-auto mb-2 mb-xl-0">
@@ -134,7 +134,7 @@ if($_SESSION['list_user_page'] > $_userInfo['pages_total']) {
                               <input name="showbefe" id="showbefe" value="1" type="checkbox" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_befe'], 1) ?> />
                           
                       </div>
-                      <label for="showbefe" class="form-control form-control-sm mb-0 cursor-pointer bg-light"><?php echo $BL['be_admin_usr_ifsection2'] ?? 'Frontend & Backend'; ?></label>
+                      <label for="showbefe" class="form-control form-control-sm mb-0 cursor-pointer bg-body-tertiary"><?php echo $BL['be_admin_usr_ifsection2'] ?? 'Frontend & Backend'; ?></label>
                   </div>
               </div>
               <div class="col-sm-auto mb-2 mb-xl-0">
@@ -145,7 +145,7 @@ if($_SESSION['list_user_page'] > $_userInfo['pages_total']) {
                               <input name="shownorm" id="shownorm" value="1" type="checkbox" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_norm'], 1) ?> />
                           
                       </div>
-                      <label for="shownorm" class="form-control form-control-sm mb-0 cursor-pointer bg-light"><?php echo $BL['be_admin_usr_ifsection1'] ?? 'Backend'; ?></label>
+                      <label for="shownorm" class="form-control form-control-sm mb-0 cursor-pointer bg-body-tertiary"><?php echo $BL['be_admin_usr_ifsection1'] ?? 'Backend'; ?></label>
                   </div>
               </div>
               <div class="col-sm-auto mb-2 mb-xl-0">
@@ -156,7 +156,7 @@ if($_SESSION['list_user_page'] > $_userInfo['pages_total']) {
                               <input name="showfe" id="showfe" value="1" type="checkbox" onclick="this.form.submit();"<?php is_checked(1, $_userInfo['list_fe'], 1) ?> />
                           
                       </div>
-                      <label for="showfe" class="form-control form-control-sm mb-0 cursor-pointer bg-light"><?php echo $BL['be_admin_usr_ifsection0'] ?? 'Frontend'; ?></label>
+                      <label for="showfe" class="form-control form-control-sm mb-0 cursor-pointer bg-body-tertiary"><?php echo $BL['be_admin_usr_ifsection0'] ?? 'Frontend'; ?></label>
                   </div>
               </div>
           </div>

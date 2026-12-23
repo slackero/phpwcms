@@ -45,7 +45,7 @@ $GLOBALS['BE']['HEADER']['dropzone.js'] = getJavaScriptSourceLink('include/inc_j
     <form action="include/inc_act/act_ftptakeover.php" method="post" name="ftptakeover" id="ftptakeover">
       <div id="filelist" class="table-responsive">
         <table class="table table-hover table-sm table-valign-middle mb-0">
-          <thead class="table-light">
+          <thead class="bg-body-tertiary">
             <tr>
               <th width="40" class="text-center"><?php echo $BL['be_ftptakeover_mark'] ?></th>
               <th><?php echo $BL['be_ftptakeover_available'] ?></th>
@@ -101,7 +101,7 @@ $GLOBALS['BE']['HEADER']['dropzone.js'] = getJavaScriptSourceLink('include/inc_j
 ?>
           </tbody>
 <?php if($fx) { ?>
-          <tfoot class="bg-light border-top">
+          <tfoot class="bg-body-tertiary border-top">
             <tr>
               <td class="text-center align-middle"><input name="toggle" type="checkbox" id="toggle" value="1" title="<?php echo $BL['be_ftptakeover_all'] ?>" /></td>
               <td class="align-middle"><button id="delete-selected-files" type="button" class="btn btn-sm btn-danger py-1" disabled aria-disabled="true"><i class="fa-solid fa-trash-alt me-1"></i><?php echo $BL['be_delete_selected_files'] ?></button></td>

@@ -121,14 +121,14 @@ if($_SESSION['newsletter_page'] < 1) {
       <div class="col"></div>
 
       <div class="col-12 col-sm-auto text-end">
-          <select class="form-select form-select-sm">
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '') ? 'selected ' : ''; ?>><?php echo $BL['be_article_rendering'] ?></option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '5') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=5'">5</option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '10') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=10'">10</option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '25') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=25'">25</option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '50') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=50'">50</option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '100') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=100'">100</option>
-              <option <?php echo ($_SESSION['list_newsletter_count'] == '99999') ? 'selected ' : ''; ?>onClick="window.location = 'phpwcms.php?do=messages&amp;p=3&amp;c=all'"><?php echo $BL['be_ftptakeover_all'] ?></option>
+          <select class="form-select form-select-sm" onchange="if (this.value) window.location = this.value;">
+              <option value=""<?php echo ($_SESSION['list_newsletter_count'] == '') ? ' selected' : ''; ?>><?php echo $BL['be_article_rendering'] ?></option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=5"<?php echo ($_SESSION['list_newsletter_count'] == '5') ? ' selected' : ''; ?>>5</option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=10"<?php echo ($_SESSION['list_newsletter_count'] == '10') ? ' selected' : ''; ?>>10</option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=25"<?php echo ($_SESSION['list_newsletter_count'] == '25') ? ' selected' : ''; ?>>25</option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=50"<?php echo ($_SESSION['list_newsletter_count'] == '50') ? ' selected' : ''; ?>>50</option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=100"<?php echo ($_SESSION['list_newsletter_count'] == '100') ? ' selected' : ''; ?>>100</option>
+              <option value="phpwcms.php?do=messages&amp;p=3&amp;c=all"<?php echo ($_SESSION['list_newsletter_count'] == '99999') ? ' selected' : ''; ?>><?php echo $BL['be_ftptakeover_all'] ?></option>
           </select>
       </div>
     </div>

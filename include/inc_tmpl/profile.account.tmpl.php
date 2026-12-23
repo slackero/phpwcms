@@ -231,7 +231,7 @@ $stored_backup_codes = isset($u_2fa_vars['2fa_backup_codes']) && is_array($u_2fa
         <div class="alert alert-warning border p-3 mb-4">
           <h5 class="alert-heading fw-bold mb-2"><i class="fa-solid fa-key me-1"></i> <?php echo $BL['be_profile_2fa_backup_title'] ?? 'Backup Recovery Codes'; ?></h5>
           <p class="small mb-3"><?php echo $BL['be_profile_2fa_backup_text'] ?? 'Save these single-use recovery codes in a safe place:'; ?></p>
-          <div class="row bg-white p-3 border rounded font-monospace fw-bold mb-2">
+          <div class="row bg-body-tertiary text-body p-3 border rounded font-monospace fw-bold mb-2">
             <?php foreach ($_SESSION['new_2fa_backup_codes'] as $bcode): ?>
               <div class="col-sm-6 col-md-3 py-1"><?php echo html($bcode); ?></div>
             <?php endforeach; ?>
@@ -270,7 +270,7 @@ $stored_backup_codes = isset($u_2fa_vars['2fa_backup_codes']) && is_array($u_2fa
       $qr_svg = PhpwcmsTwoFactor::getQrCodeSvg($otpauth_url, 180);
       ?>
 
-      <div class="border rounded p-4 bg-light">
+      <div class="border rounded p-4 bg-body-tertiary">
         <div class="row">
           <div class="col-md-auto text-center mb-3 mb-md-0">
             <div class="p-2 bg-white border rounded d-inline-block shadow-sm">

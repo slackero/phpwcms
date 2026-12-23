@@ -74,6 +74,7 @@ $_last10_article = _dbQuery($_asql_1);
 
 ?>
 
+<h1 class="visually-hidden"><?php echo html($BL['be_page_title'] ?? 'Dashboard'); ?></h1>
 <div class="dashboard card mb-4">
 <div class="card-header">
 	<div class="row align-items-center">
@@ -95,7 +96,7 @@ $_last10_article = _dbQuery($_asql_1);
 <div class="card-body">
 <div class="table-responsive">
 <table class="table table-sm table-valign-middle mb-0">
-  <thead class="table-light">
+  <thead class="bg-body-tertiary">
   <tr class="bg-grey">
     <th class="text-start home-title"><?php echo $BL['be_article_atitle'] ?></th>
     <th class="text-nowrap home-date"><?php echo $BL['be_cnt_last_edited'] ?></th>
@@ -167,7 +168,7 @@ $_last10_article = _dbQuery($_asql_1);
 <div class="card-body">
 <div class="table-responsive">
 <table class="table table-sm table-valign-middle mb-0">
-  <thead class="table-light">
+  <thead class="bg-body-tertiary">
   <tr class="bg-grey">
     <th style="text-align:left" class="text-nowrap home-type"><?php echo $BL['be_cnt_type'] ?>&nbsp;</th>
     <th style="text-align:left" class="home-title"><?php echo $BL['be_article_atitle'].'/'.$BL['be_profile_label_notes'] ?></th>

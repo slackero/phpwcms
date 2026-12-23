@@ -249,7 +249,7 @@ header('Content-Type: text/html; charset=' . PHPWCMS_CHARSET);
     <title><?php echo $BL['be_page_title'] . ' - ' . PHPWCMS_HOST ?></title>
     <meta charset="<?php echo PHPWCMS_CHARSET ?>">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- phpwcms CSP -->
     <?php echo get_theme_boot_script(); ?>
     <link href="include/inc_css/backend.min.css" rel="stylesheet" type="text/css">
@@ -259,9 +259,11 @@ header('Content-Type: text/html; charset=' . PHPWCMS_CHARSET);
         window.PHPWCMS_CSRF_GET = CSRF_GET_TOKEN;
         window.PHPWCMS_CSRF_POST_NAME = 'csrf_form_token';
         window.PHPWCMS_CSRF_POST_VALUE = <?php echo json_encode(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>;
-        if (localStorage.getItem('phpwcms_sidebar_collapsed') === 'true') {
-            document.documentElement.classList.add('sidebar-collapsed');
-        }
+        try {
+            if (localStorage.getItem('phpwcms_sidebar_collapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        } catch (e) {}
     </script>
 <?php
 
@@ -279,15 +281,16 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
 </head>
 <body<?php echo $body_onload, ' ', PHPWCMS_PASS_IGNORE; ?>><!-- phpwcms BODY_OPEN -->
 <div id="container">
+  <a class="visually-hidden-focusable position-fixed top-0 start-0 m-2 btn btn-primary btn-sm" style="z-index: 2050;" href="#content"><?php echo html($BL['be_skip_to_content']); ?></a>
   <header id="header" class="navbar navbar-expand navbar-static-top">
     <div class="container-fluid px-0 px-sm-3">
       <div id="header-logo" class="navbar-header d-none d-md-flex align-items-center ms-1">
           <?php echo get_brand_logo('navbar-brand', 'phpwcms.php?' . get_token_get_string()); ?>
       </div>
-      <a href="#" id="button-menu" class="d-md-none d-lg-none d-xl-none"><span class="fa-solid fa-bars"></span></a>
+      <a href="#" id="button-menu" class="d-md-none d-lg-none d-xl-none" aria-label="<?php echo html($BL['be_nav_menu']); ?>"><span class="fa-solid fa-bars" aria-hidden="true"></span></a>
       <ul class="nav navbar-nav ms-auto">
         <li class="nav-item">
-            <a class="nav-link" href="<?php echo PHPWCMS_URL ?>" target="_blank">
+            <a class="nav-link" href="<?php echo PHPWCMS_URL ?>" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-eye fa-fw"></i>
                 <span class="d-none d-sm-inline-block"><?php echo $BL['be_func_struct_preview'] ?></span>
             </a>
@@ -307,8 +310,8 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                         echo html($_SESSION['phpwcms_backend_search']);
                     }
                     ?>" class="form-control" />
-                        <button class="btn btn-blue">
-                            <i class="fa-solid fa-search fa-fw"></i>
+                        <button class="btn btn-blue" type="submit" aria-label="<?php echo html($BL['be_fsearch_startsearch']); ?>">
+                            <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
                         </button>
                 </div>
             </form>
@@ -374,9 +377,9 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
             //only access if admin or permission set
             if (!empty($_SESSION['wcs_user_admin']) || in_array($_SESSION['wcs_user_id'], $grouparray['filecent'])) {
                 echo '<li class="nav-item' . $active . '"><a href="#" title="' . html($BL['be_nav_files']) . '"><i class="fa-solid fa-folder-open fa-fw"></i> <span class="nav-label">' . $BL['be_nav_files'] . '</span> <span class="arrow fa-solid fa-angle-down"></span></a> ';
-
+                $subnav = '';
                 if (in_array($_SESSION['wcs_user_id'], $grouparray['filecent'])) {
-                    $subnav = subnavtext($BL['be_subnav_file_center'], 'phpwcms.php?do=files', $p, 0, 0);
+                    $subnav .= subnavtext($BL['be_subnav_file_center'], 'phpwcms.php?do=files', $p, 0, 0);
                 }
                 if (in_array($_SESSION['wcs_user_id'], $grouparray['fileaction'])) {
                     $subnav .= subnavtext($BL['be_subnav_file_actions'], 'phpwcms.php?do=files&amp;p=4', $p, 4, 0);
@@ -400,7 +403,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
             }
 
             //newsletter
-            if (!empty($phpwcms['enable_backend_newsletter']) && in_array($_SESSION['wcs_user_id'], $grouparray['nl'])) {
+            if (!empty($phpwcms['enable_backend_newsletter']) && !empty($_SESSION['wcs_user_admin']) && in_array($_SESSION['wcs_user_id'], $grouparray['nl'])) {
                 $active = $do === 'messages' ? ' active' : '';
                 echo '<li class="nav-item' . $active . '"><a href="#" title="' . html($BL['be_nav_messages']) . '"><i class="fa-solid fa-envelope fa-fw"></i> <span class="nav-label">' . $BL['be_nav_messages'] . '</span> <span class="arrow fa-solid fa-angle-down"></span></a> ';
                 $subnav = '';
@@ -506,7 +509,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
   </nav>
 
 
-  <div id="content">
+  <main id="content">
   {STATUS_MESSAGE}<!--BE_MAIN_CONTENT_START//-->
 <?php
 
@@ -788,7 +791,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
 ?>
 
     <!--BE_MAIN_CONTENT_END//-->
-  </div>
+  </main>
 
   <footer id="footer" class="text-end text-muted px-3 pb-3">
     <?php echo get_backend_footer(); ?>
@@ -802,12 +805,16 @@ forward_to($forward_to_message_center, PHPWCMS_URL. 'phpwcms.php?do=messages', 2
 
 ?>
 <!-- phpwcms BODY_CLOSE -->
-<div id="browserModal" class="modal fade" tabindex="-1" role="dialog">
+<div id="browserModal" class="modal fade" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="browserModalTitle">
   <div class="modal-dialog">
     <!-- Modal content-->
     <div class="modal-content">
+      <div class="modal-header py-2">
+        <h2 class="modal-title h6 mb-0" id="browserModalTitle" data-default-title="<?php echo html($BL['be_nav_files']); ?>"><?php echo html($BL['be_nav_files']); ?></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo html($BL['be_func_struct_close']); ?>"></button>
+      </div>
       <div class="modal-body d-flex align-items-stretch modal-body-iframe">
-        <iframe src="about:blank" id="infobrowser" class="iframe flex-grow-1 border-0" name="infobrowser"></iframe>
+        <iframe src="about:blank" id="infobrowser" class="iframe flex-grow-1 border-0" name="infobrowser" title="<?php echo html($BL['be_nav_files']); ?>"></iframe>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-sm btn-blue" data-bs-dismiss="modal"><?php echo $BL['be_func_struct_close'] ?></button>

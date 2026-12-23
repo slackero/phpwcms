@@ -111,7 +111,7 @@ if($count_user_files) { // If public files exist, list them
                      "|".$pklapp_status."\">".on_off($pklapp_status, "\n".$BL['be_fpublic_user'].": ".$user_naming, 0, 0)."</a>";
 
             // User info row
-            echo "<tr bgcolor=\"#D8E4E9\">\n"; // Open table row
+            echo "<tr class=\"bg-body-secondary\">\n"; // Open table row
             echo "<td width=\"488\" class=\"msglist\">"; // Open cell
             echo $count."<i class=\"fa-solid fa-user\"></i>";
             echo "<strong>".$user_naming."</strong></td>\n"; // Close cell column 1
@@ -142,12 +142,12 @@ if($count_user_files) { // If public files exist, list them
                         echo "</td>\n";
                         echo "<td>";
                         echo "<a href=\"fileinfo.php?public&amp;fid=".$file_row["f_id"];
-                        echo "\" target=\"_blank\" onclick=\"flevPopupLink(this.href,'filedetail','scrollbars=yes,resizable=yes,width=500,height=400',1);return document.MM_returnValue;\">";
+                        echo "\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"flevPopupLink(this.href,'filedetail','scrollbars=yes,resizable=yes,width=500,height=400',1);return document.MM_returnValue;\">";
                         echo $filename."</a>";
                         echo "</td>\n";
                         echo '<td class="text-end text-nowrap px-0">';
-                        echo "<a href=\"include/inc_act/act_download.php?pl=1&dl=".$file_row["f_id"];
-                        echo "\" target=\"_blank\" title=\"".$BL['be_fprivfunc_dlfile'].": ".$filename."\">";
+                        echo "<a href=\"include/inc_act/act_download.php?pl=1&amp;dl=".$file_row["f_id"];
+                        echo "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"".$BL['be_fprivfunc_dlfile'].": ".$filename."\">";
                         echo '<i class="fa-solid fa-download me-1 text-muted" aria-hidden="true"></i></a>';
                         echo "</td>\n";
                         echo "</tr>\n";
@@ -163,7 +163,7 @@ if($count_user_files) { // If public files exist, list them
                                     echo '<tr'.$row_class.'>'."\n";
                                     echo '<td></td>'."\n";
                                     echo '<td colspan="2" class="pt-0 pb-2"><a href="fileinfo.php?public&amp;fid=';
-                                    echo $file_row["f_id"].'" target="_blank" onclick="flevPopupLink(this.href,\'filedetail\',\'scrollbars=';
+                                    echo $file_row["f_id"].'" target="_blank" rel="noopener noreferrer" onclick="flevPopupLink(this.href,\'filedetail\',\'scrollbars=';
                                     echo "yes,resizable=yes,width=500,height=400',1); return document.MM_returnValue;\">";
                                     echo '<img src="'.PHPWCMS_IMAGES . $thumb_image[0] .'" border="0" style="max-height:'.$phpwcms["img_list_height"].'px;max-width:100%;width:auto;height:auto;" '.$thumb_image[3]."></a></td>\n</tr>\n";
                                 }
@@ -171,7 +171,7 @@ if($count_user_files) { // If public files exist, list them
                                 echo '<tr'.$row_class.'>'."\n";
                                 echo '<td></td>'."\n";
                                 echo '<td colspan="2" class="pt-0 pb-2"><a href="fileinfo.php?public&amp;fid=';
-                                echo $file_row["f_id"].'" target="_blank" onclick="flevPopupLink(this.href,\'filedetail\',\'scrollbars=';
+                                echo $file_row["f_id"].'" target="_blank" rel="noopener noreferrer" onclick="flevPopupLink(this.href,\'filedetail\',\'scrollbars=';
                                 echo "yes,resizable=yes,width=500,height=400',1); return document.MM_returnValue;\">";
                                 echo '<img src="'.PHPWCMS_RESIZE_IMAGE.'/'.$phpwcms["img_list_width"].'x'.$phpwcms["img_list_height"].'/'.$file_row["f_hash"].'.'.$file_row["f_ext"].'" style="max-height:'.$phpwcms["img_list_height"].'px;max-width:100%;width:auto;height:auto;">';
                                 echo "</a></td>\n</tr>\n";

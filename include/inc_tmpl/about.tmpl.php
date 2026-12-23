@@ -32,12 +32,12 @@ if (!defined('PHPWCMS_ROOT')) {
         <strong><?php echo html($BL['be_about_version']); ?>:</strong> <?php echo html(PHPWCMS_VERSION); ?> (<?php echo html(PHPWCMS_RELEASE_DATE); ?>, r<?php echo html(PHPWCMS_REVISION); ?>)<br>
 <?php if (is_whitelabel()): ?>
         <?php if ($brand_url = get_brand_url()): ?>
-        <strong><?php echo html($BL['be_about_website']); ?>:</strong> <a href="<?php echo htmlspecialchars($brand_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank"><?php echo htmlspecialchars($brand_url, ENT_QUOTES, 'UTF-8'); ?></a><br>
+        <strong><?php echo html($BL['be_about_website']); ?>:</strong> <a href="<?php echo htmlspecialchars($brand_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($brand_url, ENT_QUOTES, 'UTF-8'); ?></a><br>
         <?php endif; ?>
         <strong><?php echo html($BL['be_about_copyright']); ?>:</strong> <?php echo get_brand_copyright(); ?>
 <?php else: ?>
         <strong><?php echo html($BL['be_about_maintainer']); ?>:</strong> <a href="mailto:og@phpwcms.org">Oliver Georgi</a><br>
-        <strong><?php echo html($BL['be_about_website']); ?>:</strong> <a href="https://www.phpwcms.org" target="_blank">https://www.phpwcms.org</a><br>
+        <strong><?php echo html($BL['be_about_website']); ?>:</strong> <a href="https://www.phpwcms.org" target="_blank" rel="noopener noreferrer">https://www.phpwcms.org</a><br>
         <strong><?php echo html($BL['be_about_copyright']); ?>:</strong> &copy; 2002&ndash;<?php echo date('Y'); ?> Oliver Georgi <?php echo $BL['be_about_contributors']; ?>
 <?php endif; ?>
     </p>
@@ -59,7 +59,7 @@ if (!defined('PHPWCMS_ROOT')) {
         in the hope that it will be useful,
         but WITHOUT ANY WARRANTY; without even the implied warranty of
         MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-        <a href="https://www.fsf.org/licensing/licenses/gpl.html" target="_blank">GNU General Public License</a>
+        <a href="https://www.fsf.org/licensing/licenses/gpl.html" target="_blank" rel="noopener noreferrer">GNU General Public License</a>
         for more details.
     </p>
     <p>

@@ -126,15 +126,15 @@ $count_queue = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'newsletterqueue WHER
   <div class="card-header"><h2><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo $BL['be_newsletter_sendprocess'] ?></h2></div>
   <div class="card-body">
     <table class="table">
-      <tr bgcolor="#DEF9AC">
+      <tr class="table-success">
         <td align="right"><?php echo $BL['be_msg_subject'] ?>:&nbsp;</td>
         <td><?php echo html($newsletter['newsletter_subject']); ?></td>
       </tr>
       <tr><td colspan="2" class="alert-warning"><?php echo $BL['be_newsletter_attention2'] ?></td></tr>
       <tr>
-        <td bgcolor="#F1F3F5" colspan="2"><iframe name="sendframe" width="100%" height="300" scrolling="auto" frameborder="0" id="sendframe"></iframe></td>
+        <td class="bg-body-tertiary" colspan="2"><iframe name="sendframe" width="100%" height="300" scrolling="auto" frameborder="0" id="sendframe" title="<?php echo html($BL['be_newsletter_sendprocess']); ?>"></iframe></td>
       </tr>
-      <tr bgcolor="#E6EAED">
+      <tr class="bg-body-secondary">
         <td align="center" colspan="2">
           <a class="btn btn-danger btn-sm" href="phpwcms.php?do=messages&amp;p=3"><i class="fa-solid fa-times me-1"></i> <?php echo $BL['be_newsletter_button_cancel'] ?></a>
         </td>

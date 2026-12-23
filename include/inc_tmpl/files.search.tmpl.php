@@ -191,7 +191,7 @@ if(isset($search["result"])) {
                 echo '<i class="fa-solid fa-pencil-alt me-1 text-muted"></i></a>';
             }
 
-            echo '<a href="include/inc_act/act_download.php?pl=1&dl='.$file_row["f_id"].'" data-bs-toggle="tooltip" title="'.$BL['be_fprivfunc_dlfile'].': '.$filename.'" target="_blank">';
+            echo '<a href="include/inc_act/act_download.php?pl=1&amp;dl='.$file_row["f_id"].'" data-bs-toggle="tooltip" title="'.$BL['be_fprivfunc_dlfile'].': '.$filename.'" target="_blank" rel="noopener noreferrer">';
             echo '<i class="fa-solid fa-download me-1 text-muted" aria-hidden="true"></i></a>';
 
             if ($has_filedelete_permission || $file_row['f_uid'] == intval($_SESSION['wcs_user_id'])) {

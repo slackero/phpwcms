@@ -99,6 +99,7 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 <html <?php echo get_backend_html_tag_attributes($user_lang); ?>>
 <head>
     <meta charset="<?php echo PHPWCMS_CHARSET ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?php echo $BL['be_articlebrowser_selector']; ?></title>
     <?php echo get_theme_boot_script(); ?>
     <link href="include/inc_css/backend.min.css" rel="stylesheet" type="text/css">
@@ -125,6 +126,17 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
         tr.structarticlecontent:hover {
             background-color: #FFDE01;
             cursor: pointer;
+        }
+
+        [data-bs-theme="dark"] tr.struct:hover > td,
+        [data-bs-theme="dark"] tr.structarticle:hover > td {
+            background-color: #2f3e1e;
+            color: var(--bs-body-color);
+        }
+
+        [data-bs-theme="dark"] tr.structarticlecontent:hover > td {
+            background-color: #4a3f1a;
+            color: var(--bs-body-color);
         }
     </style>
 
@@ -171,7 +183,7 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
     $field_param = ($field !== 'id' ? '&amp;field=' . rawurlencode($field) : '') . ($idtype ? '&amp;idtype=' . rawurlencode($idtype) : '');
     $is_root_open = !empty($_SESSION['structure'][0]);
 
-    $a = '<tr bgcolor="#e8e8e8" class="struct" id="cat-0">';
+    $a = '<tr class="struct bg-row-grey-medium" id="cat-0">';
     $a .= '<td>';
     $a .= '<table class="table-borderless w-100"><tr>';
     $a .= '<td class="text-nowrap">';

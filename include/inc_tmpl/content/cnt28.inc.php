@@ -86,7 +86,7 @@ if (!isset($content['felogin']['felogin_accept_email_login'])) {
         <input name="date_format" type="text" class="form-control form-control-sm" id="date_format" value="<?php echo $content['felogin']['felogin_date_format']; ?>"/>
     </div>
     <div class="col col-form-label">
-        <a href="http://www.php.net/strftime" target="_blank"><i class="fa-solid fa-info-circle text-blue" data-bs-toggle="tooltip" title="PHP strftime"></i></a>
+        <a href="http://www.php.net/strftime" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-info-circle text-blue" data-bs-toggle="tooltip" title="PHP strftime"></i></a>
     </div>
 </div>
 
@@ -96,7 +96,7 @@ if (!isset($content['felogin']['felogin_accept_email_login'])) {
         <input name="locale" type="text" class="form-control form-control-sm" id="locale" value="<?php echo $content['felogin']['felogin_locale']; ?>"/>
     </div>
     <div class="col-sm-auto col-form-label">
-        <a href="http://www.php.net/setlocale" target="_blank"><i class="fa-solid fa-info-circle text-blue" data-bs-toggle="tooltip" title="PHP setlocale"></i></a>
+        <a href="http://www.php.net/setlocale" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-info-circle text-blue" data-bs-toggle="tooltip" title="PHP setlocale"></i></a>
     </div>
     <div class="col-sm-auto col-form-label">
         (de, de_DE)

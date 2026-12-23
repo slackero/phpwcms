@@ -30,7 +30,7 @@ $rssfeed = @unserialize($row['acontent_form'], ['allowed_classes' => false]);
 
 echo '<div class="col-12">';
 if (!empty($rssfeed['rssurl'])) {
-    echo '<a class="me-2" href="' . html($rssfeed['rssurl']) . '" target="_blank" title="' . html($rssfeed['rssurl']) . '">';
+    echo '<a class="me-2" href="' . html($rssfeed['rssurl']) . '" target="_blank" rel="noopener noreferrer" title="' . html($rssfeed['rssurl']) . '">';
     echo '<i class="fa-solid fa-rss"></i></a>';
 }
 if ($cinfo_result !== '') {

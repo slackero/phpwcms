@@ -103,8 +103,8 @@ if($_SESSION["wcs_user_thumb"]) {
 		<div class="modal-dialog" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h2 id="exampleModalLabel">Dateizentrale Hilfe</h2>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					<h2 id="exampleModalLabel"><?php echo html($BL['be_ftab_filehelp']); ?></h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo html($BL['be_func_struct_close']); ?>"></button>
 				</div>
 				<div class="modal-body">
 					<ul class="list-group">

@@ -801,9 +801,9 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'set_new_password'
 }
 
 $reason_types = array(
-    'default' => 'alert-default',
+    'default' => 'alert-secondary',
     'info' => 'alert-info',
-    'error' => 'alert-error',
+    'error' => 'alert-danger',
     'warning' => 'alert-warning',
     'success' => 'alert-success',
     'danger' => 'alert-danger'
@@ -818,7 +818,7 @@ $reason_types = array(
 	<?php echo get_theme_boot_script(); ?>
 	<link href="include/inc_css/backend.min.css" rel="stylesheet" type="text/css">
 	<?php echo get_brand_custom_css(); ?>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<script src="include/inc_js/jquery/jquery-3.8.0.min.js"></script>
 	<script src="include/inc_js/bootstrap.bundle.min.js"></script>
 	<?php echo getJavaScriptTranslations(); ?>
@@ -836,7 +836,7 @@ $reason_types = array(
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" id="themeDropdown" aria-expanded="false" title="<?php echo html($BL['be_theme']); ?>">
                             <i class="theme-icon-active fa-solid fa-adjust fa-fw me-1"></i> <span><?php echo html($BL['be_theme']); ?></span>
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="themeDropdown">
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="themeDropdown">
                             <a class="dropdown-item d-flex align-items-center" href="#" data-set-theme="auto"><i class="fa-solid fa-adjust fa-fw me-2"></i> <?php echo html($BL['be_theme_auto']); ?> <i class="fa-solid fa-check ms-auto theme-check d-none"></i></a>
                             <a class="dropdown-item d-flex align-items-center" href="#" data-set-theme="light"><i class="fa-solid fa-sun fa-fw me-2"></i> <?php echo html($BL['be_theme_light']); ?> <i class="fa-solid fa-check ms-auto theme-check d-none"></i></a>
                             <a class="dropdown-item d-flex align-items-center" href="#" data-set-theme="dark"><i class="fa-solid fa-moon fa-fw me-2"></i> <?php echo html($BL['be_theme_dark']); ?> <i class="fa-solid fa-check ms-auto theme-check d-none"></i></a>
