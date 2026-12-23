@@ -294,7 +294,7 @@ if(isset($_GET["create_group"]) || isset($_GET["u"])) {
           <td class="text-end text-nowrap">
             <div class="btn-group btn-group-sm" role="group" aria-label="group-actions-<?php echo $grouplist['group_id']; ?>">
             <?php if ($grouplist["group_syskey"]) {
-                echo '<button class="btn fa btn-sm visible btn-success disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; min-width: 32px;" data-bs-toggle="tooltip" title="aktivieren/deaktivieren"><i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i></button>';
+                echo '<button type="button" class="btn fa btn-sm visible btn-success disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; min-width: 32px;" data-bs-toggle="tooltip" title="aktivieren/deaktivieren"><i class="fa-solid fa-eye fa-fw" aria-hidden="true"></i></button>';
               } else {
                 echo '<button id="abtngroup'.$grouplist["group_id"].'" class="btn fa btn-sm visible '.($grouplist["group_active"]==0 ? "btn-warning" : "btn-success").'" data-id="'.$grouplist["group_id"].'" data-type="group" data-table="usergroup" data-field="group_active" data-fieldid="group_id" data-bs-toggle="tooltip" title="aktivieren/deaktivieren"><i class="fa-solid '.($grouplist["group_active"]==0 ? "fa-eye-slash" : "fa-eye").' fa-fw" aria-hidden="true"></i></button>';
               }
@@ -304,7 +304,7 @@ if(isset($_GET["create_group"]) || isset($_GET["u"])) {
             ?>" data-bs-toggle="tooltip" href="<?php echo $goto ?>"><i class="fa-solid fa-pencil-alt fa-fw"></i></a>
             </div>
             <?php if ($grouplist["group_syskey"]) {
-            echo '<button class="btn btn-sm btn-danger ms-1 disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5;" title="'.$BL['be_admin_group_ldel'].' '.html($grouplist["group_name"]).'" data-bs-toggle="tooltip"><i class="fa-regular fa-trash-alt fa-fw"></i></button>';
+            echo '<button type="button" class="btn btn-sm btn-danger ms-1 disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5;" title="'.$BL['be_admin_group_ldel'].' '.html($grouplist["group_name"]).'" data-bs-toggle="tooltip"><i class="fa-regular fa-trash-alt fa-fw"></i></button>';
             } else {
             ?>
             <a class="btn btn-sm btn-danger ms-1" role="button" title="<?php echo $BL['be_admin_group_ldel']." ".html($grouplist["group_name"]); ?>" data-bs-toggle="tooltip" href="include/inc_act/act_usergroup.php?del=<?php

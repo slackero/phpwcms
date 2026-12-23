@@ -382,10 +382,10 @@ $(function() {
                   foreach($sbutton as $key => $value) {
                       if($key == 1) {
                           // if 1st content part in list
-                          $sbutton[$key]["top"] = '<button class="btn btn-xs btn-light py-0 px-1" disabled><i class="fa-solid fa-chevron-up fa-fw text-muted" aria-hidden="true"></i></button>';
+                          $sbutton[$key]["top"] = '<button type="button" class="btn btn-xs btn-secondary py-0 px-1" disabled><i class="fa-solid fa-chevron-up fa-fw text-muted" aria-hidden="true"></i></button>';
                       } elseif(isset($sbutton[$key-1]["block"]) && $sbutton[$key-1]["block"] != $sbutton[$key]["block"]) {
                           // if this content part is selected for different block than previous
-                          $sbutton[$key]["top"] = '<button class="btn btn-xs btn-light py-0 px-1" disabled><i class="fa-solid fa-chevron-up fa-fw text-muted" aria-hidden="true"></i></button>';
+                          $sbutton[$key]["top"] = '<button type="button" class="btn btn-xs btn-secondary py-0 px-1" disabled><i class="fa-solid fa-chevron-up fa-fw text-muted" aria-hidden="true"></i></button>';
                       } else {
                           $sbutton[$key]["top"] = "<a class=\"btn btn-xs btn-light py-0 px-1\" href=\"include/inc_act/act_articlecontent.php?sort=".
                           $sbutton[$key]["id"].":".$sbutton[$key-1]["sort"]."|".
@@ -394,10 +394,10 @@ $(function() {
                       }
                       if($key == $sc) {
                           // if this is the last content part in list
-                          $sbutton[$key]["bottom"] = '<button class="btn btn-xs btn-light py-0 px-1" disabled><i class="fa-solid fa-chevron-down fa-fw text-muted" aria-hidden="true"></i></button>';
+                          $sbutton[$key]["bottom"] = '<button type="button" class="btn btn-xs btn-secondary py-0 px-1" disabled><i class="fa-solid fa-chevron-down fa-fw text-muted" aria-hidden="true"></i></button>';
                       } elseif(isset($sbutton[$key+1]["block"]) && $sbutton[$key+1]["block"] != $sbutton[$key]["block"]) {
                           // if this is the last content part in current block and next is different
-                          $sbutton[$key]["bottom"] = '<button class="btn btn-xs btn-light py-0 px-1" disabled><i class="fa-solid fa-chevron-down fa-fw text-muted" aria-hidden="true"></i></button>';
+                          $sbutton[$key]["bottom"] = '<button type="button" class="btn btn-xs btn-secondary py-0 px-1" disabled><i class="fa-solid fa-chevron-down fa-fw text-muted" aria-hidden="true"></i></button>';
                       } else {
                           $sbutton[$key]["bottom"] = "<a class=\"btn btn-xs btn-light py-0 px-1\" href=\"include/inc_act/act_articlecontent.php?sort=".
                           $sbutton[$key]["id"].":".$sbutton[$key+1]["sort"]."|".

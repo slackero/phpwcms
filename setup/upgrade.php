@@ -1956,6 +1956,34 @@ function apply_release_zip(
         if (is_file($manifestPath)) {
             $log('Verifying package integrity via .update-manifest...');
             $manifestContent = (string)@file_get_contents($manifestPath);
+
+            // Verify detached Ed25519 signature when a public key is configured
+            $manifestPublicKey = class_exists('phpwcms_update', false)
+                ? phpwcms_update::resolveManifestPublicKey($conf)
+                : trim((string)($conf['update_manifest_public_key'] ?? $GLOBALS['phpwcms']['update_manifest_public_key'] ?? ''));
+            if ($manifestPublicKey !== '') {
+                $sigPath = $stageRoot . '/.update-manifest.sig';
+                $sigB64 = is_file($sigPath) ? trim((string)@file_get_contents($sigPath)) : '';
+                if (!function_exists('sodium_crypto_sign_verify_detached')) {
+                    throw new RuntimeException('Package signature verification failed: ext-sodium is required.');
+                }
+                if (class_exists('phpwcms_update', false)) {
+                    $signatureValid = phpwcms_update::verifyManifestSignature($manifestContent, $sigB64, $manifestPublicKey);
+                } else {
+                    $pubBytes = base64_decode($manifestPublicKey, true);
+                    $sigBytes = base64_decode($sigB64, true);
+                    $signatureValid = $pubBytes !== false
+                        && $sigBytes !== false
+                        && strlen($pubBytes) === SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES
+                        && strlen($sigBytes) === SODIUM_CRYPTO_SIGN_BYTES
+                        && sodium_crypto_sign_verify_detached($sigBytes, $manifestContent, $pubBytes);
+                }
+                if (!$signatureValid) {
+                    throw new RuntimeException('Package verification failed: invalid or missing .update-manifest.sig.');
+                }
+                $log('✓ Verified Ed25519 signature for .update-manifest.');
+            }
+
             $manifest = parse_update_manifest($manifestContent);
             if (empty($manifest)) {
                 throw new RuntimeException('Package .update-manifest is empty or invalid.');
@@ -2009,6 +2037,7 @@ function apply_release_zip(
             '.htaccess',
             'robots.txt',
             '.update-manifest',
+            '.update-manifest.sig',
         ];
         if ($filePathRel !== '') {
             $skipPaths[] = $filePathRel . '/';

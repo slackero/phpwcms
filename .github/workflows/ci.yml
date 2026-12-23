@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - v2-dev
+  pull_request:
+    branches:
+      - v2-dev
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mysqli, gd, intl, zip, mbstring, bcmath, sodium
+          coverage: none
+
+      - name: Lint PHP files
+        run: |
+          git ls-files '*.php' ':!include/vendor/**' | xargs -r -n1 -P4 php -l > /dev/null
+
+      - name: Run core and update tests
+        run: |
+          set -euo pipefail
+          for t in tests/core/*.php tests/update/*.php; do
+            echo "--- $t ---"
+            php "$t"
+          done
+
+      - name: Run PHPStan
+        run: php -d memory_limit=2G include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon --no-progress

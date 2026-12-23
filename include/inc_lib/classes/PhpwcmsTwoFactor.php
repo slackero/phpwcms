@@ -75,7 +75,7 @@ class PhpwcmsTwoFactor
             return false;
         }
 
-        $timestamp = self::getInstance()->verifyKeyNewer($secret, $code, $oldTimestamp, $discrepancy, $currentTime);
+        $timestamp = self::getInstance()->verifyKeyNewer($secret, $code, $oldTimestamp ?? 0, $discrepancy, $currentTime);
         if ($timestamp === false) {
             return false;
         }

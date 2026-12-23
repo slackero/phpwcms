@@ -1442,7 +1442,7 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
                 $entries = _dbQuery('SELECT COUNT(*) FROM '.DB_PREPEND.'formresult WHERE formresult_pid='.$content['id'], 'COUNT');
                 if($entries > 0):
                     ?>
-                    <button id="cform_result_download" class="btn btn-success text-nowrap" onclick="window.open('<?php echo $result_download_link; ?>', '_new');" class="p-3">
+                    <button type="button" id="cform_result_download" class="btn btn-success text-nowrap p-3" onclick="window.open('<?php echo $result_download_link; ?>', '_blank', 'noopener,noreferrer');">
                         <i class="fa-solid fa-file-excel text-light"></i>
                         <?php echo $BL['be_cnt_download']; ?>
                         <span class="badge rounded-pill bg-body-tertiary text-body border"><?php echo $entries; ?></span>

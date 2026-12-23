@@ -11,29 +11,45 @@ if ($gs_version === '') {
     exit(1);
 }
 
-$test_file = sys_get_temp_dir() . '/im-policy-check.pdf';
-file_put_contents($test_file, "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
+$objects = [
+    1 => '<< /Type /Catalog /Pages 2 0 R >>',
+    2 => '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    3 => '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 10 10] >>',
+];
 
+$pdf = "%PDF-1.4\n";
+$offsets = [];
+foreach ($objects as $num => $body) {
+    $offsets[$num] = strlen($pdf);
+    $pdf .= $num . " 0 obj\n" . $body . "\nendobj\n";
+}
+$xref_offset = strlen($pdf);
+$pdf .= "xref\n0 " . (count($objects) + 1) . "\n";
+$pdf .= "0000000000 65535 f \n";
+foreach ($offsets as $offset) {
+    $pdf .= sprintf("%010d 00000 n \n", $offset);
+}
+$pdf .= "trailer\n<< /Size " . (count($objects) + 1) . " /Root 1 0 R >>\n";
+$pdf .= "startxref\n" . $xref_offset . "\n%%EOF\n";
+
+$test_file = sys_get_temp_dir() . '/im-policy-check.pdf';
+if (file_put_contents($test_file, $pdf) === false) {
+    fwrite(STDERR, "Could not write temporary PDF test file: " . $test_file . "\n");
+    exit(1);
+}
+
+$error = '';
 try {
     $im = new Imagick();
     $im->readImage($test_file);
     $im->clear();
 } catch (Throwable $e) {
-    $message = $e->getMessage();
-    // A minimal malformed PDF may fail inside the Ghostscript delegate; that is
-    // fine and proves the delegate was invoked. Any other failure — policy
-    // denial, missing decode delegate, missing Imagick extension — is fatal.
-    $delegate_error = false;
-    foreach (['DelegateFailed', 'FailedToExecuteCommand', 'Postscript delegate failed'] as $needle) {
-        if (stripos($message, $needle) !== false) {
-            $delegate_error = true;
-            break;
-        }
-    }
-    if (!$delegate_error) {
-        fwrite(STDERR, $message . PHP_EOL);
-        exit(1);
-    }
+    $error = $e->getMessage();
 } finally {
     @unlink($test_file);
+}
+
+if ($error !== '') {
+    fwrite(STDERR, $error . PHP_EOL);
+    exit(1);
 }

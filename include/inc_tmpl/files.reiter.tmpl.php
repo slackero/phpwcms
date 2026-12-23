@@ -109,75 +109,75 @@ if($_SESSION["wcs_user_thumb"]) {
 				<div class="modal-body">
 					<ul class="list-group">
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-plus"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-plus"></i></button>
 							<?php echo $BL['be_ftabhelp_add'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-upload"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-upload"></i></button>
 							<?php echo $BL['be_ftabhelp_upload'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-bars"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-bars"></i></button>
 							<?php echo $BL['be_ftabhelp_disablethumb'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-image"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-image"></i></button>
 							<?php echo $BL['be_ftabhelp_enablethumb'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-pencil-alt"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-pencil-alt"></i></button>
 							<?php echo $BL['be_ftabhelp_edit'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-link text-body btn-sm me-2"><i class="fa-solid fa-fw fa-cut"></i></button>
+							<button type="button" class="btn btn-link text-body btn-sm me-2"><i class="fa-solid fa-fw fa-cut"></i></button>
 							<?php echo $BL['be_ftabhelp_cut'] ?>
 						</li>
 						<!--<li class="list-group-item p-1">
-							<button class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-cut"></i></button>
+							<button type="button" class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-cut"></i></button>
 							<?php echo $BL['be_ftabhelp_cutmark'] ?>
 						</li>-->
 						<li class="list-group-item p-1">
-							<button class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-arrow-down"></i></button>
+							<button type="button" class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-arrow-down"></i></button>
 							<?php echo $BL['be_ftabhelp_paste'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-link text-body btn-sm me-2"><i class="fa-solid fa-fw fa-download"></i></button>
+							<button type="button" class="btn btn-link text-body btn-sm me-2"><i class="fa-solid fa-fw fa-download"></i></button>
 							<?php echo $BL['be_ftabhelp_download'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-link text-body btn-sm me-2"><i class="fa-regular fa-fw fa-trash-alt"></i></button>
+							<button type="button" class="btn btn-link text-body btn-sm me-2"><i class="fa-regular fa-fw fa-trash-alt"></i></button>
 							<?php echo $BL['be_ftabhelp_delete'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-link text-body btn-sm me-2" disabled><i class="fa-regular fa-fw fa-trash-alt"></i></button>
+							<button type="button" class="btn btn-link text-body btn-sm me-2" disabled><i class="fa-regular fa-fw fa-trash-alt"></i></button>
 							<?php echo $BL['be_ftabhelp_cantdelete'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-arrow-up"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-arrow-up"></i></button>
 							<?php echo $BL['be_ftabhelp_restore'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2" href="#"><i class="fa-solid fa-fw fa-folder"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-folder"></i></button>
 							<?php echo $BL['be_ftabhelp_closefolder'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-blue btn-sm me-2" href="#"><i class="fa-solid fa-fw fa-folder-open"></i></button>
+							<button type="button" class="btn btn-blue btn-sm me-2"><i class="fa-solid fa-fw fa-folder-open"></i></button>
 							<?php echo $BL['be_ftabhelp_openfolder'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-success btn-sm me-2" href="#"><i class="fa-solid fa-fw fa-eye"></i></button>
+							<button type="button" class="btn btn-success btn-sm me-2"><i class="fa-solid fa-fw fa-eye"></i></button>
 							<?php echo $BL['be_ftabhelp_active'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-danger btn-sm me-2" href="#"><i class="fa-solid fa-fw fa-eye-slash"></i></button>
+							<button type="button" class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-eye-slash"></i></button>
 							<?php echo $BL['be_ftabhelp_inactive'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-success btn-sm" href="#"><i class="fa-solid fa-fw fa-unlock"></i></button>
+							<button type="button" class="btn btn-success btn-sm"><i class="fa-solid fa-fw fa-unlock"></i></button>
 							<?php echo $BL['be_ftabhelp_public'] ?>
 						</li>
 						<li class="list-group-item p-1">
-							<button class="btn btn-danger btn-sm me-2" href="#"><i class="fa-solid fa-fw fa-lock"></i></button>
+							<button type="button" class="btn btn-danger btn-sm me-2"><i class="fa-solid fa-fw fa-lock"></i></button>
 							<?php echo $BL['be_ftabhelp_private'] ?>
 						</li>
 					</ul>

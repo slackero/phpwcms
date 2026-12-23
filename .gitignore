@@ -95,7 +95,9 @@ node_modules/
 /release
 
 # local build output and scratch artifacts (release package, previews, extracted assets)
-/build/
+/build/*
+!/build/make-release.sh
+!/build/sign-manifest.php
 
 # private storage (host-side path used by docker/manual installs)
 /phpwcms-storage/

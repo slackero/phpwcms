@@ -89,11 +89,11 @@ if(!empty($content['poll_form']['choice']) && is_array($content['poll_form']['ch
 						echo $img_name . "</option>\n";
 
 						if($imgx == 4) {
-							$img_thumbs .= '<br /><img src="img/leer.gif" alt="" width="1" height="2"><br />';
+							$img_thumbs .= '<br />';
 							$imgx = 0;
 						}
 						if($imgx) {
-							$img_thumbs .= '<img src="img/leer.gif" alt="" width="2" height="1" />';
+							$img_thumbs .= ' ';
 						}
 						$img_thumbs .= '<img src="'.$thumb_image['src'].'" '.$thumb_image[3].' alt="'.$img_name.'" title="'.$img_name.'" />';
 

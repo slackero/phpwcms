@@ -343,7 +343,7 @@ initJsAutocompleter();
   <div class="col">
     <div class="form-check form-check-inline">
 			<input class="form-check-input ms-sm-3" type="checkbox" name="teaser_filter_category_by_tags" id="filter_category_by_tags" value="1"<?php if($content['alink']['filter_tags'] !== null) echo ' checked="checked"'; ?> />
-			<label class="form-check-label" for="filter_category_by_tags"><?php echo $BL['be_filter_with_tags'] ?><button class="btn btn-blue btn-sm ms-sm-1" name="Submit"><i class="fa-solid fa-search"></i></button></label>
+			<label class="form-check-label" for="filter_category_by_tags"><?php echo $BL['be_filter_with_tags'] ?><button type="submit" class="btn btn-blue btn-sm ms-sm-1" name="Submit"><i class="fa-solid fa-search" aria-hidden="true"></i></button></label>
     </div>
   </div>
 </div>

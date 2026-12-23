@@ -249,7 +249,7 @@ if(isset($template_default['settings']['imagespecial_custom_fields']) && is_arra
 <div class="form-group align-items-center row g-2">
     <label class="col-sm-2 col-form-label text-end"><?php echo $BL['be_ctype_images'] ?></label>
     <div class="col">
-        <button class="btn btn-blue btn-sm" onclick="return addNewImage('top');">
+        <button type="button" class="btn btn-blue btn-sm" onclick="return addNewImage('top');">
            <i class="fa-solid fa-plus"></i> <?php echo $BL['be_cnt_image'] ?> <?php echo $BL['be_article_cnt_add'] ?>
         </button>
     </div>
@@ -623,7 +623,7 @@ if (count($content['image_special']['images'])) {
 <div class="form-group align-items-center row g-2 mb-3">
     <label class="col-sm-2 col-form-label text-end"><?php echo $BL['be_ctype_images'] ?></label>
     <div class="col">
-        <button id="btn_add_image_bottom" class="btn btn-blue btn-sm" onclick="return addNewImage('bottom');">
+        <button type="button" id="btn_add_image_bottom" class="btn btn-blue btn-sm" onclick="return addNewImage('bottom');">
            <i class="fa-solid fa-plus"></i> <?php echo $BL['be_cnt_image'] ?> <?php echo $BL['be_article_cnt_add'] ?>
         </button>
     </div>

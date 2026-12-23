@@ -356,7 +356,7 @@ $(function () {
             '</div>' +
         '</div>' +
         '<div class="flex-shrink-0 ms-2">' +
-            '<button class="btn btn-outline-danger py-1 px-3" data-dz-remove><i class="fa-solid fa-times me-1"></i><?php echo str_replace("'", "\\'", $BL["be_newsletter_button_cancel"]); ?></button>' +
+            '<button type="button" class="btn btn-outline-danger py-1 px-3" data-dz-remove><i class="fa-solid fa-times me-1"></i><?php echo str_replace("'", "\\'", $BL["be_newsletter_button_cancel"]); ?></button>' +
         '</div>' +
     '</div>';
 

@@ -64,8 +64,20 @@ fi
 # Generate the manifest INSIDE the stage, docroot-relative paths, excluding
 # itself from the listing. It is still included in the zip (zip . below) so the
 # engine's verifyZip can read it.
-( cd "$STAGE" && find . -type f ! -name '.update-manifest' | sed 's|^\./||' | sort \
+( cd "$STAGE" && find . -type f ! -name '.update-manifest' ! -name '.update-manifest.sig' | sed 's|^\./||' | sort \
   | while read -r f; do echo "$(shasum -a 256 "$f" | cut -d' ' -f1)  $f"; done > .update-manifest )
+
+# Sign .update-manifest with a detached Ed25519 signature when PHPWCMS_SIGNING_KEY is provided.
+# Note: runtime verification stays opt-in until phpwcms_update::MANIFEST_PUBLIC_KEY
+# (or $phpwcms['update_manifest_public_key']) is configured with the matching public key.
+if [ -n "${PHPWCMS_SIGNING_KEY:-}" ]; then
+  PHP_BIN="${PHP_BIN:-$(command -v php8 || command -v php || true)}"
+  if [ -z "$PHP_BIN" ]; then
+    echo "PHP CLI (php8 or php) not found; cannot sign manifest" >&2
+    exit 1
+  fi
+  "$PHP_BIN" "$ROOT/build/sign-manifest.php" "$STAGE/.update-manifest"
+fi
 
 # Zip from INSIDE the stage so entries are docroot-rooted (no phpwcms/ top dir).
 mkdir -p "$ROOT/release"

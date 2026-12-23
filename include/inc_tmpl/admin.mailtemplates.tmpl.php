@@ -345,7 +345,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                                             <i class="fa-solid <?php echo $is_active ? 'fa-eye' : 'fa-eye-slash'; ?> fa-fw"></i>
                                         </a>
                                     <?php else: ?>
-                                        <button class="btn btn-sm btn-success disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; height: 28px; min-width: 32px;" data-bs-toggle="tooltip" title="<?php echo html($BL['be_active'] ?? 'Active'); ?>">
+                                        <button type="button" class="btn btn-sm btn-success disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; height: 28px; min-width: 32px;" data-bs-toggle="tooltip" title="<?php echo html($BL['be_active'] ?? 'Active'); ?>">
                                             <i class="fa-solid fa-eye fa-fw"></i>
                                         </button>
                                     <?php endif; ?>
@@ -368,7 +368,7 @@ $current_flag_img = get_language_flag_img($current_lang, 'me-1');
                                         <i class="fa-solid fa-rotate-left fa-fw"></i>
                                     </a>
                                 <?php else: ?>
-                                    <button class="btn btn-danger btn-sm ms-1 disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; height: 28px; min-width: 32px;" data-bs-toggle="tooltip" title="<?php echo html($BL['be_admin_mail_reset_default'] ?? 'Reset to default'); ?>">
+                                    <button type="button" class="btn btn-danger btn-sm ms-1 disabled" disabled aria-disabled="true" style="pointer-events: none; opacity: 0.5; height: 28px; min-width: 32px;" data-bs-toggle="tooltip" title="<?php echo html($BL['be_admin_mail_reset_default'] ?? 'Reset to default'); ?>">
                                         <i class="fa-solid fa-rotate-left fa-fw"></i>
                                     </button>
                                 <?php endif; ?>

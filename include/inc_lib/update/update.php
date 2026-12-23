@@ -16,7 +16,8 @@ class phpwcms_update
     // the backend updater: it holds setup.conf.inc.php with local credentials
     // and the running upgrade script must not replace itself mid-run.
     public const SKIP_PATHS = ['include/config/', 'filearchive/', 'content/', 'upload/', 'setup/'];
-    public const SKIP_FILES = ['.htaccess', 'robots.txt', '.update-manifest'];
+    public const SKIP_FILES = ['.htaccess', 'robots.txt', '.update-manifest', '.update-manifest.sig'];
+    public const MANIFEST_PUBLIC_KEY = ''; // Base64-encoded Ed25519 public key for detached .update-manifest.sig verification
     public const MAINTENANCE_FLAG = 'update/maintenance.flag';
     public const STALE_FLAG_SECONDS = 900; // 15 min
     public const MIN_FREE_DISK_BYTES = 10 * 1024 * 1024; // rough preflight floor
@@ -28,18 +29,22 @@ class phpwcms_update
     private int $updateId = 0;
     private string $backupDir = '';
     private string $zipPath = '';
+    private string $manifestPublicKey = '';
 
     /**
-     * @param int    $userId  id of the admin triggering the update
-     * @param string $zipPath optional local release zip. When non-empty, run()
-     *                        skips the GitHub fetch/download and applies this zip
-     *                        directly (used by the e2e harness / offline installs).
-     *                        Default behavior is unchanged.
+     * @param int    $userId            id of the admin triggering the update
+     * @param string $zipPath           optional local release zip. When non-empty, run()
+     *                                  skips the GitHub fetch/download and applies this zip
+     *                                  directly (used by the e2e harness / offline installs).
+     *                                  Default behavior is unchanged.
+     * @param string $manifestPublicKey optional base64 Ed25519 public key overriding
+     *                                  MANIFEST_PUBLIC_KEY (used by tests / custom deployments).
      */
-    public function __construct(int $userId, string $zipPath = '')
+    public function __construct(int $userId, string $zipPath = '', string $manifestPublicKey = '')
     {
         $this->userId = $userId;
         $this->zipPath = $zipPath;
+        $this->manifestPublicKey = $manifestPublicKey !== '' ? trim($manifestPublicKey) : self::resolveManifestPublicKey();
         $this->workDir = PHPWCMS_TEMP . 'update/';
         $this->logFile = $this->workDir . 'update.log';
         if (!is_dir($this->workDir)) {
@@ -422,6 +427,13 @@ class phpwcms_update
             $zip->close();
             throw new RuntimeException('Release zip missing .update-manifest.');
         }
+        if ($this->manifestPublicKey !== '') {
+            $signature = $zip->getFromName('.update-manifest.sig');
+            if ($signature === false || !self::verifyManifestSignature($manifestContent, $signature, $this->manifestPublicKey)) {
+                $zip->close();
+                throw new RuntimeException('Release manifest signature verification failed.');
+            }
+        }
         $manifest = self::parseManifest($manifestContent);
         if ($manifest === []) {
             $zip->close();
@@ -436,6 +448,53 @@ class phpwcms_update
             throw new RuntimeException('Release version mismatch: zip has ' . $m[1] . ', release says ' . $release['version'] . '.');
         }
         return $manifest;
+    }
+
+    /**
+     * Resolve the Ed25519 public key for manifest signature verification.
+     * Same precedence as the standalone setup upgrader: setup config ($conf),
+     * then runtime configuration ($phpwcms), then MANIFEST_PUBLIC_KEY.
+     */
+    public static function resolveManifestPublicKey(?array $conf = null): string
+    {
+        $conf = $conf ?? ($GLOBALS['conf'] ?? []);
+        $candidates = [
+            $conf['update_manifest_public_key'] ?? null,
+            $GLOBALS['phpwcms']['update_manifest_public_key'] ?? null,
+            self::MANIFEST_PUBLIC_KEY,
+        ];
+        foreach ($candidates as $candidate) {
+            $candidate = trim((string)$candidate);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Verify a detached Ed25519 signature (base64) over raw .update-manifest bytes.
+     */
+    public static function verifyManifestSignature(string $manifestContent, ?string $signatureB64, ?string $publicKeyB64 = null): bool
+    {
+        $keyB64 = trim((string)($publicKeyB64 ?? self::MANIFEST_PUBLIC_KEY));
+        if ($keyB64 === '' || $signatureB64 === null || trim($signatureB64) === '') {
+            return false;
+        }
+        if (!function_exists('sodium_crypto_sign_verify_detached')) {
+            return false;
+        }
+        $publicKey = base64_decode($keyB64, true);
+        $signature = base64_decode(trim($signatureB64), true);
+        if ($publicKey === false || $signature === false) {
+            return false;
+        }
+        if (strlen($publicKey) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES || strlen($signature) !== SODIUM_CRYPTO_SIGN_BYTES) {
+            return false;
+        }
+
+        return sodium_crypto_sign_verify_detached($signature, $manifestContent, $publicKey);
     }
 
     private function extract(string $zipPath, array $manifest): string
