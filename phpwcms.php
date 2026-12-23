@@ -44,12 +44,7 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 
 // check against user's language
-$BE['LANG'] = 'en';
-if(!empty($_SESSION['wcs_user_lang'])
-   && preg_match('/^[a-z]{2}(-[a-z]{2})?$/i', $_SESSION['wcs_user_lang'])
-   && is_dir(PHPWCMS_ROOT.'/include/inc_lang/backend/'. strtolower($_SESSION['wcs_user_lang']))) {
-    $BE['LANG'] = $_SESSION['wcs_user_lang'];
-}
+$BE['LANG'] = get_backend_user_lang();
 
 checkLogin();
 validate_csrf_tokens();
@@ -57,20 +52,10 @@ define('CSRF_GET_TOKEN', get_token_get_string());
 
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/default.backend.inc.php';
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php'; //load default language EN
+load_backend_lang(true);
 include_once PHPWCMS_ROOT. '/include/inc_lang/code.lang.inc.php';
 
 $BL['modules'] = [];
-
-if(!empty($_SESSION['wcs_user_lang_custom'])) {
-    //use custom lang if available -> was set in login.php
-    $BL['merge_lang_array'][0]      = $BL['be_admin_optgroup_label'];
-    $BL['merge_lang_array'][1]      = $BL['be_cnt_field'];
-    include PHPWCMS_ROOT.'/include/inc_lang/backend/'. $BE['LANG'] .'/lang.inc.php';
-    $BL['be_admin_optgroup_label']  = array_merge($BL['merge_lang_array'][0], $BL['be_admin_optgroup_label']);
-    $BL['be_cnt_field']             = array_merge($BL['merge_lang_array'][1], $BL['be_cnt_field']);
-    unset($BL['merge_lang_array']);
-}
 
 $BL = apply_brand_replacements($BL);
 

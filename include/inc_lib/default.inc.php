@@ -276,7 +276,7 @@ if (!phpwcms_storage_ensure(PHPWCMS_STORAGE_ROOT . 'tmp/', 0700)) {
 }
 define('PHPWCMS_CONTENT', PHPWCMS_ROOT . '/' . $phpwcms['content_path']);
 define('PHPWCMS_THUMB', PHPWCMS_CONTENT . $phpwcms['cimage_path']);
-define('PHPWCMS_RSS', PHPWCMS_CONTENT . 'rss');
+define('PHPWCMS_RSS', PHPWCMS_CONTENT . 'rss/');
 define('PHPWCMS_STORAGE', PHPWCMS_ROOT . $phpwcms['file_path']);
 define('LF', "\n");  //global new line Feed
 define('FEUSER_REGKEY', empty($phpwcms['feuser_regkey']) ? 'FEUSER' : $phpwcms['feuser_regkey']);
@@ -1092,6 +1092,8 @@ function headerRedirect($target = '', $type = 0, $session_close = true) {
 
 function _initSession() {
     if (session_status() === PHP_SESSION_NONE) {
+        @ini_set('session.use_strict_mode', '1');
+        @ini_set('session.use_only_cookies', '1');
         session_name(PHPWCMS_SESSION_NAME);
     }
     $GLOBALS['phpwcms']['session_cookie_params'] = session_get_cookie_params();
@@ -1280,22 +1282,17 @@ function getRemoteIP() {
     // in place this heuristic is deliberately disabled, so only listed peers
     // are believed.
     if (empty($trusted)) {
-        $candidates = array();
+        // Walk X-Forwarded-For from the right (closest hop appended by the local
+        // proxy) and ignore client-supplied HTTP_CLIENT_IP to avoid spoofing the
+        // leftmost entry.
         if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-            $candidates = array_map('trim', explode(',', (string) $_SERVER['HTTP_X_FORWARDED_FOR']));
-        }
-        if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
-            $candidates[] = $_SERVER['HTTP_CLIENT_IP'];
-        }
+            $candidates = array_reverse(array_map('trim', explode(',', (string) $_SERVER['HTTP_X_FORWARDED_FOR'])));
+            foreach ($candidates as $candidate) {
+                if (filter_var($candidate, FILTER_VALIDATE_IP)) {
+                    define('REMOTE_IP', $candidate);
 
-        // every accepted value must be a real IP address, so a forged header
-        // can never inject arbitrary strings used for logging, DB storage or
-        // output
-        foreach ($candidates as $candidate) {
-            if (filter_var($candidate, FILTER_VALIDATE_IP)) {
-                define('REMOTE_IP', $candidate);
-
-                return $candidate;
+                    return $candidate;
+                }
             }
         }
     }
@@ -1643,7 +1640,9 @@ function destroyBackendSessionData() {
         $_SESSION['wcs_user_thumb'],
         $_SESSION['wcs_user_cp'],
         $_SESSION['wcs_allowed_cp'],
-        $_SESSION['phpwcms_version_check']
+        $_SESSION['phpwcms_version_check'],
+        $_SESSION['csrf_form_token'],
+        $_SESSION['cached_unique_tokens']
     );
 }
 
@@ -1651,7 +1650,7 @@ function checkLoginCount() {
     $check = 0;
     if (!empty($_SESSION['wcs_user'])) {
         $sql = 'SELECT COUNT(*) FROM ' . DB_PREPEND . 'userlog WHERE logged_user=' . _dbEscape($_SESSION['wcs_user']) . ' AND logged_in=1';
-        if (!PHPWCMS_GDPR_MODE && !empty($phpwcms['Login_IPcheck'])) {
+        if (!PHPWCMS_GDPR_MODE && !empty($GLOBALS['phpwcms']['Login_IPcheck'])) {
             $sql .= ' AND logged_ip=' . _dbEscape(getRemoteIP());
         }
         $check = _dbCount($sql);
@@ -2428,31 +2427,50 @@ function get_login_file() {
 }
 
 /**
- * Encrypt string
+ * Encrypt string using AES-256-CBC + HMAC-SHA256 (Encrypt-then-MAC over IV + ciphertext,
+ * separate HKDF-derived keys).
  */
 function phpwcms_encrypt($plaintext, $password = PHPWCMS_USER_KEY) {
-    $key = hash('sha256', $password, true);
-    $iv = openssl_random_pseudo_bytes(16);
-    $ciphertext = openssl_encrypt($plaintext, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
-    $hash = hash_hmac('sha256', $ciphertext, $key, true);
+    $master = hash('sha256', (string)$password, true);
+    $enc_key = hash_hmac('sha256', 'phpwcms-enc', $master, true);
+    $mac_key = hash_hmac('sha256', 'phpwcms-mac', $master, true);
+    $iv = random_bytes(16);
+    $ciphertext = openssl_encrypt((string)$plaintext, 'AES-256-CBC', $enc_key, OPENSSL_RAW_DATA, $iv);
+    if ($ciphertext === false) {
+        return '';
+    }
+    $hash = hash_hmac('sha256', $iv . $ciphertext, $mac_key, true);
 
     return $iv . $hash . $ciphertext;
 }
 
 /**
- * Decrypt string
+ * Decrypt string encrypted by phpwcms_encrypt().
  */
 function phpwcms_decrypt($crypttext, $password = PHPWCMS_USER_KEY) {
+    if (!is_string($crypttext) || strlen($crypttext) < 48) {
+        return null;
+    }
     $iv = substr($crypttext, 0, 16);
     $hash = substr($crypttext, 16, 32);
     $ciphertext = substr($crypttext, 48);
-    $key = hash('sha256', $password, true);
+    $master = hash('sha256', (string)$password, true);
+    $enc_key = hash_hmac('sha256', 'phpwcms-enc', $master, true);
+    $mac_key = hash_hmac('sha256', 'phpwcms-mac', $master, true);
 
-    if (hash_hmac('sha256', $ciphertext, $key, true) !== $hash) {
-        return null;
+    if (hash_equals(hash_hmac('sha256', $iv . $ciphertext, $mac_key, true), $hash)) {
+        $plaintext = openssl_decrypt($ciphertext, 'AES-256-CBC', $enc_key, OPENSSL_RAW_DATA, $iv);
+        return $plaintext === false ? null : $plaintext;
     }
 
-    return openssl_decrypt($ciphertext, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
+    // Legacy format (pre-hardening): key = sha256(password), MAC over ciphertext only
+    $legacy_key = hash('sha256', (string)$password, true);
+    if (hash_equals(hash_hmac('sha256', $ciphertext, $legacy_key, true), $hash)) {
+        $plaintext = openssl_decrypt($ciphertext, 'AES-256-CBC', $legacy_key, OPENSSL_RAW_DATA, $iv);
+        return $plaintext === false ? null : $plaintext;
+    }
+
+    return null;
 }
 
 /**

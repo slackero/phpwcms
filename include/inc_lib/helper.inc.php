@@ -187,6 +187,74 @@ function sanitize_language_code($code) {
 	return '';
 }
 
+/**
+ * Resolve the current backend user's language code from the session.
+ *
+ * Returns a sanitized code whose backend language file exists, falling back to
+ * the two-letter base language and finally to "en".
+ */
+function get_backend_user_lang($raw_lang = null) {
+	if($raw_lang === null) {
+		$raw_lang = !empty($_SESSION['wcs_user_lang']) && is_string($_SESSION['wcs_user_lang'])
+			? $_SESSION['wcs_user_lang']
+			: '';
+	}
+	$lang = sanitize_language_code($raw_lang);
+	if($lang !== '' && is_file(PHPWCMS_ROOT . '/include/inc_lang/backend/' . $lang . '/lang.inc.php')) {
+		return $lang;
+	}
+	if($lang !== '' && str_contains($lang, '-')) {
+		$base = substr($lang, 0, 2);
+		if(is_file(PHPWCMS_ROOT . '/include/inc_lang/backend/' . $base . '/lang.inc.php')) {
+			return $base;
+		}
+	}
+	return 'en';
+}
+
+/**
+ * Load the backend language files for the current user.
+ *
+ * Always loads the English base language first and then includes the custom
+ * user language file when enabled in the session. With $merge_lang_arrays the
+ * custom language may extend the admin optgroup label and field arrays.
+ *
+ * @param bool        $merge_lang_arrays Merge custom language array keys with the EN base
+ * @param string|null $raw_lang          Explicit language code instead of session value
+ *
+ * @return string Resolved language code
+ */
+function load_backend_lang($merge_lang_arrays = false, $raw_lang = null) {
+	global $BL;
+
+	$lang = get_backend_user_lang($raw_lang);
+	include PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
+
+	// Sessions created before wcs_user_lang_custom existed fall back to the
+	// custom language when a valid file is available.
+	$custom_lang_enabled = $raw_lang !== null
+		|| !isset($_SESSION['wcs_user_lang_custom'])
+		|| !empty($_SESSION['wcs_user_lang_custom']);
+
+	if($custom_lang_enabled && $lang !== 'en') {
+		$lang_file = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $lang . '/lang.inc.php';
+		if(is_file($lang_file)) {
+			if($merge_lang_arrays) {
+				$BL['merge_lang_array'][0] = $BL['be_admin_optgroup_label'];
+				$BL['merge_lang_array'][1] = $BL['be_cnt_field'];
+				include $lang_file;
+				$BL['be_admin_optgroup_label'] = array_merge($BL['merge_lang_array'][0], $BL['be_admin_optgroup_label']);
+				$BL['be_cnt_field']            = array_merge($BL['merge_lang_array'][1], $BL['be_cnt_field']);
+				unset($BL['merge_lang_array']);
+			} else {
+				include $lang_file;
+			}
+		}
+	}
+
+	return $lang;
+}
+
 function get_language_flag_img($code, $extra_class = '') {
 	$code = sanitize_language_code($code);
 	if(empty($code)) {

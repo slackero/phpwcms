@@ -284,8 +284,10 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         $a .= '<div class="dropdown-menu" aria-labelledby="dropdownAcontentLink'.$article[$akey]["article_id"].'">';
         $a .= '<h6 class="dropdown-header">'.$at.'</h6>';
         //copy article
-        $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;acopy='.$article[$akey]["article_id"].'">';
-        $a .= '<i class="fa-solid fa-copy fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_struct_copy'].'</a>';
+        if(has_admin_permission('artstruc')) {
+            $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;acopy='.$article[$akey]["article_id"].'">';
+            $a .= '<i class="fa-solid fa-copy fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_struct_copy'].'</a>';
+        }
         //cut article
         $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;acut='.$article[$akey]["article_id"].'">';
         $a .= '<i class="fa-solid fa-cut fa-fw disabled" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_struct_cut'].'</a>';
@@ -466,10 +468,12 @@ function struct_articlecontentlist($article, $akey, $copy_article_content, $cut_
 
             $a .= '<div class="dropdown-menu" aria-labelledby="dropdownAcontentLink'.$article_content["acontent_id"].'">';
             $a .= '<h6 class="dropdown-header">'.$at.'</h6>';
-            //copy content part
-            $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;accopy='.$article_content["acontent_id"].'"><i class="fa-solid fa-copy fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_content_copy'].'</a>';
-            //cut content part
-            $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;accut='.$article_content["acontent_id"].'"><i class="fa-solid fa-cut fa-fw disabled" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_content_cut'].'</a>';
+            if(has_admin_permission('artstruc')) {
+                //copy content part
+                $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;accopy='.$article_content["acontent_id"].'"><i class="fa-solid fa-copy fa-fw" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_content_copy'].'</a>';
+                //cut content part
+                $a .= '<a class="dropdown-item" href="phpwcms.php?do=articles&amp;accut='.$article_content["acontent_id"].'"><i class="fa-solid fa-cut fa-fw disabled" aria-hidden="true"></i> '.$GLOBALS['BL']['be_func_content_cut'].'</a>';
+            }
             $a .= '<a class="dropdown-item" href="include/inc_act/act_articlecontent.php?do=9,'.$article_content["acontent_aid"].','.$article_content["acontent_id"].'"';
             $a .= ' data-bs-toggle="tooltip" title="'.$GLOBALS['BL']['be_article_cnt_delpart'].'"';
             $a .= ' data-confirm-type="danger" data-confirm-action="'.html($GLOBALS['BL']['be_article_cnt_delpart']).'" data-confirm="'.html($GLOBALS['BL']['be_article_cnt_delpart']." \n[".$article_content['acontent_title']."] ?").'"';
@@ -504,7 +508,7 @@ function listmode_edits($listmode, $struct, $key, $an, $copy_article_content, $c
                     $a .= "]\"><i class=\"fa-solid fa-arrow-down\" aria-hidden=\"true\"></i></a>";
                 }
                 //copy article
-                if($copy_article) {
+                if($copy_article && has_admin_permission('artstruc')) {
                     $a .= '<a class="btn btn-sm btn-warning me-1" href="include/inc_act/act_structure.php?do=5'.'%7C'.$copy_article.'%7C';
                     $a .= $struct[$key]["acat_id"].'" data-bs-toggle="tooltip" title="'.$GLOBALS['BL']['be_func_struct_paste_article']." \n[".$an;
                     $a .= "]\"><i class=\"fa-solid fa-arrow-down\" aria-hidden=\"true\"></i></a>";

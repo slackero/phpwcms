@@ -1168,11 +1168,6 @@ if(!empty($phpwcms['parse_html_mode']) && str_ends_with($phpwcms['parse_html_mod
 // Final Render Device
 $content['all'] = render_device($content['all']);
 
-// And again check against possible {PHP needs to be rendered
-if(str_contains($content['all'], 'PHP')) {
-    $content['all'] = render_PHPcode($content['all']);
-}
-
 // Replace Lazy Loading attribute
 $content['all'] = str_replace('{LAZY_LOADING}', PHPWCMS_LAZY_LOADING, $content['all']);
 

@@ -19,10 +19,7 @@ checkLogin();
 validate_csrf_tokens();
 require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 require_once PHPWCMS_ROOT . '/include/inc_lang/code.lang.inc.php';
-require_once PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-if (!empty($_SESSION['wcs_user_lang_custom']) && is_file(PHPWCMS_ROOT . '/include/inc_lang/backend/' . $_SESSION['wcs_user_lang'] . '/lang.inc.php')) {
-    require_once PHPWCMS_ROOT . '/include/inc_lang/backend/' . $_SESSION['wcs_user_lang'] . '/lang.inc.php';
-}
+load_backend_lang();
 
 if (has_admin_permission('admuser')) {
     $is_superadmin = !empty($_SESSION['wcs_user_admin']);

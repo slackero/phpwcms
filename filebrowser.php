@@ -16,6 +16,7 @@ $js_files_select    = array();
 require_once $phpwcms_root.'/include/config/conf.inc.php';
 require_once $phpwcms_root.'/include/inc_lib/default.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
+require_once PHPWCMS_ROOT.'/include/inc_lib/helper.inc.php';
 
 if( empty($_SESSION["wcs_user_lang"]) ) {
 
@@ -25,15 +26,7 @@ if( empty($_SESSION["wcs_user_lang"]) ) {
 
 } else {
 
-    $user_lang = strtolower(substr($_SESSION["wcs_user_lang"], 0, 2));
-
-    require PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-    if (!empty($_SESSION['wcs_user_lang_custom'])) {
-        $cust_lang = PHPWCMS_ROOT . '/include/inc_lang/backend/' . strtolower($_SESSION['wcs_user_lang']) . '/lang.inc.php';
-        if (is_file($cust_lang)) {
-            include $cust_lang;
-        }
-    }
+    $user_lang = load_backend_lang();
 
 }
 
@@ -740,12 +733,21 @@ $(function() {
                 var errorId = "dz-err-" + (file.upload ? file.upload.uuid : Math.random().toString(36).substr(2, 9));
 
                 if ($("#" + errorId).length === 0) {
-                    var alertHtml = '<div id="' + errorId + '" class="alert alert-danger fade show d-flex align-items-start mt-2 mb-0 py-2 px-3 small" role="alert">' +
-                        '<i class="fas fa-exclamation-triangle me-2 mt-1 flex-shrink-0"></i>' +
-                        '<div>' + errText + '</div>' +
-                        '<button type="button" class="btn-close ms-auto ps-2 dz-alert-close" data-file-uuid="' + (file.upload ? file.upload.uuid : '') + '" aria-label="Close"></button>' +
-                        '</div>';
-                    $("#dropzone-errors").append(alertHtml);
+                    var $alertEl = $("<div>", {
+                        id: errorId,
+                        "class": "alert alert-danger fade show d-flex align-items-start mt-2 mb-0 py-2 px-3 small",
+                        role: "alert"
+                    }).append(
+                        $("<i>", { "class": "fas fa-exclamation-triangle me-2 mt-1 flex-shrink-0", "aria-hidden": "true" }),
+                        $("<div>").text(String(errText)),
+                        $("<button>", {
+                            type: "button",
+                            "class": "btn-close ms-auto ps-2 dz-alert-close",
+                            "data-file-uuid": file.upload ? file.upload.uuid : "",
+                            "aria-label": "Close"
+                        })
+                    );
+                    $("#dropzone-errors").append($alertEl);
 
                     $("#" + errorId + " .dz-alert-close").on("click", function() {
                         self.removeFile(file);

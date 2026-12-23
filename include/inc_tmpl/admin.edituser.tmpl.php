@@ -64,22 +64,21 @@ if(isset($_GET["u"]) && intval($_GET["u"])) {
         if(empty($new_login)) {
             $user_err = $BL['be_admin_usr_err2']."\n";
         } else {
-            $sql = "SELECT usr_id, usr_vars, COUNT(*) AS anzahl FROM ".DB_PREPEND."user WHERE usr_login='".aporeplace($new_login)."' GROUP BY usr_id";
-            $result = _dbQuery($sql);
-            if(isset($result[0]['anzahl'])) {
-
-                if($result[0]["usr_id"] != $new_user_id && $result[0]["anzahl"]) {
-                    $user_err .= $BL['be_admin_usr_err1']."\n";
+            // Load existing user record by ID so renaming never loses usr_vars / allowed_cp
+            $existing_res = _dbQuery('SELECT usr_id, usr_vars FROM ' . DB_PREPEND . 'user WHERE usr_id=' . $new_user_id . ' LIMIT 1');
+            $set_user_var = [];
+            if (isset($existing_res[0]['usr_vars'])) {
+                $decoded_vars = @unserialize($existing_res[0]['usr_vars'], ['allowed_classes' => false]);
+                if (is_array($decoded_vars)) {
+                    $set_user_var = $decoded_vars;
                 }
+            }
+            $set_user_var['allowed_cp'] = $set_allowed_cp;
 
-                if(empty($user_err)) {
-                    $set_user_var = @unserialize($result[0]["usr_vars"], ['allowed_classes' => false]);
-                    if(!is_array($set_user_var)) {
-                        $set_user_var = array();
-                    }
-                    $set_user_var['allowed_cp'] = $set_allowed_cp;
-                }
-
+            // Separate duplicate-login check
+            $dup_sql = 'SELECT COUNT(*) FROM ' . DB_PREPEND . 'user WHERE usr_login=' . _dbEscape($new_login) . ' AND usr_id != ' . $new_user_id . ' AND usr_aktiv != 9';
+            if ((int)_dbQuery($dup_sql, 'COUNT') > 0) {
+                $user_err .= $BL['be_admin_usr_err1']."\n";
             }
         }
 

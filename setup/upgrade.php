@@ -2891,8 +2891,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $chk = verify_admin_credentials($mysqli, $dbPrepend, $user, $pass);
             if ($chk !== false) {
                 if (!empty($chk['usr_2fa_enabled'])) {
+                    if (function_exists('session_regenerate_id')) {
+                        session_regenerate_id(true);
+                    }
                     $_SESSION['upgrade_2fa_pending'] = $chk;
                 } else {
+                    if (function_exists('session_regenerate_id')) {
+                        session_regenerate_id(true);
+                    }
                     $_SESSION['upgrade_authenticated'] = true;
                     $_SESSION['upgrade_user'] = $chk['usr_name'] ?: $chk['usr_login'];
                     $_SESSION['upgrade_failed_attempts'] = 0;
@@ -2923,6 +2929,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $code = trim($_POST['two_factor_code'] ?? '');
             if (verify_and_consume_2fa_code($mysqli, $dbPrepend, $pendingUser, $code)) {
+                if (function_exists('session_regenerate_id')) {
+                    session_regenerate_id(true);
+                }
                 $_SESSION['upgrade_authenticated'] = true;
                 $_SESSION['upgrade_user'] = $pendingUser['usr_name'] ?: $pendingUser['usr_login'];
                 $_SESSION['upgrade_failed_attempts'] = 0;

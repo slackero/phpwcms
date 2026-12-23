@@ -47,14 +47,22 @@ $shop_api_data  = array(
     'result'        => array()
 );
 
-if(!empty($_GET['api']) && $_GET['api'] === clean_slweg($shop_api_key)) {
-    if(isset($_GET['action'])) {
-        $shop_api_action = strtolower(clean_slweg($_GET['action']));
+$expected_api_key = clean_slweg($shop_api_key);
+$header_api_key = isset($_SERVER['HTTP_X_API_KEY']) && is_string($_SERVER['HTTP_X_API_KEY']) ? $_SERVER['HTTP_X_API_KEY'] : '';
+if ($expected_api_key !== '' && $header_api_key !== '' && hash_equals($expected_api_key, $header_api_key)) {
+    $shop_api_data['request_mode'] = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ? 'post' : 'get';
+    $raw_action = $_POST['action'] ?? $_GET['action'] ?? null;
+    if (is_string($raw_action)) {
+        $shop_api_action = strtolower(clean_slweg($raw_action));
     }
-} elseif(!empty($_POST['api']) && $_POST['api'] === clean_slweg($shop_api_key)) {
+} elseif ($expected_api_key !== '' && !empty($_POST['api']) && is_string($_POST['api']) && hash_equals($expected_api_key, $_POST['api'])) {
     $shop_api_data['request_mode'] = 'post';
-    if(isset($_POST['action'])) {
+    if (isset($_POST['action']) && is_string($_POST['action'])) {
         $shop_api_action = strtolower(clean_slweg($_POST['action']));
+    }
+} elseif ($expected_api_key !== '' && !empty($_GET['api']) && is_string($_GET['api']) && hash_equals($expected_api_key, $_GET['api'])) {
+    if (isset($_GET['action']) && is_string($_GET['action'])) {
+        $shop_api_action = strtolower(clean_slweg($_GET['action']));
     }
 } else {
     $shop_api_data['status'] = 'error';

@@ -28,13 +28,7 @@ if (empty($_SESSION['wcs_user_lang'])) {
 
 } else {
 
-    $user_lang = strtolower(substr($_SESSION['wcs_user_lang'], 0, 2));
-
-    require PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-    $cust_lang = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $user_lang . '/lang.inc.php';
-    if (is_file($cust_lang)) {
-        include $cust_lang;
-    }
+    $user_lang = load_backend_lang();
 
 }
 

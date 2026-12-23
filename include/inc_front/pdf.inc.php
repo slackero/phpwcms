@@ -36,9 +36,10 @@ $include_urlparts['falsepart']	= $include_urlparts['host'].'/'.trim($phpwcms["ro
 $include_urlparts['corrected']	= $include_urlparts['host'].'/'.trim($phpwcms["root"], ' /').'/';
 
 $_PDF_page = str_replace($include_urlparts['falsepart'], $include_urlparts['corrected'], $_PDF_page);
-$_PDF_temp = md5($_print_settings['PDF_filename'].microtime()).'.html';
-$_PDF_html = PHPWCMS_TEMP.$_PDF_temp;
-$_PDF_file = PHPWCMS_TEMP.$_print_settings['PDF_filename'];
+$_PDF_nonce = bin2hex(random_bytes(8));
+$_PDF_temp = $_PDF_nonce . '.html';
+$_PDF_html = PHPWCMS_TEMP . $_PDF_temp;
+$_PDF_file = PHPWCMS_TEMP . $_PDF_nonce . '.pdf';
 
 if (function_exists('phpwcms_storage_ensure')) {
     phpwcms_storage_ensure(PHPWCMS_TEMP, 0700);
@@ -50,7 +51,7 @@ if(write_textfile($_PDF_html, $_PDF_page)) {
 
 		@chmod($_PDF_html, 0600);
 
-		$cmd = $phpwcms['wkhtmltopdf_path'] . ' ' . escapeshellarg($_PDF_html) . ' ' . escapeshellarg($_PDF_file);
+		$cmd = escapeshellarg($phpwcms['wkhtmltopdf_path']) . ' --disable-local-file-access --disable-javascript ' . escapeshellarg($_PDF_html) . ' ' . escapeshellarg($_PDF_file);
 
 		@exec($cmd, $output, $retval);
 
@@ -59,7 +60,7 @@ if(write_textfile($_PDF_html, $_PDF_page)) {
 			@chmod($_PDF_file, 0600);
 			@unlink($_PDF_html);
 
-			$_PDF_name = basename($_PDF_file);
+			$_PDF_name = basename($_print_settings['PDF_filename']);
 			$_PDF_ascii = str_replace(array('"', '\\', "\r", "\n"), '_', (string)preg_replace('/[^\x20-\x7E]/', '_', $_PDF_name));
 
 			header('Content-Type: application/pdf');

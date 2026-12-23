@@ -22,23 +22,13 @@ if (!checkLogin('RETURN')) {
     die('{"success":false}');
 }
 validate_csrf_tokens();
+if (!has_admin_permission('fileupload')) {
+    headerRedirect('', 403);
+    die('{"success":false}');
+}
 
 // check against user's language
-if(!empty($_SESSION["wcs_user_lang"]) && preg_match('/[a-z]{2}/i', $_SESSION["wcs_user_lang"])) {
-    $BE['LANG'] = $_SESSION["wcs_user_lang"];
-}
-
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php'; //load default language EN
-
-if(!empty($_SESSION["wcs_user_lang_custom"])) {
-    //use custom lang if available -> was set in login.php
-    $BL['merge_lang_array'][0]      = $BL['be_admin_optgroup_label'];
-    $BL['merge_lang_array'][1]      = $BL['be_cnt_field'];
-    include PHPWCMS_ROOT.'/include/inc_lang/backend/'. $BE['LANG'] .'/lang.inc.php';
-    $BL['be_admin_optgroup_label']  = array_merge($BL['merge_lang_array'][0], $BL['be_admin_optgroup_label']);
-    $BL['be_cnt_field']             = array_merge($BL['merge_lang_array'][1], $BL['be_cnt_field']);
-    unset($BL['merge_lang_array']);
-}
+$BE['LANG'] = load_backend_lang(true);
 ?>
 
 <div class="table-responsive">
@@ -53,21 +43,18 @@ if(!empty($_SESSION["wcs_user_lang_custom"])) {
 		<tbody>
 	<?php
 					//Browse FTP Open Directory
-					$handle = @opendir(PHPWCMS_ROOT.$phpwcms["ftp_path"]);
+					$ftp_dir = PHPWCMS_ROOT . $phpwcms['ftp_path'];
+					$handle = @opendir($ftp_dir);
 					$fx = 0;
 					$fxsg = 0;
-							while($file = @readdir($handle)) {
-                                if(!is_dir($file) && $file !== "." && $file !== ".." && substr($file, 0, 1) !== '.' && $fxs = filesize(PHPWCMS_ROOT.$phpwcms["ftp_path"].$file)) {
+					if ($handle !== false) {
+						while (($file = readdir($handle)) !== false) {
+							$file_full = $ftp_dir . $file;
+							if ($file !== '.' && $file !== '..' && !str_starts_with($file, '.') && !is_dir($file_full) && ($fxs = @filesize($file_full))) {
 
-                                    // test if the file should be deleted
-                                    $file_base64 = base64_encode($file);
-
-                                    if(isset($deleteFiles[$file_base64]) && @unlink(PHPWCMS_ROOT.$phpwcms["ftp_path"].$file)) {
-                                        continue;
-                                    }
-
-                                    $fxsg += $fxs;
-                                    $filename = html(makeCharsetConversion($file, 'utf-8', PHPWCMS_CHARSET));
+								$file_base64 = base64_encode($file);
+								$fxsg += $fxs;
+								$filename = html(makeCharsetConversion($file, 'utf-8', PHPWCMS_CHARSET));
 	?>
 						<tr>
 							<td class="text-center align-middle"><input name="ftp_mark[<?php echo $fx ?>]" type="checkbox" id="ftp_mark_<?php echo $fx ?>" value="1" class="ftp_mark" /></td>
@@ -78,10 +65,12 @@ if(!empty($_SESSION["wcs_user_lang_custom"])) {
 									<input name="ftp_filename[<?php echo $fx ?>]" type="hidden" value="<?php echo $filename ?>" />
 							</td>
 						</tr>
-	<?php               $fx++;
-									}
+	<?php
+								$fx++;
 							}
-					@closedir($handle);
+						}
+						closedir($handle);
+					}
 
 					if(!$fx) {
 	?>

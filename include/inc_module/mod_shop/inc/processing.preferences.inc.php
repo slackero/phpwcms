@@ -72,7 +72,7 @@ if ($action == 'edit') {
         }
 
         if ($plugin['data']['shop_pref_api_access'] && $plugin['data']['shop_pref_api_key'] === '') {
-            $plugin['data']['shop_pref_api_key'] = preg_replace('/[^a-zA-Z0-9]/', '', shortHash(PHPWCMS_URL . $phpwcms['db_pass']));
+            $plugin['data']['shop_pref_api_key'] = bin2hex(random_bytes(24));
         }
 
         for ($x = 0; $x <= 4; $x++) {

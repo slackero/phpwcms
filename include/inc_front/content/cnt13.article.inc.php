@@ -97,7 +97,7 @@ if(!empty($_POST["search_input_field"]) || !empty($_GET['searchwords'])) {
             $value = trim($value);
             $content["search_word"][$key] = preg_quote($value, '/');
             $content["search_word"][$key] = str_replace("\\?", '.?', $content["search_word"][$key]);
-            $content["search_word"][$key] = str_replace("\\*", '.*', $content["search_word"][$key]);
+            $content["search_word"][$key] = str_replace("\\*", '[^\s]{0,64}', $content["search_word"][$key]);
             $content['highlight'][] = $value;
         }
     }

@@ -23,7 +23,11 @@ $sql .= "ar.article_cid = ac.acat_id WHERE ";
 $sql .= "ar.article_id=".intval($aktion[1])." AND ";
 // VISIBLE_MODE: 0 = frontend (all) mode, 1 = article user mode, 2 = admin user mode
 if(VISIBLE_MODE === 0) {
-    $sql .= "ar.article_aktiv=1 AND ";
+    $sql .= "ar.article_aktiv=1 AND (ar.article_cid=0 OR (ac.acat_aktiv=1 AND ac.acat_trash=0";
+    if (!constant('FEUSER_LOGIN_STATUS')) {
+        $sql .= " AND ac.acat_regonly=0";
+    }
+    $sql .= ")) AND ";
 } elseif(VISIBLE_MODE === 1) {
     $sql .= "(ar.article_aktiv=1 OR ar.article_uid=".intval($_SESSION["wcs_user_id"]).") AND ";
 }

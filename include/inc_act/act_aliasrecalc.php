@@ -19,18 +19,9 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 
-$user_lang = !empty($_SESSION['wcs_user_lang']) ? strtolower(substr($_SESSION['wcs_user_lang'], 0, 2)) : 'en';
-if (!preg_match('/^[a-z]{2}$/', $user_lang)) {
-    $user_lang = 'en';
-}
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php';
-$cust_lang = PHPWCMS_ROOT.'/include/inc_lang/backend/'.$user_lang.'/lang.inc.php';
-if (is_file($cust_lang)) {
-    include $cust_lang;
-}
-
 checkLogin();
 validate_csrf_tokens();
+load_backend_lang();
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
 $ref = empty($_SESSION['REFERER_URL']) ? PHPWCMS_URL.'phpwcms.php?'.get_token_get_string() : $_SESSION['REFERER_URL'];

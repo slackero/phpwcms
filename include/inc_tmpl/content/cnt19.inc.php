@@ -46,7 +46,7 @@ if(!isset($content['sitemap'])) {
 <div class="form-group align-items-center row g-2">
   <label for="csitemap_catimg" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_sitemap_catimage'] ?></label>
   <div class="col-sm-4"><input name="csitemap_catimg" type="text" id="csitemap_catimg" class="form-control form-control-sm" value="<?php echo html($content["sitemap"]["catimg"]) ?>" >
-  <?php if($content["sitemap"]["catimg"]) echo '<img src="'.$content["sitemap"]["catimg"].'" border="0">';
+  <?php if($content["sitemap"]["catimg"]) echo '<img src="'.html($content["sitemap"]["catimg"]).'" alt="" border="0">';
   ?>
   </div>
 </div>
@@ -54,7 +54,7 @@ if(!isset($content['sitemap'])) {
 <div class="form-group align-items-center row g-2">
   <label for="csitemap_articleimg" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_sitemap_articleimage'] ?></label>
   <div class="col-sm-4"><input name="csitemap_articleimg" type="text" id="csitemap_articleimg" class="form-control form-control-sm" value="<?php echo html($content["sitemap"]["articleimg"]) ?>" size="40">
-  	<?php if($content["sitemap"]["articleimg"]) echo '<img src="'.$content["sitemap"]["articleimg"].'" border="0">'; ?>
+  	<?php if($content["sitemap"]["articleimg"]) echo '<img src="'.html($content["sitemap"]["articleimg"]).'" alt="" border="0">'; ?>
   </div>
 </div>
 

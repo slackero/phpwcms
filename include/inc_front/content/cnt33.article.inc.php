@@ -63,6 +63,8 @@ if(isset($_getVar['newsdetail'])) {
     if(isset($news['match'][2])) {
         $news['match'] = trim($news['match'][2]);
         $news['sql_where'][] = is_numeric($news['match']) ? 'AND pc.cnt_id='.intval($news['match']) : 'AND pc.cnt_alias='._dbEscape($news['match']);
+        $news['sql_where'][] = 'AND ' . $news['cnt_ts_livedate'] . ' < ' . $news['now'];
+        $news['sql_where'][] = 'AND (' . $news['cnt_ts_killdate'] . ' > ' . $news['now'] . ' OR cnt_archive_status = 1)';
         $news['list_mode'] = false;
 
         // disable canonical <link> tag

@@ -2392,7 +2392,7 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
                         $form_newletter_setting['name_field'] = $form_newletter_setting['email_field'];
                     }
 
-                    $form_newletter_setting['hash'] = preg_replace('/[^a-z0-9]/i', '', shortHash( $form_newletter_setting['email_field'].time() ) );
+                    $form_newletter_setting['hash'] = bin2hex(random_bytes(16));
 
                     // create SQL query to populate recipient into recipients db
                     $form_newletter_setting['sql']  = 'INSERT INTO '.DB_PREPEND.'address ';

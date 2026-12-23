@@ -230,14 +230,7 @@ if(is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.$_SESSION["wcs_user_lang"].
     $_SESSION["wcs_user_lang"] = 'en';
     $_SESSION["wcs_user_lang_custom"] = 0;
 }
-if(!empty($_SESSION["wcs_user_lang_custom"])) {
-    //use custom lang if available -> was set in login.php
-    $BL['merge_lang_array'][0] = $BL['be_admin_optgroup_label'];
-    $BL['merge_lang_array'][1] = $BL['be_cnt_field'];
-    include_once PHPWCMS_ROOT.'/include/inc_lang/backend/'.$_SESSION["wcs_user_lang"].'/lang.inc.php';
-    $BL['be_admin_optgroup_label'] = array_merge($BL['merge_lang_array'][0], $BL['be_admin_optgroup_label']);
-    $BL['be_cnt_field'] = array_merge($BL['merge_lang_array'][1], $BL['be_cnt_field']);
-}
+load_backend_lang(true);
 
 $BL = apply_brand_replacements($BL);
 
@@ -261,11 +254,14 @@ $backup_code_used = false;
 if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !empty($_SESSION['wcs_2fa_pending_uid'])) {
 
     $pending_uid = (int)$_SESSION['wcs_2fa_pending_uid'];
-    $submitted_2fa_code = slweg($_POST['form_2fa_code'] ?? '');
+    $pending_started = (int)($_SESSION['wcs_2fa_pending_ts'] ?? 0);
+    $submitted_2fa_code = trim((string)($_POST['form_2fa_code'] ?? ''));
     $tfa_fails = (int)($_SESSION['wcs_2fa_fails'] ?? 0);
+    $tfa_expired = false;
 
-    if ($tfa_fails >= 5 || phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, false)) {
-        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+    if ($pending_started <= 0 || (time() - $pending_started) > 300 || $tfa_fails >= 5 || phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, false)) {
+        $tfa_expired = true;
+        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_pending_ts'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
         $err = 1;
     } elseif (!$csrf_error && $submitted_2fa_code !== '') {
 
@@ -279,10 +275,18 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
             }
 
             $tfa_valid = false;
+            $accepted_ts = null;
 
-            // 1. Check standard 6-digit TOTP
+            // 1. Check standard 6-digit TOTP (reject replay within window)
             if (!empty($result[0]['usr_2fa_secret']) && strlen($submitted_2fa_code) === 6 && ctype_digit($submitted_2fa_code)) {
-                $tfa_valid = PhpwcmsTwoFactor::verifyCode($result[0]['usr_2fa_secret'], $submitted_2fa_code);
+                $last_ts = isset($user_vars['2fa_last_ts']) && is_int($user_vars['2fa_last_ts']) ? $user_vars['2fa_last_ts'] : null;
+                if (PhpwcmsTwoFactor::verifyCode($result[0]['usr_2fa_secret'], $submitted_2fa_code, 1, null, $last_ts, $accepted_ts)) {
+                    $tfa_valid = true;
+                    if ($accepted_ts !== null) {
+                        $user_vars['2fa_last_ts'] = $accepted_ts;
+                        _dbUpdate('user', ['usr_vars' => serialize($user_vars)], 'usr_id=' . $pending_uid);
+                    }
+                }
             }
 
             // 2. Check backup recovery codes
@@ -290,13 +294,13 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                 if (PhpwcmsTwoFactor::verifyAndConsumeBackupCode($user_vars['2fa_backup_codes'], $submitted_2fa_code)) {
                     $tfa_valid = true;
                     $backup_code_used = true;
-                    _dbUpdate('user', ['usr_vars' => serialize($user_vars)], 'WHERE usr_id=' . $pending_uid);
+                    _dbUpdate('user', ['usr_vars' => serialize($user_vars)], 'usr_id=' . $pending_uid);
                 }
             }
 
             if ($tfa_valid) {
                 $wcs_user = $result[0]['usr_login'];
-                unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+                unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_pending_ts'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
                 phpwcms_rate_limit_clear('be_2fa_uid:' . $pending_uid);
                 phpwcms_rate_limit_clear('be_login_user:' . strtolower($wcs_user));
 
@@ -379,18 +383,22 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                 }
                 set_status_message($welcome_msg);
 
+                $backend_redirect = PHPWCMS_URL . 'phpwcms.php?';
                 if ($ref_url) {
-                    if (($token_position = strpos($ref_url, 'csrftoken')) !== false) {
-                        $ref_url = substr_replace($ref_url, '', $token_position, 42);
-                        $ref_url = str_replace('?&', '?', $ref_url);
-                        $ref_url = str_replace('&&', '&', $ref_url);
+                    $parsed_ref = parse_url($ref_url);
+                    $ref_query = [];
+                    if (!empty($parsed_ref['query'])) {
+                        parse_str($parsed_ref['query'], $ref_query);
+                        unset($ref_query['csrftoken']);
                     }
-                    $backend_redirect = $ref_url . '&';
-                } else {
-                    $backend_redirect = PHPWCMS_URL . 'phpwcms.php?';
+                    if (!empty($parsed_ref['scheme']) && !empty($parsed_ref['host'])) {
+                        $ref_base = $parsed_ref['scheme'] . '://' . $parsed_ref['host'] . (isset($parsed_ref['port']) ? ':' . $parsed_ref['port'] : '') . ($parsed_ref['path'] ?? '');
+                        $backend_redirect = $ref_base . '?' . ($ref_query ? http_build_query($ref_query) . '&' : '');
+                    }
                 }
 
                 $_SESSION['PHPWCMS_BROWSER_HASH'] = $phpwcms['USER_AGENT']['hash'];
+                unset_session_var('csrf_form_token');
                 // new session id after successful auth (prevent session fixation)
                 session_regenerate_id(true);
                 reset_failed_login_count();
@@ -399,12 +407,14 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
         }
     }
 
-    $_SESSION['wcs_2fa_fails'] = $tfa_fails + 1;
-    phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, true);
-    register_failed_login();
+    if (!$csrf_error && !$tfa_expired) {
+        $_SESSION['wcs_2fa_fails'] = $tfa_fails + 1;
+        phpwcms_rate_limit('be_2fa_uid:' . $pending_uid, 5, 900, true);
+        register_failed_login();
+    }
     $err = 1;
-    if ($_SESSION['wcs_2fa_fails'] >= 5) {
-        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_user_row'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
+    if ($tfa_expired || ($_SESSION['wcs_2fa_fails'] ?? 0) >= 5) {
+        unset($_SESSION['wcs_2fa_pending_uid'], $_SESSION['wcs_2fa_pending_ts'], $_SESSION['wcs_2fa_ref_url'], $_SESSION['wcs_2fa_customlang'], $_SESSION['wcs_2fa_fails']);
         $step_2fa = false;
     } else {
         $step_2fa = true;
@@ -415,8 +425,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
     $login_passed       = 0;
     $wysiwyg_template   = '';
     $wcs_user           = slweg($_POST['form_loginname'] ?? '');
-    $wcs_pass           = slweg($_POST['md5pass'] ?? '');
-    $plain_pass         = isset($_POST['form_password']) ? slweg($_POST['form_password']) : '';
+    $plain_pass         = isset($_POST['form_password']) && is_string($_POST['form_password']) ? $_POST['form_password'] : '';
 
     $sql_query  = "SELECT * FROM " . DB_PREPEND . "user WHERE usr_login=" . _dbEscape($wcs_user) . " AND usr_aktiv=1 AND (usr_fe=1 OR usr_fe=2)";
 
@@ -429,7 +438,7 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
         if(isset($result[0]['usr_id'])) {
 
-            $db_pass = $result[0]['usr_pass'];
+            $db_pass = (string)$result[0]['usr_pass'];
             if ($plain_pass !== '') {
                 if (str_starts_with($db_pass, '$')) {
                     if (password_verify($plain_pass, $db_pass)) {
@@ -444,21 +453,9 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
                     }
                 } else {
                     $md5_pass = md5(makeCharsetConversion($plain_pass, PHPWCMS_CHARSET, 'utf-8'));
-                    if ($md5_pass === $db_pass) {
+                    if (hash_equals($db_pass, $md5_pass)) {
                         $login_passed = 1;
                         $new_hash = password_hash($plain_pass, PASSWORD_DEFAULT);
-                        _dbQuery('UPDATE ' . DB_PREPEND . 'user SET usr_pass=' . _dbEscape($new_hash) . ' WHERE usr_id=' . (int)$result[0]['usr_id'], 'UPDATE');
-                    }
-                }
-            } else {
-                if (str_starts_with($db_pass, '$')) {
-                    if (password_verify($wcs_pass, $db_pass)) {
-                        $login_passed = 1;
-                    }
-                } else {
-                    if ($wcs_pass === $db_pass) {
-                        $login_passed = 1;
-                        $new_hash = password_hash($wcs_pass, PASSWORD_DEFAULT);
                         _dbQuery('UPDATE ' . DB_PREPEND . 'user SET usr_pass=' . _dbEscape($new_hash) . ' WHERE usr_id=' . (int)$result[0]['usr_id'], 'UPDATE');
                     }
                 }
@@ -468,13 +465,15 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
                 // Check if Two-Factor Authentication is enabled for this account
                 if (!empty($result[0]['usr_2fa_enabled']) && !empty($result[0]['usr_2fa_secret'])) {
+                    session_regenerate_id(true);
                     $_SESSION['wcs_2fa_pending_uid'] = (int)$result[0]['usr_id'];
-                    $_SESSION['wcs_2fa_user_row']    = $result[0];
+                    $_SESSION['wcs_2fa_pending_ts']  = time();
                     $_SESSION['wcs_2fa_ref_url']     = $ref_url;
                     $_SESSION['wcs_2fa_customlang']  = !empty($_POST['customlang']) ? 1 : 0;
                     $step_2fa = true;
                 } else {
 
+                    $wcs_user = $result[0]['usr_login'];
                     $_SESSION["wcs_user"]           = $wcs_user;
                     $_SESSION["wcs_user_name"]      = empty($result[0]["usr_name"]) ? $wcs_user : $result[0]["usr_name"];
                     $_SESSION["wcs_user_id"]        = $result[0]["usr_id"];
@@ -577,23 +576,23 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
         }
         set_status_message($welcome_msg);
 
-        if($ref_url) {
-
-            if(($token_position = strpos($ref_url, 'csrftoken')) !== false) {
-                $ref_url = substr_replace($ref_url, '', $token_position, 42);
-                $ref_url = str_replace('?&', '?', $ref_url);
-                $ref_url = str_replace('&&', '&', $ref_url);
+        $backend_redirect = PHPWCMS_URL . 'phpwcms.php?';
+        if ($ref_url) {
+            $parsed_ref = parse_url($ref_url);
+            $ref_query = [];
+            if (!empty($parsed_ref['query'])) {
+                parse_str($parsed_ref['query'], $ref_query);
+                unset($ref_query['csrftoken']);
             }
-
-            $backend_redirect = $ref_url . '&';
-
-        } else {
-
-            $backend_redirect = PHPWCMS_URL.'phpwcms.php?';
-
+            if (!empty($parsed_ref['scheme']) && !empty($parsed_ref['host'])) {
+                $ref_base = $parsed_ref['scheme'] . '://' . $parsed_ref['host'] . (isset($parsed_ref['port']) ? ':' . $parsed_ref['port'] : '') . ($parsed_ref['path'] ?? '');
+                $backend_redirect = $ref_base . '?' . ($ref_query ? http_build_query($ref_query) . '&' : '');
+            }
         }
 
+        phpwcms_rate_limit_clear('be_login_user:' . strtolower($wcs_user));
         $_SESSION['PHPWCMS_BROWSER_HASH'] = $phpwcms['USER_AGENT']['hash'];
+        unset_session_var('csrf_form_token');
         // new session id after successful auth (prevent session fixation)
         session_regenerate_id(true);
         reset_failed_login_count();
@@ -601,14 +600,18 @@ if (isset($_POST['form_aktion']) && $_POST['form_aktion'] === 'verify_2fa' && !e
 
     } elseif (!$step_2fa) {
 
-        register_failed_login($wcs_user);
+        if (!$csrf_error && !$login_rate_limited) {
+            register_failed_login($wcs_user);
+        }
         $err = 1;
 
     }
 
 } elseif(isset($_POST['form_loginname']) && $json_check !== 2) {
 
-    register_failed_login(slweg($_POST['form_loginname']));
+    if (!$csrf_error) {
+        register_failed_login(slweg($_POST['form_loginname']));
+    }
     $err = 1;
 
 }

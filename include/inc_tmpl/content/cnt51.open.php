@@ -64,8 +64,11 @@ if($map_img && ($map_data = getimagesize(PHPWCMS_TEMPLATE.'inc_cntpart/map/map_i
 				if(empty($point[2])) {
 					$point[2] = '';
 				}
-				$map .= '<area shape="rect" coords="'.($point[0]-3).','.($point[1]-3).','.($point[0]+4).','.($point[1]+4).'" href="#" title="'.$point[2].'">';
-				$p[] = $point[0].'x'.$point[1];
+				$x = (int)$point[0];
+				$y = (int)$point[1];
+				$label = html($point[2]);
+				$map .= '<area shape="rect" coords="'.($x-3).','.($y-3).','.($x+4).','.($y+4).'" href="#" title="'.$label.'">';
+				$p[] = $x.'x'.$y;
 			}
 		}
 	}

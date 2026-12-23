@@ -53,7 +53,25 @@ if(isset($_POST['ecard_chooser'])) {
 	$ecard["recipient_email"]	= clean_slweg(remove_unsecure_rptags($_POST["ecard_recipient_email"]));
 	$ecard["sender_msg"]		= clean_slweg(remove_unsecure_rptags($_POST["ecard_sender_msg"]));
 
-	if(!is_valid_email($ecard["sender_email"]) || !is_valid_email($ecard["recipient_email"])) {
+	$ecard_captcha_ok = false;
+	$ecard_rate_limited = phpwcms_rate_limit('fe_ecard_ip:' . getRemoteIP(), 5, 600, true);
+	if (!$ecard_rate_limited && !empty($_POST['ecard_captcha']) && is_string($_POST['ecard_captcha'])) {
+		include_once PHPWCMS_ROOT . '/include/inc_ext/SPAF_FormValidator.class.php';
+		$spaf_obj = new SPAF_FormValidator();
+		$spaf_obj->work_dir = PHPWCMS_TEMP;
+		$ecard_captcha_ok = $spaf_obj->validRequest($_POST['ecard_captcha']);
+		if ($ecard_captcha_ok) {
+			$spaf_obj->destroy();
+		}
+	}
+
+	if (
+		!isset($ecard['images'][$ecard['chooser']]) ||
+		!is_valid_email($ecard["sender_email"]) ||
+		!is_valid_email($ecard["recipient_email"]) ||
+		!$ecard_captcha_ok ||
+		$ecard_rate_limited
+	) {
 		$ecard["send_err"] = 1;
 	} else {
 		//send message
@@ -78,7 +96,10 @@ if(isset($_POST['ecard_chooser'])) {
 
 		$ecard["mailer"] = new PhpwcmsMailer($phpwcms);
 		$ecard["mailer"]->isHTML();
-		$ecard["mailer"]->setFrom($ecard["sender_email"], $ecard["sender_name"]);
+		$ecard_from_email = !empty($phpwcms['SMTP_FROM_EMAIL']) ? $phpwcms['SMTP_FROM_EMAIL'] : ($phpwcms['admin_email'] ?? '');
+		if ($ecard_from_email !== '') {
+			$ecard["mailer"]->setFrom($ecard_from_email, $phpwcms['SMTP_FROM_NAME'] ?? '');
+		}
 		$ecard["mailer"]->addReplyTo($ecard["sender_email"], $ecard["sender_name"]);
 		$ecard["mailer"]->addAddress($ecard["recipient_email"], $ecard["recipient_name"]);
 		$ecard["mailer"]->Subject = ($ecard["subject"]) ? $ecard["subject"] : 'E-Card: '.chop($ecard["capt"][$ecard["chooser"]]);
@@ -115,10 +136,12 @@ if(isset($_POST['ecard_chooser'])) {
 		}
 
 		if($mail_site_url !== '') {
-			$ecard["mailer"]->send();
-
-			$CNT_TMP .= $ecard["send"];
-			$ecard["send_success"]	= 1;
+			if ($ecard["mailer"]->send()) {
+				$CNT_TMP .= $ecard["send"];
+				$ecard["send_success"] = 1;
+			} else {
+				$ecard["send_err"] = 1;
+			}
 		} else {
 			// no trustworthy link, so do not send the e-card at all; the
 			// generic FORM_ERROR block stays hidden, this notice is enough
@@ -212,6 +235,12 @@ if(is_array($ecard['images']) && count($ecard['images']) && !$ecard["send_succes
 	$ecard["form"] = str_replace('###ECARD_SUBJECT###', isset($ecard["subject"]) ? html_specialchars($ecard["subject"]) : '', $ecard["form"]);
 
 	$CNT_TMP .= '<form action="'.html_specialchars($_SERVER['REQUEST_URI']).'" method="post" name="send_ecard">';
+	$ecard_captcha_markup = '<div class="ecard-captcha"><img src="img/captcha.php?regen=y&amp;' . time() . '" alt="Captcha" id="ecardCaptchaImage" /> <input type="text" name="ecard_captcha" value="" autocomplete="off" required="required" /></div>';
+	if (str_contains($ecard['form'], '{CAPTCHA}')) {
+		$ecard['form'] = str_replace('{CAPTCHA}', $ecard_captcha_markup, $ecard['form']);
+	} else {
+		$ecard['form'] .= $ecard_captcha_markup;
+	}
 	$CNT_TMP .= $ecard["form"];
 	if($ecard["selector"]) {
 		//add hidden form field ecard_chooser

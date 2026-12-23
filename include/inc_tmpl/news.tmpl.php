@@ -597,7 +597,7 @@ if($news->data['cnt_id']) {
             $adata = get_article_data($news->data['cnt_link']);
             echo '<small><label class="mt-1">' . $BL['be_cnt_target'] .':&nbsp;</label>';
             if (is_array($adata)) {
-              echo '<a href="phpwcms.php?&do=articles&p=2&s=1&id=' . $adata['article_id'] . '" target="_blank" data-bs-toggle="tooltip" title="' . $adata['article_title'] . '">' . $adata['article_alias'] . $phpwcms['rewrite_ext'] .'</a>';
+              echo '<a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id=' . (int)$adata['article_id'] . '" target="_blank" rel="noopener noreferrer" data-bs-toggle="tooltip" title="' . html($adata['article_title']) . '">' . html($adata['article_alias'] . $phpwcms['rewrite_ext']) . '</a>';
             } else {
               echo $BL['be_admin_usr_err'];
             }

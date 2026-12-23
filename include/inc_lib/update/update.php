@@ -194,22 +194,29 @@ class phpwcms_update
             }
             $row = $row[0];
             $backupDir = (string)($row['update_backup'] ?? '');
-            if ($backupDir === '' || !is_dir($backupDir . 'files/')) {
-                return array_merge($result, ['error' => 'No file backup available for this run.']);
+            $backupRoot = realpath(PHPWCMS_STORAGE_ROOT . 'backup');
+            $realBackupDir = $backupDir !== '' ? realpath($backupDir) : false;
+            if (
+                $backupRoot === false ||
+                $realBackupDir === false ||
+                !str_starts_with($realBackupDir, $backupRoot . DIRECTORY_SEPARATOR) ||
+                !is_dir($realBackupDir . '/files/')
+            ) {
+                return array_merge($result, ['error' => 'No valid file backup available for this run.']);
             }
-            $mirror = $backupDir . 'files/';
+            $mirror = $realBackupDir . '/files/';
             $iterator = new RecursiveIteratorIterator(
                 new RecursiveDirectoryIterator($mirror, FilesystemIterator::SKIP_DOTS),
                 RecursiveIteratorIterator::SELF_FIRST
             );
             foreach ($iterator as $item) {
-                if (!$item->isFile()) {
+                if ($item->isLink() || !$item->isFile()) {
                     continue;
                 }
                 $rel = substr($item->getPathname(), strlen($mirror));
                 $target = PHPWCMS_ROOT . '/' . $rel;
                 $dir = dirname($target);
-                if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+                if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
                     return array_merge($result, ['error' => 'Could not create restore dir ' . $dir]);
                 }
                 if (!@copy($item->getPathname(), $target)) {
@@ -437,24 +444,67 @@ class phpwcms_update
         if (is_dir($stageDir)) {
             $this->rrmdir($stageDir);
         }
-        if (!@mkdir($stageDir, 0775, true) && !is_dir($stageDir)) {
+        if (!@mkdir($stageDir, 0700, true) && !is_dir($stageDir)) {
             throw new RuntimeException('Could not create staging dir.');
         }
         $zip = new ZipArchive();
         if ($zip->open($zipPath) !== true) {
             throw new RuntimeException('Could not open release zip for extraction.');
         }
-        $zip->extractTo($stageDir);
-        $zip->close();
+        $realStage = realpath($stageDir);
+        if ($realStage === false) {
+            $zip->close();
+            throw new RuntimeException('Could not resolve staging dir.');
+        }
         foreach ($manifest as $rel => $hash) {
-            $staged = $stageDir . $rel;
-            if (!is_file($staged)) {
-                throw new RuntimeException('Staged file missing: ' . $rel);
+            if (
+                str_contains($rel, "\0") ||
+                str_contains($rel, '\\') ||
+                str_starts_with($rel, '/') ||
+                preg_match('/^[a-zA-Z]:/', $rel) ||
+                in_array('..', explode('/', $rel), true)
+            ) {
+                $zip->close();
+                throw new RuntimeException('Invalid path in manifest: ' . $rel);
             }
-            if (hash_file('sha256', $staged) !== $hash) {
+            $idx = $zip->locateName($rel);
+            if ($idx === false) {
+                $zip->close();
+                throw new RuntimeException('Release zip missing manifest file: ' . $rel);
+            }
+            $opsys = 0;
+            $ext_attr = 0;
+            if ($zip->getExternalAttributesIndex($idx, $opsys, $ext_attr) && $opsys === ZipArchive::OPSYS_UNIX && (($ext_attr >> 16) & 0170000) === 0120000) {
+                $zip->close();
+                throw new RuntimeException('Release zip contains symlink: ' . $rel);
+            }
+            $content = $zip->getFromIndex($idx);
+            if ($content === false) {
+                $zip->close();
+                throw new RuntimeException('Failed reading zip entry: ' . $rel);
+            }
+            $staged = $realStage . '/' . $rel;
+            $stagedDir = dirname($staged);
+            if (!is_dir($stagedDir) && !@mkdir($stagedDir, 0700, true) && !is_dir($stagedDir)) {
+                $zip->close();
+                throw new RuntimeException('Could not create staging subdir for: ' . $rel);
+            }
+            $realStagedDir = realpath($stagedDir);
+            if ($realStagedDir === false || ($realStagedDir !== $realStage && !str_starts_with($realStagedDir, $realStage . DIRECTORY_SEPARATOR))) {
+                $zip->close();
+                throw new RuntimeException('Staging path escape rejected: ' . $rel);
+            }
+            $finalPath = $realStagedDir . '/' . basename($staged);
+            if (@file_put_contents($finalPath, $content) === false) {
+                $zip->close();
+                throw new RuntimeException('Failed writing staged file: ' . $rel);
+            }
+            if (hash_file('sha256', $finalPath) !== $hash) {
+                $zip->close();
                 throw new RuntimeException('Checksum mismatch for ' . $rel);
             }
         }
+        $zip->close();
         return $stageDir;
     }
 

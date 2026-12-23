@@ -20,18 +20,9 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 
-$user_lang = !empty($_SESSION['wcs_user_lang']) ? strtolower(substr($_SESSION['wcs_user_lang'], 0, 2)) : 'en';
-if (!preg_match('/^[a-z]{2}$/', $user_lang)) {
-    $user_lang = 'en';
-}
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php';
-$cust_lang = PHPWCMS_ROOT.'/include/inc_lang/backend/'.$user_lang.'/lang.inc.php';
-if (is_file($cust_lang)) {
-    include $cust_lang;
-}
-
 checkLogin();
 validate_csrf_tokens();
+load_backend_lang();
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
 if(empty($_SESSION['REFERER_URL'])) {
@@ -356,7 +347,7 @@ if($action) {
             $do[1] = intval($do[1]); //cut ID
             $do[2] = intval($do[2]); //paste ID
             $do[3] = intval($do[3]); //sort Number
-            if($do[1]) { // && $do[2] = 0 for Root
+            if($do[1] && $do[1] !== $do[2]) { // && $do[2] = 0 for Root, reject self-parenting
                 $acat_old_parent = 0;
                 $acat_old_path   = '';
                 if (phpwcms_alias_auto_path_enabled()) {
@@ -399,7 +390,7 @@ if($action) {
             $do[1] = intval($do[1]); //copy level ID
             $do[2] = intval($do[2]); //paste level ID
             $do[3] = intval($do[3]); //sort Number
-            if($do[1]) { // && $do[2] = 0 for Root
+            if($do[1] && $do[1] !== $do[2]) { // && $do[2] = 0 for Root, reject self-parenting
                 copy_level_to_level($do);
             }
 
@@ -495,74 +486,89 @@ if($action) {
     // Copy Article
     } elseif($action === 5) { //19-11-2004  Fernando Batista
 
-        $do[1] = intval($do[1]); //copy Article ID
-        $do[2] = intval($do[2]); //paste level ID
-        $do[3] = isset($do[3]) && $do[3] == 'open' ? 'open' : 0; // special link to copy an existing article and open the new
-        if($do[1]) { //also allowed for pasting in root structure
-            copy_article_to_level($do);
+        if (has_admin_permission('artstruc')) {
+            $do[1] = intval($do[1]); //copy Article ID
+            $do[2] = intval($do[2]); //paste level ID
+            $do[3] = isset($do[3]) && $do[3] == 'open' ? 'open' : 0; // special link to copy an existing article and open the new
+            if($do[1]) { //also allowed for pasting in root structure
+                copy_article_to_level($do);
+            }
         }
 
     // Cut & Paste Content Part
     } elseif($action === 7) { // 31-03-2005 Fernando Batista
 
-        $do[1] = intval($do[1]); //cut Article Content ID
-        $do[2] = intval($do[2]); //paste Article ID
-        $do[3] = intval($do[3]); //sort Number
-        if($do[1]) {
-            $sql = "SELECT acontent_aid, acontent_sorting FROM ".DB_PREPEND."articlecontent WHERE acontent_id=".$do[1];
-            $result = _dbQuery($sql);
-            if(isset($result[0]['acontent_aid'])) {
+        if (has_admin_permission('artstruc')) {
+            $do[1] = intval($do[1]); //cut Article Content ID
+            $do[2] = intval($do[2]); //paste Article ID
+            $do[3] = intval($do[3]); //sort Number
+            $owner_sql = article_owner_restriction((int)$_SESSION['wcs_user_id'], has_article_edit_all_permission());
+            $owner_sql_joined = article_owner_restriction((int)$_SESSION['wcs_user_id'], has_article_edit_all_permission(), 'a.article_uid');
+            if($do[1] && $do[2]) {
+                $dest_ok = _dbQuery('SELECT article_id FROM ' . DB_PREPEND . 'article WHERE article_deleted=0 AND article_id=' . $do[2] . $owner_sql . ' LIMIT 1');
+                $sql = 'SELECT ac.acontent_aid, ac.acontent_sorting FROM ' . DB_PREPEND . 'articlecontent ac ' .
+                       'INNER JOIN ' . DB_PREPEND . 'article a ON a.article_id = ac.acontent_aid ' .
+                       'WHERE ac.acontent_id=' . $do[1] . ' AND a.article_deleted=0' . $owner_sql_joined . ' LIMIT 1';
+                $result = _dbQuery($sql);
+                if(!empty($dest_ok[0]['article_id']) && isset($result[0]['acontent_aid'])) {
 
-                $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting-10 WHERE acontent_aid=".$result[0]['acontent_aid']." AND acontent_sorting >= ".$result[0]['acontent_sorting']."+10";
-                _dbQuery($sql, 'UPDATE');
+                    $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting-10 WHERE acontent_aid=".$result[0]['acontent_aid']." AND acontent_sorting >= ".$result[0]['acontent_sorting']."+10";
+                    _dbQuery($sql, 'UPDATE');
 
-                $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting+10 WHERE acontent_aid=".$do[2]." AND acontent_sorting >= ".$do[3]."+10";
-                _dbQuery($sql, 'UPDATE');
+                    $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting+10 WHERE acontent_aid=".$do[2]." AND acontent_sorting >= ".$do[3]."+10";
+                    _dbQuery($sql, 'UPDATE');
 
-                $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_aid=".$do[2].", acontent_sorting=".$do[3]."+10 WHERE acontent_id=".$do[1];
-                _dbQuery($sql, 'UPDATE');
+                    $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_aid=".$do[2].", acontent_sorting=".$do[3]."+10 WHERE acontent_id=".$do[1];
+                    _dbQuery($sql, 'UPDATE');
 
+                }
             }
         }
 
     // Copy Content Part
     } elseif($action === 8) { // 31-03-2005 Fernando Batista
 
-        $do[1] = intval($do[1]); //copy Article Content ID
-        $do[2] = intval($do[2]); //paste Article ID
-        $do[3] = intval($do[3]); //sort Number
-        if($do[1]) {
+        if (has_admin_permission('artstruc')) {
+            $do[1] = intval($do[1]); //copy Article Content ID
+            $do[2] = intval($do[2]); //paste Article ID
+            $do[3] = intval($do[3]); //sort Number
+            $owner_sql = article_owner_restriction((int)$_SESSION['wcs_user_id'], has_article_edit_all_permission());
+            $owner_sql_joined = article_owner_restriction((int)$_SESSION['wcs_user_id'], has_article_edit_all_permission(), 'a.article_uid');
+            if($do[1] && $do[2]) {
+                $dest_ok = _dbQuery('SELECT article_id FROM ' . DB_PREPEND . 'article WHERE article_deleted=0 AND article_id=' . $do[2] . $owner_sql . ' LIMIT 1');
+                $sql = 'SELECT ac.* FROM ' . DB_PREPEND . 'articlecontent ac ' .
+                       'INNER JOIN ' . DB_PREPEND . 'article a ON a.article_id = ac.acontent_aid ' .
+                       'WHERE ac.acontent_id=' . $do[1] . ' AND a.article_deleted=0' . $owner_sql_joined . ' LIMIT 1';
+                $result = _dbQuery($sql);
+                if(!empty($dest_ok[0]['article_id']) && isset($result[0]['acontent_id'])) {
+                    $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting+10 WHERE acontent_aid=".$do[2]." AND acontent_sorting >= ".$do[3]."+10";
+                    _dbQuery($sql, 'UPDATE');
 
-            $sql = "UPDATE ".DB_PREPEND."articlecontent SET acontent_sorting=acontent_sorting+10 WHERE acontent_aid=".$do[2]." AND acontent_sorting >= ".$do[3]."+10";
-            _dbQuery($sql, 'UPDATE');
-
-            $sql  = "SELECT * FROM ".DB_PREPEND."articlecontent WHERE acontent_id=".$do[1];
-            $result = _dbQuery($sql);
-            if(isset($result[0]['acontent_id'])) {
-                $key1s = '';
-                foreach($result[0] as $key => $value) {
-                    if($key === "acontent_created") {
-                        $key1s   .= ", ".$key;
-                        $value1s .= ", NOW()";
-                    } elseif($key === "acontent_id") {
-                        $key1s   = $key;
-                        $value1s = "''";
-                    } elseif($key === "acontent_aid" ) {
-                        $key1s   .= ", ".$key;
-                        $value1s .= ", '".$do[2]."'";
-                    } elseif($key === "acontent_sorting" ) {
-                        $key1s   .= ", ".$key;
-                        $do[3] = $do[3] + 10;
-                        $value1s .= ", '".$do[3]."'";
-                    } else {
-                        $key1s   .= ", ".$key;
-                        $value1s .= ", "._dbEscape($value);
+                    $key1s = '';
+                    $value1s = '';
+                    foreach($result[0] as $key => $value) {
+                        if($key === "acontent_created") {
+                            $key1s   .= ", ".$key;
+                            $value1s .= ", NOW()";
+                        } elseif($key === "acontent_id") {
+                            continue;
+                        } elseif($key === "acontent_aid" ) {
+                            $key1s   .= ", ".$key;
+                            $value1s .= ", '".$do[2]."'";
+                        } elseif($key === "acontent_sorting" ) {
+                            $key1s   .= ", ".$key;
+                            $do[3] = $do[3] + 10;
+                            $value1s .= ", '".$do[3]."'";
+                        } else {
+                            $key1s   .= ", ".$key;
+                            $value1s .= ", "._dbEscape($value);
+                        }
                     }
+                    $key1s = trim($key1s, ' ,');
+                    $value1s = trim($value1s, ' ,');
+                    $sql = "INSERT INTO ".DB_PREPEND."articlecontent (".$key1s.") VALUES (".$value1s.")";
+                    _dbQuery($sql, 'INSERT');
                 }
-                $key1s = trim($key1s, ' ,');
-                $value1s = trim($value1s, ' ,');
-                $sql = "INSERT INTO ".DB_PREPEND."articlecontent (".$key1s.") VALUES (".$value1s.")";
-                _dbQuery($sql, 'INSERT');
             }
         }
     }
@@ -602,7 +608,7 @@ function get_struct_del_id($s_id=0) {
 
 function copy_article_to_level($do) {
 
-    $sql = "SELECT * FROM ".DB_PREPEND."article WHERE article_deleted=0 AND article_id=".$do[1];
+    $sql = "SELECT * FROM ".DB_PREPEND."article WHERE article_deleted=0 AND article_id=".$do[1] . article_owner_restriction((int)$_SESSION['wcs_user_id'], has_article_edit_all_permission());
     $result = _dbQuery($sql);
     if(isset($result[0]['article_id'])) {
 
@@ -614,7 +620,7 @@ function copy_article_to_level($do) {
         $row["article_alias"]    = phpwcms_alias_resolve(0, empty($row["article_alias"]) ? $row['article_title'] : $row["article_alias"], 'ARTICLE', $do[2]);
 
         // Check if the owner of the article needs to be updated
-        if($_SESSION["wcs_user_admin"] === 0 && intval($row["article_uid"]) !== intval($_SESSION["wcs_user_id"])) {
+        if((int)($_SESSION["wcs_user_admin"] ?? 0) === 0 && intval($row["article_uid"]) !== intval($_SESSION["wcs_user_id"])) {
             $row["article_uid"]      = $_SESSION["wcs_user_id"];
             $row["article_username"] = $_SESSION["wcs_user_name"];
         }
@@ -647,7 +653,7 @@ function copy_article_to_level($do) {
                     $row["acontent_aid"] = $article_insert_id;
 
                     // Check if the owner of the content part needs to be updated too
-                    if($_SESSION["wcs_user_admin"] === 0 && intval($row["acontent_uid"]) !== intval($_SESSION["wcs_user_id"])) {
+                    if((int)($_SESSION["wcs_user_admin"] ?? 0) === 0 && intval($row["acontent_uid"]) !== intval($_SESSION["wcs_user_id"])) {
                         $row["acontent_uid"] = $_SESSION["wcs_user_id"];
                     }
 

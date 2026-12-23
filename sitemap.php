@@ -96,8 +96,8 @@ if ($phpwcms['sitemap_set_default']) {
                 // now add article URL to Google sitemap
                 echo '  <!-- Article -->' . LF;
                 echo '  <url>' . LF;
-                echo '      <loc>' . abs_url([], [], empty($data['article_alias']) ? 'aid=' . $data['article_id'] : $data['article_alias']) . '</loc>' . LF;
-                echo '      <lastmod>' . $data['article_tstamp'] . '</lastmod>' . LF;
+                echo '      <loc>' . htmlspecialchars(abs_url([], [], empty($data['article_alias']) ? 'aid=' . $data['article_id'] : $data['article_alias']), ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>' . LF;
+                echo '      <lastmod>' . htmlspecialchars((string)$data['article_tstamp'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</lastmod>' . LF;
                 echo '  </url>' . LF;
 
                 // yes we have a minimum of 1 article link
@@ -114,6 +114,8 @@ if ($phpwcms['sitemap_set_default']) {
     $sql_host .= 'INNER JOIN ' . DB_PREPEND . 'article a ON ac.acontent_aid = a.article_id ';
     $sql_host .= 'WHERE ac.acontent_type = 33 AND ac.acontent_visible = 1 AND ac.acontent_trash = 0 ';
     $sql_host .= 'AND a.article_aktiv = 1 AND a.article_deleted = 0 ';
+    $sql_host .= 'AND (a.article_begin IS NULL OR a.article_begin < NOW()) ';
+    $sql_host .= 'AND (a.article_end IS NULL OR a.article_end > NOW()) ';
     $sql_host .= 'ORDER BY ac.acontent_sorting ASC';
     $host_res = _dbQuery($sql_host);
 
@@ -155,8 +157,8 @@ if ($phpwcms['sitemap_set_default']) {
 
                 echo '  <!-- News -->' . LF;
                 echo '  <url>' . LF;
-                echo '      <loc>' . abs_url(['newsdetail' => $news_detail_link], [], $news_host_alias) . '</loc>' . LF;
-                echo '      <lastmod>' . $n_data['news_tstamp'] . '</lastmod>' . LF;
+                echo '      <loc>' . htmlspecialchars(abs_url(['newsdetail' => $news_detail_link], [], $news_host_alias), ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>' . LF;
+                echo '      <lastmod>' . htmlspecialchars((string)$n_data['news_tstamp'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</lastmod>' . LF;
                 echo '  </url>' . LF;
 
                 $phpwcms['sitemap_set_base'] = false;
@@ -185,8 +187,8 @@ if (count($_addURL)) {
         }
         echo '  <!-- Custom -->' . LF;
         echo '  <url>' . LF;
-        echo '      <loc>' . $_link . '</loc>' . LF;
-        echo '      <lastmod>' . $_lastmod . '</lastmod>' . LF;
+        echo '      <loc>' . htmlspecialchars($_link, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>' . LF;
+        echo '      <lastmod>' . htmlspecialchars($_lastmod, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</lastmod>' . LF;
         echo '  </url>' . LF;
 
     }

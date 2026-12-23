@@ -508,22 +508,39 @@ function handle_csrf_error($reason)
 
     // Proactively load translation files if they aren't loaded yet (boot order issue)
     if (empty($BL)) {
-        $user_lang = 'en';
-        if (!empty($_SESSION['wcs_user_lang']) && preg_match('/[a-z]{2}/i', $_SESSION['wcs_user_lang'])) {
-            $user_lang = strtolower($_SESSION['wcs_user_lang']);
-        } elseif (!empty($_COOKIE['phpwcmsBELang'])) {
-            $user_lang = strtolower(substr(trim($_COOKIE['phpwcmsBELang']), 0, 2));
+        $raw_lang = '';
+        if (!empty($_SESSION['wcs_user_lang']) && is_string($_SESSION['wcs_user_lang'])) {
+            $raw_lang = $_SESSION['wcs_user_lang'];
+        } elseif (!empty($_COOKIE['phpwcmsBELang']) && is_string($_COOKIE['phpwcmsBELang'])) {
+            $raw_lang = $_COOKIE['phpwcmsBELang'];
         }
+        $has_lang_helper = function_exists('load_backend_lang');
+        $user_lang = $has_lang_helper ? load_backend_lang(false, $raw_lang) : 'en';
 
-        $en_lang_file = PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-        if (is_file($en_lang_file)) {
-            include_once $en_lang_file;
-        }
+        if (!$has_lang_helper) {
+            if ($raw_lang !== '') {
+                $clean_lang = function_exists('sanitize_language_code')
+                    ? sanitize_language_code($raw_lang)
+                    : (preg_match('/^[a-z]{2}(?:-[a-z0-9]{2,})?$/', strtolower(trim($raw_lang))) ? strtolower(trim($raw_lang)) : '');
+                if ($clean_lang !== '' && !is_file(PHPWCMS_ROOT . '/include/inc_lang/backend/' . $clean_lang . '/lang.inc.php')) {
+                    $base_lang = substr($clean_lang, 0, 2);
+                    $clean_lang = (str_contains($clean_lang, '-') && is_file(PHPWCMS_ROOT . '/include/inc_lang/backend/' . $base_lang . '/lang.inc.php')) ? $base_lang : '';
+                }
+                if ($clean_lang !== '') {
+                    $user_lang = $clean_lang;
+                }
+            }
 
-        if ($user_lang !== 'en') {
-            $cust_lang_file = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $user_lang . '/lang.inc.php';
-            if (is_file($cust_lang_file)) {
-                include_once $cust_lang_file;
+            $en_lang_file = PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
+            if (is_file($en_lang_file)) {
+                include_once $en_lang_file;
+            }
+
+            if ($user_lang !== 'en') {
+                $cust_lang_file = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $user_lang . '/lang.inc.php';
+                if (is_file($cust_lang_file)) {
+                    include_once $cust_lang_file;
+                }
             }
         }
     }

@@ -17,12 +17,7 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT . '/include/inc_lib/general.inc.php';
 require_once PHPWCMS_ROOT . '/include/inc_lib/backend.functions.inc.php';
 
-$user_lang = !empty($_SESSION['wcs_user_lang']) ? strtolower(substr($_SESSION['wcs_user_lang'], 0, 2)) : 'en';
-require_once PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-$cust_lang = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $user_lang . '/lang.inc.php';
-if (is_file($cust_lang)) {
-    include $cust_lang;
-}
+load_backend_lang();
 
 if (!checkLogin('RETURN')) {
     headerRedirect('', 401);
@@ -79,6 +74,11 @@ if ($file_field && isset($_FILES[$file_field])) {
 
     $is_filebrowser_upload = !empty($_POST['filepublic']);
     $target_dir = (int)($_POST['filedir'] ?? ($_SESSION['imgdir'] ?? 0));
+    if ($target_dir > 0 && function_exists('phpwcms_is_valid_file_dir') && !phpwcms_is_valid_file_dir($target_dir)) {
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=utf-8');
+        die('Forbidden: invalid target directory.');
+    }
 
     $ftp_dir = PHPWCMS_ROOT . $phpwcms['ftp_path'];
     $file_dir = PHPWCMS_ROOT . $phpwcms['file_path'];
@@ -163,7 +163,10 @@ if ($file_field && isset($_FILES[$file_field])) {
             die(clean_plain_utf8($tmpl));
         }
 
-        if (!empty($phpwcms['allowed_upload_ext']) && is_array($phpwcms['allowed_upload_ext']) && !in_array($fileExt, $phpwcms['allowed_upload_ext'])) {
+        $allowed_exts = (!empty($phpwcms['allowed_upload_ext']) && is_array($phpwcms['allowed_upload_ext']))
+            ? $phpwcms['allowed_upload_ext']
+            : ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'pdf', 'txt', 'csv', 'zip', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'mp3', 'mp4', 'webm', 'ogg'];
+        if (!in_array($fileExt, $allowed_exts, true)) {
             http_response_code(400);
             header('Content-Type: text/plain; charset=utf-8');
             $tmpl = !empty($BL['be_fileuploader_dictInvalidFileType']) ? $BL['be_fileuploader_dictInvalidFileType'] : 'Invalid file type.';
@@ -173,7 +176,14 @@ if ($file_field && isset($_FILES[$file_field])) {
         if ($is_filebrowser_upload) {
             // Direct upload to file archive storage (phpwcms_file DB + filearchive)
             $fileHash = md5($fileName . microtime());
-            $fileType = !empty($file_image_size['mime']) ? $file_image_size['mime'] : (is_mimetype_format($fileItem['type']) ? $fileItem['type'] : get_mimetype_by_extension($fileExt));
+            $detectedMime = '';
+            if (function_exists('finfo_open')) {
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                if ($finfo !== false) {
+                    $detectedMime = (string)finfo_file($finfo, $fileItem['tmp_name']);
+                }
+            }
+            $fileType = !empty($file_image_size['mime']) ? $file_image_size['mime'] : (is_mimetype_format($detectedMime) ? $detectedMime : get_mimetype_by_extension($fileExt));
             $data = [
                 'f_pid' => $target_dir,
                 'f_uid' => (int)$_SESSION['wcs_user_id'],
@@ -212,7 +222,7 @@ if ($file_field && isset($_FILES[$file_field])) {
             if (!empty($insert['INSERT_ID'])) {
                 $destFile = $file_dir . $fileHash . ($fileExt !== '' ? '.' . $fileExt : '');
                 if (move_uploaded_file($fileItem['tmp_name'], $destFile)) {
-                    @chmod($destFile, 0666);
+                    @chmod($destFile, 0644);
                     if (!empty($data['f_tags'])) {
                         _dbSaveCategories($data['f_tags'], 'file', $insert['INSERT_ID'], ',');
                     }

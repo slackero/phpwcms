@@ -88,7 +88,7 @@ function phpwcms_update_backup_files(array $files, string $backupDir): bool
         }
         $target = $backupDir . $rel;
         $dir = dirname($target);
-        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
             return false;
         }
         if (!@copy($source, $target)) {

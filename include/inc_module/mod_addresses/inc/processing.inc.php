@@ -187,19 +187,21 @@ if(isset($_POST['detail_firstname'])) {
 // try to read entry from database
 if($plugin['id'] && !isset($plugin['error'])) {
 
-    $sql  = 'SELECT * FROM '.DB_PREPEND.'userdetail WHERE detail_id='.$plugin['id'].' AND detail_pid=0';
+    $sql  = 'SELECT * FROM '.DB_PREPEND.'userdetail WHERE detail_id='.$plugin['id']." AND detail_pid=0 AND detail_regkey='PHPWCMS-ADDRESS'";
     $plugin['data'] = _dbQuery($sql);
     $plugin['data'] = isset($plugin['data'][0]) ? $plugin['data'][0] : false;
 
     // Json Decode
-    if(!empty($plugin['data']['detail_text3'])) {
-        $plugin['data']['detail_text3'] = @json_decode($plugin['data']['detail_text3'], true);
-    }
-    if(!is_array($plugin['data']['detail_text3'])) {
-        $plugin['data']['detail_text3'] = array(
-            'files' => array(),
-            'descriptions' => array()
-        );
+    if (is_array($plugin['data'])) {
+        if (!empty($plugin['data']['detail_text3'])) {
+            $plugin['data']['detail_text3'] = @json_decode($plugin['data']['detail_text3'], true);
+        }
+        if (!is_array($plugin['data']['detail_text3'])) {
+            $plugin['data']['detail_text3'] = array(
+                'files' => array(),
+                'descriptions' => array()
+            );
+        }
     }
 }
 

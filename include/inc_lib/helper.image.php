@@ -637,11 +637,12 @@ class Phpwcms_Image_lib
                     return false;
                 }
                 // The coalesce command
+                $orig_src_path = $this->full_src_path;
                 $coalesce = $this->library_path . ' ' . escapeshellarg($this->full_src_path) . ' -coalesce ';
                 if (!$this->graphicsmagick) {
                     $coalesce .= '-layers RemoveDups ';
                 }
-                $resized_gif = $this->full_dst_path . '.miff';
+                $resized_gif = tempnam($this->dest_folder, 'im_gif_') . '.miff';
                 $coalesce .= escapeshellarg($resized_gif) . ' 2>&1';
                 // Run the command
                 @exec($coalesce, $output, $retval);
@@ -651,8 +652,7 @@ class Phpwcms_Image_lib
                 } else {
                     // preserve animated GIF
                     $picnum = '';
-                    // Set the file to 666
-                    @chmod($resized_gif, 0666);
+                    @chmod($resized_gif, 0644);
                     // Use the coalesce image as new src
                     $this->full_src_path = $resized_gif;
                     $cmd .= ' -fuzz 3%';
@@ -661,13 +661,14 @@ class Phpwcms_Image_lib
                     }
                 }
             }
-            $cmd .= ' -colorspace ' . $this->colorspace;
+            $safe_cs = in_array(strtoupper((string)$this->colorspace), ['RGB', 'SRGB', 'GRAY', 'CMYK'], true) ? $this->colorspace : 'RGB';
+            $cmd .= ' -colorspace ' . $safe_cs;
             $cmd .= ' +dither ';
             $cmd .= ' -colors 256';
             $this->sharpen = false;
         }
         if ($this->target_ext !== 'gif') {
-            $cmd .= ' -quality ' . $this->quality;
+            $cmd .= ' -quality ' . (int)$this->quality;
         }
         if ($this->source_ext === 'pdf') {
             $cmd .= ' -define pdf:use-cropbox=true';
@@ -695,12 +696,16 @@ class Phpwcms_Image_lib
                     break;
             }
         }
+        $im_w = (int)$this->width;
+        $im_h = (int)$this->height;
+        $im_x = (int)$this->x_axis;
+        $im_y = (int)$this->y_axis;
         if ($action === 'crop') {
-            $cmd .= ' -crop ' . $this->width . 'x' . $this->height . '+' . $this->x_axis . '+' . $this->y_axis . ' ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
+            $cmd .= ' -crop ' . $im_w . 'x' . $im_h . '+' . $im_x . '+' . $im_y . ' ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
         } elseif ($action === 'crop-resize-center') {
             // combined centered crop and resize
-            $cmd .= ' -resize x' . ($this->height * 2) . " -resize '" . ($this->width * 2) . "x<' -resize 50% -gravity center ";
-            $cmd .= ' -crop ' . $this->width . 'x' . $this->height . '+0+0 +repage ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
+            $cmd .= ' -resize x' . ($im_h * 2) . " -resize '" . ($im_w * 2) . "x<' -resize 50% -gravity center ";
+            $cmd .= ' -crop ' . $im_w . 'x' . $im_h . '+0+0 +repage ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
         } elseif ($action === 'rotate') {
             switch ($this->rotation_angle) {
                 case 'hor'  :
@@ -710,20 +715,29 @@ class Phpwcms_Image_lib
                     $angle = '-flip';
                     break;
                 default     :
-                    $angle = '-rotate ' . $this->rotation_angle;
+                    $angle = '-rotate ' . (int)$this->rotation_angle;
                     break;
             }
             $cmd .= ' ' . $angle . ' ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
         } else  // Resize
         {
-            $cmd .= ' -resize ' . $this->width . 'x' . $this->height . ' ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
+            $cmd .= ' -resize ' . $im_w . 'x' . $im_h . ' ' . escapeshellarg($this->full_src_path . $picnum) . ' -strip ' . escapeshellarg($this->full_dst_path) . ' 2>&1';
         }
         $retval = 1;
         // debug commands
         //write_textfile(PHPWCMS_TEMP.'imagemagick-2.log', date('Y-m-d H:i:s').' - '.$cmd.LF, 'a');
         @exec($cmd, $output, $retval);
-        if (!empty($resized_gif) && is_file($resized_gif)) {
-            @unlink($resized_gif);
+        if (!empty($resized_gif)) {
+            if (is_file($resized_gif)) {
+                @unlink($resized_gif);
+            }
+            $miff_base = substr($resized_gif, 0, -5);
+            if ($miff_base !== '' && is_file($miff_base)) {
+                @unlink($miff_base);
+            }
+        }
+        if (isset($orig_src_path)) {
+            $this->full_src_path = $orig_src_path;
         }
         // Did it work?
         if ($retval > 0) {
@@ -935,29 +949,35 @@ class Phpwcms_Image_lib
             $cmd_inner = 'pnmflip -' . $angle . ' ';
         } else // Resize
         {
-            $cmd_inner = 'pnmscale -xysize ' . $this->width . ' ' . $this->height;
+            $cmd_inner = 'pnmscale -xysize ' . (int)$this->width . ' ' . (int)$this->height;
         }
         $cmd_parts = explode(' ', $cmd_out, 2);
         $cmd_bin = $this->library_path . $cmd_parts[0];
         $cmd_args = isset($cmd_parts[1]) ? ' ' . $cmd_parts[1] : '';
+        $netpbm_tmp = tempnam($this->dest_folder, 'netpbm_');
+        if ($netpbm_tmp === false) {
+            $this->set_error('imglib_image_process_failed');
+            return false;
+        }
 
         $cmd = escapeshellarg($this->library_path . $cmd_in) . ' ' . escapeshellarg($this->full_src_path)
             . ' | ' . $cmd_inner
             . ' | ' . escapeshellarg($cmd_bin) . $cmd_args
-            . ' > ' . escapeshellarg($this->dest_folder . 'netpbm.tmp');
+            . ' > ' . escapeshellarg($netpbm_tmp);
         $retval = 1;
         @exec($cmd, $output, $retval);
         // Did it work?
         if ($retval > 0) {
+            @unlink($netpbm_tmp);
             $this->set_error('imglib_image_process_failed');
             return false;
         }
         // With NetPBM we have to create a temporary image.
         // If you try manipulating the original it fails so
         // we have to rename the temp file.
-        copy($this->dest_folder . 'netpbm.tmp', $this->full_dst_path);
-        unlink($this->dest_folder . 'netpbm.tmp');
-        @chmod($this->full_dst_path, 0666);
+        copy($netpbm_tmp, $this->full_dst_path);
+        @unlink($netpbm_tmp);
+        @chmod($this->full_dst_path, 0644);
         return true;
     }
 

@@ -16,7 +16,7 @@ if (!defined('PHPWCMS_ROOT')) {
 // ----------------------------------------------------------------
 
 
-if($_SESSION["wcs_user"] != "guest") { // Check for guest account
+if($_SESSION["wcs_user"] != "guest" && ($_POST['form_aktion'] ?? '') === 'update_account') { // Check for guest account and action
 
     $err = '';
 
@@ -43,10 +43,10 @@ if($_SESSION["wcs_user"] != "guest") { // Check for guest account
             $err = str_replace('{VAL}', html($new_username), $BL['be_profile_account_err1'])."\n";
         }
     }
-    if ($_POST["form_password"] === $_POST["form_password2"]) {
-        if(strlen($_POST["form_password"]) > 0) {
-        $new_password = slweg($_POST["form_password"]);
-        if ( strlen($new_password) < 5) $err .= str_replace('{VAL}', (string)strlen($new_password), $BL['be_profile_account_err2'])."\n";
+    if (($_POST["form_password"] ?? '') === ($_POST["form_password2"] ?? '')) {
+        if(strlen((string)($_POST["form_password"] ?? '')) > 0) {
+            $new_password = (string)$_POST["form_password"];
+            if ( strlen($new_password) < 5) $err .= str_replace('{VAL}', (string)strlen($new_password), $BL['be_profile_account_err2'])."\n";
         }
     } else {
         $err .= $BL['be_profile_account_err3']."\n";
@@ -197,10 +197,12 @@ if($_SESSION["wcs_user"] != "guest") { // Check for guest account
 // -----------------------------------------------------------------------------
 if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST['form_aktion'] === 'enable_2fa') {
 
-    $verify_code = slweg($_POST['verify_2fa_code'] ?? '');
+    $verify_code = trim((string)($_POST['verify_2fa_code'] ?? ''));
     $pending_secret = $_SESSION['pending_2fa_secret'] ?? '';
 
-    if (!empty($pending_secret) && strlen($verify_code) === 6 && ctype_digit($verify_code)) {
+    if (phpwcms_rate_limit('be_2fa_manage:' . (int)$_SESSION['wcs_user_id'], 10, 900, true)) {
+        $tfa_err = $BL['be_profile_2fa_err_ratelimit'] ?? 'Too many attempts. Please try again later.';
+    } elseif (!empty($pending_secret) && strlen($verify_code) === 6 && ctype_digit($verify_code)) {
 
         if (PhpwcmsTwoFactor::verifyCode($pending_secret, $verify_code)) {
 
@@ -242,9 +244,11 @@ if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST
 // -----------------------------------------------------------------------------
 if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST['form_aktion'] === 'disable_2fa') {
 
-    $pass_check = slweg($_POST['disable_2fa_password'] ?? '');
+    $pass_check = (string)($_POST['disable_2fa_password'] ?? '');
 
-    if ($pass_check !== '') {
+    if (phpwcms_rate_limit('be_2fa_manage:' . (int)$_SESSION['wcs_user_id'], 10, 900, true)) {
+        $tfa_err = $BL['be_profile_2fa_err_ratelimit'] ?? 'Too many attempts. Please try again later.';
+    } elseif ($pass_check !== '') {
 
         $u_sql = 'SELECT usr_pass, usr_vars FROM ' . DB_PREPEND . 'user WHERE usr_id = ' . (int)$_SESSION['wcs_user_id'] . ' LIMIT 1';
         $u_res = _dbQuery($u_sql);
@@ -265,7 +269,7 @@ if ($_SESSION['wcs_user'] !== 'guest' && !empty($_POST['form_aktion']) && $_POST
                 }
             } else {
                 $md5_pass = md5(makeCharsetConversion($pass_check, PHPWCMS_CHARSET, 'utf-8'));
-                if ($md5_pass === $db_pass) {
+                if (hash_equals((string)$db_pass, $md5_pass)) {
                     $valid_pass = true;
                 }
             }

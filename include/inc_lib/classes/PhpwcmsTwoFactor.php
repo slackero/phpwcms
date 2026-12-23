@@ -64,17 +64,23 @@ class PhpwcmsTwoFactor
      * @param string $code
      * @param int $discrepancy Allowed time window drift (1 = +/- 30s)
      * @param int|null $currentTime
+     * @param int|null $oldTimestamp Last accepted timestamp to prevent replay within window
+     * @param int|null $acceptedTimestamp Receives the matched timestamp on success
      * @return bool
      */
-    public static function verifyCode(string $secret, string $code, int $discrepancy = 1, ?int $currentTime = null): bool
+    public static function verifyCode(string $secret, string $code, int $discrepancy = 1, ?int $currentTime = null, ?int $oldTimestamp = null, ?int &$acceptedTimestamp = null): bool
     {
         $code = trim($code);
         if (strlen($code) !== 6 || !ctype_digit($code)) {
             return false;
         }
 
-        $timestamp = self::getInstance()->verifyKeyNewer($secret, $code, null, $discrepancy, $currentTime);
-        return $timestamp !== false;
+        $timestamp = self::getInstance()->verifyKeyNewer($secret, $code, $oldTimestamp, $discrepancy, $currentTime);
+        if ($timestamp === false) {
+            return false;
+        }
+        $acceptedTimestamp = is_int($timestamp) ? $timestamp : null;
+        return true;
     }
 
     /**

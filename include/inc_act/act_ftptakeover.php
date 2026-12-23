@@ -18,18 +18,13 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 
-$user_lang = !empty($_SESSION['wcs_user_lang']) ? strtolower(substr($_SESSION['wcs_user_lang'], 0, 2)) : 'en';
-if (!preg_match('/^[a-z]{2}$/', $user_lang)) {
-    $user_lang = 'en';
-}
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php';
-$cust_lang = PHPWCMS_ROOT.'/include/inc_lang/backend/'.$user_lang.'/lang.inc.php';
-if (is_file($cust_lang)) {
-    include $cust_lang;
-}
-
 checkLogin();
 validate_csrf_tokens();
+$user_lang = load_backend_lang();
+if (!has_admin_permission('fileupload')) {
+    headerRedirect('', 403);
+    die('Sorry, access forbidden');
+}
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
 
 $ref = empty($_SESSION['REFERER_URL']) ? PHPWCMS_URL.'phpwcms.php?'.get_token_get_string() : $_SESSION['REFERER_URL'];
@@ -44,16 +39,32 @@ $ftp = [
 ];
 
 if(is_array($ftp['mark']) && count($ftp['mark'])) {
+    $ftp_root_path = PHPWCMS_ROOT . ($GLOBALS['phpwcms']['ftp_path'] ?? '');
+    $real_ftp_root = realpath($ftp_root_path);
     foreach($ftp['mark'] as $key => $value) {
         if((int)$ftp['mark'][$key]) {
-            $ftp['file'][$key] = base64_decode($ftp['file'][$key]);
-            if (str_starts_with($ftp['file'][$key], '.') || str_contains($ftp['file'][$key], '/') || str_contains($ftp['file'][$key], "\\") || !is_file(PHPWCMS_ROOT.$phpwcms['ftp_path'].$ftp['file'][$key])) {
+            $decoded_file = is_string($ftp['file'][$key] ?? null) ? base64_decode($ftp['file'][$key], true) : false;
+            $candidate_path = ($decoded_file !== false && !str_contains($decoded_file, "\0")) ? $ftp_root_path . $decoded_file : '';
+            $real_candidate = ($candidate_path !== '' && !is_link($candidate_path)) ? realpath($candidate_path) : false;
+            if (
+                $decoded_file === false ||
+                $decoded_file === '' ||
+                str_contains($decoded_file, "\0") ||
+                str_starts_with($decoded_file, '.') ||
+                str_contains($decoded_file, '/') ||
+                str_contains($decoded_file, "\\") ||
+                $real_ftp_root === false ||
+                $real_candidate === false ||
+                dirname($real_candidate) !== $real_ftp_root ||
+                !is_file($real_candidate)
+            ) {
                 unset(
                     $ftp['mark'][$key],
                     $ftp['file'][$key],
                     $ftp['filename'][$key]
                 );
             } else {
+                $ftp['file'][$key] = $decoded_file;
                 $ftp['filename'][$key] = clean_slweg($ftp['filename'][$key]);
             }
         } else {
@@ -107,6 +118,9 @@ if(!$ftp['error']) {
     }
 
     $ftp['dir']         = (int)$_POST['file_dir'];
+    if ($ftp['dir'] > 0 && function_exists('phpwcms_is_valid_file_dir') && !phpwcms_is_valid_file_dir($ftp['dir'])) {
+        $ftp['dir'] = 0;
+    }
     $ftp['dir_new']     = empty($_POST['file_dir_new']) ? '' : clean_slweg($_POST['file_dir_new']);
     $ftp['short_info']  = clean_slweg($_POST['file_shortinfo']);
     $ftp['title']       = clean_slweg($_POST['file_title']);
@@ -170,9 +184,6 @@ if(!$ftp['error']) {
     if ($ftp['dir_new']) {
         if ($ftp['dir']) {
             $where = 'f_kid=0 AND f_trash=0 AND f_id=' . $ftp['dir'];
-            if(!has_admin_permission('filecent') && !has_admin_permission('fileupload')) {
-                $where .= ' AND f_uid='. (int)$_SESSION['wcs_user_id'];
-            }
             $target_dir = _dbGet('file', '*', $where, '', '', 1);
         }
         if (isset($target_dir[0]['f_id'])) {
@@ -210,13 +221,16 @@ if(!$ftp['error']) {
 
     foreach($ftp['mark'] as $key => $value) {
 
+        $new_fileId = 0;
         if(function_exists('set_time_limit')) {
             @set_time_limit(240);
         }
 
         $file = $ftp['file'][$key];
         $file_path = $userftppath.$file;
-        if(is_file($file_path)) {
+        $real_ftp_root = realpath($userftppath);
+        $real_file_path = !is_link($file_path) ? realpath($file_path) : false;
+        if($real_ftp_root !== false && $real_file_path !== false && dirname($real_file_path) === $real_ftp_root && is_file($real_file_path)) {
 
             $file_error['upload'] = 0;
             $file_image_size = null;
@@ -238,7 +252,7 @@ if(!$ftp['error']) {
                 ($detected_ext === 'avif' && $uploadedExt !== 'avif') || ($uploadedExt === 'avif' && $detected_ext !== 'avif')
             ) {
                 $file_error['upload'] = sprintf($BL['be_fprivup_err7'], $file);
-                echo $file. ' (' .html($file_error['upload']). ')<br />';
+                echo html($file) . ' (' . html($file_error['upload']) . ')<br />';
                 continue;
             }
 
@@ -247,13 +261,13 @@ if(!$ftp['error']) {
             $takeover_allowed_ext = isset($GLOBALS['phpwcms']['allowed_upload_ext']) && is_array($GLOBALS['phpwcms']['allowed_upload_ext']) ? $GLOBALS['phpwcms']['allowed_upload_ext'] : [];
             if (in_array($file_ext, form_upload_executable_extensions(), true)) {
                 $file_error['upload'] = sprintf($BL['be_fprivup_err7'], $file);
-                echo $file. ' (' .html($file_error['upload']). ')<br />';
+                echo html($file) . ' (' . html($file_error['upload']) . ')<br />';
                 continue;
             }
 
             if ($takeover_allowed_ext && !in_array($file_ext, $takeover_allowed_ext)) {
                 $file_error['upload'] = sprintf($BL['be_fprivup_err8'], $file_ext, implode(', ', $takeover_allowed_ext));
-                echo $file. ' (' .html($file_error['upload']). ')<br />';
+                echo html($file) . ' (' . html($file_error['upload']) . ')<br />';
                 continue;
             }
             $file_name      = sanitize_filename($ftp['filename'][$key]);
@@ -373,12 +387,12 @@ if(!$ftp['error']) {
 
                 // changed for using hashed file names
                 $usernewfile = $useruploadpath.$wcs_newfilename;
-                $oldumask = umask(0);
 
-                if ($dir = @opendir($useruploadpath)) {
-                    if(@copy($userftppath.$file, $usernewfile)) {
+                if (is_dir($useruploadpath)) {
+                    if(@copy($real_file_path, $usernewfile)) {
 
-                        @unlink($userftppath.$file);
+                        @chmod($usernewfile, 0644);
+                        @unlink($real_file_path);
 
                         // store tags
                         _dbSaveCategories($ftp['tags'], 'file', $new_fileId, ',');
@@ -386,6 +400,8 @@ if(!$ftp['error']) {
                     } else {
                         $file_error['upload'] = $BL['be_fprivup_err3'];
                     }
+                } else {
+                    $file_error['upload'] = $BL['be_fprivup_err3'];
                 }
             } elseif(($mysql_error = _dbError())) {
 
@@ -400,7 +416,11 @@ if(!$ftp['error']) {
 
                     $rsql  = 'SELECT * FROM ' .DB_PREPEND. 'file WHERE ';
                     $rsql .= 'f_name=' ._dbEscape($file_name). ' AND f_kid=1 ';
-                    $rsql .= 'AND f_pid=' .$ftp['dir']. ' AND f_trash=0 AND f_id != ' .$new_fileId. ' LIMIT 1';
+                    $rsql .= 'AND f_pid=' .$ftp['dir']. ' AND f_trash=0 AND f_id != ' .$new_fileId;
+                    if (empty($_SESSION['wcs_user_admin']) && !has_admin_permission('filecent')) {
+                        $rsql .= ' AND f_uid=' . (int)$_SESSION['wcs_user_id'];
+                    }
+                    $rsql .= ' LIMIT 1';
 
                     $rrow = _dbQuery($rsql);
 
@@ -457,12 +477,15 @@ if(!$ftp['error']) {
 
             } else {
 
-                echo $file. ' (' .$file_error['upload']. ')<br />';
-                _dbQuery('DELETE FROM ' .DB_PREPEND. 'file WHERE f_id=' .$new_fileId. ' AND f_uid=' .$_SESSION['wcs_user_id'], 'DELETE');
+                echo html($file) . ' (' . html($file_error['upload']) . ')<br />';
+                if ($new_fileId > 0) {
+                    _dbQuery('DELETE FROM ' .DB_PREPEND. 'file WHERE f_id=' .$new_fileId. ' AND f_uid=' .(int)$_SESSION['wcs_user_id'], 'DELETE');
+                }
 
             }
 
         } else {
+            $file_error['upload'] = $BL['be_ftptakeover_missing'];
             echo html($file) . ' ' . $BL['be_ftptakeover_missing'] . '<br />';
         }
         flush();

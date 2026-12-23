@@ -8,33 +8,40 @@
  *
  **/
 
-$phpwcms = [];
+$phpwcms = ['SESSION_START' => true];
 require_once '../../config/conf.inc.php';
 require_once '../../../include/inc_lib/default.inc.php';
+require_once '../../../include/inc_lib/helper.session.php';
+require_once '../../../include/inc_lib/dbcon.inc.php';
 require_once '../../../include/inc_lib/general.inc.php';
+checkLogin();
 
-$img_file = isset($_GET['i']) ? sanitize_template_name(rawurldecode($_GET['i'])) : '';
-$img_quality = isset($_GET['q']) && (int)$_GET['q'] <= 100 && (int)$_GET['q'] ? (int)$_GET['q'] : 85;
-$img_info = getimagesize(PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img/' . $img_file);
+$img_dir = realpath(PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img');
+$img_file = isset($_GET['i']) && is_string($_GET['i']) ? basename(sanitize_template_name(rawurldecode($_GET['i']))) : '';
+$img_path = ($img_dir !== false && $img_file !== '') ? realpath($img_dir . '/' . $img_file) : false;
+$img_valid = ($img_dir !== false && $img_path !== false && str_starts_with($img_path, $img_dir . DIRECTORY_SEPARATOR) && is_file($img_path));
+$img_quality = isset($_GET['q']) && is_string($_GET['q']) && (int)$_GET['q'] > 0 && (int)$_GET['q'] <= 100 ? (int)$_GET['q'] : 85;
+$img_info = $img_valid ? @getimagesize($img_path) : false;
 
-$img_val = isset($_GET['v']) ? explode(',', $_GET['v']) : [1, 7, 7, 'FFFFFF', 'FF4000'];
-$img_val[0] = (int)$img_val[0]; // border in px
-$img_val[1] = empty($img_val[1]) ? 0 : (int)$img_val[1]; // width in px
-$img_val[2] = empty($img_val[2]) ? 0 : (int)$img_val[2]; // height in px
-$img_val[3] = empty($img_val[3]) ? hex2rgb('FFFFFF') : hex2rgb($img_val[3]); // background color array RGB
-$img_val[4] = empty($img_val[4]) ? hex2rgb('FF4000') : hex2rgb($img_val[4]); // fill color array RGB
+$raw_v = isset($_GET['v']) && is_string($_GET['v']) ? $_GET['v'] : '1,7,7,FFFFFF,FF4000';
+$img_val = array_pad(explode(',', $raw_v), 5, '');
+$img_val[0] = max(0, min(20, (int)$img_val[0])); // border in px
+$img_val[1] = max(1, min(100, (int)($img_val[1] ?: 7))); // width in px
+$img_val[2] = max(1, min(100, (int)($img_val[2] ?: 7))); // height in px
+$img_val[3] = $img_val[3] === '' ? hex2rgb('FFFFFF') : hex2rgb($img_val[3]); // background color array RGB
+$img_val[4] = $img_val[4] === '' ? hex2rgb('FF4000') : hex2rgb($img_val[4]); // fill color array RGB
 
 $img_val[5] = round($img_val[1] / 2); // position -x
 $img_val[6] = round($img_val[2] / 2); // position -y
 
-$img_val[7] = $img_val[1] - (2 * $img_val[0]); // width inner fill
-$img_val[8] = $img_val[2] - (2 * $img_val[0]); // height inner fill
+$img_val[7] = max(0, $img_val[1] - (2 * $img_val[0])); // width inner fill
+$img_val[8] = max(0, $img_val[2] - (2 * $img_val[0])); // height inner fill
 
 $do = 0;
 
 if ($img_info) {
 
-    $img_file = PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img/' . $img_file;
+    $img_file = $img_path;
 
     switch ($img_info[2]) {
 
@@ -46,44 +53,46 @@ if ($img_info) {
                 $img_mimetype = 'image/png';
                 $img_target = 'png';
             }
-            $img_source = imagecreatefromgif($img_file);
-            $do = 1;
+            $img_source = @imagecreatefromgif($img_file);
+            $do = $img_source ? 1 : 0;
             break;
 
         case 2: // JPG
             $img_mimetype = 'image/jpeg';
             $img_target = 'jpg';
-            $img_source = imagecreatefromjpeg($img_file);
-            $do = 1;
+            $img_source = @imagecreatefromjpeg($img_file);
+            $do = $img_source ? 1 : 0;
             break;
 
         case 3: // PNG
             $img_mimetype = 'image/png';
             $img_target = 'png';
-            $img_source = imagecreatefrompng($img_file);
-            $do = 1;
+            $img_source = @imagecreatefrompng($img_file);
+            $do = $img_source ? 1 : 0;
             break;
 
     }
 
-    // fill image with points
-    $img_point = imagecreate($img_val[1], $img_val[2]);
-    $background_color = imagecolorallocate($img_point, $img_val[3]['r'], $img_val[3]['g'], $img_val[3]['b']);
-    $fill_color = imagecolorallocate($img_point, $img_val[4]['r'], $img_val[4]['g'], $img_val[4]['b']);
-    imagefilledrectangle($img_point, $img_val[0], $img_val[0], $img_val[7], $img_val[8], $fill_color);
+    if ($do) {
+        // fill image with points
+        $img_point = imagecreate($img_val[1], $img_val[2]);
+        $background_color = imagecolorallocate($img_point, $img_val[3]['r'], $img_val[3]['g'], $img_val[3]['b']);
+        $fill_color = imagecolorallocate($img_point, $img_val[4]['r'], $img_val[4]['g'], $img_val[4]['b']);
+        imagefilledrectangle($img_point, $img_val[0], $img_val[0], $img_val[7], $img_val[8], $fill_color);
 
-    if (isset($_GET['xy'])) {
-        $points = explode(',', trim($_GET['xy']));
-        if (count($points)) {
+        if (isset($_GET['xy']) && is_string($_GET['xy'])) {
+            $points = array_slice(explode(',', trim($_GET['xy'])), 0, 500);
             foreach ($points as $value) {
-                $point = explode('x', $value);
+                $point = array_pad(explode('x', $value), 2, 0);
                 imagecopymerge($img_source, $img_point, (int)$point[0] - (int)$img_val[5], (int)$point[1] - (int)$img_val[6], 0, 0, $img_val[1], $img_val[2], 100);
             }
         }
+        unset($img_point);
     }
-    unset($img_point);
 
 }
+
+header('X-Content-Type-Options: nosniff');
 
 header('Expires: Mon, 26 Jul 1997 05:00:00 GMT');
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s') . ' GMT');

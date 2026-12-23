@@ -13,6 +13,9 @@
 if (!defined('PHPWCMS_ROOT')) {
     die("You Cannot Access This Script Directly, Have a Nice Day.");
 }
+if (empty($_SESSION['wcs_user_admin']) || (int)$_SESSION['wcs_user_admin'] !== 1) {
+    die('Forbidden');
+}
 // ----------------------------------------------------------------
 
 ?>
@@ -35,7 +38,7 @@ if (!defined('PHPWCMS_ROOT')) {
         foreach($result as $data) {
           // now add article URL
           echo '  <tr title="'.html_specialchars('[ID:'.$data["userlog_id"].'] '.$data["logged_username"]).'">';
-          echo '    <td>'.$data["logged_username"]."&nbsp;</td>" . LF;
+          echo '    <td>'.html_specialchars($data["logged_username"])."&nbsp;</td>" . LF;
           echo '    <td nowrap>&nbsp;'.@date($BL['be_fprivedit_dateformat'], $data["logged_start"])."</td>" . LF;
           echo '  </tr>' . LF;
           $x++;

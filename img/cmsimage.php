@@ -158,19 +158,7 @@ if(isset($data[1])) {
             $data[0] = preg_replace('/[^0-9xgsXGSctrlb\-]/', '', $data[0]);
         }
 
-        // Check allowed cmsimage settings and use fallback/default if not matching
-        if($ext !== 'svg' && !empty($phpwcms['cmsimage_settings']) && $data[0] && !in_array($data[0], $phpwcms['cmsimage_settings'])) {
-            if(isset($phpwcms['cmsimage_settings']['default'])) {
-                $data[0] = $phpwcms['cmsimage_settings']['default'];
-            } else {
-                reset($phpwcms['cmsimage_settings']);
-                $data[0] = current($phpwcms['cmsimage_settings']);
-            }
-            // check if script should stop here with an empty GIF
-            if(empty($data[0]) || $data[0] === 'empty') {
-                phpwcms_empty_gif();
-            }
-        }
+        // remove settings block here (enforced below AFTER DB lookup using resolved $ext/$svg)
 
         if(is_intval($hash)) {
 
@@ -182,9 +170,7 @@ if(isset($data[1])) {
 
             $sql   = 'SELECT f_hash, f_ext, f_svg, f_image_width, f_image_height, f_name FROM '.DB_PREPEND.'file WHERE ';
             $sql  .= 'f_id='.intval($hash)." AND ";
-            if(substr($phpwcms['image_library'], 0, 2) === 'gd') {
-                $sql .= "f_ext IN ('jpg','jpeg','png','gif','bmp', 'svg', 'webp', 'avif') AND ";
-            }
+            $sql  .= "f_ext IN ('jpg','jpeg','png','gif','bmp','svg','webp','avif') AND ";
             $sql  .= 'f_trash=0 AND f_aktiv=1 AND '.$file_public;
             $hash  = _dbQuery($sql);
             if(isset($hash[0]['f_hash'])) {
@@ -213,9 +199,7 @@ if(isset($data[1])) {
 
             $sql   = 'SELECT f_hash, f_ext, f_svg, f_image_width, f_image_height, f_name FROM '.DB_PREPEND.'file WHERE ';
             $sql  .= 'f_hash='._dbEscape($hash)." AND ";
-            if(substr($phpwcms['image_library'], 0, 2) === 'gd') {
-                $sql .= "f_ext IN ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp', 'avif') AND ";
-            }
+            $sql .= "f_ext IN ('jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp', 'avif') AND ";
             $sql  .= 'f_trash=0 AND f_aktiv=1 AND '.$file_public;
             $hash  = _dbQuery($sql);
             if(isset($hash[0]['f_hash'])) {
@@ -232,6 +216,20 @@ if(isset($data[1])) {
                 $_w   = '';
                 $_h   = '';
                 $name = '';
+            }
+        }
+
+        // Enforce allowed cmsimage settings using resolved DB extension (prevents .svg URL suffix bypass)
+        if($ext !== 'svg' && empty($svg) && !empty($phpwcms['cmsimage_settings']) && $data[0] && !in_array($data[0], $phpwcms['cmsimage_settings'])) {
+            if(isset($phpwcms['cmsimage_settings']['default'])) {
+                $data[0] = $phpwcms['cmsimage_settings']['default'];
+            } else {
+                reset($phpwcms['cmsimage_settings']);
+                $data[0] = current($phpwcms['cmsimage_settings']);
+            }
+            // check if script should stop here with an empty GIF
+            if(empty($data[0]) || $data[0] === 'empty') {
+                phpwcms_empty_gif();
             }
         }
 

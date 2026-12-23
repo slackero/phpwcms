@@ -171,7 +171,11 @@ if($_SESSION['seolog_page'] > $_entry['pages_total']) {
 					foreach($data as $row) {
 						echo '<tr>';
 						echo '<td class="text-center">' . $row['occurance'] . '</td>';
-						echo '<td><a href="' . html($row['referrer']) . '" target="_blank">' . html($row['domain']) . '</a></td>';
+						$ref_scheme = strtolower((string)parse_url((string)$row['referrer'], PHP_URL_SCHEME));
+						$ref_cell = in_array($ref_scheme, ['http', 'https'], true)
+							? '<a href="' . html($row['referrer']) . '" target="_blank" rel="noopener noreferrer">' . html($row['domain']) . '</a>'
+							: html($row['domain']);
+						echo '<td>' . $ref_cell . '</td>';
 						echo '<td>' . html(PHPWCMS_CHARSET != 'utf-8' && phpwcms_seems_utf8($row['query']) ? makeCharsetConversion($row['query'], 'utf-8', PHPWCMS_CHARSET, false) : $row['query']) . '</td>';
 						echo '</tr>';
 						$row_count++;

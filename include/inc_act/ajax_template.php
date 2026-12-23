@@ -16,16 +16,13 @@ require_once PHPWCMS_ROOT.'/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/general.inc.php';
 require_once PHPWCMS_ROOT.'/include/inc_lib/backend.functions.inc.php';
-require_once PHPWCMS_ROOT.'/include/inc_lang/backend/en/lang.inc.php';
-if(!empty($_SESSION["wcs_user_lang_custom"]) && preg_match('/^[a-z]{2}$/i', $_SESSION["wcs_user_lang"]) && is_file(PHPWCMS_ROOT.'/include/inc_lang/backend/'.substr($_SESSION["wcs_user_lang"],0,2).'/lang.inc.php')) { //use custom lang if available -> was set in login.php
-    include(PHPWCMS_ROOT.'/include/inc_lang/backend/'.substr($_SESSION["wcs_user_lang"],0,2).'/lang.inc.php');
-}
 
 if (!checkLogin('RETURN')) {
     headerRedirect('', 401);
     die('Sorry, access forbidden');
 }
 validate_csrf_tokens();
+load_backend_lang();
 if (!has_admin_permission('admctptemp')) {
     headerRedirect('', 403);
     die('Sorry, access forbidden');

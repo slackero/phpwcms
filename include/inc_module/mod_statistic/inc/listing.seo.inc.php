@@ -166,7 +166,11 @@ if($_SESSION['seolog_page'] > $_entry['pages_total']) {
 		foreach($data as $row) {
 			echo '<tr>';
 			echo '<td class="text-nowrap">'.$row['create_date'].'</td>';
-			echo '<td><a href="'.html_specialchars($row['referrer']).'" target="_blank">'.html_specialchars($row['domain']).'</a></td>';
+			$ref_scheme = strtolower((string)parse_url((string)$row['referrer'], PHP_URL_SCHEME));
+			$ref_cell = in_array($ref_scheme, ['http', 'https'], true)
+				? '<a href="'.html_specialchars($row['referrer']).'" target="_blank" rel="noopener noreferrer">'.html_specialchars($row['domain']).'</a>'
+				: html_specialchars($row['domain']);
+			echo '<td>'.$ref_cell.'</td>';
 			echo '<td class="text-center">'.$row['pos'].'</td>';
 			echo '<td>';
 			echo html_specialchars(PHPWCMS_CHARSET != 'utf-8' && phpwcms_seems_utf8($row['query']) ? makeCharsetConversion($row['query'], 'utf-8', PHPWCMS_CHARSET, false) : $row['query']);

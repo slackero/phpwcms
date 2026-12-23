@@ -1471,13 +1471,25 @@ function html_parser($string) {
         $replace[0] = '<a href="'.rel_url().'#top" class="'.$GLOBALS['template_default']['classes']['link-top'].'">$1</a>';
     }
 
-    // external Link (string)
-    $search[1]      = '/\[EXT (.*?)\](.*?)\[\/EXT\]/s';
-    $replace[1]     = '<a href="$1" target="_blank" rel="noopener noreferrer" class="'.$GLOBALS['template_default']['classes']['link-external'].'">$2</a>';
+    // external Link (string) - validate URL scheme
+    $string = preg_replace_callback('/\[EXT (.*?)\](.*?)\[\/EXT\]/s', static function (array $m): string {
+        $url = trim($m[1]);
+        $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+        if ($scheme !== '' && !in_array($scheme, ['http', 'https'], true)) {
+            return $m[2];
+        }
+        return '<a href="' . html_specialchars($url) . '" target="_blank" rel="noopener noreferrer" class="' . $GLOBALS['template_default']['classes']['link-external'] . '">' . $m[2] . '</a>';
+    }, $string);
 
-    // internal Link (string)
-    $search[2]      = '/\[INT (.*?)\](.*?)\[\/INT\]/s';
-    $replace[2]     = '<a href="$1" class="'.$GLOBALS['template_default']['classes']['link-internal'].'">$2</a>';
+    // internal Link (string) - reject executable schemes
+    $string = preg_replace_callback('/\[INT (.*?)\](.*?)\[\/INT\]/s', static function (array $m): string {
+        $url = trim($m[1]);
+        $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+        if ($scheme !== '' && !in_array($scheme, ['http', 'https', 'mailto', 'tel'], true)) {
+            return $m[2];
+        }
+        return '<a href="' . html_specialchars($url) . '" class="' . $GLOBALS['template_default']['classes']['link-internal'] . '">' . $m[2] . '</a>';
+    }, $string);
 
     // insert non db image right
     $search[3]      = '/\{SPACER:(\d+)x(\d+)\}/';
@@ -1516,9 +1528,12 @@ function html_parser($string) {
     $search[12]     = '/\[blockquote (.*?)\](.*?)\[\/blockquote\]/is';
     $replace[12]    = '<blockquote cite="$1">$2</blockquote>';
 
-    // create "make bookmark" javascript code
-    $search[13]     = '/\[BOOKMARK\s{0,}(.*)\](.*?)\[\/BOOKMARK\]/is';
-    $replace[13]    = '<a href="#" onclick="return BookMark_Page(\'$1\');" title="$1" class="'.$GLOBALS['template_default']['classes']['link-bookmark'].'">$2</a>';
+    // create "make bookmark" javascript code (safe JS escaping)
+    $string = preg_replace_callback('/\[BOOKMARK\s{0,}(.*)\](.*?)\[\/BOOKMARK\]/is', static function (array $m): string {
+        $title = html_despecialchars(trim($m[1]));
+        $js_title = json_encode($title, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+        return '<a href="#" onclick="return BookMark_Page(' . html_specialchars((string)$js_title) . ');" title="' . html_specialchars($title) . '" class="' . $GLOBALS['template_default']['classes']['link-bookmark'] . '">' . $m[2] . '</a>';
+    }, $string);
 
     // ABBreviation
     $search[14]     = '/\[abbr (.*?)\](.*?)\[\/abbr\]/is';
@@ -1794,7 +1809,9 @@ function get_article_href($target) {
         }
         // Fallback DB check for category alias
         $cat_sql = 'SELECT acat_id, acat_alias FROM ' . DB_PREPEND . 'articlecat '
-                 . 'WHERE acat_alias = ' . _dbEscape($target) . ' AND acat_trash = 0 LIMIT 1';
+                 . 'WHERE acat_alias = ' . _dbEscape($target) . ' AND acat_aktiv = 1 AND acat_trash = 0'
+                 . (constant('FEUSER_LOGIN_STATUS') ? '' : ' AND acat_regonly = 0')
+                 . ' LIMIT 1';
         $cat_res = _dbQuery($cat_sql);
         if (is_array($cat_res) && isset($cat_res[0]['acat_alias'])) {
             $url = ($is_abs ? abs_url([], [], $cat_res[0]['acat_alias']) : rel_url([], [], $cat_res[0]['acat_alias'])) . $anchor;
@@ -1836,15 +1853,11 @@ function include_ext_php($inc_file, bool $trust_remote = false) {
     }
 
     if(!empty($match[0]) && str_starts_with(strtolower($match[0]), 'http')) {
-        if(ini_get('allow_url_fopen')) {
-            $result = file_get_contents($inc_file);
-            if($result !== false) {
-                return $result;
-            }
+        if (function_exists('phpwcms_safe_http_get')) {
+            $result = phpwcms_safe_http_get($inc_file, ['timeout' => 10, 'max_redirects' => 3]);
+            return $result !== false ? $result : '';
         }
-        if(!ini_get('allow_url_include')) {
-            return '<!-- @@allow_url_include is disabled in your PHP.ini@@ - @@remote website cannot be loaded@@ -->';
-        }
+        return '';
     }
 
     ob_start();
@@ -2356,7 +2369,7 @@ function get_keyword_link($keywords) {
         if(isset($result[0])) {
             if(count($result) === 1) {
                 // if only 1 article found
-                $link .= '<a href="'.rel_url(array(), array(), setGetArticleAid($result[0])).'" title="'.html_specialchars($article_list[0]['article_title']).'">'.$keyword_list.'</a>';
+                $link .= '<a href="'.rel_url(array(), array(), setGetArticleAid($result[0])).'" title="'.html_specialchars($result[0]['article_title']).'">'.$keyword_list.'</a>';
             } else {
                 // if more than one article found
                 foreach($result as $key => $value) {
@@ -2378,8 +2391,8 @@ function get_keyword_link($keywords) {
 }
 
 function clean_replacement_tags($text = '', $allowed_tags='<a><b><i><strong>') {
-    // strip out special replacement tags
-    $text = render_PHPcode($text);
+    // strip out special replacement tags (never execute inline PHP here)
+    $text = remove_unsecure_rptags($text);
     $text = str_replace('<td>', '<td> ', $text);
     $text = phpwcms_strip_tags($text, $allowed_tags);
     $text = str_replace('|', ' ', $text);
@@ -3130,21 +3143,40 @@ function highlightSearchResult($string='', $search=null) {
         $highlight_match = '';
 
         foreach($search as $value) {
+            $value = trim((string)$value);
+            if ($value === '') {
+                continue;
+            }
             if($highlight_match !== '') {
                 $highlight_match .= '|';
             }
             $highlight_match .= preg_quote($value, '/');
         }
 
+        if ($highlight_match === '') {
+            return $string;
+        }
         $highlight_match = str_replace("\\?", '.?', $highlight_match);
-        $highlight_match = trim(str_replace("\\*", '.*', $highlight_match));
+        $highlight_match = trim(str_replace("\\*", '[^\s]{0,64}', $highlight_match));
 
+    }
+
+    if ($highlight_match === '') {
+        return $string;
     }
 
     if(!preg_match('/<.+?>/', $string)) {
         $string = preg_replace('/('.$highlight_match.')/i', $GLOBALS['phpwcms']['search_highlight']['prefix'].'$1'.$GLOBALS['phpwcms']['search_highlight']['suffix'], $string);
     } else {
-        $string = preg_replace('/(?<=>)([^<]+)?('.$highlight_match.')/i', '$1'.$GLOBALS['phpwcms']['search_highlight']['prefix'].'$2'.$GLOBALS['phpwcms']['search_highlight']['suffix'], $string);
+        $parts = preg_split('/(<(?:script|style)\b[^>]*>.*?<\/(?:script|style)>)/is', $string, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (is_array($parts)) {
+            foreach ($parts as $i => $part) {
+                if ($i % 2 === 0 && $part !== '') {
+                    $parts[$i] = preg_replace('/(?<=>)([^<]+)?('.$highlight_match.')/i', '$1'.$GLOBALS['phpwcms']['search_highlight']['prefix'].'$2'.$GLOBALS['phpwcms']['search_highlight']['suffix'], $part);
+                }
+            }
+            $string = implode('', $parts);
+        }
     }
 
     return $string;

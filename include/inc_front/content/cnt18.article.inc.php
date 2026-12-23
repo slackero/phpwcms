@@ -79,8 +79,8 @@ if($guestbook['visible']) {
     $guestbook['comment'][1]    = trim($guestbook['comment'][1]);
 
 
-    // processiong post values
-    if(isset($_POST['guestbook_send'])) {
+    // processiong post values (enforce login gate when gb_login_post is enabled)
+    if(isset($_POST['guestbook_send']) && (empty($guestbook['gb_login_post']) || _getFeUserLoginStatus())) {
 
         $guestbook['post']['email'] = clean_slweg(remove_unsecure_rptags($_POST['guestbook_email']));
         $guestbook['post']['name']  = clean_slweg(remove_unsecure_rptags($_POST['guestbook_name']));

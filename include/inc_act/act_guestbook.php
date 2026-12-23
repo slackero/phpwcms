@@ -40,8 +40,9 @@ function act_guestbook_can_manage(int $cid): bool {
     return !empty(_dbQuery($sql));
 }
 
-$requested_cid = isset($_POST['gbcid']) ? (int)$_POST['gbcid'] : (isset($_GET['cid']) ? (int)$_GET['cid'] : 0);
-if ($requested_cid && !act_guestbook_can_manage($requested_cid)) {
+$get_cid = isset($_GET['cid']) ? (int)$_GET['cid'] : 0;
+$post_cid = isset($_POST['gbcid']) ? (int)$_POST['gbcid'] : 0;
+if (($get_cid && $post_cid && $get_cid !== $post_cid) || ($get_cid && !act_guestbook_can_manage($get_cid)) || ($post_cid && !act_guestbook_can_manage($post_cid))) {
     headerRedirect('', 403);
     die('Sorry, access forbidden');
 }

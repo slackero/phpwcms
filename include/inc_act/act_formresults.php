@@ -16,12 +16,7 @@ require_once PHPWCMS_ROOT . '/include/inc_lib/helper.session.php';
 require_once PHPWCMS_ROOT . '/include/inc_lib/dbcon.inc.php';
 require_once PHPWCMS_ROOT . '/include/inc_lib/general.inc.php';
 
-$user_lang = !empty($_SESSION['wcs_user_lang']) ? strtolower(substr($_SESSION['wcs_user_lang'], 0, 2)) : 'en';
-require_once PHPWCMS_ROOT . '/include/inc_lang/backend/en/lang.inc.php';
-$cust_lang = PHPWCMS_ROOT . '/include/inc_lang/backend/' . $user_lang . '/lang.inc.php';
-if (is_file($cust_lang)) {
-    include $cust_lang;
-}
+load_backend_lang();
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

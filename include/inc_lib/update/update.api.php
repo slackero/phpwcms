@@ -98,8 +98,9 @@ function phpwcms_update_http_get(string $url, bool $restrictHosts = false): stri
 {
     $redirects = 0;
     while (true) {
-        if (str_starts_with($url, 'http://')) {
-            return false; // never plain http
+        $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+        if ($scheme !== 'https') {
+            return false; // https only (case-insensitive)
         }
         $host = (string)parse_url($url, PHP_URL_HOST);
         if ($restrictHosts && !phpwcms_update_is_allowed_host($host)) {
@@ -133,7 +134,7 @@ function phpwcms_update_http_get(string $url, bool $restrictHosts = false): stri
  */
 function phpwcms_update_fetch_latest_release(): array|false
 {
-    $body = phpwcms_update_http_get('https://api.github.com/repos/' . PHPWCMS_UPDATE_REPO . '/releases/latest');
+    $body = phpwcms_update_http_get('https://api.github.com/repos/' . PHPWCMS_UPDATE_REPO . '/releases/latest', true);
     if ($body === false) {
         return false;
     }
@@ -228,8 +229,9 @@ function phpwcms_update_resolve_redirects(string $url, bool $restrictHosts): str
 {
     $redirects = 0;
     while (true) {
-        if (str_starts_with($url, 'http://')) {
-            return false; // never plain http
+        $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+        if ($scheme !== 'https') {
+            return false; // https only (case-insensitive)
         }
         $host = (string)parse_url($url, PHP_URL_HOST);
         if ($restrictHosts && !phpwcms_update_is_allowed_host($host)) {

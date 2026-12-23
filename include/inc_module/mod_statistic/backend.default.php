@@ -51,8 +51,9 @@ switch($controller) {
 
     case 'guestbook': $controller = 'guestbook';
     break;
-    case 'user':  $controller = 'user';
-    break;
+    case 'user':
+        $controller = (!empty($_SESSION['wcs_user_admin']) && (int)$_SESSION['wcs_user_admin'] === 1) ? 'user' : 'overview';
+        break;
     case 'seo': $controller = 'seo';
     break;
 

@@ -107,12 +107,23 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 
 	if( $rss_obj->data ) {
 
-		// check RSS image
-		if( $rss_obj->get_image_url() ) {
+		$safe_rss_url = static function (?string $url): string {
+			$url = trim((string)$url);
+			if ($url === '') {
+				return '';
+			}
+			$scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+			return in_array($scheme, ['http', 'https'], true) ? html_specialchars($url) : '';
+		};
 
-			$rss['temp_feedinfo']  = '<a href="'. ( $rss_obj->get_image_link() ? $rss_obj->get_image_link() : $rss_obj->get_permalink() ) .'" target="_blank">';
-			$rss['temp_feedinfo'] .= '<img src="' . $rss_obj->get_image_url() . '" alt="' . $rss_obj->get_image_title() . '"' . PHPWCMS_LAZY_LOADING . HTML_TAG_CLOSE;
-			$rss['temp_feedinfo'] .= '</a>';
+		// check RSS image
+		$rss_image_url = $safe_rss_url($rss_obj->get_image_url());
+		if( $rss_image_url !== '' ) {
+			$rss_image_link = $safe_rss_url($rss_obj->get_image_link() ?: $rss_obj->get_permalink());
+			$rss_image_tag = '<img src="' . $rss_image_url . '" alt="' . html_specialchars((string)$rss_obj->get_image_title()) . '"' . PHPWCMS_LAZY_LOADING . HTML_TAG_CLOSE;
+			$rss['temp_feedinfo'] = $rss_image_link !== ''
+				? '<a href="' . $rss_image_link . '" target="_blank" rel="noopener noreferrer">' . $rss_image_tag . '</a>'
+				: $rss_image_tag;
 
 			$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'IMAGE', $rss['temp_feedinfo']);
 
@@ -120,8 +131,8 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 			$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'IMAGE', '');
 		}
 
-		$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'TITLE', $rss_obj->get_title());
-		$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'DESCRIPTION', $rss_obj->get_description());
+		$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'TITLE', html_specialchars((string)$rss_obj->get_title()));
+		$rss['template_FEEDINFO'] = render_cnt_template($rss['template_FEEDINFO'], 'DESCRIPTION', phpwcms_purify_html((string)$rss_obj->get_description()));
 
 		$c				= 0;
 		$rss['items']	= array();
@@ -129,14 +140,14 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 		foreach($rss_obj->get_items() as $rssvalue) {
 
 			// general item info
-			$rss['items'][$c] = render_cnt_template($rss['template_ITEM'], 'LINK', $rssvalue->get_permalink() );
-			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'TITLE', $rssvalue->get_title() );
-			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'DESCRIPTION', $rssvalue->get_description() );
-			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'CONTENT', $rssvalue->get_content() );
+			$rss['items'][$c] = render_cnt_template($rss['template_ITEM'], 'LINK', $safe_rss_url($rssvalue->get_permalink()) );
+			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'TITLE', html_specialchars((string)$rssvalue->get_title()) );
+			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'DESCRIPTION', phpwcms_purify_html((string)$rssvalue->get_description()) );
+			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'CONTENT', phpwcms_purify_html((string)$rssvalue->get_content()) );
 
 			// author
 			$rss['item_author'] = $rssvalue->get_author();
-			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'AUTHOR', $rss['item_author'] ? $rss['item_author']->get_name() : '' );
+			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'AUTHOR', $rss['item_author'] ? html_specialchars((string)$rss['item_author']->get_name()) : '' );
 
 			// item date
 			$rss['items'][$c] = render_cnt_date($rss['items'][$c], $rssvalue->get_date('U') );
@@ -145,17 +156,19 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 			$rss['item_thumbnail'] = '';
 			if($rss['enclosure'] = $rssvalue->get_enclosure()) {
 
-				$rss['item_thumbnail'] = $rss['enclosure']->get_thumbnail();
-				if(!$rss['item_thumbnail'] && $rss['enclosure']->get_link()) {
-					$rss['item_thumbnail'] = $rss['enclosure']->get_link();
-					if($rss['item_thumbnail'] && ($rss['item_thumbnail_ext'] = which_ext($rss['item_thumbnail']))) {
-						if(!in_array($rss['item_thumbnail_ext'], array('jpg', 'jpeg', 'png', 'gif'))) {
-							$rss['item_thumbnail'] = '';
+				$thumb_candidate = (string)$rss['enclosure']->get_thumbnail();
+				if(!$thumb_candidate && $rss['enclosure']->get_link()) {
+					$thumb_candidate = (string)$rss['enclosure']->get_link();
+					$thumb_path = (string)parse_url($thumb_candidate, PHP_URL_PATH);
+					if($thumb_path !== '' && ($rss['item_thumbnail_ext'] = which_ext($thumb_path))) {
+						if(!in_array(strtolower($rss['item_thumbnail_ext']), array('jpg', 'jpeg', 'png', 'gif', 'webp'))) {
+							$thumb_candidate = '';
 						}
 					} else {
-						$rss['item_thumbnail'] = '';
+						$thumb_candidate = '';
 					}
 				}
+				$rss['item_thumbnail'] = $safe_rss_url($thumb_candidate);
 			}
 			$rss['items'][$c] = render_cnt_template($rss['items'][$c], 'IMAGE', $rss['item_thumbnail']);
 
@@ -175,7 +188,7 @@ if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 		$rss['template_RSSFEED'] = render_cnt_template($rss['template_RSSFEED'], 'SUBTITLE', html_specialchars($crow['acontent_subtitle']) );
 		$rss['template_RSSFEED'] = render_cnt_template($rss['template_RSSFEED'], 'ITEMS', implode( LF , $rss['items'] ) );
 		$rss['template_RSSFEED'] = str_replace('{FEEDINFO}', $rss['template_FEEDINFO'], $rss['template_RSSFEED']);
-		$rss['template_RSSFEED'] = render_cnt_template($rss['template_RSSFEED'], 'LINK', $rss_obj->get_permalink() );
+		$rss['template_RSSFEED'] = render_cnt_template($rss['template_RSSFEED'], 'LINK', $safe_rss_url($rss_obj->get_permalink()) );
 		$rss['template_RSSFEED'] = str_replace('{DIVIDER}', $rss['template_DIVIDER'], $rss['template_RSSFEED']);
 
 		$CNT_TMP .= $rss['template_RSSFEED'];

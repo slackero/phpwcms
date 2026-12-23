@@ -282,8 +282,8 @@ if(isset($form_error)) {
 	$translate[$lang]["bodyLine1"] = str_replace("###time###", date($translate[$lang]["timeFormat"]), $translate[$lang]["bodyLine1"]);
 	$body = $translate[$lang]["bodyLine1"]."\n";
 	$body.= $translate[$lang]["bodyLine2"]."\n";
-	$body.= $_SERVER['HTTP_REFERER']." \n";
-	$body .= PHPWCMS_GDPR_MODE ?  : "IP: " . getRemoteIP() . " \n\n";
+	$body.= ($_SERVER['HTTP_REFERER'] ?? '')." \n";
+	$body .= PHPWCMS_GDPR_MODE ? '' : "IP: " . getRemoteIP() . " \n\n";
 	$body.= "====================================================================\n\n";
 	$body.= $translate[$lang]["bodyRecipient"];
 	if($recipient_name) {
@@ -321,7 +321,8 @@ if(isset($form_error)) {
 
 	$false = '';
 
-    $mail->setFrom($recipient, $phpwcms['SMTP_FROM_NAME']);
+    $configured_from = !empty($GLOBALS['phpwcms']['SMTP_FROM_EMAIL']) ? $GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] : $recipient;
+    $mail->setFrom($configured_from, $GLOBALS['phpwcms']['SMTP_FROM_NAME'] ?? '');
     $mail->addReplyTo($recipient);
 
 	if(isset($send_copy_to)) {
@@ -329,10 +330,9 @@ if(isset($form_error)) {
 		$mail->addAddress($send_copy_to);
 
 		if(!$mail->send()) {
-			$false .= '(1) '.html($mail->ErrorInfo).'<br>';
+			$false .= '(1) Mail delivery failed.<br>';
 		}
 
-		$mail->setFrom($send_copy_to);
 		$mail->addReplyTo($send_copy_to);
 
 	}
@@ -341,7 +341,7 @@ if(isset($form_error)) {
 	$mail->addAddress($recipient);
 
 	if(!$mail->send()) {
-		$false .= '(2) '.html($mail->ErrorInfo).'<br>';
+		$false .= '(2) Mail delivery failed.<br>';
 	}
 
 	$mail->smtpClose();

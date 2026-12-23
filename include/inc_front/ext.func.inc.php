@@ -1072,31 +1072,31 @@ function seReferrer($ref = false) {
 
     if(!empty($ref) && is_string($ref)) {
         $SeReferer = trim($ref);
-    } elseif(isset($_SERVER['HTTP_REFERER'])) {
+    } elseif(isset($_SERVER['HTTP_REFERER']) && is_string($_SERVER['HTTP_REFERER'])) {
         $SeReferer = trim($_SERVER['HTTP_REFERER']);
     } else {
         return false;
     }
+    $SeReferer = substr($SeReferer, 0, 2048);
+    $ref_scheme = strtolower((string)parse_url($SeReferer, PHP_URL_SCHEME));
+    $ref_host = strtolower((string)parse_url($SeReferer, PHP_URL_HOST));
+    if (!in_array($ref_scheme, ['http', 'https'], true) || $ref_host === '') {
+        return false;
+    }
     $SePos      = 0;
-    $SeDomain   = '';
+    $SeDomain   = $ref_host;
 
     //Check against Google, Yahoo, MSN, Ask and others
-    if( $SeReferer && preg_match('/[&\?](q|p|w|s|qry|searchfor|as_q|as_epq|query|qt|keyword|keywords|encquery)=([^&]+)/i', $SeReferer, $pcs) ){
-        if( preg_match("/https?:\/\/([^\/]+)\//i", $SeReferer, $SeDomain) ) {
-            $SeDomain   = trim(strtolower($SeDomain[1]));
-            $SeQuery    = $pcs[2];
-            if(preg_match("/[&\?](start|b|first|stq)=([0-9]*)/i",$SeReferer,$pcs)) {
-                $SePos  = (int)trim($pcs[2]);
-            }
+    if( preg_match('/[&\?](q|p|w|s|qry|searchfor|as_q|as_epq|query|qt|keyword|keywords|encquery)=([^&]+)/i', $SeReferer, $pcs) ){
+        $SeQuery    = $pcs[2];
+        if(preg_match("/[&\?](start|b|first|stq)=([0-9]*)/i",$SeReferer,$pcs)) {
+            $SePos  = (int)trim($pcs[2]);
         }
     }
     if(!isset($SeQuery)){
         //Check against DogPile
         if( preg_match('/\/search\/web\/([^\/]+)\//i', $SeReferer, $pcs) ) {
-            if( preg_match("/https?:\/\/([^\/]+)\//i", $SeReferer, $SeDomain) ){
-                $SeDomain   = trim(strtolower($SeDomain[1]));
-                $SeQuery    = $pcs[1];
-            }
+            $SeQuery    = $pcs[1];
         }
 
         // We Do Not have a query
