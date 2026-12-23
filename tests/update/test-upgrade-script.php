@@ -1,5 +1,5 @@
 <?php
-// tests/update/test-upgrade-script.php — run: /Applications/MAMP/bin/php/php8.2.32/bin/php tests/update/test-upgrade-script.php
+// tests/update/test-upgrade-script.php — run: /Applications/MAMP/bin/php/php8.5.14/bin/php tests/update/test-upgrade-script.php
 
 define('UPGRADE_SCRIPT_TEST_MODE', true);
 require_once __DIR__ . '/../../setup/upgrade.php';

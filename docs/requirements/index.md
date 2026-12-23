@@ -37,11 +37,11 @@ Optional:
 
 - `sodium` — signing/verification of whitelabel license keys and of signed release manifests (`.update-manifest.sig`). Without it the installation runs normally with standard phpwcms branding; whitelabel license entry and validation are disabled, and release manifest signature verification is not available.
 
-Image tooling beyond GD: ImageMagick and GhostScript extend supported input formats (EPS/AI/PS/PDF conversion, sharpening, colorspace control) when configured; see [Image processing](../administration/image-processing.md).
+Image tooling beyond GD: ImageMagick and Ghostscript extend supported input formats (EPS/AI/PS/PDF conversion, sharpening, colorspace control) when configured; the ImageMagick `policy.xml` needs read rights for PDF/EPS/PS/XPS (never write rights); see [Image processing](../administration/image-processing.md).
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7+, TinyMCE 8, htmlpurifier, phpspreadsheet, simplepie, league/commonmark, league/oauth2-client with the Google provider. The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7.5+, TinyMCE 8.12+, PhpSpreadsheet 5.13+, SimplePie 1.9+, CommonMark 2.11+, HTMLPurifier 4.19+, league/oauth2-client 2.10+ with the Google provider. The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
 
 The shipped vendor tree carries local security backports for GHSA-9fwh-fc64-58p8 / CVE-2026-111234 (high; SimplePie through 1.9.0 rejects non-http(s) feed URLs) and GHSA-24jr-wwcr-xcgm / CVE-2026-142188 (medium; HTMLPurifier through 4.19.1 matches the host blacklist case-insensitively) until fixed upstream releases exist. Textile 4.1.19 fixes GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2 (medium; affected ≤4.1.16), CommonMark 2.11.1 fixes GHSA-3jp3-hwvj-8g9p / PKSA-pfdn-kcbw-n4m7 (medium; affected >=2.6.0,<2.11.1), and Guzzle 8.8.1 with PSR-7 3.7.0 fixes GHSA-jxpx-53gf-mvvw (high; affected >=7.0.0,<7.19.1 and >=8.0.0,<8.8.1) on the 1.12 and 2.0 lines. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
@@ -51,7 +51,7 @@ Backend UI is Bootstrap 5 based and targets current evergreen browsers; no legac
 
 ## Docker
 
-A complete local stack (PHP 8.5, MariaDB 10.11, phpMyAdmin, Mailpit, image tools) ships as `docker-compose.yml` / `Dockerfile` — see [Docker installation](../installation/docker.md).
+A complete local stack (PHP 8.5 with Apache and nginx/PHP-FPM, MariaDB 10.11, phpMyAdmin, Mailpit, image tools with a build-time Ghostscript/ImageMagick policy check) ships as `docker-compose.yml` / `Dockerfile` / `Dockerfile.fpm` — see [Docker installation](../installation/docker.md).
 
 ## Related
 

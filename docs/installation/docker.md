@@ -16,7 +16,7 @@ The repository ships a complete local development stack: PHP 8.5 with Apache, PH
 docker compose up -d
 ```
 
-Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Setup wizard](setup-wizard.md)). If `include/config/conf.inc.php` exists from a previous run, setup blocks and the site serves directly at `http://localhost:8080`.
+Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Setup wizard](setup-wizard.md)). If `include/config/conf.inc.php` exists from a previous run, setup blocks and the site serves directly at `http://localhost:8080`; on a fresh database volume create the tables via setup (or import `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`). The same codebase is served by nginx + PHP-FPM on `http://localhost:8082`.
 
 ## Services
 
@@ -44,8 +44,8 @@ Enter these in the setup wizard's database step: host `db`, port `3306`, databas
 
 The Dockerfile builds the web container with:
 
-- PHP extensions: `gd` (freetype/jpeg/webp), `mysqli`, `pdo_mysql`, `intl`, `zip`, `mbstring`, `opcache`, plus `imagick` from PECL. `Dockerfile.fpm` installs the same set for the nginx/FPM pair.
-- Image tools: ImageMagick, GraphicsMagick, NetPBM, Ghostscript — with the ImageMagick `policy.xml` entries for PDF, EPS, PS and XPS granted `read|write` rights so document preview rendering works; see [Image processing](../administration/image-processing.md).
+- PHP extensions: `gd` (freetype/jpeg/webp), `mysqli`, `pdo_mysql`, `intl`, `zip`, `mbstring`, `opcache`, `sodium` (bundled), plus `imagick` from PECL. `Dockerfile.fpm` installs the same set for the nginx/FPM pair.
+- Image tools: ImageMagick, GraphicsMagick, NetPBM, Ghostscript — with the ImageMagick `policy.xml` entries for PDF, EPS, PS and XPS granted read-only (`rights="read"`) access so document preview rendering works without write rights; see [Image processing](../administration/image-processing.md). Both Dockerfiles run `include/build/check-imagemagick-policy.php` after installing Imagick and fail the build when Ghostscript is missing, a decode delegate is missing, or the policy still blocks PDF reads.
 - PHP settings via a custom INI: `memory_limit = 256M`, `upload_max_filesize = 64M`, `post_max_size = 64M`, `max_execution_time = 300`, UTC timezone, and `display_errors` on for development.
 - Apache modules `rewrite` and `headers` enabled, `AllowOverride All` for `.htaccess` support.
 - Mail transport wired through msmtp: `sendmail_path = "/usr/bin/msmtp -t --host=mailpit --port=1025"`, so every `mail()` call from the CMS (SMTP_MAILER `mail`) lands in Mailpit.

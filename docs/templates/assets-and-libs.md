@@ -33,10 +33,13 @@ Core frontend scripts served from the include tree:
 | ---- | ------- |
 | `phpwcms.js` / `phpwcms.min.js` | phpwcms own frontend helper code (minified via build) |
 | `bootstrap.bundle.min.js` | Backend-side copy of the Bootstrap bundle |
-| `dropzone.min.js`, `exif.min.js`, `flatpickr.min.css/.js` | Upload and date picker assets for backend forms |
+| `dropzone.min.js`, `exif.min.js`, `flatpickr.min.js` | Upload and date picker assets for backend forms |
 | `dayjs.min.js` + `dayjs-locale/` | Date handling in the backend |
 | `jquery/jquery-3.8.0.min.js` | Backend jQuery (frontend keeps `template/lib/jquery/jquery-3.7.1.min.js` and gains 3.8.0/4.1.0) |
 | `ace/` | Ace code editor used by the template and code editors in the backend |
+| `jquery/tom-select.complete.min.js` | Tom Select autocomplete/select widget used by backend multi-selects |
+
+Backend CSS copies live in `include/inc_css/`: `backend.min.css`, `dropzone.min.css`, `flatpickr.min.css`, `flatpickr-material.min.css`, `tom-select.bootstrap5.css`, `fontawesome.solid.min.css`.
 
 `template/inc_js/` is the template-side counterpart: `frontend.js` (loaded by `initFrontendJS()`, the template *frontend.js* switch or the legacy `frontend.js` detection) and `imagezoom.js` for the click-zoom image popup.
 
@@ -69,7 +72,7 @@ An invalid library name falls back to the `jquery-3.8-migrate` wrapper. `PHPWCMS
 
 `npm run build` (scripts `build:css`, `build:js` in `package.json`) regenerates shipped third party assets from `node_modules`:
 
-- `include/build/build-js.js` — terser-minifies `include/inc_js/phpwcms.js`, copies Bootstrap bundle, Dropzone, Flatpickr, dayjs, jQuery 3.7.1, 3.8.0 and 4.1.0 (backend 3.8.0), video.js, GLightbox and vanilla-cookieconsent into their destinations, syncs the Ace editor subset into `include/inc_js/ace/` and applies patched minification to the legacy cookieconsent2 script.
+- `include/build/build-js.js` — terser-minifies `include/inc_js/phpwcms.js`, copies Bootstrap bundle, Dropzone, Flatpickr, dayjs, Tom Select (to `include/inc_js/jquery/`), jQuery 3.7.1, 3.8.0 and 4.1.0 (backend 3.8.0), video.js, GLightbox and vanilla-cookieconsent into their destinations, syncs the Ace editor subset into `include/inc_js/ace/` and applies patched minification to the legacy cookieconsent2 script.
 - `include/build/build-css.js` — copies Bootstrap, Bootstrap Icons, Dropzone, Flatpickr, Tom Select, Font Awesome solid, video.js, GLightbox and cookieconsent3 CSS.
 
 Destinations include both `include/inc_js/` (backend) and `template/lib/` (frontend). Do not hand-edit these copies — edit the npm dependency set and rebuild. `cookieconsent2/cookieconsent.min.js` is pinned by the build script rather than synced from a current node_modules package.

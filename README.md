@@ -24,7 +24,7 @@ Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
 ## Key Features 🌟
 
 * **Highly Flexible Framework**: Adaptive template system supporting standard web standards, semantic layouts, and designated block replacement tags (`{CONTENT}`, `{HEADER}`, `{NAV_LIST_UL}`).
-* **Built-in System Updater**: One-click in-app self-update engine (**Admin -> System Update**) and standalone CLI/web updater (`setup/upgrade.php`) with automated database dumps, file backups, and rollback capabilities.
+* **Built-in System Updater**: One-click in-app self-update engine (**Admin -> System Update**) and standalone CLI/web updater (`setup/upgrade.php`) with automated database dumps, file backups, rollback capabilities, and optional Ed25519 verification of signed `.update-manifest` releases.
 * **Modern Administration UI**: Clean Bootstrap 5 backend with theme switching (Auto / Light / Dark modes), FontAwesome 7 icon set, accessible toggle switches, and centralized modal confirmations.
 * **Master Email Templates**: Visual system email template manager (**Admin -> Email Templates**) with modular layouts (`mail_layout`, `mail_header`, `mail_footer`) and responsive HTML formatting.
 * **Rich Component Ecosystem**: Ready-to-use core modules:
@@ -33,11 +33,11 @@ Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
   * 📖 **Glossary & Ads Managers**: Built-in terminology indexation and banner advertising platforms.
   * 👥 **Address Manager**: Store and query contacts/locations efficiently.
   * 📊 **Statistics & SEO Loggers**: Trace page traffic and organic search patterns natively.
-* **Comprehensive Localization**: 100% translation parity across 35 European, regional, and Asian language packs with language-specific typographic formatting.
-* **Enterprise-Ready Emailing**: Standardized on **PHPMailer 7.1+** supporting modern secure transports including OAuth2 (Google & Microsoft Entra ID).
+* **Comprehensive Localization**: 100% translation parity across 47 backend language packs with language-specific typographic formatting.
+* **Enterprise-Ready Emailing**: Standardized on **PHPMailer 7.5+** supporting modern secure transports including OAuth2 (Google & Microsoft Entra ID).
 * **AI & LLM Integration**: Built-in standard `ai.txt` (AI bot crawling rules and EU TDM Article 4(3) reservation) and `llms.txt` (structured project context for AI models).
-* **Complete Reference Documentation**: 94-page documentation set in `docs/` covering concepts, installation, administration, backend, frontend, templates, all 37 content part types and every shipped module — plus agent-ready `docs/llms.txt` (curated index) and `docs/llms-full.txt` (full content in one file).
-* **Docker Ready**: Complete local development environment with PHP 8.5, MariaDB 10.11, phpMyAdmin, Mailpit email capture, and image processing tools.
+* **Complete Reference Documentation**: 93-page documentation set in `docs/` covering concepts, installation, administration, backend, frontend, templates, all 37 content part types and every shipped module — plus agent-ready `docs/llms.txt` (curated index) and `docs/llms-full.txt` (full content in one file).
+* **Docker Ready**: Complete local development environment with PHP 8.5 (Apache and nginx/PHP-FPM), MariaDB 10.11, phpMyAdmin, Mailpit email capture, and image processing tools with read-only PDF/EPS/PS/XPS support.
 
 ---
 
@@ -66,7 +66,7 @@ To support all features, the following PHP extensions must be enabled in your en
 * `ctype` (String classification)
 * `curl` & `bcmath` (External API requests & payment computations)
 
-Optional: `sodium` (verification of whitelabel license keys; without it phpwcms runs with standard branding).
+Optional: `sodium` (verification of whitelabel license keys and signed release manifests; without it phpwcms runs with standard branding and cannot enforce `.update-manifest.sig` signatures).
 
 ---
 
@@ -79,7 +79,7 @@ Optional: `sodium` (verification of whitelabel license keys; without it phpwcms 
 * `/content` — Public assets only: generated images (`content/images`), feeds (`content/rss`), pages (`content/pages`) and marketing assets (`content/marketing`).
 * `../phpwcms-storage` — Private storage outside the document root (`storage_path`): `tmp/`, `cache/`, `log/`, `backup/` and `form/`. Never reachable over HTTP.
 * `/filearchive` — Secure centralized storage for all uploaded media assets and files.
-* `/tests` — Update engine, API client, backup and end-to-end test scripts (run directly via `php tests/update/test-*.php`).
+* `/tests` — Core, update engine (incl. manifest signature), API client, backup, web path-protection and end-to-end test scripts (run directly via `php tests/core/*.php tests/update/*.php`).
 * `/bin` — CLI utilities, e.g. `bin/get-oauth-token.php` for Google/Microsoft XOAUTH2 refresh tokens.
 * `phpwcms.php` & `index.php` — Primary bootstrap entry points routing the administration backend and public frontend.
 
@@ -131,11 +131,12 @@ Temporary files, caches, logs, updater backups and form uploads live outside the
 A pre-configured development stack is included:
 
 ```bash
-# Start Apache PHP 8.5, MariaDB 10.11, phpMyAdmin, and Mailpit
+# Start Apache PHP 8.5, PHP-FPM + nginx, MariaDB 10.11, phpMyAdmin, and Mailpit
 docker compose up -d
 ```
 
-* **phpwcms Web**: `http://localhost:8080` (or run installer at `http://localhost:8080/setup/`)
+* **phpwcms Web (Apache)**: `http://localhost:8080` (setup wizard at `http://localhost:8080/setup/`; on a fresh database run the wizard first)
+* **phpwcms Web (nginx + PHP-FPM)**: `http://localhost:8082`
 * **phpMyAdmin**: `http://localhost:8081` (User: `phpwcms`, Password: `phpwcmspassword`)
 * **Mailpit (Email Capture)**: `http://localhost:8026`
 
@@ -159,6 +160,7 @@ If you are already running phpwcms with the self-update engine:
    * Create an automated pre-update database dump and file backup in `<storage_path>/backup/`.
    * Enable maintenance mode to prevent traffic inconsistencies.
    * Atomically stage and apply updated files while preserving configuration (`conf.inc.php` and the installation-owned `include/config/*` files), `.htaccess`, `robots.txt`, `filearchive/`, and custom templates.
+   * When `$phpwcms['update_manifest_public_key']` is configured, require a valid detached Ed25519 signature (`.update-manifest.sig`) and reject unsigned or tampered packages.
    * Automatically execute any pending database migrations.
    * Automatically revert via rollback if an error occurs.
 
@@ -222,6 +224,8 @@ The standalone upgrade script can update existing installations from the command
   Supported CLI options:
   * `--reinstall` (or `--force`): Reinstall and overwrite the currently installed version.
   * `--allow-unverified`: Allow unverified legacy package upgrade (phpwcms < 2.0.0 without manifest).
+
+Note: signed packages are verified when `update_manifest_public_key` is configured (see [config file](docs/installation/config-file.md)).
 
 * **Via Browser**:
   Navigate to `https://your-domain.com/setup/upgrade.php`, log in with your admin credentials, and follow the interactive upgrade steps.
@@ -316,7 +320,7 @@ You can find the setup guide for Google accounts and XOAUTH2 authentication in t
 ### Where can I find AI crawler and LLM context files?
 phpwcms includes standard `/ai.txt` and `/llms.txt` files in the repository root (project overview and crawling policy). Distribution templates are also provided as `example.ai.txt` and `example.llms.txt`.
 
-For the full documentation set, `docs/llms.txt` is a curated index of all 94 documentation pages with descriptions, and `docs/llms-full.txt` contains every page concatenated in reading order. Regenerate both after documentation changes with `php docs/_authoring/gen-llms.php`.
+For the full documentation set, `docs/llms.txt` is a curated index of all 93 documentation pages with descriptions, and `docs/llms-full.txt` contains every page concatenated in reading order. Regenerate both after documentation changes with `php docs/_authoring/gen-llms.php`.
 
 ---
 
@@ -362,7 +366,7 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Ace Editor](https://ace.c9.io/)**: High-performance in-browser code and template editor (BSD-3-Clause).
 * **[Bootstrap 5](https://getbootstrap.com/)**: Responsive HTML/CSS backend and template component framework (MIT).
 * **[Bootstrap Icons](https://icons.getbootstrap.com/)**: SVG icon set used by the backend and default templates (MIT).
-* **[CKEditor](https://ckeditor.com/)**: WYSIWYG rich text editor (GPL / LGPL / MPL).
+* **[CKEditor](https://ckeditor.com/)**: Legacy WYSIWYG rich text editor (GPL / LGPL / MPL; shipped 4.22.1 carries the independent in-house CVE-2024-24815 CDATA parser backport).
 * **[CookieConsent](https://cookieconsent.orestbida.com/)**: Modern cookie consent banner engine (MIT).
 * **[Day.js](https://day.js.org/)**: Fast 2kB alternative to Moment.js with internationalized date handling (MIT).
 * **[Dropzone](https://www.dropzone.dev/)**: Drag-and-drop file upload interface (MIT).

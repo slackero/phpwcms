@@ -12,8 +12,8 @@ Always use the PHP command matching the active branch (plain `php` may point to 
 
 | Branch | Minimum PHP | Command | Binary |
 |---|---|---|---|
-| `v2-dev` | **PHP 8.5+** | `php85` | `/Applications/MAMP/bin/php/php8.5.13/bin/php` |
-| `v1.10-dev`, `master` (1.12.x) | **PHP 8.2+** | `php82` | `/Applications/MAMP/bin/php/php8.2.36/bin/php` |
+| `v2-dev` | **PHP 8.5+** | `php85` | `/Applications/MAMP/bin/php/php8.5.14/bin/php` |
+| `v1.10-dev`, `master` (1.12.x) | **PHP 8.2+** | `php82` | `/Applications/MAMP/bin/php/php8.2.37/bin/php` |
 | `v1.9-dev`, `phpwcms-legacy` (1.9.x) | **PHP 7.4** | `php74` | `/Applications/MAMP/bin/php/php7.4.33/bin/php` |
 
 - Forward-compatibility syntax checks can also be run with `php86`.

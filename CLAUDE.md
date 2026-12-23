@@ -1,7 +1,7 @@
 ## Guidelines
 - Ignore composer packages in `/include/vendor` and all `node_modules` directories for analysis.
 - Prefer using built-in project/framework functions over native PHP solutions when alternatives exist (e.g., use `html()` instead of PHP's `htmlspecialchars()` / `htmlescape()`).
-- Resolve PHP commands using `php8` in the local PATH, or fallback to the full path of the MAMP PHP binary: `/Applications/MAMP/bin/php/php8.2.32/bin/php`.
+- Resolve PHP commands using `php8` in the local PATH, or fallback to the full path of the MAMP PHP binary: `/Applications/MAMP/bin/php/php8.5.14/bin/php`.
 - Coding Style:
   - Always use double quotes for HTML tag attributes.
   - Always use single quotes for PHP strings unless variable interpolation is required.

@@ -31,11 +31,11 @@ Thumbnail sources depend on the engine — `is_ext_true()` maps an upload extens
 | jpg, jpeg | yes (jpg) | yes (jpg) |
 | png, gif, webp, svg | yes | yes |
 | tif, tiff, psd, bmp, pic, wmf, tga, jp2, ico, ... | no | converted, target jpg |
-| **eps, ps, ai, pdf** | no | rendered to png; PostScript/PDF requires Ghostscript (`gs`) plus an ImageMagick `policy.xml` that grants PDF/EPS/PS read|write rights |
+| **eps, ps, ai, pdf** | no | rendered to png; PostScript/PDF requires Ghostscript (`gs`) plus an ImageMagick `policy.xml` that grants read rights (never write) for PDF/EPS/PS/XPS |
 
 `imgext_disabled` (comma-separated string, default empty) excludes types from image handling — e.g. `'pdf,ps'`. Image extensions are also filtered at the SQL level when GD2 is active: the file query restricts to `jpg, jpeg, png, gif, bmp, svg, webp`.
 
-The Docker image ships ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with the PDF/EPS/PS/XPS policy entries enabled; see [Docker installation](../installation/docker.md).
+The Docker images ship ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with read-only PDF/EPS/PS/XPS policy entries enabled and verified at build time by `include/build/check-imagemagick-policy.php`; see [Docker installation](../installation/docker.md).
 
 ## Quality, sharpening, colorspace
 
