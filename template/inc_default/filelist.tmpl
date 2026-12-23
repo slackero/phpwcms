@@ -30,16 +30,16 @@ inline_download     = 1
     		</h2>
     		[FILE_DESCRIPTION]<p>
     		{FILE_DESCRIPTION}<br>[FILE_COPYRIGHT]
-    		Copyright: {FILE_COPYRIGHT}<br>[/FILE_COPYRIGHT]
-    		{FILE_EXT}, {FILE_SIZE}, {FILE_DATE}, {FILE_DOWNLOADS} downloads
+    		@@Copyright:@@ {FILE_COPYRIGHT}<br>[/FILE_COPYRIGHT]
+    		{FILE_EXT}, {FILE_SIZE}, @@created@@ {FILE_DATE}, @@changed@@ {FILE_CHANGEDATE}, {FILE_DOWNLOADS} @@downloads@@
     		</p>[/FILE_DESCRIPTION][FILE_LONGINFO]
     		<!-- This uses the file information from info in file center auto wrapped by <p> -->
     		{FILE_LONGINFO}[/FILE_LONGINFO]
     		[FILE_IMAGE][FILE_IMAGE_WIDTH]
     		<p>
-    		width: {FILE_IMAGE_WIDTH}px, height: {FILE_IMAGE_HEIGHT}px<br>
-    		mode: {FILE_IMAGE_CHANNEL}, MIME type: {FILE_IMAGE_MIME}<br>
-    		format: [FILE_IMAGE_LANDSCAPE]landscape[/FILE_IMAGE_LANDSCAPE][FILE_IMAGE_PORTRAIT]portrait[/FILE_IMAGE_PORTRAIT]
+    		@@width:@@ {FILE_IMAGE_WIDTH}px, @@height:@@ {FILE_IMAGE_HEIGHT}px<br>
+    		@@mode:@@ {FILE_IMAGE_CHANNEL}, @@MIME type:@@ {FILE_IMAGE_MIME}<br>
+    		@@format:@@ [FILE_IMAGE_LANDSCAPE]@@landscape@@[/FILE_IMAGE_LANDSCAPE][FILE_IMAGE_PORTRAIT]@@portrait@@[/FILE_IMAGE_PORTRAIT]
     		</p>
     		[/FILE_IMAGE_WIDTH][/FILE_IMAGE]
     	</div>

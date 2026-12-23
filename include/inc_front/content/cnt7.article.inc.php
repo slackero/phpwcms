@@ -254,6 +254,12 @@ if ($_files_force_rendering || $_files_count) {
                             $content['files_result'][$_files_x]['f_created'] = filectime($_file_current);
                         }
                         $_files_entries[$fkey] = str_replace('{FILE_DATE}', strftime($_files_settings['date_format'], $content['files_result'][$_files_x]['f_created'], $strftime_locale), $_files_entries[$fkey]);
+                        $content['files_result'][$_files_x]['f_changed'] = intval($content['files_result'][$_files_x]['f_changed']);
+                        if ($content['files_result'][$_files_x]['f_changed'] <= 0) {
+                            $changed = @filemtime($_file_current);
+                            $content['files_result'][$_files_x]['f_changed'] = $changed === false ? $content['files_result'][$_files_x]['f_created'] : $changed;
+                        }
+                        $_files_entries[$fkey] = str_replace('{FILE_CHANGEDATE}', strftime($_files_settings['date_format'], $content['files_result'][$_files_x]['f_changed'], $strftime_locale), $_files_entries[$fkey]);
                         if ($_file_info[1]) {
                             $_files_entries[$fkey] = str_replace('{FILE_NAME}', html($_file_info[1]), $_files_entries[$fkey]);
                             $content['files_result'][$_files_x]['f_name'] = $_file_info[1];

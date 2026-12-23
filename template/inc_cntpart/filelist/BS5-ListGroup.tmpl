@@ -32,7 +32,7 @@ inline_download     = 1
                 <h5 class="mb-1 h6 text-truncate">
                     <a href="{FILE_LINK}"{FILE_TARGET} class="text-decoration-none text-dark fw-bold">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</a>
                 </h5>
-                <small class="text-muted text-nowrap ms-2">{FILE_DATE}</small>
+                <small class="text-muted text-nowrap ms-2">@@created@@ {FILE_DATE} &middot; @@changed@@ {FILE_CHANGEDATE}</small>
             </div>
             [FILE_DESCRIPTION]<p class="mb-1 text-muted small">{FILE_DESCRIPTION}</p>[/FILE_DESCRIPTION]
             <div class="d-flex align-items-center gap-2 mt-1">
@@ -42,7 +42,7 @@ inline_download     = 1
             </div>
         </div>
         <div class="flex-shrink-0">
-            <a href="{FILE_LINK}"{FILE_TARGET} class="btn btn-outline-primary btn-sm" download title="Download [FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]">
+            <a href="{FILE_LINK}"{FILE_TARGET} class="btn btn-outline-primary btn-sm" download title="@@Download@@ [FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]">
                 <i class="bi bi-download me-1"></i> @@Download@@
             </a>
         </div>

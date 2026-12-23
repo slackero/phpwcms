@@ -53,6 +53,7 @@ Per file entry:
 | `{FILE_TARGET}` | Target attribute from description column 4. |
 | `{FILE_SIZE}` | Human-readable size, rounding + separator from settings. |
 | `{FILE_DATE}` | File creation date, strftime format from settings. |
+| `{FILE_CHANGEDATE}` | File last-changed date, strftime format from settings; falls back to file modification time when no change timestamp is stored. |
 | `{FILE_DOWNLOADS}` | Download counter. |
 | `{FILE_ICON}` | Icon markup — `icon_path`/`icon_name` settings, default system icon. |
 | `{FILE_IMAGE_WxH}` … | Thumbnail of image files sized `WxH` when description column 5 says so; lightbox-ready with `lightbox_init = 1`. |
