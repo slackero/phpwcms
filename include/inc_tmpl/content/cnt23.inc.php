@@ -971,6 +971,17 @@ if(isset($content['form']["fields"]) && is_array($content['form']["fields"]) && 
                         unset($_ini_values['private_key']);
                     }
 
+                    if(is_string($_ini_values)) {
+                        $_ini_values = parse_ini_str($_ini_values, false);
+                    }
+                    if(is_array($_ini_values)) {
+                        foreach($_ini_values as $item_key => $item) {
+                            $content['form']["fields"][$key]['value'] .= $item_key . ' = ' . $item . LF;
+                        }
+                    }
+
+                    $content['form']["fields"][$key]['value'] = trim($content['form']["fields"][$key]['value']);
+
                     unset($_ini_values);
 
                     break;

@@ -22,7 +22,7 @@ if(empty($content["newsletter"]["recaptcha_config"])) {
 
     $content["newsletter"]["recaptcha_config"] = '';
 
-} else {
+} elseif(is_array($content["newsletter"]["recaptcha_config"])) {
 
     $recaptcha_config = '';
 
@@ -31,5 +31,9 @@ if(empty($content["newsletter"]["recaptcha_config"])) {
     }
 
     $content["newsletter"]["recaptcha_config"] = trim($recaptcha_config);
+
+} else {
+
+    $content["newsletter"]["recaptcha_config"] = trim((string) $content["newsletter"]["recaptcha_config"]);
 
 }

@@ -169,6 +169,9 @@ foreach($_POST['cform_field_type'] as $key => $value) {
     if(!isset($_POST['cform_field_delete'][$key])) {
 
         $value = clean_slweg($value);
+        if(isset($_POST['cform_field_value'][$key]) && !is_string($_POST['cform_field_value'][$key])) {
+            $_POST['cform_field_value'][$key] = '';
+        }
         $field_counter = intval($_POST['cform_order'][$key]);
         $content["form"]["fields"][$field_counter]['type'] = $value;
 
