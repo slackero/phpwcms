@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.12] - 2026-12-24
 
 ### Added
 - **Optional frontend PDF export (mPDF):** `?print=2` / `[PRINT_PDF]…[/PRINT_PDF]` render the page as PDF when `$phpwcms['enable_pdf'] = 1`. mPDF is not bundled; install it with `composer require mpdf/mpdf`, by extracting the `phpwcms-mpdf-addon.zip` release asset into `include/vendor-mpdf/`, or through the setup wizard step 5 checkbox, which downloads and extracts the matching asset (128 MB / 50k-file caps, traversal rejection, staging swap, non-fatal failure warning; `include/vendor-mpdf/` is skipped by both updaters and blocked by the shipped web-server rules). PDF rendering streams from memory with `Content-Disposition: inline`, buffers stray mPDF warnings, and fetches remote assets through an SSRF-guarded client (same-origin scheme/host/port, validated and pinned public IPs, no redirects, HTTPS-only GitHub downloads). `[PDF_SETTINGS]` in `pdf.tmpl` supports `PDF_file_prefix`, `PDF_font_size`, `PDF_page_format` and `PDF_orientation`. Legacy `$phpwcms['wkhtmltopdf_path']` is deprecated: when executable it is tried first and falls back to mPDF on failure. `tests/core/test-mpdf-addon-setup.php` covers addon extraction.
