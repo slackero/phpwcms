@@ -15,7 +15,7 @@ class phpwcms_update
     // setup/ is applied by the standalone upgrader or a full release, not by
     // the backend updater: it holds setup.conf.inc.php with local credentials
     // and the running upgrade script must not replace itself mid-run.
-    public const SKIP_PATHS = ['include/config/', 'filearchive/', 'content/', 'upload/', 'setup/'];
+    public const SKIP_PATHS = ['include/config/', 'include/vendor-mpdf/', 'filearchive/', 'content/', 'upload/', 'setup/'];
     public const SKIP_FILES = ['.htaccess', 'robots.txt', '.update-manifest', '.update-manifest.sig'];
     public const MANIFEST_PUBLIC_KEY = ''; // Base64-encoded Ed25519 public key for detached .update-manifest.sig verification
     public const MAINTENANCE_FLAG = 'update/maintenance.flag';

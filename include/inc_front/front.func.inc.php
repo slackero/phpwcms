@@ -5117,4 +5117,18 @@ function parse_textile(string $text) {
     return $html;
 }
 
-
+/**
+ * Load optional mPDF library from Composer or the vendor-mpdf addon directory
+ *
+ * @return bool True when Mpdf\Mpdf is available
+ */
+function load_optional_mpdf(): bool {
+    if (class_exists(\Mpdf\Mpdf::class)) {
+        return true;
+    }
+    $autoload = PHPWCMS_ROOT . '/include/vendor-mpdf/autoload.php';
+    if (is_file($autoload)) {
+        require_once $autoload;
+    }
+    return class_exists(\Mpdf\Mpdf::class);
+}

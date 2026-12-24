@@ -83,6 +83,11 @@ if (file_exists($projectRoot . '/include/inc_lib/default.inc.php')) {
     ob_end_clean();
 }
 
+// Load minimal stubs for optional Composer dependencies when not installed
+if (!class_exists(\Mpdf\Mpdf::class)) {
+    require_once __DIR__ . '/stubs/mpdf.php';
+}
+
 // Configure PHPStan DBA (Database Analysis) dynamic connection using conf.inc.php with fallbacks
 if (class_exists(QueryReflection::class)) {
     // 1. Read parameters from conf.inc.php ($phpwcms array) with environment and hardcoded fallbacks

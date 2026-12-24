@@ -101,7 +101,7 @@ Search result highlighting works with the markers `<!--SEARCH_HIGHLIGHT_START//-
 | --- | ----------- |
 | `{CURRENT_URL}` | Absolute page URL; only the print/PDF layout template applies it. |
 | `[PRINT]…[/PRINT]` | Print link, `print=1`, class `link-print` |
-| `[PRINT_PDF]…[/PRINT_PDF]` | PDF link, `print=2`, class `link-print-pdf`; needs `wkhtmltopdf_path` configured. |
+| `[PRINT_PDF]…[/PRINT_PDF]` | PDF link, `print=2`, class `link-print-pdf`; requires `enable_pdf = 1` and optional `mpdf/mpdf`, or legacy executable `wkhtmltopdf_path`. |
 | `[BACK]…[/BACK]` | `history.back()` link, class `link-back`; content is the link text. |
 | `[LANG:xx]…[/LANG:xx]` | Language split markup, kept for the active frontend language with `lang_parse` enabled; the legacy `[xx]…[/xx]` form works as well. |
 | `@@Text@@` | i18n substitution, applied when `i18n_parse` is enabled; tokens are stored per frontend language in `template/template_lang/`. |

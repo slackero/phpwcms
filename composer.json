@@ -48,7 +48,8 @@
         "phpstan/phpstan": "^2.4.1"
     },
     "suggest": {
-        "ext-sodium": "Enables verification of signed whitelabel license keys"
+        "ext-sodium": "Enables verification of signed whitelabel license keys",
+        "mpdf/mpdf": "Enables frontend PDF export via ?print=2 when $phpwcms['enable_pdf'] is enabled (^8.3.2)"
     },
     "scripts": {
         "phpstan": "@php include/vendor/bin/phpstan analyse -c .phpstan/phpstan.neon",

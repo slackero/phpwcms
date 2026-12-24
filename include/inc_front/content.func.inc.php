@@ -196,8 +196,15 @@ if(isset($_GET['id'])) {
 if(isset($_GET['print'])) {
 
     $aktion[2] = 1;
-    define('PRINT_PDF', $_GET['print'] == 2 && !empty($phpwcms['wkhtmltopdf_path']));
-    unset($_getVar['print'], $_GET['print']);
+    $_is_pdf_req = (int)$_GET['print'] === 2;
+    $_use_wkhtmltopdf = $_is_pdf_req && !empty($phpwcms['wkhtmltopdf_path']) && is_executable((string)$phpwcms['wkhtmltopdf_path']);
+    $_want_mpdf = !$_use_wkhtmltopdf && !empty($phpwcms['enable_pdf']) && $_is_pdf_req;
+    define(
+        'PRINT_PDF',
+        $_use_wkhtmltopdf
+        || ($_want_mpdf && load_optional_mpdf())
+    );
+    unset($_is_pdf_req, $_use_wkhtmltopdf, $_want_mpdf, $_getVar['print'], $_GET['print']);
 
 }
 

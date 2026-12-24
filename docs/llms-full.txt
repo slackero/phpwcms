@@ -728,7 +728,8 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 | `glightbox_options` | array | `[]` | Extra GLightbox options, e.g. `array('selector' => 'a[rel^="lightbox"]', 'loop' => true)`. |
 | `video-js` | string | `''` | Video.js host or local path, e.g. `'template/lib/video-js/'` for self-hosting. |
 | `lazy_loading` | string | `'lazy'` | `lazy`, `eager` or `auto` loading for images/iframes; see [Cache and performance](../administration/cache-performance.md). |
-| `wkhtmltopdf_path` | string | `''` | Full path to wkhtmltopdf used for PDF generation, e.g. `'/usr/bin/wkhtmltopdf'`. |
+| `enable_pdf` | int | `0` | Enable (`1`) or disable (`0`) frontend PDF export via `?print=2` using the optional `mpdf/mpdf` package (`composer require mpdf/mpdf` or `phpwcms-mpdf-addon.zip` in `include/vendor-mpdf/`). |
+| `wkhtmltopdf_path` | string | `''` | Deprecated in v2; if set and executable, it is tried first and falls back to internal mPDF on failure when `enable_pdf = 1`. Leave empty and prefer `enable_pdf = 1` with optional `mpdf/mpdf`. |
 
 ## Images
 
@@ -1978,7 +1979,7 @@ Every frontend request runs `index.php` top to bottom. `content.func.inc.php` do
 
 - `$_POST` requests disable the 301 forcing (see [URL handling](../general/url-handling.md)).
 - `?phpwcms-preview` enters preview mode: it disables forcing, requires a backend login (otherwise redirects to the site root) and defines `PREVIEW_MODE`, which lifts the article `begin`/`end` time checks.
-- `?print=1` selects the HTML print template, `?print=2` the PDF template (`PRINT_PDF`, requires `$phpwcms['wkhtmltopdf_path']`). The HTML staging file and the generated PDF live in `<storage_path>/tmp/` with mode `0600`; the PDF is streamed inline and removed afterwards, so it has no public URL.
+- `?print=1` selects the HTML print template, `?print=2` the PDF template (`PRINT_PDF`). If legacy `$phpwcms['wkhtmltopdf_path']` is set and executable (deprecated in v2), it is tried first and falls back to internal mPDF on failure when `$phpwcms['enable_pdf'] = 1` and optional `mpdf/mpdf` (installed via `composer require mpdf/mpdf` or the `phpwcms-mpdf-addon.zip` release asset in `include/vendor-mpdf/`) is available. mPDF uses `<storage_path>/tmp/mpdf` (mode `0700`) as its private temp directory and streams the PDF directly from memory with `Content-Disposition: inline`, so it has no public URL.
 - `?phpwcms_output_action=F-filter1|filter2--S-SECTION1|SECTION2` requests a trimmed fragment of defined template sections instead of a full page; handled at the very end of `index.php`.
 
 ## 3. URL resolution
@@ -3288,7 +3289,7 @@ Search result highlighting works with the markers `<!--SEARCH_HIGHLIGHT_START//-
 | --- | ----------- |
 | `{CURRENT_URL}` | Absolute page URL; only the print/PDF layout template applies it. |
 | `[PRINT]…[/PRINT]` | Print link, `print=1`, class `link-print` |
-| `[PRINT_PDF]…[/PRINT_PDF]` | PDF link, `print=2`, class `link-print-pdf`; needs `wkhtmltopdf_path` configured. |
+| `[PRINT_PDF]…[/PRINT_PDF]` | PDF link, `print=2`, class `link-print-pdf`; requires `enable_pdf = 1` and optional `mpdf/mpdf`, or legacy executable `wkhtmltopdf_path`. |
 | `[BACK]…[/BACK]` | `history.back()` link, class `link-back`; content is the link text. |
 | `[LANG:xx]…[/LANG:xx]` | Language split markup, kept for the active frontend language with `lang_parse` enabled; the legacy `[xx]…[/xx]` form works as well. |
 | `@@Text@@` | i18n substitution, applied when `i18n_parse` is enabled; tokens are stored per frontend language in `template/template_lang/`. |
@@ -3515,7 +3516,7 @@ All three require `$phpwcms['enable_inline_php']` in `config.inc.php`; otherwise
 | `{NAV_LIST_UL:…}` | Primary ul/li navigation — full parameter reference under [NAV_LIST_UL](../frontend/replacement-tags/01-nav-list-ul.md) |
 | `{BREADCRUMB}`, `{BREADCRUMB:<depth>}`, `{BREADCRUMB:<depth>,<flag>}` | Breadcrumb path from the level tree; `<flag>` = 1 shows the current page as plain text |
 | `[PRINT]…[/PRINT]` | Anchor to the print view of the current page, class `link-print` |
-| `[PRINT_PDF]…[/PRINT_PDF]` | Anchor to the PDF view (needs `wkhtmltopdf_path`), class `link-print-pdf` |
+| `[PRINT_PDF]…[/PRINT_PDF]` | Anchor to the PDF view (requires `enable_pdf = 1` and optional `mpdf/mpdf`, or legacy executable `wkhtmltopdf_path`), class `link-print-pdf` |
 | `{SOCIAL_SHARE}` / `{SOCIAL_SHARE:options}` | Social share links rendered by `render_social_share()` |
 | `{RSSIMG}` | Default RSS icon defined in `conf.template_default.inc.php` |
 
@@ -3554,12 +3555,12 @@ Hand-built search forms use three markers, replaced by `get_search_action()`:
 
 ## Print mode sections
 
-`?print=1` (HTML) and `?print=2` (PDF) switch the template: `template/inc_default/print.tmpl` or `pdf.tmpl` (or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before `wkhtmltopdf` runs. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. The PDF is rendered from a staging file in `<storage_path>/tmp/` and streamed inline with `Content-Disposition: inline`; it is never written to a public URL.
+`?print=1` (HTML) and `?print=2` (PDF) switch the template: `template/inc_default/print.tmpl` or `pdf.tmpl` (or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before rendering (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`). A legacy `wkhtmltopdf_path` that exists and is executable is tried first and falls back to mPDF on failure; otherwise mPDF renders the document. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. mPDF uses `<storage_path>/tmp/mpdf` as its private temp directory and streams the PDF from memory with `Content-Disposition: inline`; it is never written to a public URL.
 
 | Section | Effect |
 | ------- | ------ |
 | `[NO_PRINT]…[/NO_PRINT]` | Removed in print/PDF output, neutral markup comment otherwise |
-| `[PDF_SETTINGS]…[/PDF_SETTINGS]` | INI options for `wkhtmltopdf`, PDF only |
+| `[PDF_SETTINGS]…[/PDF_SETTINGS]` | INI options for mPDF (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`), PDF only |
 
 ## Login state sections
 
@@ -3776,7 +3777,7 @@ The summary templates carry the shared article tags `[TITLE]`/`{TITLE}`, `[SUB]`
 | File | Used by | Notes |
 | ---- | ------- | ----- |
 | `print.tmpl` | `?print=1` | Wraps `{CONTENT}` plus `{CURRENT_URL}`, may hold `[NO_PRINT]` sections |
-| `pdf.tmpl` | `?print=2` | Same plus `[PDF_SETTINGS]` INI section parsed before `wkhtmltopdf` runs |
+| `pdf.tmpl` | `?print=2` | Same plus `[PDF_SETTINGS]` INI section (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`) passed to mPDF, or to legacy `wkhtmltopdf_path` when set and executable |
 
 ## Newsletter defaults
 

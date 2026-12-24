@@ -129,7 +129,8 @@ $phpwcms['video-js']             = ''; // can be stored locally too 'template/li
 $phpwcms['render_device']        = 0; // allow user agent specific rendering templates <!--if:mobile-->DoMobile<!--/if--><!--!if:mobile-->DoNotMobile<!--/!if--><!--!if:default-->Default<!--/!if-->
 $phpwcms['detect_pixelratio']    = 0; // will inject the page with JavaScript to detect Retina devices
 $phpwcms['im_fix_colorspace']    = 'RGB'; // newer ImageMagick installs tend to have problems with colorspace setting, if colors look bad try SRGB
-$phpwcms['wkhtmltopdf_path']     = ''; // used for generating PDF, use full path including application name '/usr/bin/wkhtmltopdf'
+$phpwcms['enable_pdf']           = 0; // enable|disable frontend PDF export via ?print=2 (built-in mPDF)
+$phpwcms['wkhtmltopdf_path']     = ''; // @deprecated v2: if set and executable, tried first and falls back to internal mPDF; prefer enable_pdf = 1 with optional mPDF
 $phpwcms['render_clean_html']    = 0; // clean up HTML source a bit, experimental can have unexpected side effects
 $phpwcms['browser_check']        = array('fe' => false, 'be' => false, 'vs' => '', 'insecure' => true, 'required' => ''); // enable Browser Update check in frontend and/or backend, use "vs" to which browser version, see http://www.browser-update.org/index.html#install
 $phpwcms['usergroup_support']    = false; // set true or false to support/disable this feature, is experimental

@@ -44,8 +44,9 @@ Use this skill when adding database revision scripts (`rNNN.php`), running `comp
 - Generator script: `bin/build-release-package.php --tag=<tag> [--out=<dir>] [--manifest-only]` (note: `/bin/*` is gitignored except `bin/get-oauth-token.php`). Write output to a repo-local directory (e.g., `build/`), not `/tmp`.
 - Manifest format: `<sha256>  <relative/path>` (two spaces), placed at the zip root as `.update-manifest`.
 - Engine skip lists (never in manifest, never overwritten):
-  - `SKIP_PATHS`: `include/config/`, `filearchive/`, `content/`, `upload/`, `setup/`
+  - `SKIP_PATHS`: `include/config/`, `include/vendor-mpdf/`, `filearchive/`, `content/`, `upload/`, `setup/`
   - `SKIP_FILES`: `.htaccess`, `robots.txt`, `.update-manifest`
+- Optional mPDF addon asset (`v2-dev`): `bin/build-release-package.php` also invokes `bin/build-mpdf-addon.php` (unless `--manifest-only` or `--skip-mpdf-addon` is passed) to build `phpwcms-mpdf-addon.zip` containing an isolated `include/vendor-mpdf/` directory (own `autoload.php`, PHP 8.5 platform) plus `INSTALL-MPDF.txt`. Upload it alongside the release assets so non-Composer users can enable `?print=2` PDF export without inflating the core archive.
 - Incremental asset: every release also gets `phpwcms-<tag>-changes-from-<previous-tag>.zip`, built from the tag (never the working tree) with every added/modified file plus `DELETE-THESE.txt` listing removed paths:
 
   ```bash
@@ -71,7 +72,7 @@ A pushed tag is not a release. The tag must be published as a GitHub release wit
 
 2. Assets per line:
    - 1.9.x / 1.12.x: full archive `phpwcms-<version>.zip` + `phpwcms-<tag>-changes-from-<previous-tag>.zip`
-   - 2.0.x: full archive `phpwcms-<tag>.zip` + `phpwcms-<tag>.update-manifest` + incremental archive
+   - 2.0.x: full archive `phpwcms-<tag>.zip` + `phpwcms-<tag>.update-manifest` + incremental archive + `phpwcms-mpdf-addon.zip` (optional frontend PDF addon built by `bin/build-mpdf-addon.php`)
 3. Flags:
    - `--prerelease` for `2.0.0-beta.x` (the updater skips prereleases).
    - `--latest=false` on the legacy 1.9.x release; `--latest=true` on the stable 1.12.x release, so "Latest" stays on the stable line.

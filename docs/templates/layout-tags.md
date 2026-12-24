@@ -80,7 +80,7 @@ All three require `$phpwcms['enable_inline_php']` in `config.inc.php`; otherwise
 | `{NAV_LIST_UL:…}` | Primary ul/li navigation — full parameter reference under [NAV_LIST_UL](../frontend/replacement-tags/01-nav-list-ul.md) |
 | `{BREADCRUMB}`, `{BREADCRUMB:<depth>}`, `{BREADCRUMB:<depth>,<flag>}` | Breadcrumb path from the level tree; `<flag>` = 1 shows the current page as plain text |
 | `[PRINT]…[/PRINT]` | Anchor to the print view of the current page, class `link-print` |
-| `[PRINT_PDF]…[/PRINT_PDF]` | Anchor to the PDF view (needs `wkhtmltopdf_path`), class `link-print-pdf` |
+| `[PRINT_PDF]…[/PRINT_PDF]` | Anchor to the PDF view (requires `enable_pdf = 1` and optional `mpdf/mpdf`, or legacy executable `wkhtmltopdf_path`), class `link-print-pdf` |
 | `{SOCIAL_SHARE}` / `{SOCIAL_SHARE:options}` | Social share links rendered by `render_social_share()` |
 | `{RSSIMG}` | Default RSS icon defined in `conf.template_default.inc.php` |
 
@@ -119,12 +119,12 @@ Hand-built search forms use three markers, replaced by `get_search_action()`:
 
 ## Print mode sections
 
-`?print=1` (HTML) and `?print=2` (PDF) switch the template: `template/inc_default/print.tmpl` or `pdf.tmpl` (or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before `wkhtmltopdf` runs. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. The PDF is rendered from a staging file in `<storage_path>/tmp/` and streamed inline with `Content-Disposition: inline`; it is never written to a public URL.
+`?print=1` (HTML) and `?print=2` (PDF) switch the template: `template/inc_default/print.tmpl` or `pdf.tmpl` (or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before rendering (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`). A legacy `wkhtmltopdf_path` that exists and is executable is tried first and falls back to mPDF on failure; otherwise mPDF renders the document. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. mPDF uses `<storage_path>/tmp/mpdf` as its private temp directory and streams the PDF from memory with `Content-Disposition: inline`; it is never written to a public URL.
 
 | Section | Effect |
 | ------- | ------ |
 | `[NO_PRINT]…[/NO_PRINT]` | Removed in print/PDF output, neutral markup comment otherwise |
-| `[PDF_SETTINGS]…[/PDF_SETTINGS]` | INI options for `wkhtmltopdf`, PDF only |
+| `[PDF_SETTINGS]…[/PDF_SETTINGS]` | INI options for mPDF (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`), PDF only |
 
 ## Login state sections
 

@@ -38,6 +38,7 @@ RedirectMatch 404 (?i)/include/build(?:/|$)
 # Vendor stays private except TinyMCE and its language packs, which the
 # browser loads as editor assets straight from the vendor directory.
 RedirectMatch 404 (?i)/include/vendor/(?!tinymce/|mklkj/tinymce-i18n/)
+RedirectMatch 404 (?i)/include/vendor-mpdf/
 RedirectMatch 404 (?i)/include/inc_ext/(?!ckeditor/)
 RedirectMatch 404 (?i)/upload(?:/|$)
 RedirectMatch 404 (?i)/tests(?:/|$)

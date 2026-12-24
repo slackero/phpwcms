@@ -58,7 +58,7 @@ The summary templates carry the shared article tags `[TITLE]`/`{TITLE}`, `[SUB]`
 | File | Used by | Notes |
 | ---- | ------- | ----- |
 | `print.tmpl` | `?print=1` | Wraps `{CONTENT}` plus `{CURRENT_URL}`, may hold `[NO_PRINT]` sections |
-| `pdf.tmpl` | `?print=2` | Same plus `[PDF_SETTINGS]` INI section parsed before `wkhtmltopdf` runs |
+| `pdf.tmpl` | `?print=2` | Same plus `[PDF_SETTINGS]` INI section (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`) passed to mPDF, or to legacy `wkhtmltopdf_path` when set and executable |
 
 ## Newsletter defaults
 
