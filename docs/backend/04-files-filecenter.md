@@ -79,7 +79,7 @@ Forbidden names (`.htaccess`, `web.config`, `lighttpd.conf`, `nginx.conf`, leadi
 The file edit form shows ID, hash, size, extension, image width/height in pixels, creation date and the usage indicator, plus all fields of the upload form. Editing notes:
 
 - The file name may change; a missing extension is appended automatically. Renaming the alias deletes cached derived images in `content/images/` that used the old alias.
-- The binary itself is not replaceable through this form — the hash never changes; replace a file by uploading a new one and updating references.
+- The binary itself is not replaceable through this edit form — the hash never changes; replace a file by uploading a new one with the upload form's *Replace eponymous files* switch or by updating references.
 - IPTC data of the stored image is listed and can be applied as title/description/copyright/alt with one checkbox.
 
 ## Download protection
