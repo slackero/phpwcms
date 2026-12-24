@@ -15,12 +15,14 @@
 # regenerate: stacklit derive --inject <target>
 #
 ```
-phpwcms-dev | php | 152 modules | 273,626 lines | Docker
+phpwcms-dev | php | 155 modules | 278,000 lines | Docker, GitHub Actions
 test: npm test | env: "1026, "8026, "8081, MP_MAX_MESSAGES, MYSQL_DATABASE, MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD, MYSQL_USER, PMA_HOST, PMA_PORT, container_name, db, db_data, depends_on, image, mailpit, phpmyadmin, ports, restart, volumes
 
 modules:
   .github/codeql
+  .github/workflows
   .phpstan
+  .phpstan/stubs
   docs/_authoring  authoring
   img
   include/config  configuration management
@@ -114,6 +116,7 @@ modules:
   include/inc_lang/image
   include/inc_lib  inc lib
   include/inc_lib/classes
+  include/inc_lib/classes/oauth2-entraid
   include/inc_lib/content
   include/inc_lib/revision
   include/inc_lib/update

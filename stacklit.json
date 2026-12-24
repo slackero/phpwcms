@@ -3,7 +3,7 @@
   "version": "1",
   "schema_version": 1,
   "stacklit_version": "dev",
-  "merkle_hash": "ca6e950a73bf47bbb2e4f7c47401607e22f1aa06bea5fdc62db0011f03e3d6ce",
+  "merkle_hash": "9f37f0e1e320c2c6b2b94b93a1f230179082b66b34c6460d48ce4b5bdbacd108",
   "project": {
     "name": "phpwcms-dev",
     "root": ".",
@@ -14,23 +14,23 @@
     "languages": {
       "dockerfile": {
         "files": 2,
-        "lines": 114
+        "lines": 133
       },
       "javascript": {
         "files": 474,
-        "lines": 18786
+        "lines": 18892
       },
       "json": {
         "files": 59,
-        "lines": 3478
+        "lines": 3483
       },
       "make": {
         "files": 1,
         "lines": 106
       },
       "php": {
-        "files": 1142,
-        "lines": 249160
+        "files": 1156,
+        "lines": 253349
       },
       "powershell": {
         "files": 1,
@@ -38,36 +38,37 @@
       },
       "shell": {
         "files": 2,
-        "lines": 221
+        "lines": 237
       },
       "sql": {
         "files": 2,
-        "lines": 1519
+        "lines": 1518
       },
       "typescript": {
         "files": 2,
         "lines": 44
       },
       "yaml": {
-        "files": 2,
-        "lines": 97
+        "files": 3,
+        "lines": 137
       }
     },
     "frameworks": [
-      "Docker"
+      "Docker",
+      "GitHub Actions"
     ]
   },
   "structure": {
     "entrypoints": null,
-    "total_files": 1687,
-    "total_lines": 273626
+    "total_files": 1702,
+    "total_lines": 278000
   },
   "modules": {
     ".github/codeql": {
       "purpose": "Codeql",
       "language": "yaml",
       "files": 1,
-      "lines": 10,
+      "lines": 8,
       "file_list": [
         "codeql-config.yml"
       ],
@@ -77,14 +78,60 @@
       ],
       "activity": "low"
     },
+    ".github/workflows": {
+      "purpose": "Workflows",
+      "language": "yaml",
+      "files": 1,
+      "lines": 42,
+      "file_list": [
+        "ci.yml"
+      ],
+      "exports": [
+        "name",
+        "on",
+        "permissions",
+        "jobs"
+      ],
+      "activity": "low"
+    },
     ".phpstan": {
       "purpose": ".phpstan",
       "language": "php",
       "files": 1,
-      "lines": 100,
+      "lines": 110,
       "file_list": [
         "phpstan-bootstrap.php"
       ],
+      "activity": "low"
+    },
+    ".phpstan/stubs": {
+      "purpose": "Stubs",
+      "language": "php",
+      "files": 1,
+      "lines": 106,
+      "file_list": [
+        "mpdf.php"
+      ],
+      "exports": [
+        "RequestInterface",
+        "ContainerInterface",
+        "SimpleContainer",
+        "ClientInterface",
+        "Destination",
+        "Stream",
+        "Response",
+        "Mpdf"
+      ],
+      "type_defs": {
+        "ClientInterface": "function sendRequest(RequestInterface $request)",
+        "ContainerInterface": "function get($id); function has($id)",
+        "Destination": "Destination",
+        "Mpdf": "function __construct(array $config = [], ?ContainerInterface $container = null); function SetBasePath(string $url): void; function WriteHTML($html, int $mode = 0, bool $init = true, bool $close = true): void; function Output(string $name = '', string $dest = ''): string",
+        "RequestInterface": "function getUri()",
+        "Response": "function withStatus($code, $reasonPhrase = ''): self; function withBody($body): self",
+        "SimpleContainer": "function __construct(array $services); function get($id); function has($id)",
+        "Stream": "function create($body = ''): self"
+      },
       "activity": "low"
     },
     "docs/_authoring": {
@@ -105,7 +152,7 @@
       "purpose": "Img",
       "language": "php",
       "files": 5,
-      "lines": 772,
+      "lines": 778,
       "file_list": [
         "cmsimage.php",
         "mapimage.php",
@@ -123,10 +170,11 @@
     "include/config": {
       "purpose": "Configuration management",
       "language": "php",
-      "files": 6,
-      "lines": 1549,
+      "files": 7,
+      "lines": 1732,
       "file_list": [
         "dist.sitemap.custom.php",
+        "conf.inc.php",
         "dist.conf.inc.php",
         "dist.conf.indexpage.inc.php",
         "dist.conf.template_default.inc.php",
@@ -141,14 +189,15 @@
     "include/inc_act": {
       "purpose": "Inc Act",
       "language": "php",
-      "files": 24,
-      "lines": 4646,
+      "files": 25,
+      "lines": 4820,
       "file_list": [
         "act_structure.php",
         "act_formmailer.php",
         "act_sendnewsletter.php",
         "ajax_changer.php",
         "act_export.php",
+        "act_formresults.php",
         "act_guestbook.php",
         "act_aliasrecalc.php",
         "act_articlecontent.php",
@@ -187,7 +236,7 @@
       "purpose": "Inc Ext",
       "language": "php",
       "files": 2,
-      "lines": 413,
+      "lines": 418,
       "file_list": [
         "php_calendar.php",
         "SPAF_FormValidator.class.php"
@@ -206,7 +255,7 @@
       "purpose": "Ckeditor",
       "language": "javascript",
       "files": 5,
-      "lines": 1846,
+      "lines": 1847,
       "file_list": [
         "bender-runner.config.json",
         "build-config.js",
@@ -574,7 +623,7 @@
       "purpose": "Inc Front",
       "language": "php",
       "files": 10,
-      "lines": 10905,
+      "lines": 11165,
       "file_list": [
         "ext.func.inc.php",
         "deprecated.inc.php",
@@ -605,7 +654,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 37,
-      "lines": 12310,
+      "lines": 12355,
       "file_list": [
         "cnt0.article.inc.php",
         "cnt1.article.inc.php",
@@ -644,21 +693,23 @@
       "purpose": "Cnt Functions",
       "language": "php",
       "files": 3,
-      "lines": 430,
+      "lines": 558,
       "file_list": [
-        "cnt13.func.inc.php",
         "cnt23.func.inc.php",
+        "cnt13.func.inc.php",
         "cnt18.func.inc.php"
       ],
       "exports": [
-        "get_SearchForStructureID($search_at)",
-        "search_buildMenuPathStructure($start_id=0, $counter=0, $pre = '')",
-        "search_News",
-        "clean_search_text($string='')",
         "getFieldErrorClass($field_class, $error_class)",
+        "get_form_choice_markup($type = 'checkbox', $bootstrap = 0)",
+        "get_form_choice_input_markup($markup)",
+        "get_form_element_markup($type = 'input')",
+        "get_form_element_class($type = 'input', $field_class = '')",
+        "get_form_element_class_attr($type = 'input', $field_class = '')",
+        "get_form_element_attributes($type = 'input')",
+        "get_form_choice_label_markup($markup, $inline = false)",
         "block_comment_spam($POST_val, $field_names=NULL)",
-        "linksleeve_comment_check($content)",
-        "guestbook_pages($matches)"
+        "linksleeve_comment_check($content)"
       ],
       "type_defs": {
         "search_News": "search_News"
@@ -705,7 +756,7 @@
       "purpose": "Inc Js",
       "language": "javascript",
       "files": 7,
-      "lines": 1887,
+      "lines": 2001,
       "file_list": [
         "bootstrap.bundle.min.js",
         "dayjs.min.js",
@@ -799,7 +850,7 @@
       "purpose": "Jquery",
       "language": "javascript",
       "files": 3,
-      "lines": 458,
+      "lines": 464,
       "file_list": [
         "Sortable.min.js",
         "jquery-3.8.0.min.js",
@@ -821,7 +872,7 @@
       "purpose": "Ar",
       "language": "php",
       "files": 1,
-      "lines": 1866,
+      "lines": 1880,
       "file_list": [
         "lang.inc.php"
       ],
@@ -831,7 +882,7 @@
       "purpose": "Bg",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -841,7 +892,7 @@
       "purpose": "Bn",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -851,7 +902,7 @@
       "purpose": "Bs",
       "language": "php",
       "files": 1,
-      "lines": 1847,
+      "lines": 1861,
       "file_list": [
         "lang.inc.php"
       ],
@@ -861,7 +912,7 @@
       "purpose": "Ca",
       "language": "php",
       "files": 1,
-      "lines": 1878,
+      "lines": 1892,
       "file_list": [
         "lang.inc.php"
       ],
@@ -871,7 +922,7 @@
       "purpose": "Cs",
       "language": "php",
       "files": 1,
-      "lines": 1859,
+      "lines": 1873,
       "file_list": [
         "lang.inc.php"
       ],
@@ -881,7 +932,7 @@
       "purpose": "Da",
       "language": "php",
       "files": 1,
-      "lines": 1877,
+      "lines": 1891,
       "file_list": [
         "lang.inc.php"
       ],
@@ -891,7 +942,7 @@
       "purpose": "De",
       "language": "php",
       "files": 1,
-      "lines": 1839,
+      "lines": 1853,
       "file_list": [
         "lang.inc.php"
       ],
@@ -901,7 +952,7 @@
       "purpose": "De-at",
       "language": "php",
       "files": 1,
-      "lines": 1841,
+      "lines": 1855,
       "file_list": [
         "lang.inc.php"
       ],
@@ -911,7 +962,7 @@
       "purpose": "De-ch",
       "language": "php",
       "files": 1,
-      "lines": 1841,
+      "lines": 1855,
       "file_list": [
         "lang.inc.php"
       ],
@@ -921,7 +972,7 @@
       "purpose": "En",
       "language": "php",
       "files": 1,
-      "lines": 1838,
+      "lines": 1852,
       "file_list": [
         "lang.inc.php"
       ],
@@ -931,7 +982,7 @@
       "purpose": "Es",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -941,7 +992,7 @@
       "purpose": "Et",
       "language": "php",
       "files": 1,
-      "lines": 1877,
+      "lines": 1891,
       "file_list": [
         "lang.inc.php"
       ],
@@ -951,7 +1002,7 @@
       "purpose": "Eu",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -961,7 +1012,7 @@
       "purpose": "Fi",
       "language": "php",
       "files": 1,
-      "lines": 1871,
+      "lines": 1885,
       "file_list": [
         "lang.inc.php"
       ],
@@ -971,7 +1022,7 @@
       "purpose": "Fr",
       "language": "php",
       "files": 1,
-      "lines": 1841,
+      "lines": 1855,
       "file_list": [
         "lang.inc.php"
       ],
@@ -981,7 +1032,7 @@
       "purpose": "Gl",
       "language": "php",
       "files": 1,
-      "lines": 1865,
+      "lines": 1879,
       "file_list": [
         "lang.inc.php"
       ],
@@ -991,7 +1042,7 @@
       "purpose": "Gr",
       "language": "php",
       "files": 1,
-      "lines": 1857,
+      "lines": 1871,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1001,7 +1052,7 @@
       "purpose": "Hi",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1011,7 +1062,7 @@
       "purpose": "Hr",
       "language": "php",
       "files": 1,
-      "lines": 1846,
+      "lines": 1860,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1021,7 +1072,7 @@
       "purpose": "Hu",
       "language": "php",
       "files": 1,
-      "lines": 1878,
+      "lines": 1892,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1031,7 +1082,7 @@
       "purpose": "Id",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1041,7 +1092,7 @@
       "purpose": "Is",
       "language": "php",
       "files": 1,
-      "lines": 1867,
+      "lines": 1881,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1051,7 +1102,7 @@
       "purpose": "It",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1061,7 +1112,7 @@
       "purpose": "Ja",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1071,7 +1122,7 @@
       "purpose": "Lt",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1081,7 +1132,7 @@
       "purpose": "Lv",
       "language": "php",
       "files": 1,
-      "lines": 1866,
+      "lines": 1880,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1091,7 +1142,7 @@
       "purpose": "Mk",
       "language": "php",
       "files": 1,
-      "lines": 1866,
+      "lines": 1880,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1101,7 +1152,7 @@
       "purpose": "Ms",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1111,7 +1162,7 @@
       "purpose": "Nl",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1121,7 +1172,7 @@
       "purpose": "No",
       "language": "php",
       "files": 1,
-      "lines": 1868,
+      "lines": 1882,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1131,7 +1182,7 @@
       "purpose": "Pa",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1141,7 +1192,7 @@
       "purpose": "Pl",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1151,7 +1202,7 @@
       "purpose": "Pt",
       "language": "php",
       "files": 1,
-      "lines": 1875,
+      "lines": 1889,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1161,7 +1212,7 @@
       "purpose": "Ro",
       "language": "php",
       "files": 1,
-      "lines": 1867,
+      "lines": 1881,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1171,7 +1222,7 @@
       "purpose": "Ru",
       "language": "php",
       "files": 1,
-      "lines": 1875,
+      "lines": 1889,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1181,7 +1232,7 @@
       "purpose": "Sk",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1191,7 +1242,7 @@
       "purpose": "Sl",
       "language": "php",
       "files": 1,
-      "lines": 1850,
+      "lines": 1864,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1201,7 +1252,7 @@
       "purpose": "Sq",
       "language": "php",
       "files": 1,
-      "lines": 1840,
+      "lines": 1854,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1211,7 +1262,7 @@
       "purpose": "Sr",
       "language": "php",
       "files": 1,
-      "lines": 1846,
+      "lines": 1860,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1221,7 +1272,7 @@
       "purpose": "Sv",
       "language": "php",
       "files": 1,
-      "lines": 1877,
+      "lines": 1891,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1231,7 +1282,7 @@
       "purpose": "Ta",
       "language": "php",
       "files": 1,
-      "lines": 1886,
+      "lines": 1900,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1241,7 +1292,7 @@
       "purpose": "Tr",
       "language": "php",
       "files": 1,
-      "lines": 1849,
+      "lines": 1863,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1251,7 +1302,7 @@
       "purpose": "Ua",
       "language": "php",
       "files": 1,
-      "lines": 1875,
+      "lines": 1889,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1261,7 +1312,7 @@
       "purpose": "Ur",
       "language": "php",
       "files": 1,
-      "lines": 1866,
+      "lines": 1880,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1271,7 +1322,7 @@
       "purpose": "Vi",
       "language": "php",
       "files": 1,
-      "lines": 1933,
+      "lines": 1947,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1281,7 +1332,7 @@
       "purpose": "Zh-cn",
       "language": "php",
       "files": 1,
-      "lines": 1876,
+      "lines": 1890,
       "file_list": [
         "lang.inc.php"
       ],
@@ -1404,7 +1455,7 @@
       "purpose": "Inc Lib",
       "language": "php",
       "files": 54,
-      "lines": 24069,
+      "lines": 24525,
       "file_list": [
         "general.inc.php",
         "backend.functions.inc.php",
@@ -1413,10 +1464,10 @@
         "helper.session.php",
         "custom_fields.inc.php",
         "whitelabel.inc.php",
+        "helper.inc.php",
         "files.private-usage.inc.php",
         "imagick.convert.inc.php",
         "admin.functions.inc.php",
-        "helper.inc.php",
         "security-check.inc.php",
         "helper.mail.php",
         "mimetype.inc.php",
@@ -1440,14 +1491,14 @@
       "exports": [
         "str_empty($string)",
         "slweg($text = '', $maxlen = 0, $trim = true)",
+        "clean_wysiwyg_html($text = '', $maxlen = 0, $trim = true, $trailing = null)",
+        "wysiwyg_editor_field_id($field = '')",
         "sanitize_form_redirect($target = '')",
         "clean_slweg($text = '', $maxlen = 0, $trim = true)",
         "phpwcms_strip_tags($string = '', $allowable_tags = null)",
         "getpostvar($formvar, $string_laenge = 0)",
         "html_despecialchars($h = '')",
-        "list_country($default = '', $lang = '', $prepend = [])",
-        "getCountry($lang = '', $get = 'COUNTRY_ARRAY')",
-        "list_profession($c)"
+        "list_country($default = '', $lang = '', $prepend = [])"
       ],
       "type_defs": {
         "Phpwcms_Image_lib": "function __construct($props = []); function clear(); function initialize($props = []); function resize(); function crop_centered_resize(); function crop(); function rotate(); function image_process_gd($action = 'resize'); function image_process_imagemagick($action = 'resize'); function image_process_imagick($action = 'resize'); function image_process_netpbm($action = 'resize'); function image_rotate_gd(); function image_mirror_gd(); function watermark(); function overlay_watermark(); function text_watermark(); function image_create_gd($path = '', $image_type = ''); function is_animated_webp($file = ''); function extract_first_webp_frame($file = ''); function gd_fix_orientation(\u0026$im, $imagename); function image_save_gd($resource); function image_display_gd($resource); function image_reproportion(); function get_image_properties($path = '', $return = false); function size_calculator($vals); function explode_name($source_image, $ext_only = false); function gd_loaded(); function gd_version(); function set_error($msg); function display_errors($open = '\u003cp\u003e', $close = '\u003c/p\u003e', $wrap_open = '', $wrap_close = '')",
@@ -1460,7 +1511,7 @@
       "purpose": "Classes",
       "language": "php",
       "files": 5,
-      "lines": 1426,
+      "lines": 1438,
       "file_list": [
         "PhpwcmsMailer.php",
         "PhpwcmsTwoFactor.php",
@@ -1478,9 +1529,29 @@
       "type_defs": {
         "IPTC": "IPTC",
         "PhpwcmsMailer": "function __construct(array $config = [], ?bool $exceptions = null); function preSend()",
-        "PhpwcmsTwoFactor": "function getInstance(): Google2FA; function generateSecret(int $length = 32): string; function getCode(string $secret, ?int $timeSlice = null): string; function verifyCode(string $secret, string $code, int $discrepancy = 1, ?int $currentTime = null)...; function getOtpAuthUrl(string $label, string $secret, string $issuer = 'phpwcms'): string; function generateBackupCodes(int $count = 8): array; function hashBackupCodes(array $plainCodes): array; function verifyAndConsumeBackupCode(array \u0026$hashedCodes, string $submittedCode): bool; function getQrCodeSvg(string $text, int $size = 200): string",
+        "PhpwcmsTwoFactor": "function getInstance(): Google2FA; function generateSecret(int $length = 32): string; function getCode(string $secret, ?int $timeSlice = null): string; function verifyCode(string $secret, string $code, int $discrepancy = 1, ?int $currentTime = null,...; function getOtpAuthUrl(string $label, string $secret, string $issuer = 'phpwcms'): string; function generateBackupCodes(int $count = 8): array; function hashBackupCodes(array $plainCodes): array; function verifyAndConsumeBackupCode(array \u0026$hashedCodes, string $submittedCode): bool; function getQrCodeSvg(string $text, int $size = 200): string",
         "SVGMetadataExtractor": "function getMetadata($filename, $sanitize = true); function scaleSVGUnit($length, $viewportSize = 512)",
         "phpwcmsRecaptcha": "function __construct($sitekey=null, $secretkey=null); function get_site_key(); function get_secret_key(); function get_callback(); function verify_response($recaptcha); function get_api_src($lang=null, $script_tag=false); function get_onsubmit_function($uniquekey='', $formid='', $script=true)"
+      },
+      "activity": "low"
+    },
+    "include/inc_lib/classes/oauth2-entraid": {
+      "purpose": "Oauth2-entraid",
+      "language": "php",
+      "files": 3,
+      "lines": 193,
+      "file_list": [
+        "EntraID.php",
+        "EntraIDResourceOwner.php",
+        "bootstrap.php"
+      ],
+      "exports": [
+        "EntraID",
+        "EntraIDResourceOwner"
+      ],
+      "type_defs": {
+        "EntraID": "function __construct( array $options = [], array $collaborators = [], string $urlAuthorize = 'htt...; function getBaseAuthorizationUrl(): string; function getBaseAccessTokenUrl(array $params): string; function getResourceOwnerDetailsUrl(AccessToken $token): string",
+        "EntraIDResourceOwner": "function __construct(array $response = []); function getId(): ?string; function toArray(): array"
       },
       "activity": "low"
     },
@@ -1488,7 +1559,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 111,
-      "lines": 5198,
+      "lines": 5201,
       "file_list": [
         "cnt21.readform.inc.php",
         "cnt0.readform.inc.php",
@@ -1581,7 +1652,7 @@
       "purpose": "Update",
       "language": "php",
       "files": 3,
-      "lines": 1047,
+      "lines": 1158,
       "file_list": [
         "update.api.php",
         "update.backup.php",
@@ -1600,7 +1671,7 @@
         "phpwcms_update_backup_files(array $files, string $backupDir)"
       ],
       "type_defs": {
-        "phpwcms_update": "function __construct(int $userId, string $zipPath = ''); function isSkipped(string $rel): bool; function isNewer(string $version): bool; function check(): array|false; function run(string $expectedTag): array; function rollback(int $updateId): array; function clearMaintenance(): void; function maintenanceActive(): bool"
+        "phpwcms_update": "function __construct(int $userId, string $zipPath = '', string $manifestPublicKey = ''); function isSkipped(string $rel): bool; function isNewer(string $version): bool; function check(): array|false; function run(string $expectedTag): array; function rollback(int $updateId): array; function clearMaintenance(): void; function maintenanceActive(): bool; function resolveManifestPublicKey(?array $conf = null): string; function verifyManifestSignature(string $manifestContent, ?string $signatureB64, ?string $publicK..."
       },
       "activity": "low"
     },
@@ -1608,7 +1679,7 @@
       "purpose": "Mod Addresses",
       "language": "php",
       "files": 6,
-      "lines": 757,
+      "lines": 761,
       "file_list": [
         "backend.default.php",
         "backend.editform.php",
@@ -1623,7 +1694,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 4,
-      "lines": 902,
+      "lines": 904,
       "file_list": [
         "search.addresses.php",
         "conf.inc.php",
@@ -1706,7 +1777,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 14,
-      "lines": 1394,
+      "lines": 1540,
       "file_list": [
         "ads.fe_render.inc.php",
         "ads_fe_render.inc.php",
@@ -1732,7 +1803,7 @@
       "purpose": "Lang",
       "language": "php",
       "files": 46,
-      "lines": 4098,
+      "lines": 4558,
       "file_list": [
         "ar.lang.php",
         "bg.lang.php",
@@ -1771,7 +1842,7 @@
       "purpose": "Template",
       "language": "javascript",
       "files": 1,
-      "lines": 143,
+      "lines": 128,
       "file_list": [
         "ads.js"
       ],
@@ -1781,7 +1852,7 @@
       "purpose": "Mod Calendar",
       "language": "php",
       "files": 6,
-      "lines": 936,
+      "lines": 879,
       "file_list": [
         "backend.default.php",
         "backend.editform.php",
@@ -1855,7 +1926,7 @@
       "purpose": "Mod Feedimport",
       "language": "php",
       "files": 5,
-      "lines": 1053,
+      "lines": 1058,
       "file_list": [
         "backend.default.php",
         "backend.editform.php",
@@ -1869,7 +1940,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 2,
-      "lines": 413,
+      "lines": 433,
       "file_list": [
         "functions.inc.php",
         "processing.inc.php"
@@ -2007,7 +2078,7 @@
       "purpose": "Mod Seolog",
       "language": "php",
       "files": 3,
-      "lines": 266,
+      "lines": 264,
       "file_list": [
         "backend.default.php",
         "backend.listing.php",
@@ -2058,7 +2129,7 @@
       "purpose": "Mod Shop",
       "language": "php",
       "files": 6,
-      "lines": 2453,
+      "lines": 2495,
       "file_list": [
         "frontend.init.php",
         "api.shop.php",
@@ -2083,7 +2154,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 26,
-      "lines": 4552,
+      "lines": 4557,
       "file_list": [
         "functions.backend.inc.php",
         "frontend.search.inc.php",
@@ -2168,7 +2239,7 @@
       "purpose": "Mod Statistic",
       "language": "php",
       "files": 2,
-      "lines": 93,
+      "lines": 94,
       "file_list": [
         "backend.default.php",
         "module.default.php"
@@ -2179,7 +2250,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 9,
-      "lines": 1060,
+      "lines": 1072,
       "file_list": [
         "statistic.functions.inc.php",
         "listing.downloads.inc.php",
@@ -2240,7 +2311,7 @@
       "purpose": "Inc Tmpl",
       "language": "php",
       "files": 50,
-      "lines": 17985,
+      "lines": 18146,
       "file_list": [
         "admin.update.tmpl.php",
         "about.tmpl.php",
@@ -2282,7 +2353,7 @@
       "purpose": "Content",
       "language": "php",
       "files": 75,
-      "lines": 11883,
+      "lines": 11990,
       "file_list": [
         "cnt21.inc.php",
         "cnt51.map.php",
@@ -2366,7 +2437,7 @@
       "purpose": "Root package",
       "language": "php",
       "files": 21,
-      "lines": 5526,
+      "lines": 5571,
       "file_list": [
         "Makefile",
         "package.json",
@@ -2419,7 +2490,7 @@
       "purpose": "Setup",
       "language": "php",
       "files": 4,
-      "lines": 4048,
+      "lines": 4107,
       "file_list": [
         "get_conf_file.php",
         "index.php",
@@ -2432,7 +2503,7 @@
       "purpose": "Default Sql",
       "language": "sql",
       "files": 2,
-      "lines": 1519,
+      "lines": 1518,
       "file_list": [
         "phpwcms_init.sql",
         "phpwcms_inserts.sql"
@@ -2443,7 +2514,7 @@
       "purpose": "Inc",
       "language": "php",
       "files": 10,
-      "lines": 3660,
+      "lines": 3631,
       "file_list": [
         "session.inc.php",
         "setup.check.inc.php",
@@ -2511,7 +2582,7 @@
       "purpose": "Disabled",
       "language": "php",
       "files": 6,
-      "lines": 450,
+      "lines": 453,
       "file_list": [
         "lang.init.php",
         "felogin.init.php",
@@ -2751,19 +2822,21 @@
     "entrypoints": null,
     "most_depended": [
       ".github/codeql",
+      ".github/workflows",
       ".phpstan",
+      ".phpstan/stubs",
       "docs/_authoring",
       "img",
       "include/config",
       "include/inc_act",
       "include/inc_ext",
-      "include/inc_ext/ckeditor",
-      "include/inc_ext/ckeditor/adapters",
-      "include/inc_ext/ckeditor/lang"
+      "include/inc_ext/ckeditor"
     ],
     "isolated": [
       ".github/codeql",
+      ".github/workflows",
       ".phpstan",
+      ".phpstan/stubs",
       "docs/_authoring",
       "img",
       "include/config",
@@ -2857,6 +2930,7 @@
       "include/inc_lang/image",
       "include/inc_lib",
       "include/inc_lib/classes",
+      "include/inc_lib/classes/oauth2-entraid",
       "include/inc_lib/content",
       "include/inc_lib/revision",
       "include/inc_lib/update",
@@ -3080,6 +3154,9 @@
       "include/inc_lang/backend/ar/lang.inc.php (large)",
       "include/inc_lang/backend/bg/lang.inc.php (large)",
       "include/inc_lang/backend/bn/lang.inc.php (large)",
+      "include/inc_lang/backend/de-at/lang.inc.php (large)",
+      "include/inc_lang/backend/de-ch/lang.inc.php (large)",
+      "include/inc_lang/backend/de/lang.inc.php (large)",
       "include/inc_lang/backend/es/lang.inc.php (large)",
       "include/inc_lang/backend/eu/lang.inc.php (large)",
       "include/inc_lang/backend/fr/lang.inc.php (large)",
@@ -3087,6 +3164,7 @@
       "include/inc_lang/backend/hi/lang.inc.php (large)",
       "include/inc_lang/backend/hu/lang.inc.php (large)",
       "include/inc_lang/backend/id/lang.inc.php (timeout)",
+      "include/inc_lang/backend/it/lang.inc.php (large)",
       "include/inc_lang/backend/ja/lang.inc.php (large)",
       "include/inc_lang/backend/mk/lang.inc.php (large)",
       "include/inc_lang/backend/ms/lang.inc.php (timeout)",
@@ -3094,6 +3172,7 @@
       "include/inc_lang/backend/pa/lang.inc.php (large)",
       "include/inc_lang/backend/pl/lang.inc.php (large)",
       "include/inc_lang/backend/ru/lang.inc.php (large)",
+      "include/inc_lang/backend/sq/lang.inc.php (large)",
       "include/inc_lang/backend/ta/lang.inc.php (large)",
       "include/inc_lang/backend/ua/lang.inc.php (large)",
       "include/inc_lang/backend/ur/lang.inc.php (large)",
@@ -3101,6 +3180,7 @@
       "include/inc_lang/backend/zh-cn/lang.inc.php (timeout)",
       "include/inc_lib/revision/r557.php (timeout)",
       "include/inc_tmpl/about.tmpl.php (timeout)",
+      "include/inc_tmpl/admin.templates.tmpl.php (timeout)",
       "phpwcms-extended/phpwcms-fancyBox/template/lib/fancybox/jquery.fancybox.pack.js (minified)",
       "phpwcms-extended/phpwcms-fancyBox/template/lib/touchswipe/jquery.touchSwipe.min.js (generated)",
       "setup/default_sql/phpwcms_inserts.sql (large)",
