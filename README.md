@@ -349,6 +349,7 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Html2Text](https://github.com/mtibben/html2text)**: Converts HTML into clean, formatted plain text (GPL-2.0+).
 * **[IDNA Convert](https://github.com/algo26-matthias/idna-convert)**: Internationalized domain name (IDN) encoder/decoder (LGPL-2.1+).
 * **[MediaWiki Components](https://www.mediawiki.org)**: IPTC and SVG Reader classes (GPL-2.0).
+* **[mPDF](https://mpdf.github.io/)**: Optional PDF export backend for `?print=2` (`enable_pdf = 1`), installed via Composer or the `phpwcms-mpdf-addon.zip` addon (GPL-2.0-only).
 * **[OAuth2 Client](https://github.com/thephpleague/oauth2-client)**: OAuth 2.0 client framework with Google provider (MIT). The Microsoft Entra ID provider from [ipwsystems/oauth2-entraid-provider](https://bitbucket.org/ipwsystems/oauth2-entraid-provider) is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT).
 * **[PHPMailer](https://github.com/PHPMailer/PHPMailer)**: Full-featured email creation and transport library with XOAUTH2 support (LGPL-2.1).
 * **[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)**: Reading and writing spreadsheet files (MIT).

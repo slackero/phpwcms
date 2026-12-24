@@ -3,7 +3,7 @@
   "version": "1",
   "schema_version": 1,
   "stacklit_version": "dev",
-  "merkle_hash": "9f37f0e1e320c2c6b2b94b93a1f230179082b66b34c6460d48ce4b5bdbacd108",
+  "merkle_hash": "af5d31d51363c6685e0401a793c249d4203e45cb53422feeb1a63fe0c130adac",
   "project": {
     "name": "phpwcms-dev",
     "root": ".",

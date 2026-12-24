@@ -183,6 +183,11 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU GPL</a>
     </li>
     <li>
+        <a href="https://github.com/mpdf/mpdf" target="_blank" rel="noopener noreferrer"><strong>mPDF</strong></a> (optional PDF export),
+        Copyright &copy; mPDF contributors,
+        <a href="https://github.com/mpdf/mpdf/blob/development/LICENSE.txt" target="_blank" rel="noopener noreferrer">GNU GPL-2.0</a>
+    </li>
+    <li>
         <a href="https://github.com/thephpleague/oauth2-client" target="_blank" rel="noopener noreferrer"><strong>OAuth2 Client &amp; Google Provider</strong></a>,
         Copyright &copy; The League of Extraordinary Packages,
         <a href="https://github.com/thephpleague/oauth2-client/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
