@@ -2032,6 +2032,7 @@ function apply_release_zip(
 
         $skipPaths = [
             'include/config/',
+            'include/vendor-mpdf/',
             'setup/backup/',
             'setup/setup.conf.inc.php',
             '.htaccess',
