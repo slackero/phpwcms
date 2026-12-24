@@ -136,6 +136,200 @@ function setup_normalize_table_prefix(string $prefix): string
     return $prefix !== '' ? $prefix : 'phpwcms';
 }
 
+function setup_remove_dir(string $dir): void {
+    if (!is_dir($dir)) {
+        return;
+    }
+    $it = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($it as $item) {
+        $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+    }
+    @rmdir($dir);
+}
+
+/**
+ * Download the release mPDF addon archive and extract it into include/vendor-mpdf/.
+ *
+ * Non-fatal: returns [ok, message] and the setup keeps running when the
+ * download fails (offline host, GitHub blocked, zip extension missing).
+ *
+ * @return array{ok: bool, message: string}
+ */
+function setup_install_mpdf_addon(string $root): array {
+    $root = rtrim(str_replace('\\', '/', $root), '/');
+    $target = $root . '/include/vendor-mpdf';
+
+    if (is_file($target . '/autoload.php')) {
+        return ['ok' => true, 'message' => 'mPDF addon is already installed in include/vendor-mpdf/.'];
+    }
+    if (!class_exists('ZipArchive')) {
+        return ['ok' => false, 'message' => 'The PHP zip extension is required to install the mPDF addon automatically. Extract phpwcms-mpdf-addon.zip into the phpwcms root manually and set enable_pdf = 1 in include/config/conf.inc.php.'];
+    }
+    if (!defined('PHPWCMS_VERSION')) {
+        return ['ok' => false, 'message' => 'Cannot determine the phpwcms version for the mPDF addon download. Install phpwcms-mpdf-addon.zip manually.'];
+    }
+
+    require_once $root . '/include/inc_lib/update/update.api.php';
+
+    $tmpZip = @tempnam(sys_get_temp_dir(), 'phpwcms-mpdf-');
+    if ($tmpZip === false) {
+        return ['ok' => false, 'message' => 'Cannot create a temporary file for the mPDF addon download. Install phpwcms-mpdf-addon.zip manually.'];
+    }
+
+    $downloaded = false;
+    $urls = [];
+    foreach (['v' . PHPWCMS_VERSION, PHPWCMS_VERSION] as $tag) {
+        $urls[] = 'https://github.com/' . PHPWCMS_UPDATE_REPO . '/releases/download/' . rawurlencode($tag) . '/phpwcms-mpdf-addon.zip';
+    }
+    foreach ($urls as $url) {
+        if (phpwcms_update_download_asset($url, $tmpZip)) {
+            $downloaded = true;
+            break;
+        }
+    }
+    if (!$downloaded) {
+        @unlink($tmpZip);
+        return ['ok' => false, 'message' => 'Could not download phpwcms-mpdf-addon.zip from the GitHub release (offline or blocked). Download it from ' . $urls[0] . ', extract it into the phpwcms root, then set enable_pdf = 1 in include/config/conf.inc.php.'];
+    }
+
+    $extracted = setup_extract_mpdf_zip($tmpZip, $root);
+    @unlink($tmpZip);
+    if (!$extracted) {
+        return ['ok' => false, 'message' => 'The downloaded mPDF addon archive could not be extracted. Install phpwcms-mpdf-addon.zip manually.'];
+    }
+
+    return ['ok' => true, 'message' => 'mPDF addon installed to include/vendor-mpdf/ and frontend PDF export enabled.'];
+}
+
+/**
+ * Safely extract a phpwcms-mpdf-addon.zip archive into include/vendor-mpdf/.
+ *
+ * Only files below include/vendor-mpdf/ are taken; traversal entries, oversized
+ * archives and archives without autoload.php are rejected. Extraction goes to a
+ * staging directory and is swapped into place only when complete.
+ */
+function setup_extract_mpdf_zip(string $zipFile, string $root): bool {
+    if (!class_exists('ZipArchive')) {
+        return false;
+    }
+    $root = rtrim(str_replace('\\', '/', $root), '/');
+    $target = $root . '/include/vendor-mpdf';
+
+    $zip = new ZipArchive();
+    if ($zip->open($zipFile) !== true) {
+        return false;
+    }
+
+    $stageRoot = $root . '/include/.vendor-mpdf-install-' . bin2hex(random_bytes(5));
+    $extractDir = $stageRoot . '/vendor-mpdf';
+    $prefix = 'include/vendor-mpdf/';
+    $totalBytes = 0;
+    $fileCount = 0;
+    $hasAutoload = false;
+    $ok = @mkdir($extractDir, 0775, true);
+
+    if ($ok) {
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = str_replace('\\', '/', (string)$zip->getNameIndex($i));
+            if ($name === '' || $name === 'INSTALL-MPDF.txt' || !str_starts_with($name, $prefix)) {
+                continue;
+            }
+            $rel = substr($name, strlen($prefix));
+            if ($rel === '') {
+                continue;
+            }
+            if ($rel[0] === '/' || preg_match('#(^|/)\.\.(/|$)#', $rel)) {
+                $ok = false;
+                break;
+            }
+            if (str_ends_with($rel, '/')) {
+                @mkdir($extractDir . '/' . rtrim($rel, '/'), 0775, true);
+                continue;
+            }
+            if (++$fileCount > 50000) {
+                $ok = false;
+                break;
+            }
+            $dest = $extractDir . '/' . $rel;
+            if (!is_dir(dirname($dest)) && !@mkdir(dirname($dest), 0775, true) && !is_dir(dirname($dest))) {
+                $ok = false;
+                break;
+            }
+            $in = $zip->getStream($name);
+            $out = @fopen($dest, 'wb');
+            if ($in === false || $out === false) {
+                if ($in !== false) {
+                    fclose($in);
+                }
+                if ($out !== false) {
+                    fclose($out);
+                }
+                $ok = false;
+                break;
+            }
+            while (!feof($in)) {
+                $chunk = fread($in, 8192);
+                if ($chunk === false) {
+                    $ok = false;
+                    break;
+                }
+                $chunkLength = strlen($chunk);
+                if ($chunkLength === 0) {
+                    break;
+                }
+                $totalBytes += $chunkLength;
+                if ($totalBytes > 134217728) {
+                    $ok = false;
+                    break;
+                }
+                if (fwrite($out, $chunk) !== $chunkLength) {
+                    $ok = false;
+                    break;
+                }
+            }
+            fclose($in);
+            fclose($out);
+            if (!$ok) {
+                break;
+            }
+            if ($rel === 'autoload.php') {
+                $hasAutoload = true;
+            }
+        }
+    }
+    $zip->close();
+
+    if (!$ok || !$hasAutoload) {
+        setup_remove_dir($stageRoot);
+        return false;
+    }
+
+    $backup = null;
+    if (is_dir($target)) {
+        $backup = $root . '/include/.vendor-mpdf-backup-' . bin2hex(random_bytes(5));
+        if (!@rename($target, $backup)) {
+            setup_remove_dir($stageRoot);
+            return false;
+        }
+    }
+    if (!@rename($extractDir, $target)) {
+        if ($backup !== null) {
+            @rename($backup, $target);
+        }
+        setup_remove_dir($stageRoot);
+        return false;
+    }
+    if ($backup !== null) {
+        setup_remove_dir($backup);
+    }
+    setup_remove_dir($stageRoot);
+
+    return true;
+}
+
 function write_conf_file($val) {
     $conf_file = '<?' . "php\n\n";
     $conf_file .= "// database values\n";
@@ -299,7 +493,7 @@ function write_conf_file($val) {
     $conf_file .= "\$phpwcms['render_device'] = 0; // allow user agent specific rendering templates <!--if:mobile-->DoMobile<!--/if--><!--!if:mobile-->DoNotMobile<!--/!if--><!--!if:default-->Default<!--/!if-->\n";
     $conf_file .= "\$phpwcms['detect_pixelratio'] = 0; // will inject the page with JavaScript to detect Retina devices\n";
     $conf_file .= "\$phpwcms['im_fix_colorspace'] = 'RGB'; // newer ImageMagick installs tend to have problems with colorspace setting, if colors look bad try SRGB\n";
-    $conf_file .= "\$phpwcms['enable_pdf'] = 0; // enable|disable frontend PDF export via ?print=2 (built-in mPDF)\n";
+    $conf_file .= "\$phpwcms['enable_pdf'] = " . (!empty($val['enable_pdf']) ? 1 : 0) . "; // enable|disable frontend PDF export via ?print=2 (built-in mPDF)\n";
     $conf_file .= "\$phpwcms['wkhtmltopdf_path'] = ''; // @deprecated v2: if set and executable, tried first and falls back to internal mPDF; prefer enable_pdf = 1 with optional mPDF\n";
     $conf_file .= "\$phpwcms['render_clean_html'] = 0; // clean up HTML source a bit, experimental can have unexpected side effects\n";
     $conf_file .= "\$phpwcms['browser_check'] = array('fe' => false, 'be' => false, 'vs' => '', 'insecure' => true, 'required' => ''); // enable Browser Update check in frontend and/or backend, use 'vs' to which browser version, see http://www.browser-update.org/index.html#install\n";
@@ -997,11 +1191,11 @@ function detect_system_image_tools() {
             if (!empty($im_ver['versionString'])) {
                 $tools['imagick']['path'] = $im_ver['versionString'];
             }
-            $sample_formats = array('JPEG', 'PNG', 'GIF', 'WEBP', 'AVIF', 'PDF', 'EPS', 'PS', 'AI', 'SVG', 'TIFF');
+            $sample_formats = array('JPEG' => 'JPEG', 'PNG' => 'PNG', 'GIF' => 'GIF', 'WEBP' => 'WebP', 'AVIF' => 'AVIF', 'PDF' => 'PDF', 'EPS' => 'EPS', 'PS' => 'PS', 'AI' => 'AI', 'SVG' => 'SVG', 'TIFF' => 'TIFF');
             $supported = array();
-            foreach ($sample_formats as $fmt) {
+            foreach ($sample_formats as $fmt => $label) {
                 if (count(Imagick::queryFormats($fmt)) > 0) {
-                    $supported[] = $fmt;
+                    $supported[] = $label;
                 }
             }
             $tools['imagick']['details'] = $supported;

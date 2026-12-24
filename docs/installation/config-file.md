@@ -177,7 +177,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 | `glightbox_options` | array | `[]` | Extra GLightbox options, e.g. `array('selector' => 'a[rel^="lightbox"]', 'loop' => true)`. |
 | `video-js` | string | `''` | Video.js host or local path, e.g. `'template/lib/video-js/'` for self-hosting. |
 | `lazy_loading` | string | `'lazy'` | `lazy`, `eager` or `auto` loading for images/iframes; see [Cache and performance](../administration/cache-performance.md). |
-| `enable_pdf` | int | `0` | Enable (`1`) or disable (`0`) frontend PDF export via `?print=2` using the optional `mpdf/mpdf` package (`composer require mpdf/mpdf` or `phpwcms-mpdf-addon.zip` in `include/vendor-mpdf/`). |
+| `enable_pdf` | int | `0` | Enable (`1`) or disable (`0`) frontend PDF export via `?print=2` using the optional `mpdf/mpdf` package (`composer require mpdf/mpdf`, the `phpwcms-mpdf-addon.zip` addon in `include/vendor-mpdf/`, or the setup wizard checkbox that downloads and extracts it). |
 | `wkhtmltopdf_path` | string | `''` | Deprecated in v2; if set and executable, it is tried first and falls back to internal mPDF on failure when `enable_pdf = 1`. Leave empty and prefer `enable_pdf = 1` with optional `mpdf/mpdf`. |
 
 ## Images

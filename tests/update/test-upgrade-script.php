@@ -9,6 +9,7 @@ echo 'Testing setup/upgrade.php...' . PHP_EOL;
 // 1. Host allowlist checks
 assert(upgrade_is_allowed_host('github.com') === true, 'github.com allowed');
 assert(upgrade_is_allowed_host('objects.githubusercontent.com') === true, 'objects.githubusercontent.com allowed');
+assert(upgrade_is_allowed_host('release-assets.githubusercontent.com') === true, 'release-assets.githubusercontent.com allowed');
 assert(upgrade_is_allowed_host('api.github.com') === true, 'api.github.com allowed');
 assert(upgrade_is_allowed_host('codeload.github.com') === true, 'codeload.github.com allowed');
 assert(upgrade_is_allowed_host('evil.com') === false, 'evil.com rejected');

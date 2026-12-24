@@ -36,6 +36,9 @@ composer.lock
 !.gitignore
 /.htaccess
 
+# Optional mPDF addon installed by setup/release archive; never commit it
+/include/vendor-mpdf/
+
 # Ignore files of the composer packages
 /include/vendor/erusev/parsedown/.github/
 /include/vendor/erusev/parsedown/tests/

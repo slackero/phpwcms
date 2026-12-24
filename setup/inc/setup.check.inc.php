@@ -543,6 +543,20 @@ if (isset($step)) {
         }
 
         if($images_ok) {
+            $phpwcms['enable_pdf'] = 0;
+            if (!empty($_POST['install_mpdf'])) {
+                @set_time_limit(300);
+                if (function_exists('ignore_user_abort')) {
+                    @ignore_user_abort(true);
+                }
+                $mpdf_addon = setup_install_mpdf_addon(dirname(__DIR__, 2));
+                $_SESSION['setup_mpdf_result'] = $mpdf_addon;
+                if ($mpdf_addon['ok']) {
+                    $phpwcms['enable_pdf'] = 1;
+                }
+            } else {
+                unset($_SESSION['setup_mpdf_result']);
+            }
             write_conf_file($phpwcms);
             header('Location: setup.php?step=6');
             exit();

@@ -12,6 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev \
     libjpeg-dev \
     libwebp-dev \
+    libavif-dev \
+    libheif-plugin-aomenc \
+    libheif-plugin-x265 \
     libfreetype6-dev \
     libzip-dev \
     libicu-dev \
@@ -28,7 +31,7 @@ RUN sed -i 's/rights="none" pattern="PDF"/rights="read" pattern="PDF"/' /etc/Ima
 
 # Configure and install PHP extensions and Imagick PECL module.
 # opcache is built into the php:8.5 image and must not be installed again.
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-avif \
     && docker-php-ext-install -j$(nproc) \
         gd \
         mysqli \

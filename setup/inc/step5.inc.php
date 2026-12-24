@@ -125,6 +125,19 @@ if (empty($suggested_path)) {
 }
 ?>
     <div class="card mb-4 border">
+        <div class="card-header bg-light fw-bold">PDF Export (Optional)</div>
+        <div class="card-body">
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="install_mpdf" id="install_mpdf" value="1"<?php echo !empty($phpwcms['enable_pdf']) ? ' checked="checked"' : ''; ?> />
+                <label class="form-check-label fw-bold" for="install_mpdf">Install mPDF addon and enable frontend PDF export</label>
+            </div>
+            <div class="form-text text-muted small mt-2">Downloads <code>phpwcms-mpdf-addon.zip</code> from the phpwcms GitHub release matching this version and extracts it into <code>include/vendor-mpdf/</code>, then sets <code>enable_pdf = 1</code>. Requires the PHP <code>zip</code> extension and HTTPS access to github.com. If the download fails, setup continues with PDF export disabled; install the addon manually and set <code>enable_pdf = 1</code> later.</div>
+
+        </div>
+    </div>
+
+    <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">Image Processing &amp; Graphics Library</div>
         <div class="card-body">
 

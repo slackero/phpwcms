@@ -167,6 +167,18 @@ $user_config = $result
     </div>
 </div>
 
+<?php
+$mpdf_result = $_SESSION['setup_mpdf_result'] ?? null;
+unset($_SESSION['setup_mpdf_result']);
+if (is_array($mpdf_result)):
+    $mpdf_ok = !empty($mpdf_result['ok']);
+    ?>
+    <div class="alert <?php echo $mpdf_ok ? 'alert-success' : 'alert-warning'; ?>">
+        <i class="fa <?php echo $mpdf_ok ? 'fa-check-circle' : 'fa-exclamation-triangle'; ?>"></i>
+        <?php echo html_specialchars((string)($mpdf_result['message'] ?? '')); ?>
+    </div>
+<?php endif; ?>
+
 <div class="alert alert-danger fw-bold py-3 my-4">
     <i class="fa fa-exclamation-triangle"></i> ATTENTION: Delete or secure the <code>setup</code> directory before using phpwcms in production!
 </div>

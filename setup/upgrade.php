@@ -747,7 +747,7 @@ function fetch_latest_release(string $repo = UPGRADE_REPO): array|false
 
 function upgrade_is_allowed_host(string $host): bool
 {
-    if (in_array($host, ['github.com', 'objects.githubusercontent.com'], true)) {
+    if (in_array($host, ['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'], true)) {
         return true;
     }
     return str_ends_with($host, '.github.com');

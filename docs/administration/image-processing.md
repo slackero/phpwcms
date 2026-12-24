@@ -14,7 +14,7 @@ sidebar_position: 6
 
 | Value | Engine | Notes |
 | ----- | ------ | ----- |
-| `GD2` | PHP GD extension | Default. Handles jpg, gif, png, webp; no sharpening, no EPS/AI/PS/PDF source rendering. |
+| `GD2` | PHP GD extension | Default. Handles jpg, gif, png, webp and avif when GD was built with AVIF support; no sharpening, no EPS/AI/PS/PDF source rendering. |
 | `Imagick` | PHP Imagick (PECL) extension | Highest priority recommendation when installed. |
 | `ImageMagick` | ImageMagick CLI (`convert`/`magick`) | Needs `library_path`. |
 | `GraphicsMagick` or `GM` | GraphicsMagick CLI (`gm`) | Needs `library_path`. |
@@ -29,13 +29,13 @@ Thumbnail sources depend on the engine — `is_ext_true()` maps an upload extens
 | Source extensions | GD2 | ImageMagick / GraphicsMagick / Imagick |
 | ----------------- | --- | -------------------------------------- |
 | jpg, jpeg | yes (jpg) | yes (jpg) |
-| png, gif, webp, svg | yes | yes |
+| png, gif, webp, avif, svg | yes (avif needs AVIF-enabled GD) | yes (avif/heic need distro codecs such as libheif plugins) |
 | tif, tiff, psd, bmp, pic, wmf, tga, jp2, ico, ... | no | converted, target jpg |
 | **eps, ps, ai, pdf** | no | rendered to png; PostScript/PDF requires Ghostscript (`gs`) plus an ImageMagick `policy.xml` that grants read rights (never write) for PDF/EPS/PS/XPS |
 
 `imgext_disabled` (comma-separated string, default empty) excludes types from image handling — e.g. `'pdf,ps'`. Image extensions are also filtered at the SQL level when GD2 is active: the file query restricts to `jpg, jpeg, png, gif, bmp, svg, webp`.
 
-The Docker images ship ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with read-only PDF/EPS/PS/XPS policy entries enabled and verified at build time by `include/build/check-imagemagick-policy.php`; see [Docker installation](../installation/docker.md).
+The Docker images ship ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with read-only PDF/EPS/PS/XPS policy entries enabled and verified at build time by `include/build/check-imagemagick-policy.php`; GD includes AVIF support and ImageMagick/Imagick can read and write AVIF, HEIC and WebP; see [Docker installation](../installation/docker.md).
 
 ## Quality, sharpening, colorspace
 

@@ -256,8 +256,34 @@ if (!empty($phpwcms['enable_pdf']) && class_exists(Mpdf::class)) {
         if ($_PDF_base_valid) {
             $_mpdf->SetBasePath(PHPWCMS_URL);
         }
-        $_mpdf->WriteHTML($_PDF_page);
-        $_PDF_binary = $_mpdf->Output('', Destination::STRING_RETURN);
+        // Keep stray PHP notices/warnings from mPDF out of the PDF response
+        // and prevent "headers already sent" when display_errors is enabled.
+        $_PDF_ob_level = ob_get_level();
+        ob_start();
+        try {
+            $_mpdf->WriteHTML($_PDF_page);
+            $_PDF_binary = $_mpdf->Output('', Destination::STRING_RETURN);
+        } finally {
+            $_PDF_stray = '';
+            while (ob_get_level() > $_PDF_ob_level) {
+                $_PDF_stray = ob_get_clean() . $_PDF_stray;
+            }
+            if ($_PDF_stray !== '') {
+                // Ignore mPDF's known CSS-variable border warnings; log anything else.
+                $_PDF_unexpected = [];
+                foreach (preg_split('/<br\s*\/?>|\R/i', $_PDF_stray) ?: [] as $_PDF_line) {
+                    $_PDF_line = trim(strip_tags($_PDF_line));
+                    if ($_PDF_line === '' || preg_match('/^Warning:\s+Uninitialized string offset \d+ in .*Mpdf\.php on line \d+/i', $_PDF_line)) {
+                        continue;
+                    }
+                    $_PDF_unexpected[] = $_PDF_line;
+                }
+                if ($_PDF_unexpected !== []) {
+                    @error_log('phpwcms PDF generation output' . ($_PDF_context !== '' ? ' (' . $_PDF_context . ')' : '') . ': ' . mb_substr(implode(' ', $_PDF_unexpected), 0, 2000));
+                }
+                unset($_PDF_unexpected, $_PDF_line);
+            }
+        }
 
         $_send_pdf_headers($_print_settings['PDF_filename'], strlen($_PDF_binary));
         echo $_PDF_binary;

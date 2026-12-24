@@ -3,7 +3,7 @@
  * phpwcms — self-update GitHub API client
  **/
 
-if (!defined('PHPWCMS_INCLUDE_CHECK')) {
+if (!defined('PHPWCMS_INCLUDE_CHECK') && !defined('PHPWCMS_SETUP')) {
     die('You are not allowed to access this file directly.');
 }
 
@@ -78,11 +78,11 @@ function phpwcms_update_http_get_once(string $url): array|false
 
 /**
  * Whether a host is a trusted GitHub download host: github.com, any *.github.com
- * subdomain (api.github.com, codeload.github.com, ...) or objects.githubusercontent.com.
+ * subdomain (api.github.com, codeload.github.com, ...), objects.githubusercontent.com or release-assets.githubusercontent.com.
  */
 function phpwcms_update_is_allowed_host(string $host): bool
 {
-    if (in_array($host, ['github.com', 'objects.githubusercontent.com'], true)) {
+    if (in_array($host, ['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'], true)) {
         return true;
     }
     return str_ends_with($host, '.github.com');

@@ -249,7 +249,7 @@ Image tooling beyond GD: ImageMagick and Ghostscript extend supported input form
 
 ## Composer dependencies
 
-Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7.5+, TinyMCE 8.12+, PhpSpreadsheet 5.13+, SimplePie 1.9+, CommonMark 2.11+, Textile 4.1+, HTMLPurifier 4.19+, league/oauth2-client 2.10+ with the Google provider. Frontend PDF export additionally accepts the optional `mpdf/mpdf` 8.3+ package or `phpwcms-mpdf-addon.zip`. The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
+Releases ship `include/vendor/` prebuilt. Installing from Git requires `composer install` (PHP 8.5). Key libraries: PHPMailer 7.5+, TinyMCE 8.12+, PhpSpreadsheet 5.13+, SimplePie 1.9+, CommonMark 2.11+, Textile 4.1+, HTMLPurifier 4.19+, league/oauth2-client 2.10+ with the Google provider. Frontend PDF export additionally accepts the optional `mpdf/mpdf` 8.3+ package or `phpwcms-mpdf-addon.zip`; the setup wizard can download and extract the addon when its PDF export checkbox is selected (needs the `zip` extension and HTTPS access to github.com). The Microsoft Entra ID OAuth2 provider is bundled in `include/inc_lib/classes/oauth2-entraid/` (MIT, based on `ipwsystems/oauth2-entraid-provider` 2.0.0) and needs no separate Composer package.
 
 The shipped vendor tree carries local security backports for GHSA-9fwh-fc64-58p8 / CVE-2026-111234 (high; SimplePie through 1.9.0 rejects non-http(s) feed URLs) and GHSA-24jr-wwcr-xcgm / CVE-2026-142188 (medium; HTMLPurifier through 4.19.1 matches the host blacklist case-insensitively) until fixed upstream releases exist. Textile 4.1.19+ (currently 4.1.20) fixes GHSA-8cx9-2gr4-3qcj / PKSA-5ggd-r87z-3hk2 (medium; affected ≤4.1.16), CommonMark 2.11.1+ (currently 2.11.2) fixes GHSA-3jp3-hwvj-8g9p / PKSA-pfdn-kcbw-n4m7 (medium; affected >=2.6.0,<2.11.1), and Guzzle 8.8.1 with PSR-7 3.7.0 fixes GHSA-jxpx-53gf-mvvw (high; affected >=7.0.0,<7.19.1 and >=8.0.0,<8.8.1) on the 1.12 and 2.0 lines. `composer update` or a vendor-replacing `composer install` removes these backports; re-apply them from the repository or wait for a release that ships fixed package versions. `tests/core/test-vendor-security-patches.php` verifies both.
 
@@ -285,9 +285,10 @@ Confirm the [system requirements](../requirements/index.md) first — PHP 8.5+, 
    - `<storage_path>` (default `../phpwcms-storage`, outside the document root) and its `tmp/`, `cache/`, `log/`, `backup/` and `form/` subfolders — the wizard creates the tree with mode `0700`
    - `filearchive/` and `upload/`
    - `include/config/` (the wizard writes `conf.inc.php` and seeds the installation config files from `dist.*`)
+   - `include/` (only when the optional mPDF addon is installed from the wizard checkbox; it extracts into `include/vendor-mpdf/`)
    - `template/` (and `template/template_lang/`)
    - `setup/setup.conf.inc.php` (the wizard's working config, chmod 666 if needed)
-4. **Run the setup wizard**: open `https://your-domain.com/setup/` in the browser — see [Setup wizard](setup-wizard.md) for the seven steps including database creation, admin account and SMTP settings. Reach the wizard over direct HTTPS: the setup cookie gets the `Secure` flag only when PHP itself sees the HTTPS request. Behind a TLS-terminating proxy, terminate TLS in PHP (or accept a setup session cookie without `Secure`).
+4. **Run the setup wizard**: open `https://your-domain.com/setup/` in the browser — see [Setup wizard](setup-wizard.md) for the seven steps including database creation, admin account, SMTP settings and the optional mPDF addon checkbox for frontend PDF export (`zip` extension and HTTPS access to github.com needed; a failed download is non-fatal). Reach the wizard over direct HTTPS: the setup cookie gets the `Secure` flag only when PHP itself sees the HTTPS request. Behind a TLS-terminating proxy, terminate TLS in PHP (or accept a setup session cookie without `Secure`).
 5. **Finalize and harden** as below.
 
 Ownership should stay with the user the web server runs as (or a shared group) so the wizard can write `include/config/conf.inc.php`, its installation config files, `.htaccess` and the content directories. When the PHP user differs from the owner (`mod_php` with `www-data`), the wizard creates private storage with `0770`/`0660` for the shared group.
@@ -337,8 +338,8 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | `step=2` | Database server connection | Host, port (auto-detected), user, password, database name (created automatically when missing, utf8mb4), full table prefix (default `phpwcms`), persistent connection. After connecting: MySQL version, default/allowed language selection with browser-language detection, collation choice (utf8mb4 variants), *Create initial phpwcms database tables* checkbox, then the superuser form (name, username, password + repeat, email) writing the `usr_admin` account. |
 | `step=3` | Site URL & email transport | Detected site basis URL, timezone select, sender email/name, mail transport (`mail()`, SMTP, unix sendmail), host/port, encryption (none/STARTTLS/SMTPS), SMTP authentication and credentials; whitelabel licenses additionally expose brand name, website URL and copyright. |
 | `step=4` | Internal paths & storage | Document root, subdirectory (`root`), filestorage, template and FTP upload directory names, optional CDN image URL, and the private storage directory (`storage_path`, default `../phpwcms-storage`). Path names must not start or end with a slash. The wizard resolves `storage_path` against the document root, creates the `tmp`, `cache`, `log`, `backup` and `form` tree and blocks the step when it cannot be created or is not writable; when the PHP user differs from the document-root owner it creates the tree with `0770` and `chgrp`s it to the owner group. |
-| `step=5` | Content & media defaults | Max upload size (bytes), content column width, thumbnail and preview sizes, session timeout, graphics engine select (priority Imagick > ImageMagick > GraphicsMagick > GD2 > NetPBM with installed/badges), CLI library path, JPEG/WebP quality, sharpen level. |
-| `step=6` | Finalization & permissions check | Writability check for the public directories (auto-`chmod 0777` on failure) and the private storage tree (kept at `0700`, or `0770` with the document root group), writes the configuration and `.htaccess`, displays the remove-`setup`-warning and a link to the login page. |
+| `step=5` | Content & media defaults | Max upload size (bytes), content column width, thumbnail and preview sizes, session timeout, optional *Install mPDF addon and enable frontend PDF export* checkbox, graphics engine select (priority Imagick > ImageMagick > GraphicsMagick > GD2 > NetPBM with installed/badges), CLI library path, JPEG/WebP quality, sharpen level. When the PDF checkbox is set, setup downloads `phpwcms-mpdf-addon.zip` for this version from the GitHub release, extracts it into `include/vendor-mpdf/` and writes `enable_pdf = 1`; download or extraction failure is non-fatal, keeps `enable_pdf = 0` and reports the manual install path. |
+| `step=6` | Finalization & permissions check | Writability check for the public directories (auto-`chmod 0777` on failure) and the private storage tree (kept at `0700`, or `0770` with the document root group), writes the configuration and `.htaccess`, reports the mPDF addon install result, displays the remove-`setup`-warning and a link to the login page. |
 
 ## What the wizard writes
 
@@ -347,6 +348,7 @@ The wizard installs phpwcms through a browser. Start it at `https://your-domain.
 | `setup/setup.conf.inc.php` | The wizard's working state — initialized by copying `include/config/dist.conf.inc.php`, then rewritten from the `write_conf_file()` template with every form value after each step. Keys not on any form keep the shipped defaults. |
 | `include/config/conf.inc.php` | Copy of the state file; written in step 6 with write → copy → rename fallbacks. Only written when absent. Falls back to the `setup/get_conf_file.php` manual download when all writes fail. |
 | Installation config files | After `conf.inc.php` was written for the first time, step 6 copies `conf.indexpage.inc.php`, `conf.template_default.inc.php`, `feeds.ini.php`, `sitemap.custom.ini` and `sitemap.custom.php` from their `dist.*` templates. Existing copies are never overwritten, and a re-run on a live installation seeds nothing. `iptc.inc.php` stays optional and is not seeded. |
+| `include/vendor-mpdf/` | Optional mPDF addon, downloaded from the `phpwcms-mpdf-addon.zip` release asset when the step 5 checkbox is set (own `autoload.php`, excluded from updates and blocked from public access by the shipped server rules). Never written when the checkbox is unchecked. |
 | `.htaccess` (document root) | Created from `_.htaccess` when missing; inside a subdirectory the wizard rewrites `RewriteBase /` to the subfolder path. Existing `.htaccess` files are left untouched. |
 | `setup/.htaccess` | Written with a `setup.conf.inc.php` deny block using Apache 2.4 `Require all denied` and an Apache 2.2 `Deny from all` fallback. |
 | Database tables | From `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`, executed with `CREATE TABLE IF NOT EXISTS` / `INSERT IGNORE` guards on submit; existing tables with a different prefix are reported so you can change the prefix. |
@@ -410,8 +412,8 @@ Enter these in the setup wizard's database step: host `db`, port `3306`, databas
 
 The Dockerfile builds the web container with:
 
-- PHP extensions: `gd` (freetype/jpeg/webp), `mysqli`, `pdo_mysql`, `intl`, `zip`, `mbstring`, `opcache`, `sodium` (bundled), plus `imagick` from PECL. `Dockerfile.fpm` installs the same set for the nginx/FPM pair.
-- Image tools: ImageMagick, GraphicsMagick, NetPBM, Ghostscript — with the ImageMagick `policy.xml` entries for PDF, EPS, PS and XPS granted read-only (`rights="read"`) access so document preview rendering works without write rights; see [Image processing](../administration/image-processing.md). Both Dockerfiles run `include/build/check-imagemagick-policy.php` after installing Imagick and fail the build when Ghostscript is missing, a decode delegate is missing, or the policy still blocks PDF reads.
+- PHP extensions: `gd` (freetype/jpeg/webp/avif), `mysqli`, `pdo_mysql`, `intl`, `zip`, `mbstring`, `opcache`, `sodium` (bundled), plus `imagick` from PECL. `Dockerfile.fpm` installs the same set for the nginx/FPM pair.
+- Image tools: ImageMagick, GraphicsMagick, NetPBM, Ghostscript — with the ImageMagick `policy.xml` entries for PDF, EPS, PS and XPS granted read-only (`rights="read"`) access so document preview rendering works without write rights; `libheif-plugin-aomenc` and `libheif-plugin-x265` enable AVIF/HEIC read and write in ImageMagick and Imagick; see [Image processing](../administration/image-processing.md). Both Dockerfiles run `include/build/check-imagemagick-policy.php` after installing Imagick and fail the build when Ghostscript is missing, a decode delegate is missing, or the policy still blocks PDF reads.
 - PHP settings via a custom INI: `memory_limit = 256M`, `upload_max_filesize = 64M`, `post_max_size = 64M`, `max_execution_time = 300`, UTC timezone, and `display_errors` on for development.
 - Apache modules `rewrite` and `headers` enabled, `AllowOverride All` for `.htaccess` support.
 - Mail transport wired through msmtp: `sendmail_path = "/usr/bin/msmtp -t --host=mailpit --port=1025"`, so every `mail()` call from the CMS (SMTP_MAILER `mail`) lands in Mailpit.
@@ -728,7 +730,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 | `glightbox_options` | array | `[]` | Extra GLightbox options, e.g. `array('selector' => 'a[rel^="lightbox"]', 'loop' => true)`. |
 | `video-js` | string | `''` | Video.js host or local path, e.g. `'template/lib/video-js/'` for self-hosting. |
 | `lazy_loading` | string | `'lazy'` | `lazy`, `eager` or `auto` loading for images/iframes; see [Cache and performance](../administration/cache-performance.md). |
-| `enable_pdf` | int | `0` | Enable (`1`) or disable (`0`) frontend PDF export via `?print=2` using the optional `mpdf/mpdf` package (`composer require mpdf/mpdf` or `phpwcms-mpdf-addon.zip` in `include/vendor-mpdf/`). |
+| `enable_pdf` | int | `0` | Enable (`1`) or disable (`0`) frontend PDF export via `?print=2` using the optional `mpdf/mpdf` package (`composer require mpdf/mpdf`, the `phpwcms-mpdf-addon.zip` addon in `include/vendor-mpdf/`, or the setup wizard checkbox that downloads and extracts it). |
 | `wkhtmltopdf_path` | string | `''` | Deprecated in v2; if set and executable, it is tried first and falls back to internal mPDF on failure when `enable_pdf = 1`. Leave empty and prefer `enable_pdf = 1` with optional `mpdf/mpdf`. |
 
 ## Images
@@ -1299,7 +1301,7 @@ Whitelabel mode force-disables the generator and processing-time headers; see [W
 
 | Value | Engine | Notes |
 | ----- | ------ | ----- |
-| `GD2` | PHP GD extension | Default. Handles jpg, gif, png, webp; no sharpening, no EPS/AI/PS/PDF source rendering. |
+| `GD2` | PHP GD extension | Default. Handles jpg, gif, png, webp and avif when GD was built with AVIF support; no sharpening, no EPS/AI/PS/PDF source rendering. |
 | `Imagick` | PHP Imagick (PECL) extension | Highest priority recommendation when installed. |
 | `ImageMagick` | ImageMagick CLI (`convert`/`magick`) | Needs `library_path`. |
 | `GraphicsMagick` or `GM` | GraphicsMagick CLI (`gm`) | Needs `library_path`. |
@@ -1314,13 +1316,13 @@ Thumbnail sources depend on the engine — `is_ext_true()` maps an upload extens
 | Source extensions | GD2 | ImageMagick / GraphicsMagick / Imagick |
 | ----------------- | --- | -------------------------------------- |
 | jpg, jpeg | yes (jpg) | yes (jpg) |
-| png, gif, webp, svg | yes | yes |
+| png, gif, webp, avif, svg | yes (avif needs AVIF-enabled GD) | yes (avif/heic need distro codecs such as libheif plugins) |
 | tif, tiff, psd, bmp, pic, wmf, tga, jp2, ico, ... | no | converted, target jpg |
 | **eps, ps, ai, pdf** | no | rendered to png; PostScript/PDF requires Ghostscript (`gs`) plus an ImageMagick `policy.xml` that grants read rights (never write) for PDF/EPS/PS/XPS |
 
 `imgext_disabled` (comma-separated string, default empty) excludes types from image handling — e.g. `'pdf,ps'`. Image extensions are also filtered at the SQL level when GD2 is active: the file query restricts to `jpg, jpeg, png, gif, bmp, svg, webp`.
 
-The Docker images ship ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with read-only PDF/EPS/PS/XPS policy entries enabled and verified at build time by `include/build/check-imagemagick-policy.php`; see [Docker installation](../installation/docker.md).
+The Docker images ship ImageMagick, GraphicsMagick, NetPBM, Ghostscript and the Imagick PHP extension with read-only PDF/EPS/PS/XPS policy entries enabled and verified at build time by `include/build/check-imagemagick-policy.php`; GD includes AVIF support and ImageMagick/Imagick can read and write AVIF, HEIC and WebP; see [Docker installation](../installation/docker.md).
 
 ## Quality, sharpening, colorspace
 
@@ -1979,7 +1981,7 @@ Every frontend request runs `index.php` top to bottom. `content.func.inc.php` do
 
 - `$_POST` requests disable the 301 forcing (see [URL handling](../general/url-handling.md)).
 - `?phpwcms-preview` enters preview mode: it disables forcing, requires a backend login (otherwise redirects to the site root) and defines `PREVIEW_MODE`, which lifts the article `begin`/`end` time checks.
-- `?print=1` selects the HTML print template, `?print=2` the PDF template (`PRINT_PDF`). If legacy `$phpwcms['wkhtmltopdf_path']` is set and executable (deprecated in v2), it is tried first and falls back to internal mPDF on failure when `$phpwcms['enable_pdf'] = 1` and optional `mpdf/mpdf` (installed via `composer require mpdf/mpdf` or the `phpwcms-mpdf-addon.zip` release asset in `include/vendor-mpdf/`) is available. mPDF uses `<storage_path>/tmp/mpdf` (mode `0700`) as its private temp directory and streams the PDF directly from memory with `Content-Disposition: inline`, so it has no public URL.
+- `?print=1` selects the HTML print template, `?print=2` the PDF template (`PRINT_PDF`). If legacy `$phpwcms['wkhtmltopdf_path']` is set and executable (deprecated in v2), it is tried first and falls back to internal mPDF on failure when `$phpwcms['enable_pdf'] = 1` and optional `mpdf/mpdf` (installed via `composer require mpdf/mpdf`, the `phpwcms-mpdf-addon.zip` release asset in `include/vendor-mpdf/`, or the setup wizard's mPDF addon checkbox) is available. mPDF uses `<storage_path>/tmp/mpdf` (mode `0700`) as its private temp directory and streams the PDF directly from memory with `Content-Disposition: inline`, so it has no public URL.
 - `?phpwcms_output_action=F-filter1|filter2--S-SECTION1|SECTION2` requests a trimmed fragment of defined template sections instead of a full page; handled at the very end of `index.php`.
 
 ## 3. URL resolution
