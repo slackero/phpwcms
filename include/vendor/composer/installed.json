@@ -869,7 +869,6 @@
                 "symfony/yaml": "v2.3+ required if using the Front Matter extension"
             },
             "time": "2026-12-22T01:44:06+00:00",
-            "published-time": "2026-12-22T01:50:10+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1356,7 +1355,6 @@
                 "shasum": ""
             },
             "time": "2026-12-21T20:02:12+00:00",
-            "published-time": "2026-12-21T20:03:27+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -2069,7 +2067,6 @@
                 "phpstan/phpstan-shim": "*"
             },
             "time": "2026-12-21T22:18:31+00:00",
-            "published-time": "2026-12-21T22:18:53+00:00",
             "bin": [
                 "phpstan",
                 "phpstan.phar"
@@ -3292,7 +3289,6 @@
                 "phpunit/phpunit": "~7.0 || ~8.0 || ~9.0 || ~10.0 || ~11.0 || ~12.0"
             },
             "time": "2026-12-23T15:36:04+00:00",
-            "published-time": "2026-12-23T15:50:35+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3382,7 +3378,6 @@
                 "ext-intl": "Use Intl for transliterator_transliterate() support"
             },
             "time": "2026-12-23T17:20:28+00:00",
-            "published-time": "2026-12-23T18:02:51+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -3454,7 +3449,6 @@
                 "php": ">=7.1.0"
             },
             "time": "2026-12-21T21:52:01+00:00",
-            "published-time": "2026-12-22T07:20:51+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3522,7 +3516,6 @@
                 "ext-mbstring": "Use Mbstring for best performance"
             },
             "time": "2026-12-23T17:20:31+00:00",
-            "published-time": "2026-12-23T18:03:10+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
