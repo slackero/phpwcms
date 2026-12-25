@@ -717,6 +717,21 @@ class phpwcmsNews {
 
     }
 
+    private function parsePostDateTime(string $dateKey, string $timeKey): ?string {
+        if (empty($_POST[$dateKey])) {
+            return null;
+        }
+
+        $date = _getDate($_POST[$dateKey]);
+        if ($date === '0000-00-00') {
+            return null;
+        }
+
+        $time = isset($_POST[$timeKey]) ? _getTime($_POST[$timeKey]) : '';
+
+        return $date . ' ' . $time;
+    }
+
     public function getPostData() {
 
         $post = array();
@@ -735,33 +750,11 @@ class phpwcmsNews {
         $post['cnt_archive_status'] = empty($_POST['cnt_archive_status']) ? 0 : 1;
         $post['cnt_prio']           = empty($_POST['cnt_prio']) ? 0 : intval($_POST['cnt_prio'] ?? '');
 
-        if (empty($_POST['calendar_start_date'])) {
-            $post['cnt_livedate'] = null;
-        } else {
-            $temp_date = _getDate($_POST['calendar_start_date'] ?? '');
-            $temp_time = isset($_POST['calendar_start_time']) ? _getTime($_POST['calendar_start_time'] ?? '') : '';
-            if ($temp_date === '0000-00-00') {
-                $post['cnt_livedate'] = null;
-            } else {
-                $post['cnt_livedate'] = $temp_date . ' ' . $temp_time;
-            }
-        }
+        $post['cnt_livedate']       = $this->parsePostDateTime('calendar_start_date', 'calendar_start_time');
+        $post['cnt_killdate']       = $this->parsePostDateTime('calendar_end_date', 'calendar_end_time');
 
-        if (empty($_POST['calendar_end_date'])) {
-            $post['cnt_killdate'] = null;
-        } else {
-            $temp_date = _getDate($_POST['calendar_end_date'] ?? '');
-            $temp_time = isset($_POST['calendar_end_time']) ? _getTime($_POST['calendar_end_time'] ?? '') : '';
-            if ($temp_date === '0000-00-00') {
-                $post['cnt_killdate'] = null;
-            } else {
-                $post['cnt_killdate'] = $temp_date . ' ' . $temp_time;
-            }
-        }
-
-        $temp_time                  = isset($_POST['sort_time']) ? _getTime($_POST['sort_time'] ?? '') : '';
-        $temp_date                  = isset($_POST['sort_date']) ? _getDate($_POST['sort_date'] ?? '') : '';
-        $post['cnt_sort']           = intval( strtotime($temp_date.' '.$temp_time) );
+        $sortdate                   = $this->parsePostDateTime('calendar_sort_date', 'calendar_sort_time');
+        $post['cnt_sort']           = $sortdate === null ? 0 : intval(strtotime($sortdate));
 
         $post['cnt_name']           = isset($_POST['cnt_name']) ? clean_slweg($_POST['cnt_name'] ?? '') : '';
         $post['cnt_title']          = isset($_POST['cnt_title']) ? clean_slweg($_POST['cnt_title'] ?? '') : '';

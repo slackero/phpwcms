@@ -374,9 +374,9 @@ if($news->data['cnt_id']) {
       <label for="sort_date" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_sorting'] ?></label>
       <div class="col-sm-auto">
         <div class="input-group input-group-sm datetime-picker-group">
-          <input type="text" class="form-control form-control-sm datetimepicker-input" name="calendar_sort_date" id="sort_date" value="<?php echo $news->data['cnt_date_sort']; ?>" maxlength="10" placeholder="<?php echo $BL['default_date_format'] ?>" autocomplete="off" />
+          <input type="text" class="form-control form-control-sm datetimepicker-input" name="calendar_sort_date" id="sort_date" value="<?php echo $news->data['cnt_sort_date']; ?>" maxlength="10" placeholder="<?php echo $BL['default_date_format'] ?>" autocomplete="off" />
           <span class="btn-blue input-group-text" style="cursor:pointer;" onclick="document.getElementById('sort_date')._flatpickr&&document.getElementById('sort_date')._flatpickr.open();"><i class="fa-regular fa-calendar-alt fa-fw"></i></span>
-          <input type="text" class="form-control form-control-sm datetimepicker-input" name="calendar_sort_time" id="sort_time" value="<?php echo $news->data['cnt_time_sort']; ?>" maxlength="5" placeholder="<?php echo $BL['default_time_format'] ?>" autocomplete="off" />
+          <input type="text" class="form-control form-control-sm datetimepicker-input" name="calendar_sort_time" id="sort_time" value="<?php echo $news->data['cnt_sort_time']; ?>" maxlength="5" placeholder="<?php echo $BL['default_time_format'] ?>" autocomplete="off" />
           <span class="btn-blue input-group-text" style="cursor:pointer;" onclick="document.getElementById('sort_time')._flatpickr&&document.getElementById('sort_time')._flatpickr.open();"><i class="fa-regular fa-clock"></i></span>
         </div>
       </div>
