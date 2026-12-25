@@ -36,7 +36,11 @@ if(is_array($tmpllist) && count($tmpllist)) {
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('linklist'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('linklist', $content["template"] ?? ''); ?>
 
 <div class="form-group row g-2">
   <label for="ctext" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_linklist']; ?></label>

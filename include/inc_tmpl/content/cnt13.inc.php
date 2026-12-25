@@ -88,7 +88,11 @@ if(empty($content['search']['type'])) {
 		?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('search'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('search', $content["template"] ?? ''); ?>
 
 <div class="form-group row g-2 align-items-center">
 	<label class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_results'] ?></label>

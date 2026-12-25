@@ -27,6 +27,7 @@ if ($glossary_template !== '' && phpwcms_template_file_path(
 ) !== '') {
 	$content['glossary']['glossary_template'] = $glossary_template;
 }
+cnt_template_editor_save('module/glossary', 'glossary_template');
 $content['glossary']['glossary_filter']		= clean_slweg($_POST['glossary_filter']);
 $content['glossary']['glossary_maxwords']	= intval($_POST['glossary_maxwords']);
 if(empty($content['glossary']['glossary_maxwords'])) {

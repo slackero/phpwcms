@@ -120,16 +120,23 @@ if ($cpt_mode === 'single' && empty($content['custom_form']['custom_elements']))
       ?>
     </select>
   </div>
-  <?php if ($active_cpt): ?>
-    <div class="col-sm-6 text-muted small">
-      <i class="fa-solid <?php echo html($active_cpt['cpt_icon'] ?? 'fa-cube'); ?> text-primary"></i> <strong><?php echo html($active_cpt['cpt_title']); ?></strong>
-      (<?php echo html($cpt_mode === 'single' ? ($BL['be_admin_custom_cpt_single'] ?? 'Single Item') : ($BL['be_admin_custom_cpt_repeater'] ?? 'Repeater')); ?>)
-      <?php if (!empty($active_cpt['cpt_desc'])): ?>
-        &mdash; <?php echo html($active_cpt['cpt_desc']); ?>
-      <?php endif; ?>
-    </div>
-  <?php endif; ?>
+<?php render_cnt_template_editor_links('custom'); ?>
 </div>
+
+<?php if ($active_cpt): ?>
+<div class="form-group row g-2">
+  <div class="col-sm-2"></div>
+  <div class="col-sm-10 text-muted small">
+    <i class="fa-solid <?php echo html($active_cpt['cpt_icon'] ?? 'fa-cube'); ?> text-primary"></i> <strong><?php echo html($active_cpt['cpt_title']); ?></strong>
+    (<?php echo html($cpt_mode === 'single' ? ($BL['be_admin_custom_cpt_single'] ?? 'Single Item') : ($BL['be_admin_custom_cpt_repeater'] ?? 'Repeater')); ?>)
+    <?php if (!empty($active_cpt['cpt_desc'])): ?>
+      &mdash; <?php echo html($active_cpt['cpt_desc']); ?>
+    <?php endif; ?>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php render_cnt_template_editor_panel('custom', $content['custom_template'] ?? '', 'template', true); ?>
 
 <?php if ($cpt_mode === 'single'): // SINGLE ITEM MODE ?>
 

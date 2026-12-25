@@ -59,7 +59,11 @@ $BE['BODY_CLOSE'][] = '<script type="text/javascript">document.getElementById("t
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('module/glossary', false, 'glossary_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('module/glossary', $content['glossary']['glossary_template'] ?? '', 'glossary_template'); ?>
 
 <div class="form-group row g-2">
 	<label for="glossary_filter" class="col-sm-2 col-form-label text-end"><?php echo $BL['modules'][$content['module']]['input_filter']; ?></label>

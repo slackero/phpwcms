@@ -55,7 +55,11 @@ if(is_file(PHPWCMS_ROOT.'/'.PHPWCMS_FILES.'.htaccess') && ($content['file']['dir
 ?>
       </select>
    </div>
+<?php render_cnt_template_editor_links('filelist', true, 'cfile_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('filelist', $content["file_template"] ?? '', 'cfile_template'); ?>
 
 <div class="form-group align-items-center row g-2">
 	<label for="cfile_direct" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_download'] ?></label>

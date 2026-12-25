@@ -62,7 +62,10 @@ $cnt_fieldgroups_active = isset($cnt_fieldgroup_templates['default']) ? $cnt_fie
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('wysiwyg'); ?>
 </div>
+
+<?php render_cnt_template_editor_panel('wysiwyg', $content["template"] ?? ''); ?>
 
 <div class="form-group row g-2">
   <label for="chtml" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_htmltext']; ?></label>

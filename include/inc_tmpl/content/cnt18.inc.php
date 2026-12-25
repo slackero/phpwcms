@@ -38,7 +38,11 @@ if (!defined('PHPWCMS_ROOT')) {
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('guestbook', false, 'cguestbook_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('guestbook', $content['guestbook']['template'] ?? '', 'cguestbook_template'); ?>
 
 <div class="form-group row g-2">
 	<label for="cguestbook_aliasID" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_alias_ID']; ?></label>

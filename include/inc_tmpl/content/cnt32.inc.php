@@ -79,6 +79,10 @@ if(is_array($tmpllist) && count($tmpllist)) {
       <?php echo $tab_template_options; ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('tabs'); ?>
+</div>
+
+<div class="form-group align-items-center row g-2">
   <label class="col-sm-2 col-form-label text-end"></label>
   <div class="col-sm-4">
   	<div class="form-check">
@@ -87,6 +91,8 @@ if(is_array($tmpllist) && count($tmpllist)) {
   	</div>
   </div>
 </div>
+
+<?php render_cnt_template_editor_panel('tabs', $content["tabs_template"] ?? ''); ?>
 
 <hr />
 

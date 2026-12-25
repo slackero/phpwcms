@@ -42,6 +42,36 @@ function slweg($text = '', $maxlen = 0, $trim = true) {
 }
 
 /**
+ * Wie slweg(), aber ohne dessen WYSIWYG-Aufräumschritt (html_stripe_empty_tags()
+ * + remove_html_breaks() bei Text, der mit '>' endet). Dieser Schritt ist für
+ * CKEditor-Ausgaben gedacht (dort stehen Zeilenumbrüche als <br>-Tags, nicht
+ * als echte \n) und entfernt bei rohem Code (z. B. HTML-Kopf-Snippets mit
+ * <link>/<script>-Tags, die praktisch immer mit '>' enden) fälschlich jeden
+ * echten Zeilenumbruch - der komplette Inhalt landet dann in einer Zeile,
+ * unabhängig davon, wie viele Zeilenumbrüche vorher im Editor standen.
+ * Für Felder mit rohem Code/Markup (kein WYSIWYG-Text) stattdessen diese
+ * Funktion verwenden: nur UTF8-Cleanup + Trim, echte Zeilenumbrüche bleiben
+ * erhalten.
+ *
+ * @param string $text
+ * @param int    $maxlen
+ * @param bool   $trim
+ *
+ * @return string
+ */
+function clean_raw_code($text = '', $maxlen = 0, $trim = true) {
+    $text = \voku\helper\UTF8::cleanup((string) $text);
+    if ($trim) {
+        $text = trim($text);
+    }
+    if ($maxlen && mb_strlen($text) > $maxlen) {
+        $text = mb_substr($text, 0, $maxlen);
+    }
+
+    return $text;
+}
+
+/**
  * Cleanup for values saved through a WYSIWYG editor.
  *
  * Editors append trailing empty markup. Line breaks are always preserved.
@@ -1640,7 +1670,36 @@ function getJavaScriptTranslations() {
         'copy' => $BL['modal_copy'] ?? 'Copy',
         'flush' => $BL['modal_flush'] ?? 'Flush',
         'editorFullscreen' => $BL['be_editor_fullscreen'] ?? 'Fullscreen',
-        'editorWordWrap' => $BL['be_editor_wordwrap'] ?? 'Word wrap'
+        'editorWordWrap' => $BL['be_editor_wordwrap'] ?? 'Word wrap',
+        // CSS/JS-Dateieditor (Design -> CSS/JS-Dateien)
+        'cssjsNotEditable' => $BL['be_cssjs_not_editable'] ?? 'This file type cannot be edited.',
+        'cssjsLoadError' => $BL['be_cssjs_load_error'] ?? 'File could not be loaded.',
+        'cssjsRootNotConfigured' => $BL['be_cssjs_root_not_configured'] ?? 'No valid folder configured.',
+        'cssjsNoFolders' => $BL['be_cssjs_no_folders'] ?? 'No subfolders found under template/.',
+        'cssjsApply' => $BL['be_cssjs_apply'] ?? 'Apply',
+        'cssjsCurrentFolder' => $BL['be_cssjs_current_folder'] ?? 'Current folder:',
+        'cssjsChangeFolder' => $BL['be_cssjs_change_folder'] ?? 'Change folder',
+        'cssjsChooseFolder' => $BL['be_cssjs_choose_folder'] ?? 'Choose folder',
+        'cssjsEmbedMark' => $BL['be_cssjs_embed_mark'] ?? 'Embed in HTML head',
+        'cssjsEmbedUnmark' => $BL['be_cssjs_embed_unmark'] ?? 'Remove from HTML head',
+        'cssjsClearFolder' => $BL['be_cssjs_clear_folder'] ?? 'Deselect folder',
+        'cssjsClearConfirm' => $BL['be_cssjs_clear_confirm'] ?? 'Really deselect the custom folder?',
+        'cssjsRootSaveError' => $BL['be_cssjs_root_save_error'] ?? 'Folder could not be applied.',
+        'cssjsSaveError' => $BL['be_cssjs_save_error'] ?? 'Save failed.',
+        'cssjsSaveSuccess' => $BL['be_cssjs_save_success'] ?? 'Saved.',
+        'cssjsNewFilePrompt' => $BL['be_cssjs_new_file_prompt'] ?? 'File name (incl. extension):',
+        'cssjsNewFileError' => $BL['be_cssjs_new_file_error'] ?? 'File could not be created (invalid name/extension or already exists).',
+        'cssjsNewFolderPrompt' => $BL['be_cssjs_new_folder_prompt'] ?? 'Folder name:',
+        'cssjsNewFolderError' => $BL['be_cssjs_new_folder_error'] ?? 'Folder could not be created (invalid name or already exists).',
+        'cssjsDuplicatePrompt' => $BL['be_cssjs_duplicate_prompt'] ?? 'Name of the copy (incl. extension):',
+        'cssjsDuplicatePromptFolder' => $BL['be_cssjs_duplicate_prompt_folder'] ?? 'Name of the folder copy:',
+        'cssjsDuplicateError' => $BL['be_cssjs_duplicate_error'] ?? 'Duplication failed.',
+        'cssjsDeleteConfirm' => $BL['be_cssjs_delete_confirm'] ?? 'Really delete this file?',
+        'cssjsDeleteConfirmFolder' => $BL['be_cssjs_delete_confirm_folder'] ?? 'Really delete this folder and all its contents?',
+        'cssjsDeleteError' => $BL['be_cssjs_delete_error'] ?? 'Delete failed.',
+        'cssjsUploadError' => $BL['be_cssjs_upload_error'] ?? 'Upload rejected (CSS/JS only, content is checked).',
+        'cssjsUnsavedWarning' => $BL['be_cssjs_unsaved_warning'] ?? 'You have unsaved changes to the file "{file}" in the template file editor. They will be lost if you continue now without saving.',
+        'cssjsUnsavedProceed' => $BL['be_cssjs_unsaved_proceed'] ?? 'Proceed anyway'
     ];
 
     return '<script' . SCRIPT_ATTRIBUTE_TYPE . '>window.PHPWCMS_LANG = ' . json_encode($translations, JSON_UNESCAPED_UNICODE) . ';</script>';
@@ -2502,6 +2561,682 @@ function sanitize_template_name($name) {
         return '';
     }
     return preg_match('/^[\p{L}\p{N}._ -]+$/u', $name) ? $name : '';
+}
+
+// path_is_within() now lives in include/inc_lib/default.inc.php (upstream,
+// loaded before this file in every entry point) - removed here to avoid a
+// duplicate declaration.
+
+// ----------------------------------------------------------------
+// Inline editor (ACE) for content-part / article-level template files.
+// See Readme-Abschnitts-Vorlagen-Editor.md. Server side: include/inc_act/ajax_template.php
+// ----------------------------------------------------------------
+
+/**
+ * Is $dir a Custom Content Part's own template subfolder
+ * ("custom/<cpt_key>")? cpt_key is normalized to a-z0-9_- when a Custom
+ * Content Part is defined, so nothing else (no traversal) ever matches.
+ * The folder itself may not exist yet (cntcreate creates it on demand).
+ *
+ * @param string $dir
+ *
+ * @return bool
+ */
+function cnt_tmpl_custom_dir_valid($dir) {
+    return (bool) preg_match('#^custom/[a-z0-9_-]+$#', (string) $dir);
+}
+
+/**
+ * Value a Type 60 "Vorlage" dropdown stores for a template that lives in
+ * $dir (acontent_template): "<cpt_key>/<file>" for a subfolder
+ * ("custom/<cpt_key>"), plain "<file>" for the shared "custom" root.
+ *
+ * @param string $dir
+ * @param string $file
+ *
+ * @return string
+ */
+function cnt_tmpl_custom_match_value($dir, $file) {
+    $dir = (string) $dir;
+    if (cnt_tmpl_custom_dir_valid($dir)) {
+        return substr($dir, strlen('custom/')) . '/' . $file;
+    }
+    return (string) $file;
+}
+
+/**
+ * Split a Type 60 dropdown value ("<cpt_key>/<file>" or "<file>") into the
+ * template directory and the bare file name. Only the bare file name goes
+ * through sanitize_template_name() (which rejects slashes on purpose).
+ *
+ * @param string $base_dir base directory, i.e. 'custom'
+ * @param string $value    dropdown value
+ *
+ * @return array{dir: string, file: string} file is '' if invalid/empty
+ */
+function cnt_tmpl_split_value($base_dir, $value) {
+    $base_dir = (string) $base_dir;
+    $value    = (string) $value;
+    $pos      = strpos($value, '/');
+
+    if ($pos === false) {
+        return array('dir' => $base_dir, 'file' => sanitize_template_name($value));
+    }
+
+    $key  = substr($value, 0, $pos);
+    $file = sanitize_template_name(substr($value, $pos + 1));
+    if ($base_dir !== 'custom' || !preg_match('/^[a-z0-9_-]+$/', $key)) {
+        return array('dir' => $base_dir, 'file' => '');
+    }
+
+    return array('dir' => $base_dir . '/' . $key, 'file' => $file);
+}
+
+/**
+ * Resolve a 'module/<module_key>' $dir to that module's own template/
+ * folder (absolute path, no trailing slash) - or null if $dir isn't one
+ * of the module keys vetted below, or that module isn't actually
+ * installed/enabled right now.
+ *
+ * Only hand-picked module keys are accepted here, unlike the open
+ * 'custom/<cpt_key>' pattern (cnt_tmpl_custom_dir_valid()): a module's
+ * own template/ folder isn't guaranteed to hold only templates (the
+ * glossary module's also has a default/ subfolder and a .js asset; the
+ * shop module's has a .css asset) and its "Standard" fallback file (if
+ * any) differs per module, so each addition needs the same review as
+ * these two, not just adding a key to an array.
+ *
+ * @param string $dir
+ *
+ * @return string|null
+ */
+function cnt_tmpl_module_base($dir) {
+    // Deliberately NOT read from $phpwcms['modules'][...]['path'] - that array
+    // is only populated by include/inc_lib/modules.check.inc.php, which the
+    // lightweight AJAX bootstrap in ajax_template.php does not load (it only
+    // pulls in conf.inc.php, default.inc.php, helper.session.php,
+    // dbcon.inc.php, general.inc.php, backend.functions.inc.php and a lang
+    // file - no module registry). The include/inc_module/<folder>/ layout is
+    // a stable install-time convention (see modules.check.inc.php, which
+    // itself derives every module's 'path' from nothing but this same folder
+    // name), so the folder is hardcoded per vetted module key here instead,
+    // independent of whether $phpwcms['modules'] happens to be populated in
+    // the current request.
+    $module_dirs = array(
+        'module/glossary' => 'mod_glossary',
+        'module/shop'     => 'mod_shop',
+    );
+
+    $folder = $module_dirs[(string) $dir] ?? null;
+    if ($folder === null) {
+        return null;
+    }
+
+    $base = PHPWCMS_ROOT . '/include/inc_module/' . $folder . '/template';
+
+    return is_dir($base) ? $base : null;
+}
+
+/**
+ * The "Standard" (no file selected) fallback source for a module dir, used
+ * by action "cntduplicate" in ajax_template.php when duplicating "Standard"
+ * itself. Only the glossary module has one (template/default/default.tmpl,
+ * the same file include/inc_module/mod_glossary/inc/cnt.article.php falls
+ * back to at render time) - the shop module has no single fixed default
+ * template file, so duplicating its "Standard" stays unsupported, same as
+ * a few of the regular content-part types (linkemail, felogin, recipe,
+ * faq) that also have no inc_default/* file of their own.
+ *
+ * @param string $dir
+ *
+ * @return string|null
+ */
+function cnt_tmpl_module_default_src($dir) {
+    if ((string) $dir !== 'module/glossary') {
+        return null;
+    }
+    $base = cnt_tmpl_module_base($dir);
+    if ($base === null) {
+        return null;
+    }
+    $default = $base . '/default/default.tmpl';
+    return is_file($default) ? $default : null;
+}
+
+/**
+ * The four editor links (edit / create / duplicate / delete) below a
+ * template dropdown. Admins only. Wired up by the JS emitted from
+ * render_cnt_template_editor_panel() via the data-tmpl-* attributes.
+ *
+ * @param string $dir             template directory below inc_cntpart/ (e.g. 'wysiwyg')
+ * @param bool   $usage_reliable  false: usage can't be checked automatically before
+ *                                deleting (warning modal instead of the cntusage check)
+ * @param string $field_id        id of the <select> this belongs to
+ * @param string $default_value   the dropdown's own "Standard" option value
+ * @param string $label           name of this target (shown when targets share one panel)
+ * @param string $wrapper_class   CSS class(es) of the wrapper div
+ */
+function render_cnt_template_editor_links(
+    $dir,
+    $usage_reliable = true,
+    $field_id = 'template',
+    $default_value = '',
+    $label = '',
+    $wrapper_class = 'col-sm-6 pt-1'
+) {
+    if (empty($_SESSION['wcs_user_admin'])) {
+        return;
+    }
+
+    $BL = $GLOBALS['BL'] ?? array();
+
+    echo '<div class="' . html($wrapper_class) . ' cnt-tmpl-links"'
+        . ' data-tmpl-group'
+        . ' data-tmpl-dir="' . html($dir) . '"'
+        . ' data-tmpl-field-id="' . html($field_id) . '"'
+        . ' data-tmpl-default-value="' . html($default_value) . '"'
+        . ' data-tmpl-label="' . html($label) . '"'
+        . ' data-usage-reliable="' . ($usage_reliable ? '1' : '0') . '">' . LF;
+
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="edit"><i class="fa-solid fa-pen-to-square"></i> '
+        . html($BL['be_cnt_template_edit'] ?? 'ausgewählte Vorlage bearbeiten') . '</a>' . LF;
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="create"><i class="fa-solid fa-plus"></i> '
+        . html($BL['be_cnt_template_create'] ?? 'Vorlage erstellen') . '</a>' . LF;
+    echo '  <a href="#" class="small me-2 text-nowrap" data-tmpl-action="duplicate"><i class="fa-regular fa-copy"></i> '
+        . html($BL['be_cnt_template_duplicate'] ?? 'Vorlage duplizieren') . '</a>' . LF;
+    echo '  <a href="#" class="small text-danger text-nowrap" data-tmpl-action="delete"><i class="fa-regular fa-trash-alt"></i> '
+        . html($BL['be_cnt_template_delete'] ?? 'Vorlage löschen') . '</a>' . LF;
+
+    echo '</div>' . LF;
+}
+
+/**
+ * The shared inline ACE editor row for template files plus all the
+ * JavaScript wiring it to the links of render_cnt_template_editor_links().
+ * There is exactly ONE editor per page, even if several targets (dropdowns)
+ * share it ($extra_targets) - it just switches between them.
+ *
+ * Saving is implicit: the edited source travels with the normal form submit
+ * (hidden/disabled-when-closed textarea) and is written by
+ * cnt_template_editor_save() from the matching *.readform.inc.php.
+ *
+ * @param string $dir            template directory of the primary target
+ * @param string $current_file   the primary dropdown's current value
+ * @param string $field_id       id of the primary <select>
+ * @param bool   $split          true for Type 60's "<cpt_key>/<file>" values
+ * @param string $default_value  the primary dropdown's "Standard" value
+ * @param string $label          banner label (used once there are several targets)
+ * @param array  $extra_targets  more targets sharing this panel, each:
+ *                               ['dir','field_id','current_file','default_value','label','split'(opt.)]
+ */
+function render_cnt_template_editor_panel(
+    $dir,
+    $current_file,
+    $field_id = 'template',
+    $split = false,
+    $default_value = '',
+    $label = '',
+    $extra_targets = array()
+) {
+    static $style_done = false;
+
+    if (empty($_SESSION['wcs_user_admin'])) {
+        return;
+    }
+
+    if (function_exists('initAceEditor')) {
+        initAceEditor();
+    }
+
+    $BL = $GLOBALS['BL'] ?? array();
+
+    $targets = array(array(
+        'dir'          => (string) $dir,
+        'fieldId'      => (string) $field_id,
+        'currentFile'  => (string) $current_file,
+        'defaultValue' => (string) $default_value,
+        'label'        => (string) $label,
+        'split'        => (bool) $split,
+    ));
+    foreach ((array) $extra_targets as $extra) {
+        $targets[] = array(
+            'dir'          => (string) ($extra['dir'] ?? ''),
+            'fieldId'      => (string) ($extra['field_id'] ?? 'template'),
+            'currentFile'  => (string) ($extra['current_file'] ?? ''),
+            'defaultValue' => (string) ($extra['default_value'] ?? ''),
+            'label'        => (string) ($extra['label'] ?? ''),
+            'split'        => !empty($extra['split']),
+        );
+    }
+
+    $lang_keys = array(
+        'edit_hint', 'edit_none', 'edit_error', 'edit_standard',
+        'create_prompt', 'create_error',
+        'duplicate_prompt', 'duplicate_error', 'duplicate_exists', 'duplicate_invalid',
+        'delete_confirm', 'delete_confirm_unverified', 'delete_error',
+        'delete_inuse', 'delete_inuse_section', 'delete_standard',
+    );
+    $lang = array();
+    foreach ($lang_keys as $key) {
+        // Lang strings in this codebase are written with HTML entities
+        // (project convention, matches every other be_* key) for safe direct
+        // echo via html(). These particular keys are also consumed by the
+        // panel's own JS (bsPrompt()/bsAlert() messages), which HTML-escapes
+        // plain text itself before inserting it - so entities must be
+        // decoded back to plain UTF-8 here, or they'd show up double-escaded
+        // (e.g. literal "f&uuml;r" instead of "für").
+        $lang[$key] = html_entity_decode((string) ($BL['be_cnt_template_' . $key] ?? ''), ENT_QUOTES, 'UTF-8');
+    }
+
+    // reopen after "Aktualisieren" (see article.editcontent.inc.php)
+    $auto_open       = !empty($_GET['tmpl_edit']);
+    $auto_open_field = isset($_GET['tmpl_edit_field']) ? preg_replace('/[^A-Za-z0-9_-]/', '', (string) $_GET['tmpl_edit_field']) : '';
+
+    $config = array(
+        'ajaxUrl'       => 'include/inc_act/ajax_template.php',
+        'token'         => get_token_get_string(),
+        'targets'       => $targets,
+        'multi'         => count($targets) > 1,
+        'autoOpen'      => $auto_open,
+        'autoOpenField' => $auto_open_field,
+        'lang'          => $lang,
+    );
+
+    if (!$style_done) {
+        $style_done = true;
+        echo '<style>#cnt-template-edit-wrap .phpwcms-ace-editor{height:320px;min-height:120px;resize:vertical;overflow:auto}</style>' . LF;
+    }
+    ?>
+<div class="form-group row g-2" id="cnt-template-edit-wrap" style="display:none">
+  <div class="col-sm-2"></div>
+  <div class="col">
+    <div class="alert alert-warning small py-2 mb-2 d-flex justify-content-between align-items-start gap-2">
+      <div><span><?php echo html($BL['be_cnt_template_edit_hint'] ?? ''); ?></span>
+        <strong id="cnt-template-edit-label"></strong> <code id="cnt-template-edit-filename"></code></div>
+      <a href="#" id="cnt-template-edit-close" class="text-nowrap"><i class="fa-solid fa-xmark"></i> <?php echo html($BL['be_cnt_template_edit_close'] ?? ''); ?></a>
+    </div>
+    <input type="hidden" name="cnt_template_editor_open" id="cnt-template-editor-open" value="0">
+    <input type="hidden" name="cnt_template_active_field" id="cnt-template-active-field" value="">
+    <input type="hidden" name="cnt_template_editor_file" id="cnt-template-editor-file" value="">
+    <textarea name="cnt_template_editor_content" id="cnt-template-edit-textarea" class="form-control form-control-sm" rows="14" data-mode="html" spellcheck="false" disabled="disabled"></textarea>
+  </div>
+</div>
+<?php
+    $js = <<<'JSEOF'
+(function () {
+    var cfg = __CONFIG__;
+    var wrap = document.getElementById('cnt-template-edit-wrap');
+    var ta = document.getElementById('cnt-template-edit-textarea');
+    var labelEl = document.getElementById('cnt-template-edit-label');
+    var fileEl = document.getElementById('cnt-template-edit-filename');
+    var fldOpen = document.getElementById('cnt-template-editor-open');
+    var fldActive = document.getElementById('cnt-template-active-field');
+    var fldFile = document.getElementById('cnt-template-editor-file');
+    var closeLink = document.getElementById('cnt-template-edit-close');
+    var active = null;
+
+    if (!wrap || !ta) { return; }
+
+    function t(key) { return (cfg.lang && cfg.lang[key]) || ''; }
+    function enc(v) { return encodeURIComponent(v); }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function notify(msg, raw) {
+        if (typeof bsAlert === 'function') { bsAlert(msg, null, raw); } else { window.alert(String(msg).replace(/<[^>]+>/g, '')); }
+    }
+    function api(query) {
+        return cfg.ajaxUrl + '?' + query + '&' + cfg.token;
+    }
+    function getJson(query) {
+        return fetch(api(query), { credentials: 'same-origin' }).then(function (r) { return r.json(); });
+    }
+    function byField(id) {
+        for (var i = 0; i < cfg.targets.length; i++) {
+            if (cfg.targets[i].fieldId === id) { return cfg.targets[i]; }
+        }
+        return null;
+    }
+    function getSelect(tg) { return document.getElementById(tg.fieldId); }
+
+    // current dropdown value -> directory / bare file / value prefix.
+    // Type 60 ("split") stores "<cpt_key>/<file>" for a per-CPT subfolder.
+    function resolve(tg) {
+        var sel = getSelect(tg);
+        var value = sel ? sel.value : (tg.currentFile || '');
+        if (value === tg.defaultValue) { value = ''; }
+        var dir = tg.dir, file = value, prefix = '';
+        if (tg.split && value.indexOf('/') > 0) {
+            var i = value.indexOf('/');
+            prefix = value.substring(0, i + 1);
+            dir = tg.dir + '/' + value.substring(0, i);
+            file = value.substring(i + 1);
+        }
+        return { dir: dir, file: file, value: value, prefix: prefix };
+    }
+
+    function ensureEditor() {
+        if (ta._aceEditor) { return ta._aceEditor; }
+        if (!window.ace || typeof initAceForTextarea !== 'function') { return null; }
+        initAceForTextarea(ta);
+        var ed = ta._aceEditor;
+        if (ed) {
+            // fixed, user-resizable height instead of auto-grow (only this instance)
+            ed.setOptions({ minLines: null, maxLines: null });
+        }
+        return ed || null;
+    }
+
+    function openPanel(tg, content, filename) {
+        active = tg;
+        wrap.style.display = '';
+        ta.disabled = false;
+        fldOpen.value = '1';
+        fldActive.value = tg.fieldId;
+        fldFile.value = resolve(tg).value;
+        var label = cfg.multi ? (tg.label || '') : '';
+        if (label && label.slice(-1) !== ':') { label += ':'; }
+        labelEl.textContent = label;
+        fileEl.textContent = filename;
+        var ed = ensureEditor();
+        if (ed) {
+            ed.setValue(content, -1);
+            ed.resize();
+        } else {
+            ta.value = content;
+        }
+    }
+
+    function closePanel() {
+        active = null;
+        wrap.style.display = 'none';
+        ta.disabled = true;
+        fldOpen.value = '0';
+        fldActive.value = '';
+        fldFile.value = '';
+    }
+
+    function loadAndOpen(tg) {
+        var r = resolve(tg);
+        if (r.file === '') {
+            notify(t(getSelect(tg) ? 'edit_standard' : 'edit_none'));
+            return;
+        }
+        fetch(api('action=cntform&dir=' + enc(r.dir) + '&file=' + enc(r.file)), { credentials: 'same-origin' })
+            .then(function (res) {
+                if (!res.ok) { throw new Error('http'); }
+                return res.text();
+            })
+            .then(function (txt) {
+                if (txt === 'Sorry, access forbidden') { throw new Error('forbidden'); }
+                openPanel(tg, txt, r.file);
+            })
+            .catch(function () { notify(t('edit_error')); });
+    }
+
+    function selectValue(tg, value, text) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        var found = false;
+        for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === value) { found = true; break; }
+        }
+        if (!found) {
+            var opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = text;
+            sel.appendChild(opt);
+        }
+        sel.value = value;
+    }
+
+    function removeValue(tg, value) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        for (var i = sel.options.length - 1; i >= 0; i--) {
+            if (sel.options[i].value === value) { sel.remove(i); }
+        }
+        sel.value = tg.defaultValue;
+    }
+
+    function nameError(err, fallbackKey) {
+        if (err === 'exists') { return t('duplicate_exists'); }
+        if (err === 'invalid_name') { return t('duplicate_invalid'); }
+        return t(fallbackKey);
+    }
+
+    function doCreate(tg) {
+        if (typeof bsPrompt !== 'function') { return; }
+        bsPrompt('info', t('create_prompt'), '', function (name) {
+            name = (name || '').trim();
+            if (name === '') { return; }
+            getJson('action=cntcreate&dir=' + enc(tg.dir) + '&newname=' + enc(name))
+                .then(function (j) {
+                    if (j && j.success) {
+                        selectValue(tg, j.file, j.file);
+                        loadAndOpen(tg);
+                    } else {
+                        notify(nameError(j && j.error, 'create_error'));
+                    }
+                })
+                .catch(function () { notify(t('create_error')); });
+        });
+    }
+
+    function doDuplicate(tg) {
+        if (typeof bsPrompt !== 'function') { return; }
+        var r = resolve(tg);
+        var base = r.file ? r.file.replace(/\.[^.]*$/, '') : 'standard';
+        bsPrompt('info', t('duplicate_prompt'), base + '-kopie', function (name) {
+            name = (name || '').trim();
+            if (name === '') { return; }
+            getJson('action=cntduplicate&dir=' + enc(r.dir) + '&file=' + enc(r.file) + '&newname=' + enc(name))
+                .then(function (j) {
+                    if (j && j.success) {
+                        selectValue(tg, r.prefix + j.file, j.file);
+                        loadAndOpen(tg);
+                    } else {
+                        notify(nameError(j && j.error, 'duplicate_error'));
+                    }
+                })
+                .catch(function () { notify(t('duplicate_error')); });
+        });
+    }
+
+    // the actual deletion - shared by both confirmation paths
+    function doTemplateDelete(tg, r) {
+        getJson('action=cntdelete&dir=' + enc(r.dir) + '&file=' + enc(r.file))
+            .then(function (j) {
+                if (j && j.success) {
+                    removeValue(tg, r.value);
+                    if (active === tg) { closePanel(); }
+                } else if (j && j.error === 'in_use') {
+                    notify(t('delete_inuse'));
+                } else {
+                    notify(t('delete_error'));
+                }
+            })
+            .catch(function () { notify(t('delete_error')); });
+    }
+
+    function doDelete(tg, usageReliable) {
+        var r = resolve(tg);
+        if (r.file === '') {
+            notify(t('delete_standard'));
+            return;
+        }
+        if (!usageReliable) {
+            // usage can't be checked automatically for this type: warn instead
+            if (typeof bsConfirmWarning === 'function') {
+                bsConfirmWarning(t('delete_confirm_unverified'), function () { doTemplateDelete(tg, r); });
+            } else if (window.confirm(t('delete_confirm_unverified'))) {
+                doTemplateDelete(tg, r);
+            }
+            return;
+        }
+        getJson('action=cntusage&dir=' + enc(r.dir) + '&file=' + enc(r.file))
+            .then(function (j) {
+                if (!j || !j.success) { throw new Error('usage'); }
+                if (j.count > 0) {
+                    var html = esc(t('delete_inuse')) + '<ul class="small text-start mt-2 mb-0 ps-3">';
+                    (j.items || []).forEach(function (it) {
+                        html += '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.article_title) + '</a>'
+                            + ' (' + esc(t('delete_inuse_section')) + ' ' + esc(it.acontent_id) + ')</li>';
+                    });
+                    html += '</ul>';
+                    notify(html, true);
+                } else if (typeof bsConfirmDanger === 'function') {
+                    bsConfirmDanger(t('delete_confirm').replace('%s', r.file), function () { doTemplateDelete(tg, r); });
+                } else if (window.confirm(t('delete_confirm').replace('%s', r.file))) {
+                    doTemplateDelete(tg, r);
+                }
+            })
+            .catch(function () { notify(t('delete_error')); });
+    }
+
+    // wire up every link group (there can be several per page, one panel)
+    document.querySelectorAll('[data-tmpl-group]').forEach(function (group) {
+        var tg = byField(group.getAttribute('data-tmpl-field-id'));
+        if (!tg) { return; }
+        var reliable = group.getAttribute('data-usage-reliable') !== '0';
+        group.querySelectorAll('[data-tmpl-action]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                var action = a.getAttribute('data-tmpl-action');
+                if (action === 'edit') { loadAndOpen(tg); }
+                else if (action === 'create') { doCreate(tg); }
+                else if (action === 'duplicate') { doDuplicate(tg); }
+                else if (action === 'delete') { doDelete(tg, reliable); }
+            });
+        });
+    });
+
+    // switching the dropdown of the target that is currently open reloads the
+    // editor ("Standard" closes it); the other targets' dropdowns don't touch it
+    cfg.targets.forEach(function (tg) {
+        var sel = getSelect(tg);
+        if (!sel) { return; }
+        sel.addEventListener('change', function () {
+            if (active !== tg) { return; }
+            if (resolve(tg).file === '') { closePanel(); } else { loadAndOpen(tg); }
+        });
+    });
+
+    if (closeLink) {
+        closeLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            closePanel();
+        });
+    }
+
+    if (cfg.autoOpen) {
+        window.addEventListener('load', function () {
+            var tg = byField(cfg.autoOpenField) || cfg.targets[0];
+            if (tg && resolve(tg).file !== '') { loadAndOpen(tg); }
+        });
+    }
+})();
+JSEOF;
+
+    echo '<script>' . LF
+        . str_replace('__CONFIG__', json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), $js)
+        . LF . '</script>' . LF;
+}
+
+/**
+ * Write the template source edited in the inline editor back to its file.
+ * Call from the matching *.readform.inc.php right after the template name
+ * is read from $_POST. Re-reads $_POST[$post_field] itself (the type may
+ * keep the name in a nested/serialized $content array). A no-op unless the
+ * editor was open, the active target is this one, "Standard" isn't selected
+ * and the dropdown still names the file that was loaded into the editor.
+ *
+ * @param string $dir            template directory below inc_cntpart/
+ * @param string $post_field     $_POST name of the template dropdown
+ * @param bool   $split          true for Type 60's "<cpt_key>/<file>" values
+ * @param string $default_value  the dropdown's "Standard" value
+ * @param array  $extra_targets  more targets sharing the editor, each:
+ *                               ['dir','post_field','split','default_value']
+ *
+ * @return bool true if a file was written
+ */
+function cnt_template_editor_save($dir, $post_field = 'template', $split = false, $default_value = '', $extra_targets = array()) {
+    if (empty($_SESSION['wcs_user_admin'])
+        || empty($_POST['cnt_template_editor_open'])
+        || !isset($_POST['cnt_template_editor_content'])) {
+        return false;
+    }
+
+    $targets = array(array(
+        'dir'           => (string) $dir,
+        'post_field'    => (string) $post_field,
+        'split'         => (bool) $split,
+        'default_value' => (string) $default_value,
+    ));
+    foreach ((array) $extra_targets as $extra) {
+        $targets[] = array(
+            'dir'           => (string) ($extra['dir'] ?? ''),
+            'post_field'    => (string) ($extra['post_field'] ?? ''),
+            'split'         => !empty($extra['split']),
+            'default_value' => (string) ($extra['default_value'] ?? ''),
+        );
+    }
+
+    $target = null;
+    if (count($targets) === 1) {
+        $target = $targets[0];
+    } else {
+        $active = isset($_POST['cnt_template_active_field']) ? (string) $_POST['cnt_template_active_field'] : '';
+        foreach ($targets as $candidate) {
+            if ($candidate['post_field'] === $active) {
+                $target = $candidate;
+                break;
+            }
+        }
+    }
+    if ($target === null) {
+        return false;
+    }
+
+    $value = isset($_POST[$target['post_field']]) ? (string) $_POST[$target['post_field']] : '';
+    if ($value === '' || $value === $target['default_value']) {
+        return false;
+    }
+
+    // the dropdown must still name the file that was loaded into the editor
+    if (!isset($_POST['cnt_template_editor_file']) || (string) $_POST['cnt_template_editor_file'] !== $value) {
+        return false;
+    }
+
+    if ($target['split']) {
+        $parts    = cnt_tmpl_split_value($target['dir'], $value);
+        $tmpl_dir = $parts['dir'];
+        $file     = $parts['file'];
+    } else {
+        $tmpl_dir = $target['dir'];
+        $file     = sanitize_template_name($value);
+    }
+    if ($file === '') {
+        return false;
+    }
+
+    $base = cnt_tmpl_module_base($tmpl_dir) ?? (PHPWCMS_TEMPLATE . 'inc_cntpart/' . $tmpl_dir);
+    $full = $base . '/' . $file;
+    if (!path_is_within($full, $base) || !is_file($full)) {
+        return false;
+    }
+
+    // browsers submit textareas with CRLF: keep the file's own line ending style
+    $content = str_replace(array("\r\n", "\r"), "\n", (string) $_POST['cnt_template_editor_content']);
+    $current = read_textfile($full);
+    if (is_string($current) && strpos($current, "\r\n") !== false) {
+        $content = str_replace("\n", "\r\n", $content);
+    }
+    if ($current === $content) {
+        return false;
+    }
+
+    return write_textfile($full, $content);
 }
 
 function saveUploadedFile($file, $target, $exttype = '', $imgtype = '', $rename = 0, $maxsize = 0) {
@@ -3538,3 +4273,613 @@ function set_indexpage_data(array $values) {
     return false;
 }
 
+
+// ----------------------------------------------------------------
+// CSS/JS-Dateieditor (Backend: Design -> CSS/JS-Dateien).
+// Zwei Wurzeln: 'inc_css' (template/inc_css, fest) und 'custom'
+// (ein vom Admin frei waehlbarer Unterordner von template/, siehe
+// include/config/conf.cssjs_editor.inc.php). Ausschliesslich fuer
+// Admins ($_SESSION['wcs_user_admin']) - der Aufrufer (ajax_cssjs.php)
+// prueft das vor jedem Aufruf dieser Funktionen.
+// ----------------------------------------------------------------
+
+/**
+ * Dateiendungen, die im Editor geoeffnet/gespeichert/neu angelegt werden
+ * duerfen. Bewusst ohne alles mit PHP-Bezug (php, inc.php, phtml, phar, ...)
+ * - diese Dateien duerfen im Stammordner liegen (volle Sichtbarkeit im
+ * Baum), sind hier aber nie editierbar.
+ *
+ * @return string[]
+ */
+function cssjs_editor_allowed_ext($root = null) {
+    // Die Wurzel 'settings' (template/inc_settings/template_default) ist fest
+    // verdrahtet auf genau diesen einen Ordner begrenzt, nirgendwo frei
+    // waehlbar, kein Upload - deshalb dort ausschliesslich PHP.
+    if ($root === 'settings') {
+        return array('php');
+    }
+    // 'inc_script' (template/inc_script, inkl. frontend_init/frontend_render)
+    // enthaelt sowohl PHP-Hooks als auch z. B. felogin-HTML-Vorlagen -
+    // deshalb zusaetzlich zur normalen Liste auch PHP erlauben.
+    if ($root === 'inc_script') {
+        return array('css', 'js', 'html', 'htm', 'tmpl', 'svg', 'json', 'txt', 'md', 'php');
+    }
+    return array('css', 'js', 'html', 'htm', 'tmpl', 'svg', 'json', 'txt', 'md');
+}
+
+/**
+ * Dateiendungen, die per Upload in den Stammordner gelegt werden duerfen -
+ * bewusst eine engere Liste als cssjs_editor_allowed_ext($root).
+ *
+ * @return string[]
+ */
+function cssjs_editor_upload_ext() {
+    return array('css', 'js');
+}
+
+/**
+ * Aktuell konfigurierter Name des eigenen Stammordners (Wurzel 'custom'),
+ * relativ zu PHPWCMS_TEMPLATE. '' = noch nicht konfiguriert.
+ *
+ * @return string
+ */
+function cssjs_editor_get_root() {
+    // null statt '' vorbelegen: so bleibt fuer die statische Analyse erkennbar,
+    // dass der include() den Wert ueberschreiben kann (dist-Vorlage liefert '',
+    // die installationseigene Datei - falls vorhanden - einen echten Ordnernamen).
+    $cssjs_editor_root = null;
+    include phpwcms_user_config_path('conf.cssjs_editor.inc.php');
+    return is_string($cssjs_editor_root) ? trim($cssjs_editor_root) : '';
+}
+
+/**
+ * Speichert den gewaehlten Stammordner (Wurzel 'custom') dauerhaft in
+ * include/config/conf.cssjs_editor.inc.php. $folder muss ein einzelnes,
+ * sauberes Verzeichnis-Segment sein (kein Pfad, kein '..', keine
+ * Schraegstriche) und als direkter Unterordner von PHPWCMS_TEMPLATE
+ * existieren.
+ *
+ * @param string $folder
+ *
+ * @return bool
+ */
+function cssjs_editor_set_root($folder) {
+    $folder = sanitize_template_name((string) $folder);
+
+    // Leerer Wert = Nutzer waehlt den eigenen Ordner bewusst wieder ab;
+    // das ist kein Fehlerfall, sondern setzt die Konfiguration zurueck.
+    if ($folder !== '') {
+        $base = rtrim(PHPWCMS_TEMPLATE, '/') . '/' . $folder;
+        if (!path_is_within($base, rtrim(PHPWCMS_TEMPLATE, '/')) || !is_dir($base)) {
+            return false;
+        }
+    }
+
+    $target  = PHPWCMS_ROOT . '/include/config/conf.cssjs_editor.inc.php';
+    $content = "<?php\n"
+        . "// Stammordner fuer den CSS/JS-Dateieditor - siehe dist.conf.cssjs_editor.inc.php\n"
+        . '$cssjs_editor_root = ' . var_export($folder, true) . ";\n";
+
+    return file_put_contents($target, $content) !== false;
+}
+
+/**
+ * Loest eine Wurzel ('inc_css', 'custom', 'settings' oder 'inc_script') auf den tatsaechlichen,
+ * absoluten Basis-Pfad auf (ohne abschliessenden Schraegstrich). null,
+ * wenn die Wurzel unbekannt, nicht konfiguriert oder das Verzeichnis
+ * (noch) nicht vorhanden ist.
+ *
+ * @param string $root 'inc_css', 'custom', 'settings' oder 'inc_script'
+ *
+ * @return string|null
+ */
+function cssjs_editor_resolve_base($root) {
+    $tmpl_root = rtrim(PHPWCMS_TEMPLATE, '/');
+
+    if ($root === 'inc_css') {
+        $base = $tmpl_root . '/inc_css';
+    } elseif ($root === 'custom') {
+        $folder = cssjs_editor_get_root();
+        if ($folder === '') {
+            return null;
+        }
+        $base = $tmpl_root . '/' . $folder;
+    } elseif ($root === 'settings') {
+        // Fest verdrahtet, bewusst nicht konfigurierbar: genau der Ordner, aus
+        // dem admin.templates.tmpl.php auch die "Einstellungen"-Dropdown-Liste
+        // (ueberschreibt conf.template_default.inc.php) befuellt.
+        $base = $tmpl_root . '/inc_settings/template_default';
+    } elseif ($root === 'inc_script') {
+        // Fest verdrahtet: enthaelt u.a. frontend_init/ und frontend_render/,
+        // deren *.php-Dateien das Frontend automatisch einbindet/mergt
+        // (siehe content.func.inc.php) - Unterordner "disabled" werden davon
+        // NICHT erfasst (get_tmpl_files() scannt nicht rekursiv).
+        $base = $tmpl_root . '/inc_script';
+    } else {
+        return null;
+    }
+
+    if (!path_is_within($base, $tmpl_root)) {
+        return null;
+    }
+
+    return is_dir($base) ? $base : null;
+}
+
+/**
+ * Validiert/normalisiert einen relativen Pfad innerhalb einer Wurzel.
+ * Jedes Pfadsegment laeuft einzeln durch sanitize_template_name() - damit
+ * sind '..', Schraegstriche im Namen selbst und Nullbytes ausgeschlossen.
+ *
+ * @param string $relpath
+ *
+ * @return string|false '' fuer die Wurzel selbst, sonst "a/b/c" - oder
+ *                       false, wenn ungueltig
+ */
+function cssjs_editor_sanitize_relpath($relpath) {
+    $relpath = trim(str_replace('\\', '/', (string) $relpath), '/');
+    if ($relpath === '') {
+        return '';
+    }
+
+    $clean = array();
+    foreach (explode('/', $relpath) as $segment) {
+        $segment = sanitize_template_name($segment);
+        if ($segment === '') {
+            return false;
+        }
+        $clean[] = $segment;
+    }
+
+    return implode('/', $clean);
+}
+
+/**
+ * Absoluter Pfad zu $relpath innerhalb der Wurzel $root - oder null, wenn
+ * Wurzel/Pfad ungueltig sind oder das Ergebnis die Wurzel verlassen wuerde.
+ *
+ * @param string $root
+ * @param string $relpath
+ *
+ * @return string|null
+ */
+function cssjs_editor_full_path($root, $relpath) {
+    $base = cssjs_editor_resolve_base($root);
+    if ($base === null) {
+        return null;
+    }
+
+    $clean = cssjs_editor_sanitize_relpath($relpath);
+    if ($clean === false) {
+        return null;
+    }
+
+    $full = $clean === '' ? $base : $base . '/' . $clean;
+
+    return path_is_within($full, $base) ? $full : null;
+}
+
+/**
+ * Direkter Inhalt eines Ordners (nicht rekursiv - der Baum im Backend laedt
+ * Unterordner per Klick lazy nach). Symlinks werden grundsaetzlich
+ * uebersprungen. Ordner stehen immer vor Dateien, beide alphabetisch.
+ *
+ * @param string $root
+ * @param string $relpath
+ *
+ * @return array<int, array{name: string, type: string, editable?: bool}>|null
+ */
+function cssjs_editor_list_dir($root, $relpath) {
+    $dir = cssjs_editor_full_path($root, $relpath);
+    if ($dir === null || !is_dir($dir)) {
+        return null;
+    }
+
+    $allowed = cssjs_editor_allowed_ext($root);
+    $entries = array();
+    $handle  = opendir($dir);
+    if ($handle === false) {
+        return array();
+    }
+
+    while (($name = readdir($handle)) !== false) {
+        if ($name === '.' || $name === '..' || str_starts_with($name, '.')) {
+            continue;
+        }
+        $full = $dir . '/' . $name;
+        if (is_link($full)) {
+            continue; // Symlinks werden nie gefolgt
+        }
+        if (is_dir($full)) {
+            $entries[] = array('name' => $name, 'type' => 'dir');
+        } elseif (is_file($full)) {
+            $ext = strtolower((string) pathinfo($name, PATHINFO_EXTENSION));
+            $entries[] = array(
+                'name'     => $name,
+                'type'     => 'file',
+                'editable' => in_array($ext, $allowed, true),
+            );
+        }
+    }
+    closedir($handle);
+
+    usort($entries, function ($a, $b) {
+        if ($a['type'] !== $b['type']) {
+            return $a['type'] === 'dir' ? -1 : 1;
+        }
+        return strcasecmp($a['name'], $b['name']);
+    });
+
+    return $entries;
+}
+
+/**
+ * Inhalt einer editierbaren Datei lesen. null bei ungueltigem Pfad, nicht
+ * vorhandener Datei oder nicht erlaubter Endung.
+ *
+ * @param string $root
+ * @param string $relpath
+ *
+ * @return string|null
+ */
+function cssjs_editor_load($root, $relpath) {
+    $file = cssjs_editor_full_path($root, $relpath);
+    if ($file === null || !is_file($file)) {
+        return null;
+    }
+    $ext = strtolower((string) pathinfo($file, PATHINFO_EXTENSION));
+    if (!in_array($ext, cssjs_editor_allowed_ext($root), true)) {
+        return null;
+    }
+    $content = file_get_contents($file);
+    return $content === false ? null : $content;
+}
+
+/**
+ * Bestehende, editierbare Datei speichern.
+ *
+ * @param string $root
+ * @param string $relpath
+ * @param string $content
+ *
+ * @return bool
+ */
+function cssjs_editor_save($root, $relpath, $content) {
+    $file = cssjs_editor_full_path($root, $relpath);
+    if ($file === null || !is_file($file)) {
+        return false;
+    }
+    $ext = strtolower((string) pathinfo($file, PATHINFO_EXTENSION));
+    if (!in_array($ext, cssjs_editor_allowed_ext($root), true)) {
+        return false;
+    }
+    return file_put_contents($file, (string) $content) !== false;
+}
+
+/**
+ * Neue, leere Datei in $parent_relpath anlegen. $filename muss inkl.
+ * Endung angegeben werden; die Endung muss auf der erlaubten Liste stehen.
+ * Schlaegt fehl, wenn die Datei schon existiert.
+ *
+ * @param string $root
+ * @param string $parent_relpath
+ * @param string $filename
+ *
+ * @return string|null relativer Pfad der neuen Datei, oder null bei Fehler
+ */
+function cssjs_editor_create_file($root, $parent_relpath, $filename) {
+    $parent = cssjs_editor_full_path($root, $parent_relpath);
+    if ($parent === null || !is_dir($parent)) {
+        return null;
+    }
+
+    $filename = sanitize_template_name((string) $filename);
+    $ext      = strtolower((string) pathinfo($filename, PATHINFO_EXTENSION));
+    if ($filename === '' || !in_array($ext, cssjs_editor_allowed_ext($root), true)) {
+        return null;
+    }
+
+    $target = $parent . '/' . $filename;
+    if (file_exists($target)) {
+        return null;
+    }
+    if (file_put_contents($target, '') === false) {
+        return null;
+    }
+
+    $clean = cssjs_editor_sanitize_relpath($parent_relpath);
+    return ($clean === '' ? '' : $clean . '/') . $filename;
+}
+
+/**
+ * Neuen Unterordner in $parent_relpath anlegen.
+ *
+ * @param string $root
+ * @param string $parent_relpath
+ * @param string $foldername
+ *
+ * @return string|null relativer Pfad des neuen Ordners, oder null bei Fehler
+ */
+function cssjs_editor_create_folder($root, $parent_relpath, $foldername) {
+    $parent = cssjs_editor_full_path($root, $parent_relpath);
+    if ($parent === null || !is_dir($parent)) {
+        return null;
+    }
+
+    $foldername = sanitize_template_name((string) $foldername);
+    if ($foldername === '') {
+        return null;
+    }
+
+    $target = $parent . '/' . $foldername;
+    if (file_exists($target)) {
+        return null;
+    }
+    if (!mkdir($target, 0755)) {
+        return null;
+    }
+
+    $clean = cssjs_editor_sanitize_relpath($parent_relpath);
+    return ($clean === '' ? '' : $clean . '/') . $foldername;
+}
+
+/**
+ * Datei ODER Ordner duplizieren (gleicher Elternordner, neuer Name).
+ * Bei einer Datei muss $new_name inkl. einer erlaubten Endung angegeben
+ * werden; bei einem Ordner wird der komplette Inhalt rekursiv mitkopiert
+ * (keine Endungs-Filterung - ein Duplikat soll eine exakte Kopie sein,
+ * inkl. evtl. vorhandener Hidden-/Dot-Dateien wie .htaccess).
+ *
+ * @param string $root
+ * @param string $relpath  Quelle (Datei oder Ordner)
+ * @param string $new_name Zielname (bei Dateien inkl. Endung)
+ *
+ * @return string|null relativer Pfad der Kopie, oder null bei Fehler
+ */
+function cssjs_editor_duplicate($root, $relpath, $new_name) {
+    // Die Wurzel selbst (relpath '') darf nie Quelle einer Dupliziert-
+    // Aktion sein - dafuer gibt es in der Oberflaeche ohnehin keinen Knoten.
+    $clean_relpath = cssjs_editor_sanitize_relpath($relpath);
+    if ($clean_relpath === false || $clean_relpath === '') {
+        return null;
+    }
+
+    $source = cssjs_editor_full_path($root, $relpath);
+    if ($source === null) {
+        return null;
+    }
+
+    $new_name = sanitize_template_name((string) $new_name);
+    if ($new_name === '') {
+        return null;
+    }
+
+    if (is_dir($source)) {
+        $target = dirname($source) . '/' . $new_name;
+        if (file_exists($target) || !cssjs_editor_copy_recursive($source, $target)) {
+            return null;
+        }
+    } elseif (is_file($source)) {
+        $ext = strtolower((string) pathinfo($new_name, PATHINFO_EXTENSION));
+        if (!in_array($ext, cssjs_editor_allowed_ext($root), true)) {
+            return null;
+        }
+        $target = dirname($source) . '/' . $new_name;
+        if (file_exists($target) || !copy($source, $target)) {
+            return null;
+        }
+    } else {
+        return null;
+    }
+
+    $slash  = strrpos($clean_relpath, '/');
+    $parent = $slash === false ? '' : substr($clean_relpath, 0, $slash);
+
+    return ($parent === '' ? '' : $parent . '/') . $new_name;
+}
+
+/**
+ * Ordner inkl. gesamtem Inhalt rekursiv nach $dst kopieren (fuer
+ * cssjs_editor_duplicate() auf einem Ordner). Symlinks werden - wie
+ * ueberall in dieser Erweiterung - uebersprungen statt gefolgt/kopiert.
+ * Bricht beim ersten Fehler ab und raeumt den bereits angelegten
+ * Zielordner wieder vollstaendig ab, damit keine Teilkopie liegen bleibt.
+ *
+ * @param string $src Absoluter Quellpfad (muss existierender Ordner sein)
+ * @param string $dst Absoluter Zielpfad (darf noch nicht existieren)
+ *
+ * @return bool
+ */
+function cssjs_editor_copy_recursive($src, $dst) {
+    if (!mkdir($dst, 0755)) {
+        return false;
+    }
+
+    $handle = opendir($src);
+    if ($handle === false) {
+        cssjs_editor_rrmdir($dst);
+        return false;
+    }
+
+    $ok = true;
+    while ($ok && ($name = readdir($handle)) !== false) {
+        if ($name === '.' || $name === '..') {
+            continue;
+        }
+        $from = $src . '/' . $name;
+        $to   = $dst . '/' . $name;
+        if (is_link($from)) {
+            continue;
+        } elseif (is_dir($from)) {
+            $ok = cssjs_editor_copy_recursive($from, $to);
+        } elseif (is_file($from)) {
+            $ok = copy($from, $to);
+        }
+    }
+    closedir($handle);
+
+    if (!$ok) {
+        cssjs_editor_rrmdir($dst);
+    }
+
+    return $ok;
+}
+
+/**
+ * Datei ODER Ordner loeschen. Ein Ordner wird rekursiv geleert (inkl.
+ * darin liegender Symlinks, die dabei selbst entfernt - nicht gefolgt -
+ * werden) und anschliessend entfernt.
+ *
+ * @param string $root
+ * @param string $relpath
+ *
+ * @return bool
+ */
+function cssjs_editor_delete($root, $relpath) {
+    // Die Wurzel selbst (relpath '') darf nie geloescht werden - dafuer
+    // gibt es in der Oberflaeche ohnehin keinen Knoten.
+    $clean_relpath = cssjs_editor_sanitize_relpath($relpath);
+    if ($clean_relpath === false || $clean_relpath === '') {
+        return false;
+    }
+
+    $target = cssjs_editor_full_path($root, $relpath);
+    if ($target === null) {
+        return false;
+    }
+    if (is_dir($target)) {
+        return cssjs_editor_rrmdir($target);
+    }
+    if (is_file($target)) {
+        return unlink($target);
+    }
+    return false;
+}
+
+/**
+ * Ordner inkl. gesamtem Inhalt rekursiv loeschen (fuer
+ * cssjs_editor_delete() auf einem Ordner, und zum Aufraeumen einer
+ * fehlgeschlagenen Teilkopie in cssjs_editor_copy_recursive()).
+ *
+ * @param string $dir Absoluter Pfad (muss existierender Ordner sein)
+ *
+ * @return bool
+ */
+function cssjs_editor_rrmdir($dir) {
+    $handle = opendir($dir);
+    if ($handle === false) {
+        return false;
+    }
+
+    $ok = true;
+    while (($name = readdir($handle)) !== false) {
+        if ($name === '.' || $name === '..') {
+            continue;
+        }
+        $full = $dir . '/' . $name;
+        if (is_link($full)) {
+            // Symlink selbst entfernen (nicht folgen) - sonst bleibt er
+            // liegen und rmdir() am Ende schlaegt fehl.
+            $ok = unlink($full) && $ok;
+        } elseif (is_dir($full)) {
+            $ok = cssjs_editor_rrmdir($full) && $ok;
+        } elseif (is_file($full)) {
+            $ok = unlink($full) && $ok;
+        }
+    }
+    closedir($handle);
+
+    return rmdir($dir) && $ok;
+}
+
+/**
+ * Hochgeladene CSS-/JS-Datei validieren und in $parent_relpath ablegen.
+ * Prueft Endung UND Inhalt - beides muss zusammenpassen, bevor die Datei
+ * im Zielordner landet:
+ *  - Dateiname: genau eine erlaubte Endung (css/js), keine verdaechtigen
+ *    Zweit-Endungen (z. B. "datei.css.php") irgendwo im Namen
+ *  - Inhalt: keine PHP-/ASP-/JSP-Opening-Tags, MIME-Typ passend zu
+ *    CSS/JS bzw. reinem Text
+ * Schlaegt fehl, wenn die Zieldatei schon existiert (kein stilles
+ * Ueberschreiben).
+ *
+ * @param string $root
+ * @param string $parent_relpath
+ * @param string $tmp_path       PHP-Upload-Tempdatei ($_FILES[...]['tmp_name'])
+ * @param string $orig_filename  urspruenglicher Dateiname ($_FILES[...]['name'])
+ *
+ * @return string|null relativer Pfad der hochgeladenen Datei, oder null bei
+ *                      Fehler/abgelehntem Inhalt
+ */
+function cssjs_editor_upload($root, $parent_relpath, $tmp_path, $orig_filename) {
+    // Upload ist fuer die Wurzel 'settings' grundsaetzlich gesperrt - dort
+    // werden ausschliesslich PHP-Dateien verwaltet, und die sollen nie per
+    // Upload, sondern nur direkt im Editor angelegt/bearbeitet werden.
+    if ($root === 'settings') {
+        return null;
+    }
+
+    $parent = cssjs_editor_full_path($root, $parent_relpath);
+    if ($parent === null || !is_dir($parent)) {
+        return null;
+    }
+
+    if (!is_string($tmp_path) || $tmp_path === '' || !is_uploaded_file($tmp_path)) {
+        return null;
+    }
+
+    $filename = sanitize_template_name((string) $orig_filename);
+    if ($filename === '') {
+        return null;
+    }
+
+    // genau eine erlaubte Endung - und nirgendwo im Namen ein
+    // Hinweis auf eine ausfuehrbare Zweit-Endung (z. B. "style.css.php")
+    $ext_pattern = implode('|', array_map('preg_quote', cssjs_editor_upload_ext()));
+    if (!preg_match('/^[\p{L}\p{N}._ -]+\.(' . $ext_pattern . ')$/ui', $filename)) {
+        return null;
+    }
+    if (preg_match('/\.(php[0-9]*|phtml|phar|pl|cgi|asp|aspx|jsp|exe|sh|bat|py)(\.|$)/i', $filename)) {
+        return null;
+    }
+
+    // Groessenlimit: 2 MB sind fuer CSS/JS-Assets grosszuegig genug
+    if (filesize($tmp_path) === false || filesize($tmp_path) > 2 * 1024 * 1024) {
+        return null;
+    }
+
+    $content = file_get_contents($tmp_path);
+    if ($content === false) {
+        return null;
+    }
+    // keine PHP-/ASP-/JSP-Opening-Tags im Inhalt, auch nicht versteckt
+    if (preg_match('/<\?php|<\?=|<\?(?!xml)|<%|<script[^>]*\sruntat=/i', $content)) {
+        return null;
+    }
+
+    if (function_exists('finfo_open')) {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo !== false) {
+            $mime = finfo_file($finfo, $tmp_path);
+            finfo_close($finfo);
+            $allowed_mime = array(
+                'text/css', 'text/javascript', 'application/javascript',
+                'application/x-javascript', 'text/plain',
+            );
+            if ($mime !== false && !in_array($mime, $allowed_mime, true)) {
+                return null;
+            }
+        }
+    }
+
+    $target = $parent . '/' . $filename;
+    if (file_exists($target)) {
+        return null;
+    }
+    if (!move_uploaded_file($tmp_path, $target)) {
+        return null;
+    }
+
+    $clean = cssjs_editor_sanitize_relpath($parent_relpath);
+    return ($clean === '' ? '' : $clean . '/') . $filename;
+}

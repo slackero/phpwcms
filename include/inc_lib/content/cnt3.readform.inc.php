@@ -20,3 +20,4 @@ $content["link"]		= clean_slweg($_POST["clink"]);
 $content["target"]		= slweg($_POST["ctarget"]);
 $content["redirect"]	= $content["link"] . " " . $content["target"];
 $content["template"]	= sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('linkemail', 'template');

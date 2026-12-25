@@ -39,7 +39,10 @@ if (!defined('PHPWCMS_ROOT')) {
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('faq', false, 'faq_template'); ?>
 </div>
+
+<?php render_cnt_template_editor_panel('faq', $content['faq']['faq_template'] ?? '', 'faq_template'); ?>
 
 <hr />
 

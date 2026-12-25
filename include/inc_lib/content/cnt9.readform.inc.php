@@ -70,3 +70,4 @@ $content['media']["image_caption"]		= $content["image_caption"];
 
 
 $content["template"] = sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('multimedia', 'template');

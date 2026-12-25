@@ -694,6 +694,36 @@ $langstr = '';
         </div>
       </div>
 
+      <div class="form-group row g-2">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-5">
+<?php render_cnt_template_editor_links('articlesummary/list', false, 'article_tmpllist', 'default', $BL['be_article_forlist'], 'pt-1'); ?>
+        </div>
+        <div class="col-sm-5">
+<?php render_cnt_template_editor_links('articlesummary/article', false, 'article_tmplfull', 'default', $BL['be_article_forfull'], 'pt-1'); ?>
+        </div>
+      </div>
+
+<?php
+render_cnt_template_editor_panel(
+    'articlesummary/list',
+    $article['image']['tmpllist'] ?? '',
+    'article_tmpllist',
+    false,
+    'default',
+    $BL['be_article_forlist'],
+    array(
+        array(
+            'dir'           => 'articlesummary/article',
+            'field_id'      => 'article_tmplfull',
+            'current_file'  => $article['image']['tmplfull'] ?? '',
+            'default_value' => 'default',
+            'label'         => $BL['be_article_forfull'],
+        ),
+    )
+);
+?>
+
       <div class="form-group align-items-center row g-2">
         <label for="article_meta_class" class="col-sm-2 col-form-label text-sm-end"><?php echo $BL['be_cnt_css_class'] ?></label>
         <div class="col-sm-10">

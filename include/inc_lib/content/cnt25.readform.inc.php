@@ -75,6 +75,8 @@ $fmp_data = array(
     'fmp_set_downloadbutton'    => empty($_POST['fmp_set_downloadbutton']) ? 0 : 1
 );
 
+cnt_template_editor_save('flashplayer', 'fmp_template');
+
 // Validate bound archive file IDs against user visibility
 $file_binding_uid = (int)($_SESSION['wcs_user_id'] ?? 0);
 $file_binding_all = phpwcms_file_binding_can_access_all();

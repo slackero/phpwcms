@@ -18,6 +18,7 @@ if (!defined('PHPWCMS_ROOT')) {
 
 // Content Type Search Form
 $content["template"] = sanitize_template_name(clean_slweg($_POST['template']));
+cnt_template_editor_save('search', 'template');
 
 $content["search"]["result_per_page"] = empty($_POST["csearch_result_per_page"]) ? '' : intval($_POST["csearch_result_per_page"]);
 $content["search"]["wordlimit"] = isset($_POST["csearch_wordlimit"]) ? trim($_POST["csearch_wordlimit"]) : '';

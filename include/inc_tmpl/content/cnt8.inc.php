@@ -103,7 +103,11 @@ initJsAutocompleter();
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('teaser', false, 'calink_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('teaser', $content['alink']['alink_template'] ?? '', 'calink_template'); ?>
 
 <div class="form-group align-items-center row g-2">
   <label for="calink_unique" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_article_rendering'] ?></label>

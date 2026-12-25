@@ -65,7 +65,11 @@ if(is_array($tmpllist) && count($tmpllist)) {
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('multimedia'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('multimedia', $content["template"] ?? ''); ?>
 
 <div class="form-group align-items-center row g-2">
   <label class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_mediatype'] ?></label>

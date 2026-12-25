@@ -58,7 +58,11 @@ $img_thumbs = '';
 			?>
 		</select>
 	</div>
+<?php render_cnt_template_editor_links('reference', false, 'creference_tmpl'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('reference', $content['reference']['tmpl'] ?? '', 'creference_tmpl'); ?>
 
 <hr />
 

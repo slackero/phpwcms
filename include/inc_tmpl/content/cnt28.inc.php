@@ -68,7 +68,11 @@ if (!isset($content['felogin']['felogin_accept_email_login'])) {
             ?>
         </select>
     </div>
+<?php render_cnt_template_editor_links('felogin'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('felogin', $content["felogin_template"] ?? ''); ?>
 
 <div class="form-group row g-2">
     <label class="col-sm-2 col-form-label text-end" for="cookie_expire"><?php echo $BL['be_cookie_runtime'] ?></label>

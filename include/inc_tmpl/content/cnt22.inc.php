@@ -48,7 +48,11 @@ if(is_array($tmpllist) && count($tmpllist)) {
 ?>
     </select>
   </div>
+<?php render_cnt_template_editor_links('rssfeed', false, 'crss_template'); ?>
+
 </div>
+
+<?php render_cnt_template_editor_panel('rssfeed', $content["rssfeed"]['template'] ?? '', 'crss_template'); ?>
 
 <div class="form-group align-items-center row g-2">
   <label for="crss_url" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_cnt_rssfeed_url'] ?></label>

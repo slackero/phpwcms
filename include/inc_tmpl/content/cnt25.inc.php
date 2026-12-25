@@ -133,6 +133,13 @@ if(!isset($fmp_data['fmp_set_downloadbutton'])) {
     </div>
 </div>
 
+<div class="form-group row g-2">
+  <div class="col-sm-2"></div>
+  <?php render_cnt_template_editor_links('flashplayer', true, 'fmp_template'); ?>
+</div>
+
+<?php render_cnt_template_editor_panel('flashplayer', $fmp_data['fmp_template'] ?? '', 'fmp_template'); ?>
+
 <hr class="mb-0">
 
 <div class="form-group align-items-center fmp-format-head row g-2 mt-0">
