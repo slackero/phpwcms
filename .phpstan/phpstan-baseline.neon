@@ -3172,12 +3172,6 @@ parameters:
 		-
 			message: '#^Variable \$plugin might not be defined\.$#'
 			identifier: variable.undefined
-			count: 8
-			path: ../include/inc_module/mod_ads/backend.editform.php
-
-		-
-			message: '#^Variable \$plugin might not be defined\.$#'
-			identifier: variable.undefined
 			count: 4
 			path: ../include/inc_module/mod_ads/backend.form.adplace.php
 
