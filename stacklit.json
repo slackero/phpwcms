@@ -3,7 +3,7 @@
   "version": "1",
   "schema_version": 1,
   "stacklit_version": "dev",
-  "merkle_hash": "af5d31d51363c6685e0401a793c249d4203e45cb53422feeb1a63fe0c130adac",
+  "merkle_hash": "973eeba2c509a702ec83df4db57b283222f4cdc6119a03422a45f3c4fd48bf4e",
   "project": {
     "name": "phpwcms-dev",
     "root": ".",
@@ -14,7 +14,7 @@
     "languages": {
       "dockerfile": {
         "files": 2,
-        "lines": 133
+        "lines": 139
       },
       "javascript": {
         "files": 474,
@@ -29,8 +29,8 @@
         "lines": 106
       },
       "php": {
-        "files": 1156,
-        "lines": 253349
+        "files": 1155,
+        "lines": 253353
       },
       "powershell": {
         "files": 1,
@@ -60,8 +60,8 @@
   },
   "structure": {
     "entrypoints": null,
-    "total_files": 1702,
-    "total_lines": 278000
+    "total_files": 1701,
+    "total_lines": 278010
   },
   "modules": {
     ".github/codeql": {
@@ -623,7 +623,7 @@
       "purpose": "Inc Front",
       "language": "php",
       "files": 10,
-      "lines": 11165,
+      "lines": 11191,
       "file_list": [
         "ext.func.inc.php",
         "deprecated.inc.php",
@@ -1455,7 +1455,7 @@
       "purpose": "Inc Lib",
       "language": "php",
       "files": 54,
-      "lines": 24525,
+      "lines": 24518,
       "file_list": [
         "general.inc.php",
         "backend.functions.inc.php",
@@ -1759,11 +1759,10 @@
     "include/inc_module/mod_ads": {
       "purpose": "Mod Ads",
       "language": "php",
-      "files": 8,
-      "lines": 1145,
+      "files": 7,
+      "lines": 940,
       "file_list": [
         "backend.default.php",
-        "backend.editform.php",
         "backend.form.adplace.php",
         "backend.form.campaign.php",
         "backend.listing.php",
@@ -1776,8 +1775,8 @@
     "include/inc_module/mod_ads/inc": {
       "purpose": "Inc",
       "language": "php",
-      "files": 14,
-      "lines": 1540,
+      "files": 13,
+      "lines": 1418,
       "file_list": [
         "ads.fe_render.inc.php",
         "ads_fe_render.inc.php",
@@ -1791,8 +1790,7 @@
         "listing.summary.inc.php",
         "processing.adplace.inc.php",
         "processing.campaign.inc.php",
-        "processing.datetime.inc.php",
-        "processing.inc.php"
+        "processing.datetime.inc.php"
       ],
       "exports": [
         "renderAds($match)"
@@ -2311,7 +2309,7 @@
       "purpose": "Inc Tmpl",
       "language": "php",
       "files": 50,
-      "lines": 18146,
+      "lines": 18151,
       "file_list": [
         "admin.update.tmpl.php",
         "about.tmpl.php",
@@ -2437,7 +2435,7 @@
       "purpose": "Root package",
       "language": "php",
       "files": 21,
-      "lines": 5571,
+      "lines": 5577,
       "file_list": [
         "Makefile",
         "package.json",
@@ -2490,7 +2488,7 @@
       "purpose": "Setup",
       "language": "php",
       "files": 4,
-      "lines": 4107,
+      "lines": 4108,
       "file_list": [
         "get_conf_file.php",
         "index.php",
@@ -2514,11 +2512,11 @@
       "purpose": "Inc",
       "language": "php",
       "files": 10,
-      "lines": 3631,
+      "lines": 3864,
       "file_list": [
+        "setup.func.inc.php",
         "session.inc.php",
         "setup.check.inc.php",
-        "setup.func.inc.php",
         "step0.inc.php",
         "step1.inc.php",
         "step2.inc.php",
@@ -2528,10 +2526,16 @@
         "step6.inc.php"
       ],
       "exports": [
-        "setup_session_root($dir)",
-        "setup_session_cookie_path($scriptName)",
-        "setup_request_is_https()",
-        "setup_start_session($root)"
+        "read_textfile($filename)",
+        "write_textfile($filename, $text)",
+        "set_chmod($path, $rights, $status, $file_folder = 0)",
+        "check_path_status($path)",
+        "check_file_status($path)",
+        "setup_slweg($string_wo_slashes_weg, $string_laenge = 0)",
+        "setup_clean_slweg($string_wo_slashes_weg, $string_laenge = 0, $trim = true)",
+        "setup_normalize_table_prefix(string $prefix)",
+        "setup_remove_dir(string $dir)",
+        "setup_install_mpdf_addon(string $root)"
       ],
       "activity": "low"
     },
@@ -3184,7 +3188,6 @@
       "phpwcms-extended/phpwcms-fancyBox/template/lib/fancybox/jquery.fancybox.pack.js (minified)",
       "phpwcms-extended/phpwcms-fancyBox/template/lib/touchswipe/jquery.touchSwipe.min.js (generated)",
       "setup/default_sql/phpwcms_inserts.sql (large)",
-      "setup/inc/setup.func.inc.php (timeout)",
       "setup/upgrade.php (large)",
       "template/inc_script/felogin/felogin.ini.php (generated)",
       "template/lib/bootstrap5/bootstrap.bundle.min.js (generated)",
