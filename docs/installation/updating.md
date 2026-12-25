@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Updating
 
-> Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r567.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
+> Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r568.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
 
 Always back up the database and files before updating, and confirm the host runs PHP 8.5+. Three paths cover every situation; all of them run the same database revision chain afterward.
 
@@ -56,7 +56,7 @@ Behavior:
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
 - Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
-- Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r567 at the time of writing.
+- Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r568 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
 
 ## Manual upgrade
@@ -75,7 +75,7 @@ The archive is for manual updates only. The in-app engine and `setup/upgrade.php
 
 ## Database revision mechanism
 
-`include/inc_lib/revision/revision.php` defines `PHPWCMS_REVISION`; the chain `r401.php` … `r567.php` contains the schema and data migrations since the revision tracking was introduced (r401). `phpwcms_revision_check()` compares the installed revision and runs each missing revision script in order, recording failures. The in-app updater refuses new runs until a failed migration is resolved; backend login or `setup/upgrade.php` retries the chain.
+`include/inc_lib/revision/revision.php` defines `PHPWCMS_REVISION`; the chain `r401.php` … `r568.php` contains the schema and data migrations since the revision tracking was introduced (r401). `phpwcms_revision_check()` compares the installed revision and runs each missing revision script in order, recording failures. The in-app updater refuses new runs until a failed migration is resolved; backend login or `setup/upgrade.php` retries the chain.
 
 Database revisions are one-way transformations. If a revision fails half-applied, restore the database **and** files from your pre-update backup (see the backup rule at the top), then retry with the cause fixed.
 

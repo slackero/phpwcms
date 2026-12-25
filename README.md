@@ -7,7 +7,7 @@
 </a>
 
 [![Release](https://img.shields.io/badge/release-2.0.0--beta.12-orange.svg?style=flat-edge)](https://github.com/slackero/phpwcms/releases)
-[![Revision](https://img.shields.io/badge/revision-r567-informational.svg?style=flat-edge)](CHANGELOG.md)
+[![Revision](https://img.shields.io/badge/revision-r568-informational.svg?style=flat-edge)](CHANGELOG.md)
 [![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.5-8892BF.svg?style=flat-edge)](https://php.net)
 [![Database](https://img.shields.io/badge/MySQL-%3E%3D%205.5%20(MariaDB%20rec)-blue.svg?style=flat-edge)](https://mysql.com)
 [![Maintainer](https://img.shields.io/badge/Maintained%20by-Oliver%20Georgi-informational.svg?style=flat-edge)](https://www.phpwcms.org)
@@ -15,7 +15,7 @@
 
 **phpwcms** is an exceptionally flexible, fast, robust, and developer-friendly web-based Content Management System (CMS) and CMS Framework. Crafted for speed, customizable architectures, and ease of use, phpwcms empowers developers to build and manage highly-tailored digital experiences under PHP and MySQL/MariaDB.
 
-Current development state: **2.0.0-beta.12** (database revision `r567`), PHP 8.5+.
+Current development state: **2.0.0-beta.12** (database revision `r568`), PHP 8.5+.
 
 Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
 
@@ -220,7 +220,7 @@ The standalone upgrade script can update existing installations from the command
   ```bash
   php setup/upgrade.php
   ```
-  *(Prompts for admin authentication, creates backups, applies file updates, and executes database revisions r401–r567).*
+  *(Prompts for admin authentication, creates backups, applies file updates, and executes database revisions r401–r568).*
 
   Supported CLI options:
   * `--reinstall` (or `--force`): Reinstall and overwrite the currently installed version.
