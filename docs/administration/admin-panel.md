@@ -63,6 +63,17 @@ Checked: the private storage root and its `tmp/`, `cache/`, `log/`, `backup/`, `
 
 *Repair safe findings* creates missing private directories with `0700` and writes the standard deny files (`0600`). It never deletes, moves or overwrites user entries — a legacy directory that still holds files stays listed as a problem with the count, so the administrator can move those files into `<storage_path>/` and remove the directory.
 
+## Configuration
+
+**System → Configuration** (`p=21`, super admins only) compares `include/config/conf.inc.php` with the shipped `include/config/dist.conf.inc.php` (`include/inc_lib/config-compare.inc.php`, `include/inc_tmpl/admin.configcompare.tmpl.php`):
+
+- **Missing parameters** — assignments present in dist but missing from conf. One button inserts them after the nearest preceding parameter, copying dist comments and the conf line ending style.
+- **No longer in the default file** — assignments only in conf, with a hint whether the quoted parameter name still appears in `include/`, `template/`, `setup/` or root PHP files (name match only, not proof). Selected lines are removed only when line-safe.
+- **Values** — all editable settings in collapsible topic groups (database, site, paths, content, email, dashboard support, White Label Branding, plus the large default section split into URLs & aliases, language & charset, images & media, editor, cache, security & sessions, backend, output & rendering and content defaults). Boolean/`0`/`1` switches appear as toggles next to scalar values, keeping the `true`/`false` or `1`/`0` literal style. Fixed option lists render as selects (`image_library`, `wysiwyg_editor`, `mode_XHTML`, `header_XML`, `SMTP_*`, `sharpen_level`, `cnt_sort`, `session.cookie_samesite`, `lazy_loading`, `parse_html_mode`, `be_lang_parse` with `false`/`BBCode`/`BraceCode`); `php_timezone` is a timezone select grouped by continent. Secrets (`db_pass`, `admin_pass`, `SMTP_PASS`, `SMTP_CLIENT_SECRET`, `SMTP_REFRESH_TOKEN`, `form_token_key`, `whitelabel_key`) render as empty password fields; leaving one blank keeps the stored value, and `whitelabel_key` has a confirmed *Remove license* checkbox. Parameter hints come from `be_config_hint_*` translations in all backend languages (entity-encoded for `de`/`de-at`/`de-ch`); a customized `conf.inc.php` comment overrides the catalog text.
+- **Send Test Email** — AJAX test message through the saved mail settings (`include/inc_act/ajax_connector.php`, action `config_test_mail`, 10-second per-session throttle), falling back to `admin_email` as sender address.
+
+Database settings (`db_*`), `admin_user`/`admin_pass` and White Label Branding keys are protected from editing, toggling and automatic add/remove; only `whitelabel_key` stays editable so a license can be activated, and the remaining brand fields appear once the license is valid. Every write is syntax-checked, rejected when `conf.inc.php` changed since page load, backed up to `<storage_path>/backup/` (20 newest kept), written atomically and opcache-invalidated; a missing or unwritable backup directory aborts the write.
+
 ## Maintenance actions
 
 Both entries render for every member of the `adm` admin group in the sidebar. Execution is additionally checked per request:

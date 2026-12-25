@@ -421,7 +421,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
 
             // theme and design
             $design_pages = array(8, 11, 16, 17);
-            $system_pages = array(15, 18, 20);
+            $system_pages = array(15, 18, 20, 21);
             $can_design = !empty($_SESSION['wcs_user_admin'])
                 || in_array($_SESSION['wcs_user_id'], $grouparray['admlayout'])
                 || in_array($_SESSION['wcs_user_id'], $grouparray['admtempl'])
@@ -484,6 +484,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                 $system_subnav .= subnavtext($BL['be_cnt_move_deleted'], 'include/inc_act/act_file.php?' . get_token_get_string() . '&movedeletedfiles='. $_SESSION['wcs_user_id'], 1, 0, 0, 'class="confirm-link" data-confirm-type="primary" data-confirm-action="' . html($BL['modal_move']) . '" data-confirm="' . confirm_text($BL['be_cnt_move_deleted_msg']) . '" ');
                 $system_subnav .= subnavtext($BL['be_subnav_admin_update'] ?? 'System Update', 'phpwcms.php?do=admin&amp;p=18', $p, 18, 0);
                 $system_subnav .= subnavtext($BL['be_security_check'] ?? 'Security Check', 'phpwcms.php?do=admin&amp;p=20', $p, 20, 0);
+                $system_subnav .= subnavtext($BL['be_config_compare'] ?? 'Configuration Compare', 'phpwcms.php?do=admin&amp;p=21', $p, 21, 0);
                 $system_subnav .= subnavtext('phpinfo()', 'phpwcms.php?do=admin&amp;p=15', $p, 15, 0);
 
                 $active = ($do === 'admin' && in_array($p, $system_pages)) ? ' active' : '';
@@ -721,6 +722,12 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
             case 20: //Security check
               if (!empty($_SESSION['wcs_user_admin'])) {
                   include PHPWCMS_ROOT.'/include/inc_tmpl/admin.security.tmpl.php';
+              }
+              break;
+
+            case 21: //Configuration compare
+              if (!empty($_SESSION['wcs_user_admin'])) {
+                  include PHPWCMS_ROOT.'/include/inc_tmpl/admin.configcompare.tmpl.php';
               }
               break;
 

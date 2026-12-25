@@ -67,7 +67,7 @@ A second set of groups lives in `phpwcms_sysvalue` keyed as SYSGROUP entries wit
 | `admalias` | Admin → Aliases |
 | `admlink` | Admin → Links & redirects |
 
-Super admins (`usr_admin`) additionally get System update and phpinfo. The check runs through `has_admin_permission($key)`.
+Super admins (`usr_admin`) additionally get System update, Security Check, Configuration and phpinfo. The check runs through `has_admin_permission($key)`.
 
 `profile` is a legacy SYSGROUP. The profile page is available to every logged-in backend user and no longer checks membership.
 
@@ -97,6 +97,7 @@ Nav gating shown below; page IDs (`p=`) match `phpwcms.php?do=admin&p=N`.
 | Custom content parts (`p=16`) | `admcustomcpt` |
 | Template translations (`p=17`) | `admtempl` |
 | System update (`p=18`) | super admin only |
+| Configuration (`p=21`) | super admin only |
 | Email templates (`p=19`) | `admmailtpl` |
 
 Plus two maintenance actions available with any admin permission: flush image cache and move deleted files.

@@ -124,6 +124,43 @@ switch($action) {
     break;
   //end
 
+	case 'config_test_mail':
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['wcs_user_admin'])) {
+			headerRedirect('', 403);
+			die();
+		}
+		if (!isset($_POST['email']) || !is_string($_POST['email'])) {
+			$data = array('status' => 'invalid');
+			break;
+		}
+		$test_recipient = clean_slweg($_POST['email']);
+		if (!is_valid_email($test_recipient)) {
+			$data = array('status' => 'invalid');
+			break;
+		}
+		load_backend_lang(true);
+		$test_now = time();
+		if (!empty($_SESSION['config_test_mail_last']) && $test_now - (int)$_SESSION['config_test_mail_last'] < 10) {
+			$data = array('status' => 'wait', 'message' => $BL['be_config_testmail_wait'] ?? 'Please wait a moment before sending another test email.');
+			break;
+		}
+		$_SESSION['config_test_mail_last'] = $test_now;
+		$test_mail = sendEmail(array(
+			'recipient' => $test_recipient,
+			'subject' => '[TEST] ' . ($BL['be_admin_mail_test_title'] ?? 'Send Test Email'),
+			'isHTML' => false,
+			'text' => ($BL['be_config_testmail_hint'] ?? 'Uses the saved conf.inc.php mail settings.')
+				. "\n\n" . date('Y-m-d H:i:s') . "\n" . PHPWCMS_URL,
+			'from' => !empty($GLOBALS['phpwcms']['admin_email']) ? $GLOBALS['phpwcms']['admin_email'] : ($GLOBALS['phpwcms']['SMTP_FROM_EMAIL'] ?? ''),
+			'fromName' => get_brand_name(),
+		));
+		if (empty($test_mail[0])) {
+			$data = array('status' => 'error', 'error' => (string)$test_mail[1]);
+		} else {
+			$data = array('status' => 'ok');
+		}
+		break;
+
 	case 'set_theme':
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 			headerRedirect('', 405);
