@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- **Configuration compare page:** System → Configuration (`p=21`, superadmins only) compares `include/config/conf.inc.php` with `include/config/dist.conf.inc.php`, listing missing and extra parameters and offering grouped value and switch editing with translated hints and option selects. Secrets are masked, database/admin/white-label keys are protected, and writes are syntax-checked, rejected on a stale hash, backed up privately (20 newest kept) and applied atomically. Switch changes apply only when the complete *Values* form is submitted (`cc_switches_submitted`). Includes an AJAX test-email action; covered by `tests/core/test-config-compare.php` and `tests/core/test-system-nav.php`.
+
+### Changed
+- **Ads module cleanup:** removed the orphaned `backend.editform.php` and `inc/processing.inc.php`; `backend.default.php` uses the campaign and adplace handlers.
+
+### Fixed
+- **Fresh install index page seeding:** setup now quotes the `NO_AUTO_VALUE_ON_ZERO` `sql_mode` value and aborts the import on failure, so the seeded Home category is stored as `acat_id=0` instead of `acat_id=1`. Revision `r568` removes the empty duplicate Home row left by 2.0.0-beta.12 fresh installs; rows with articles or child categories are left untouched. `tests/update/test-r568.php` covers the cleanup.
+- **News sort date handling:** restored the `cnt_sort_date`/`cnt_sort_time` template data keys, read the `calendar_sort_date`/`calendar_sort_time` POST fields, and stopped storing a negative timestamp for an empty sort date.
+- **SimplePie PHP 8.5 deprecations:** local vendor backport of upstream commits `48788f4ca7` (#949) and `51a716faca` (#979) removes the "Using null as an array offset" deprecation for scheme-less IRIs in `include/vendor/simplepie/simplepie/src/IRI.php`; re-apply after `composer update` until a SimplePie release ships both fixes. Covered by `tests/core/test-simplepie-iri-php85.php`.
+
 ## [2.0.0-beta.12] - 2026-12-24
 
 ### Added
