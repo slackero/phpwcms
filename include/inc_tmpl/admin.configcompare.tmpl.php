@@ -69,9 +69,11 @@ try {
                 $cc_force_empty[] = 'whitelabel_key';
             }
             $cc_submitted_license = isset($cc_values['whitelabel_key']) ? (string)$cc_values['whitelabel_key'] : '';
-            $cc_switch_list = isset($_POST['cc_switches']) && is_array($_POST['cc_switches']) ? array_values(array_filter($_POST['cc_switches'], 'is_string')) : array();
             $cc_new = phpwcms_config_set_inputs($cc_conf, $cc_values, $cc_dist, $cc_force_empty);
-            $cc_new = phpwcms_config_set_switches($cc_new, $cc_switch_list, $cc_dist, $cc_excluded);
+            if (($_POST['cc_switches_submitted'] ?? '') === '1') {
+                $cc_switch_list = isset($_POST['cc_switches']) && is_array($_POST['cc_switches']) ? array_values(array_filter($_POST['cc_switches'], 'is_string')) : array();
+                $cc_new = phpwcms_config_set_switches($cc_new, $cc_switch_list, $cc_dist, $cc_excluded);
+            }
         } else {
             throw new RuntimeException($BL['be_config_unknown_action'] ?? 'Unknown action.');
         }
@@ -263,6 +265,7 @@ if ($cc_ready) {
       <input type="hidden" name="csrf_token_name" value="csrf_form_token">
       <input type="hidden" name="csrf_token_value" value="<?php echo html(get_session_var('csrf_form_token') ?: generate_session_token('csrf_form_token')); ?>">
       <input type="hidden" name="cc_hash" value="<?php echo html(sha1($cc_conf)); ?>">
+      <input type="hidden" name="cc_switches_submitted" value="1">
       <div class="card mb-4 border">
         <div class="card-header bg-body-tertiary fw-bold"><?php echo html($BL['be_config_values'] ?? 'Values'); ?></div>
         <ul class="list-group list-group-flush">

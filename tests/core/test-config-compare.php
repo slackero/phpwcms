@@ -397,6 +397,12 @@ array_map('unlink', glob($saveRoot . '/backup/*') ?: array());
 @unlink($confFile);
 @rmdir($saveRoot);
 
+// --- switch guard: only a complete values form may toggle switches
+$tmpl = (string)file_get_contents($root . '/include/inc_tmpl/admin.configcompare.tmpl.php');
+check(str_contains($tmpl, 'name="cc_switches_submitted" value="1"'), 'values form sends the switch-submitted marker');
+check(preg_match('/if \(\(\$_POST\[\'cc_switches_submitted\'\] \?\? \'\'\) === \'1\'\)\s*\{/', $tmpl) === 1, 'switch update requires the switch-submitted marker');
+check(str_contains($tmpl, 'phpwcms_config_set_switches('), 'values form applies the switch list');
+
 if ($failures > 0) {
     fwrite(STDERR, $failures . ' check(s) failed.' . PHP_EOL);
     exit(1);
