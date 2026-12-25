@@ -291,59 +291,66 @@ if (isset($step)) {
 
                                 //mysqli_query($db, 'SET storage_engine=MYISAM');
                                 try {
-                                    mysqli_query($db, 'SET SQL_MODE=NO_ENGINE_SUBSTITUTION,NO_AUTO_VALUE_ON_ZERO');
-                                } catch (Throwable $e) {}
-
-                                try {
-                                    mysqli_query($db, 'SET innodb_default_row_format=DYNAMIC');
-                                    $set_dynamic = true;
+                                    if (!mysqli_query($db, "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION,NO_AUTO_VALUE_ON_ZERO'")) {
+                                        $db_create_err[] = 'SET SESSION sql_mode failed: ' . mysqli_error($db);
+                                    }
                                 } catch (Throwable $e) {
-                                    $set_dynamic = false;
+                                    $db_create_err[] = 'SET SESSION sql_mode failed: ' . $e->getMessage();
                                 }
 
-                                if (!$set_dynamic) {
+                                if (empty($db_create_err)) {
+
                                     try {
-                                        mysqli_query($db, 'SET GLOBAL innodb_default_row_format=DYNAMIC');
+                                        mysqli_query($db, 'SET innodb_default_row_format=DYNAMIC');
+                                        $set_dynamic = true;
                                     } catch (Throwable $e) {
-                                        // we just go on
-                                    }
-                                }
-
-                                $value  = "SET NAMES '". mysqli_real_escape_string($db, $phpwcms['db_charset'])."'";
-                                $value .= empty($phpwcms['db_collation']) ? '' : " COLLATE '".mysqli_real_escape_string($db, $phpwcms['db_collation'])."'";
-                                try {
-                                    mysqli_query($db, $value);
-                                } catch (Throwable $e) {}
-
-                                $db_create_sql = explode(';', $sql_data);
-                                foreach($db_create_sql as $key => $value) {
-
-                                    $value = trim($value);
-
-                                    if(empty($value)) {
-                                        unset($db_create_sql[$key]);
-                                        continue;
+                                        $set_dynamic = false;
                                     }
 
-                                    if(!str_starts_with(strtoupper($value), 'INSERT')) {
-                                        $value .= ' DEFAULT';
-                                        $value .= ' CHARACTER SET '.$phpwcms['db_charset'];
-                                        $value .= ' COLLATE '.$phpwcms['db_collation'];
-                                    } else {
-                                        $value = preg_replace('/^INSERT\s+INTO\s+/i', 'INSERT IGNORE INTO ', $value);
-                                    }
-
-                                    // send sql query safely with exception handling
-                                    try {
-                                        if(!mysqli_query($db, $value)) {
-                                            $db_create_err[] = $value . ' [Error: ' . mysqli_error($db) . ']';
-                                            unset($db_create_sql[$key]);
+                                    if (!$set_dynamic) {
+                                        try {
+                                            mysqli_query($db, 'SET GLOBAL innodb_default_row_format=DYNAMIC');
+                                        } catch (Throwable $e) {
+                                            // we just go on
                                         }
-                                    } catch (Throwable $e) {
-                                        // Check if error is benign duplicate entry (code 1062)
-                                        if ($e->getCode() !== 1062 && !str_contains($e->getMessage(), 'Duplicate entry')) {
-                                            $db_create_err[] = $value . ' [Error: ' . $e->getMessage() . ']';
+                                    }
+
+                                    $value  = "SET NAMES '". mysqli_real_escape_string($db, $phpwcms['db_charset'])."'";
+                                    $value .= empty($phpwcms['db_collation']) ? '' : " COLLATE '".mysqli_real_escape_string($db, $phpwcms['db_collation'])."'";
+                                    try {
+                                        mysqli_query($db, $value);
+                                    } catch (Throwable $e) {}
+
+                                    $db_create_sql = explode(';', $sql_data);
+                                    foreach($db_create_sql as $key => $value) {
+
+                                        $value = trim($value);
+
+                                        if(empty($value)) {
                                             unset($db_create_sql[$key]);
+                                            continue;
+                                        }
+
+                                        if(!str_starts_with(strtoupper($value), 'INSERT')) {
+                                            $value .= ' DEFAULT';
+                                            $value .= ' CHARACTER SET '.$phpwcms['db_charset'];
+                                            $value .= ' COLLATE '.$phpwcms['db_collation'];
+                                        } else {
+                                            $value = preg_replace('/^INSERT\s+INTO\s+/i', 'INSERT IGNORE INTO ', $value);
+                                        }
+
+                                        // send sql query safely with exception handling
+                                        try {
+                                            if(!mysqli_query($db, $value)) {
+                                                $db_create_err[] = $value . ' [Error: ' . mysqli_error($db) . ']';
+                                                unset($db_create_sql[$key]);
+                                            }
+                                        } catch (Throwable $e) {
+                                            // Check if error is benign duplicate entry (code 1062)
+                                            if ($e->getCode() !== 1062 && !str_contains($e->getMessage(), 'Duplicate entry')) {
+                                                $db_create_err[] = $value . ' [Error: ' . $e->getMessage() . ']';
+                                                unset($db_create_sql[$key]);
+                                            }
                                         }
                                     }
                                 }
