@@ -1,6 +1,6 @@
 ---
 title: Template system
-description: Layout templates, page layouts, content part templates and how the chosen template resolves per request.
+description: Layout templates, page layouts, template sets with page layout presets, content part templates and how the chosen template resolves per request.
 sidebar_position: 1
 ---
 # Template system

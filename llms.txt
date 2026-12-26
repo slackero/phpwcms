@@ -10,6 +10,7 @@ phpwcms is crafted for speed, customizable architectures, and ease of use under 
 - [Articles & Content Parts](https://github.com/slackero/phpwcms): Articles reside within structure levels and are composed of modular content parts (text, HTML, images, galleries, multimedia, forms, custom modules).
 - [Replacement Tags](https://github.com/slackero/phpwcms): Dynamic frontend tags (e.g., `{CONTENT}`, `{NAV_LIST_UL}`, `{SITE}`) evaluated and rendered at runtime by the phpwcms core engine.
 - [Template System](https://github.com/slackero/phpwcms): Clean HTML/CSS templates with designated block markers, avoiding heavy template engine overhead while allowing full frontend layout freedom.
+- [Template Sets](https://github.com/slackero/phpwcms/blob/v2-dev/docs/templates/template-system.md): Self-contained framework template packages (Bootstrap 5/6, Tailwind CSS, UIkit, Bulma, Pico CSS, plain) with fallback content-part templates, bundled assets and setup-only full/left/right page layout presets.
 - [Frontend Render Scripts](https://github.com/slackero/phpwcms): PHP action hooks placed in `template/inc_script/frontend_render/` to manipulate or extend HTML output before delivery to the browser.
 - [Asset Management](https://github.com/slackero/phpwcms): Centralized file archive (`filearchive/`) with on-the-fly responsive image resizing and thumbnail generation via `img/cmsimage.php`.
 
