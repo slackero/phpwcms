@@ -126,6 +126,14 @@ Shipped sets:
 | `pico` | Pico CSS 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
 | `legacy` | none | Legacy fallback templates; existing rows without `set` resolve here. |
 
+### JavaScript and interactive templates
+
+- `bootstrap-5`: bundled `bootstrap.bundle.min.js` provides the data API used by the set: `data-bs-toggle="collapse"` (FAQ accordion, navbar toggler), `data-bs-toggle="tab"` (tabs template) and `data-bs-toggle="dropdown"` (navigation dropdowns via `template_default.php`).
+- `bootstrap-6`: bundled `bootstrap.bundle.min.js` provides `collapse`, `tab` and `menu` (`data-bs-toggle="menu"` for navigation dropdowns); the FAQ template uses native `<details>` and needs no JS.
+- `uikit`: bundled `uikit.min.js` and `uikit-icons.min.js` drive `uk-accordion`, `uk-navbar` and `uk-grid` attributes.
+- `bulma`, `pico`, `plain` and `tailwind`: no JS bundle; tabs and FAQ use native `<details>` and navigation is static markup.
+- Gallery/lightbox markup uses phpwcms core GLightbox (`rel="lightbox"`, `data-gallery`) loaded through `initSlimbox()`/`initGlightbox()`, not framework JS; `UIkit` does not use `uk-lightbox`. The news renderer initializes `initSlimbox()` for non-empty `[GALLERY]` output as well as for article image lightboxes.
+
 Except `legacy`, every shipped set carries a complete fallback template tree, including `faq.tmpl`, `felogin.tmpl`, `map.tmpl`, `recipe.tmpl`, print/PDF and newsletter wrappers, keeps the canonical `bs-row-container` `cpgroup_custom` key, and aligns `cnt23`/`cnt12` form markup via `$template_default['settings']['form_field_markup']` and `newsletter-align-*`. Every modern set also ships `presets.php` with `full` (content only), `left` (left sidebar `{LEFT}` plus content) and `right` (content plus right sidebar `{RIGHT}`) layout templates; `plain`, `pico` and `tailwind` style the sidebar grid in their `css/set.css` (`.site-layout-left` / `.site-layout-right`), while `bootstrap-5`, `bootstrap-6`, `bulma` and `uikit` use their framework grid classes. `legacy` has no `presets.php` and is not offered in setup. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting `bootstrap-5`; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides. `bootstrap-5` remains the default set.
 
 ## Template default overrides

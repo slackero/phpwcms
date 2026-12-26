@@ -3482,6 +3482,14 @@ Shipped sets:
 | `pico` | Pico CSS 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
 | `legacy` | none | Legacy fallback templates; existing rows without `set` resolve here. |
 
+### JavaScript and interactive templates
+
+- `bootstrap-5`: bundled `bootstrap.bundle.min.js` provides the data API used by the set: `data-bs-toggle="collapse"` (FAQ accordion, navbar toggler), `data-bs-toggle="tab"` (tabs template) and `data-bs-toggle="dropdown"` (navigation dropdowns via `template_default.php`).
+- `bootstrap-6`: bundled `bootstrap.bundle.min.js` provides `collapse`, `tab` and `menu` (`data-bs-toggle="menu"` for navigation dropdowns); the FAQ template uses native `<details>` and needs no JS.
+- `uikit`: bundled `uikit.min.js` and `uikit-icons.min.js` drive `uk-accordion`, `uk-navbar` and `uk-grid` attributes.
+- `bulma`, `pico`, `plain` and `tailwind`: no JS bundle; tabs and FAQ use native `<details>` and navigation is static markup.
+- Gallery/lightbox markup uses phpwcms core GLightbox (`rel="lightbox"`, `data-gallery`) loaded through `initSlimbox()`/`initGlightbox()`, not framework JS; `UIkit` does not use `uk-lightbox`. The news renderer initializes `initSlimbox()` for non-empty `[GALLERY]` output as well as for article image lightboxes.
+
 Except `legacy`, every shipped set carries a complete fallback template tree, including `faq.tmpl`, `felogin.tmpl`, `map.tmpl`, `recipe.tmpl`, print/PDF and newsletter wrappers, keeps the canonical `bs-row-container` `cpgroup_custom` key, and aligns `cnt23`/`cnt12` form markup via `$template_default['settings']['form_field_markup']` and `newsletter-align-*`. Every modern set also ships `presets.php` with `full` (content only), `left` (left sidebar `{LEFT}` plus content) and `right` (content plus right sidebar `{RIGHT}`) layout templates; `plain`, `pico` and `tailwind` style the sidebar grid in their `css/set.css` (`.site-layout-left` / `.site-layout-right`), while `bootstrap-5`, `bootstrap-6`, `bulma` and `uikit` use their framework grid classes. `legacy` has no `presets.php` and is not offered in setup. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting `bootstrap-5`; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides. `bootstrap-5` remains the default set.
 
 ## Template default overrides
@@ -5732,7 +5740,7 @@ The list compares against `cnt_ts_livedate` (live date, falling back to `cnt_cre
 | `[IMAGE_URL]`/`{IMAGE_URL}` `{IMAGE_URL_TARGET}` | Image link from `cnt_object['cnt_image']['link']` with target. |
 | `[URL]` `{URL}`, `{URL_TARGET}`, `[URL_TEXT]`/`{URL_TEXT}` | Record link (`cnt_object['cnt_link']` — numeric values become an `aid=` URL) and link text (`cnt_object['cnt_linktext']`). |
 | `{DATE:… lang=EN}` `{LIVEDATE:…}` `{KILLDATE:…}` `{SORTDATE:…}` | Change date (`cnt_changed`), live date, kill date, sort date. |
-| `[GALLERY]`/`{GALLERY}` with `{IMAGE_HASH}.{IMAGE_EXT}` `{IMAGE_ID}` `{IMAGE_NAME}` `{IMAGE_WIDTH}` `{IMAGE_HEIGHT}` `[CAPTION]` `[COPYRIGHT]` `[FIRST]` | Image gallery from the record's file list when gallery mode is on and the files are public images. |
+| `[GALLERY]`/`{GALLERY}` with `{IMAGE_HASH}.{IMAGE_EXT}` `{IMAGE_ID}` `{IMAGE_NAME}` `{IMAGE_WIDTH}` `{IMAGE_HEIGHT}` `[CAPTION]` `[COPYRIGHT]` `[FIRST]` | Image gallery from the record's file list when gallery mode is on and the files are public images; rendering a non-empty gallery calls `initSlimbox()` so GLightbox is loaded even without an article image lightbox. |
 | `[FILES]`/`{FILES}` | File list rendered through the files content part renderer (`cnt7.article.inc.php`) in a news context, using the settings' list/detail template. |
 | `[PAGINATE]`/`[PAGINATE_ELSE]`, `{PAGE_PREV}`/`[PAGE_PREV]`/`[PAGE_PREV_ELSE]`, `{PAGE_NEXT}`/`[PAGE_NEXT]`/`[PAGE_NEXT_ELSE]`, `{PAGE_CURRENT}` `{PAGE_TOTAL}`, `[PAGE_PERIOD]` | Pagination: filled only when pagination is on and in list mode; `PAGE_PERIOD` shows the bucketed day/week/month/year value on date bases. |
 | `[ATTR_CLASS]`/`{ATTR_CLASS}`, `[ATTR_ID]`/`{ATTR_ID}`, `[TITLE]` `{TITLE}`, `[SUBTITLE]` `{SUBTITLE}` | Content part wrapper class/id and title/subtitle; `[NEWS_ENTRIES]` holds the assembled entries. |
