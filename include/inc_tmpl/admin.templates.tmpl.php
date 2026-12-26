@@ -15,6 +15,8 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
+require_once PHPWCMS_ROOT.'/include/inc_lib/template_sets.inc.php';
+
 initAceEditor();
 
 reset($phpwcms['js_lib']); // reset $phpwcms['js_lib'] to get first element as default
@@ -42,6 +44,7 @@ $template = [
     'feloginurl' => '',
     'jslib' => key($phpwcms['js_lib']), // take the most current
     'jslibload' => 0,
+    'set' => 'legacy',
     'frontendjs' => 0,
     'googleapi' => 1,
     'onepage' => 0,
@@ -233,6 +236,7 @@ if(!isset($_GET["s"])) {
         $template["overwrite"] = clean_slweg($_POST["template_overwrite"] ?? '');
         $template['jslib'] = clean_slweg($_POST["template_jslib"] ?? '');
         $template['jslibload'] = empty($_POST["template_jslibload"]) ? 0 : 1;
+        $template['set'] = phpwcms_template_set_configured(clean_slweg($_POST['template_set'] ?? ''));
         $template['frontendjs'] = empty($_POST["template_frontendjs"]) ? 0 : 1;
         $template['googleapi'] = empty($_POST["template_googleapi"]) ? 0 : 1;
         $template['onepage'] = empty($_POST["template_onepage"]) ? 0 : 1;
@@ -406,6 +410,12 @@ if(!isset($_GET["s"])) {
         }
     }
 
+    if (empty($template['id'])) {
+        $template['set'] = phpwcms_template_set_default_slug();
+    } else {
+        $template['set'] = phpwcms_template_set_editor_value($template['set'] ?? null);
+    }
+
     // show form
     ?>
     <script type="text/javascript">
@@ -507,6 +517,22 @@ if(!isset($_GET["s"])) {
                                     echo $BL['be_admin_tmpl_nolayout'] . ' (<a href="phpwcms.php?do=admin&p=8&s=0">' . $BL['be_admin_page_add'] . '</a>)';
                                 }
                                 ?>
+                            </div>
+                        </div>
+
+                        <div class="form-group row g-2 align-items-center">
+                            <label for="template_set" class="col-sm-2 col-form-label text-end"><?php echo $BL['be_admin_tmpl_set'] ?></label>
+                            <div class="col-sm-5">
+                                <select name="template_set" class="form-select form-select-sm" id="template_set">
+                                    <?php
+                                    $current_set = $template['set'] ?? 'legacy';
+                                    foreach (phpwcms_template_set_options() as $set_slug => $set_manifest) {
+                                        $set_description = phpwcms_template_set_description($set_manifest);
+                                        $set_title = $set_description !== '' ? ' title="' . html($set_description) . '"' : '';
+                                        echo '<option value="' . html($set_slug) . '"' . $set_title . ($set_slug === $current_set ? ' selected="selected"' : '') . '>' . html(phpwcms_template_set_label($set_manifest)) . '</option>';
+                                    }
+                                    ?>
+                                </select>
                             </div>
                         </div>
 

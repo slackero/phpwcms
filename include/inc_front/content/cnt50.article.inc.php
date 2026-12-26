@@ -15,18 +15,17 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
 // Content Type Reference
 
 $content['reference'] = unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
-if(empty($content['reference']["tmpl"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/reference.tmpl')) {
+if(empty($content['reference']["tmpl"]) && ($set_fallback_reference = phpwcms_template_set_file('reference.tmpl')) !== '') {
 
-	$content['reference']["tmpl"] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/reference.tmpl') );
+	$content['reference']["tmpl"] = render_device( @file_get_contents($set_fallback_reference) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/reference/'.$content['reference']["tmpl"])) {
+} elseif(!empty($content['reference']["tmpl"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('reference', $content['reference']["tmpl"])) !== '') {
 
-	$content['reference']["tmpl"] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/reference/'.$content['reference']["tmpl"]) );
+	$content['reference']["tmpl"] = render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

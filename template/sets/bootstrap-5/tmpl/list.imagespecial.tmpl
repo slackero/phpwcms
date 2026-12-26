@@ -1,0 +1,67 @@
+<!--IMAGE_SETTINGS_START//-->
+; this is formatted like WIN.INI
+; please: do not use comments for value lines
+; settings will overwrite CP settings
+;width		= 100
+;height		= 100
+;width_zoom	= 600
+;height_zoom	= 600
+;col			= 1
+;space		= 10
+;zoom		= 1
+;lightbox	= 1
+;nocaption	= 0
+; 0 = no center, 1 = horizontal/vertical, 2 = horizontal, 3 = vertical
+;center		= 2
+;crop		= 0
+;crop_zoom	= 0
+;fx1			= 0
+;fx2			= 0
+;fx3			= 0
+; InfoText render: plain, html, markdown, textile
+text_render	= plain
+<!--IMAGE_SETTINGS_END//-->
+
+<!--IMAGES_HEADER_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="h4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="h6 text-muted mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="mb-3">{TEXT}</div>[/TEXT]
+
+<div class="images images-listmode row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="images{ID}">
+<!--IMAGES_HEADER_END//-->
+
+
+<!--IMAGES_ENTRY_START//-->
+	<div class="col imageEntry[FIRST] first[/FIRST][LAST] last[/LAST][ROW] row{ROW}[/ROW]" id="img{IMGID}">
+		<div class="card h-100 border-0 shadow-sm">
+			<div class="card-img-top overflow-hidden">{IMAGE}</div>
+			<div class="card-body">
+				[CAPTION]<p class="card-text small text-muted mb-2">{CAPTION}</p>[/CAPTION][CAPTION_ELSE]<p class="card-text small text-muted mb-2">{IMGNAME}</p>[/CAPTION_ELSE]
+				[INFOTEXT]<div class="card-text mb-2">{INFOTEXT}</div>[/INFOTEXT]
+				[URL]<a href="{URL}"[URL_TARGET] target="{URL_TARGET}"[/URL_TARGET] class="btn btn-sm btn-outline-primary">more &raquo;</a>[/URL]
+			</div>
+		</div>
+	</div>
+<!--IMAGES_ENTRY_END//-->
+
+
+<!--IMAGES_ENTRY_SPACER_START//-->
+
+	<!-- space between images {SPACE}px -->
+
+<!--IMAGES_ENTRY_SPACER_END//-->
+
+
+<!--IMAGES_ROW_SPACER_START//-->
+
+	<!-- space between image rows {SPACE}px -->
+
+<!--IMAGES_ROW_SPACER_END//-->
+
+
+<!--IMAGES_FOOTER_START//-->
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--IMAGES_FOOTER_END//-->

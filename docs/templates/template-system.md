@@ -13,7 +13,8 @@ phpwcms separates layout from content with three independent pieces. You edit th
 | ----- | ---------- | -------- | ------------- |
 | **Page layout** | Admin &rarr; Page layout (`p=8`) | `phpwcms_pagelayout` (serialized in `pagelayout_var`) | only through template sections, see below |
 | **Layout template** | Admin &rarr; Templates (`p=11`) | `phpwcms_template` (serialized in `template_var`) | `template/inc_settings/template_default/` overrides |
-| **Content part template** | selected per content part | filename stored in `acontent_template` | `template/inc_cntpart/<type>/`, then `template/inc_default/` |
+| **Template set** | selected in the layout template | `set` in `template_var` | `template/sets/<slug>/`, then legacy `template/sets/legacy/` |
+| **Content part template** | selected per content part | filename stored in `acontent_template` | `template/inc_cntpart/<type>/`, then the active template set |
 
 ## Layout template versus page layout
 
@@ -41,13 +42,16 @@ The chosen template references a page layout by ID (`template_layout`). If the t
 
 ### Which content part template is used
 
-Each content part renderer follows the same three-step chain:
+Each content part renderer follows the same chain:
 
-1. The template filename selected in the content part form (`acontent_template`) — loaded from `template/inc_cntpart/<type>/<name>.tmpl` when it exists.
-2. The type's default template `template/inc_default/<name>.tmpl` when no template was selected.
-3. A hard-coded minimal markup inside the renderer itself, when neither file exists.
+1. Selected template (`acontent_template`): unqualified `template/inc_cntpart/<type>/<name>.tmpl` site file wins, then active set `custom/cntpart/<type>/<name>.tmpl`; set-qualified `<set>:<name>` resolves the named set's `custom/cntpart/`.
+2. Active set fallback `custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`.
+3. Legacy fallback `sets/legacy/custom/tmpl/<name>.tmpl`, then `sets/legacy/tmpl/<name>.tmpl`.
+4. Hard-coded minimal markup inside the renderer, when none exists.
 
-Example from the text-with-image renderer `cnt1.article.inc.php`: `inc_default/imagetext.tmpl` &rarr; `inc_cntpart/imagetext/<selected>` &rarr; inline fallback. Type 29 (image div) additionally picks `list.images.tmpl` when the content part runs in list mode. Image special (31) picks `list.imagespecial.tmpl` accordingly.
+`template/inc_default/` is removed from the shipped tree. Leftover old `template/inc_default/*.tmpl` files are ignored by the resolver; updates migrate customized old copies to `template/sets/legacy/custom/tmpl/`. The backend dashboard template lives at `template/startup.php`.
+
+Example from the text-with-image renderer `cnt1.article.inc.php`: selected `inc_cntpart/imagetext/<name>` or set `custom/cntpart/imagetext/<name>` &rarr; active set `tmpl/imagetext.tmpl` &rarr; legacy fallback &rarr; inline fallback. Type 29 (image div) additionally picks `list.images.tmpl` when the content part runs in list mode. Image special (31) picks `list.imagespecial.tmpl` accordingly.
 
 Content part templates may carry `<!--SECTION_NAME_START//-->…<!--SECTION_NAME_END//-->` blocks that the renderer reads with `get_tmpl_section()`; unneeded sections are stripped with `replace_tmpl_section()`.
 
@@ -69,14 +73,55 @@ Custom blocks use the lowercase block name as directory (`<customblock>_file`). 
 
 > **Note:** Serialized templates that still hold a single CSS string (very old rows) are normalized to an array at load time.
 
+## Template sets
+
+A template set packages the fallback templates, `$template_default` overrides and framework assets for one CSS framework. Sets live in self-contained directories under `template/sets/<slug>/`:
+
+```text
+template/sets/bootstrap-5/
+  set.php                 # manifest: label, CSS/JS assets, default flag
+  template_default.php    # optional $template_default overrides
+  tmpl/                   # fallback templates (<type>.tmpl names)
+  css/                    # set-local CSS
+  js/                     # set-local JS
+  img/                    # set-local images
+  vendor/                 # bundled framework files and licenses
+  module/                 # optional module template overrides
+    shop/en.html
+    calendar/calendar.tmpl
+    glossary/default/default.tmpl
+  custom/                 # optional set overlay (shipped examples/extras)
+    template_default.php
+    tmpl/<name>.tmpl
+    cntpart/<type>/<file>.tmpl
+    settings/template_default/<file>.php
+    module/<module>/<file>
+```
+
+Set overlay resolution: `custom/` beats the set's base directory for `tmpl/`, `module/` and `settings/template_default/`; `cntpart/` lives only under `custom/cntpart/` (set-provided selectable examples). Site directories (`template/inc_cntpart/`, `template/inc_settings/template_default/`) win over set files, so user customizations stay outside sets and survive set updates.
+
+- Content part template: site `template/inc_cntpart/<type>/<file>` → active set `custom/cntpart/<type>/<file>` → fallback chain. Backend dropdown values for set-provided templates are prefixed `<set>:<file>` so selection is unambiguous across installed sets.
+- Settings overwrite: site `template/inc_settings/template_default/<file>` → active set `custom/settings/template_default/<file>` → active set `settings/template_default/<file>` → set defaults; set-provided settings choices use `<set>:<file>` too.
+- Fallback template: active set `custom/tmpl/<name>` → active set `tmpl/<name>` → legacy set `custom/tmpl/` → legacy `tmpl/`.
+- Set config: set `template_default.php` → set `custom/template_default.php` → template `overwrite` → `acat_overwrite`.
+
+`set.php` returns an array with `label` and optional `labels` (`locale => label`), `description`, `descriptions` (`locale => description`), `css`, `js`, `default`. Localized labels and descriptions stay inside the set definition; the backend selector picks the current backend language, then its base language, then falls back to `label`/`description`. Asset entries are set-relative paths to existing `.css`/`.js` files; external URLs, absolute paths and traversal are rejected. Sets are self-contained and must not depend on `template/lib/` or a CDN. `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets; its `print.tmpl`, `pdf.tmpl`, `subscribe.tmpl` and `unsubscribe.tmpl` are resolved through the set chain too.
+
+Module templates follow the same fallback idea: an explicitly selected module template wins, then an optional set override `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` (or legacy module path). Modules resolve through `phpwcms_template_set_module_file()`; shipped modules currently wired are Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). The Shop backend reads its `CONFIG` block from the module's `template/` directory because a content part can render under different layout-template sets; set overrides under `custom/module/shop/` or `module/shop/` must keep the same `CONFIG` section as the module template they replace.
+
+The layout template editor's **Template set** selector stores the slug in `template_var['set']` (form field `template_set`). Existing template rows without a value resolve to `legacy`; fresh installations seed `bootstrap-5`. The selected set applies to the whole layout template, including explicit content part templates and print/PDF output. Set assets are emitted before template CSS; templates can reference set-local files with `{SET}`, which resolves to `TEMPLATE_PATH . 'sets/<slug>/'` (empty for `legacy`). `tmpl/`, `module/`, `custom/` and the PHP manifest/config files are blocked by the shipped web server rules; `css/`, `js/`, `img/` and `vendor/` stay public.
+
+The shipped `bootstrap-5` set bundles Bootstrap 5.3 and Bootstrap Icons under its `vendor/` directory. Its fallback templates preserve existing renderer class names where the renderer contract requires them, and `css/set.css` supplies Bootstrap 5 baseline styles for legacy classes such as guestbook inputs, tabs, search results and news pagination. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting the set; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides.
+
 ## Template default overrides
 
-Two file based override layers can rewrite `$template_default` values (classes, date formats, attributes, tracking snippets, custom fields):
+Three file based override layers can rewrite `$template_default` values (classes, date formats, attributes, tracking snippets, custom fields):
 
-1. The template's `overwrite` select — a file inside `template/inc_settings/template_default/` (`block['overwrite']`).
-2. The structure level's overwrite file (`acat_overwrite`), applied after the template one.
+1. The active template set's `template_default.php`, then its `custom/template_default.php` (after built-in defaults, before template overrides).
+2. The template's `overwrite` select — a file inside `template/inc_settings/template_default/` (`block['overwrite']`).
+3. The structure level's overwrite file (`acat_overwrite`), applied after the template one.
 
-Both are filtered against `..` (no path traversal) and included as plain PHP. The template editor lists all `*.php` files in that directory (see [template editor](template-editor.md)).
+All are filtered against `..` (no path traversal) and included as plain PHP. The template editor lists all `*.php` files in that directory (see [template editor](template-editor.md)).
 
 ## Multi-device rendering with render_device
 
@@ -104,12 +149,13 @@ The template editor offers a **onepage** switch (`block['onepage']`). It defines
 
 ## CSS and JavaScript collection
 
-The frontend collects styles and scripts from four sources, all rendered into the page head (or before `</body>` when `$phpwcms['js_in_body']` is on, see [page rendering](../frontend/page-rendering.md)):
+The frontend collects styles and scripts from five sources, all rendered into the page head (or before `</body>` when `$phpwcms['js_in_body']` is on, see [page rendering](../frontend/page-rendering.md)):
 
-1. **Template CSS field** — multi-select of files from `template/inc_css/`; each becomes a `<link rel="stylesheet">` pointing at `TEMPLATE_PATH` + `inc_css/<file>`.
-2. **htmlhead block** — free markup the administrator maintains in the template editor; rendered verbatim into `<head>`.
-3. **`<!-- JS: … -->` / `<!-- CSS: … -->` comments** — anywhere in the page markup; registered via `renderHeadJS()`/`renderHeadCSS()`, detailed in [assets and libs](assets-and-libs.md).
-4. **`$block['custom_htmlhead']`** — array entries appended by renderers and frontend scripts (metas, scripts, links). Scripts without the `head_` key prefix can be moved above the closing body tag by `js_in_body`.
+1. **Template set assets** — CSS/JS listed in the active set's `set.php`, emitted before template CSS in manifest order. They stay in `<head>` even with `js_in_body`.
+2. **Template CSS field** — multi-select of files from `template/inc_css/`; each becomes a `<link rel="stylesheet">` pointing at `TEMPLATE_PATH` + `inc_css/<file>`.
+3. **htmlhead block** — free markup the administrator maintains in the template editor; rendered verbatim into `<head>`.
+4. **`<!-- JS: … -->` / `<!-- CSS: … -->` comments** — anywhere in the page markup; registered via `renderHeadJS()`/`renderHeadCSS()`, detailed in [assets and libs](assets-and-libs.md).
+5. **`$block['custom_htmlhead']`** — array entries appended by renderers and frontend scripts (metas, scripts, links). Scripts without the `head_` key prefix can be moved above the closing body tag by `js_in_body`.
 
 The JavaScript library itself is chosen per template (`template_jslib`); the wrapper file `include/inc_front/lib/js.<lib>.inc.php` then registers the actual `<script>` tags. When no valid library is selected, the fallback `jquery-3.8-migrate` wrapper applies. `$block['jslibload']` loads the library on every page, `$block['googleapi']` allows CDN URLs (`PHPWCMS_USE_CDN`), and `$block['frontendjs']` always loads `template/inc_js/frontend.js`.
 
@@ -117,5 +163,5 @@ The JavaScript library itself is chosen per template (`template_jslib`); the wra
 
 - [Layout tags](layout-tags.md) — every tag a layout template understands
 - [Template editor](template-editor.md) — the backend forms behind `phpwcms_template` and `phpwcms_pagelayout`
-- [Default templates](default-templates.md) — the files in `template/inc_default/`
+- [Default templates](default-templates.md) — the legacy set in `template/sets/legacy/tmpl/` and the module templates
 - [Assets and libs](assets-and-libs.md) — what ships under `template/lib/` and how it loads

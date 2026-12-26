@@ -23,21 +23,21 @@ $image = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 $crow['acontent_template_listmode'] = empty($crow['acontent_template_listmode']) ? false : true;
 
 // get template
-if($crow['acontent_template_listmode'] && empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/list.images.tmpl')) {
+if($crow['acontent_template_listmode'] && empty($crow["acontent_template"]) && ($set_fallback_list_images = phpwcms_template_set_file('list.images.tmpl')) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/list.images.tmpl') );
+    $image['template'] = render_device( @file_get_contents($set_fallback_list_images) );
 
-} elseif(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/images.tmpl')) {
+} elseif(empty($crow["acontent_template"]) && ($set_fallback_images = phpwcms_template_set_file('images.tmpl')) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/images.tmpl') );
+    $image['template'] = render_device( @file_get_contents($set_fallback_images) );
 
-} elseif($crow['acontent_template_listmode'] && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/images/list.'.$crow["acontent_template"])) {
+} elseif($crow['acontent_template_listmode'] && !empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('images', 'list.' . $crow["acontent_template"])) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/images/list.'.$crow["acontent_template"]) );
+    $image['template'] = render_device( @file_get_contents($cntpart_tmpl) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/images/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('images', $crow["acontent_template"])) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/images/'.$crow["acontent_template"]) );
+    $image['template'] = render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

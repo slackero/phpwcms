@@ -15,7 +15,7 @@ assert(phpwcms_update::isSkipped('.htaccess') === true);
 assert(phpwcms_update::isSkipped('robots.txt') === true);
 assert(phpwcms_update::isSkipped('setup/index.php') === true, 'setup must be skipped');
 assert(phpwcms_update::isSkipped('include/inc_lib/revision/revision.php') === false);
-assert(phpwcms_update::isSkipped('template/inc_default/startup.php') === false, 'template is applied');
+assert(phpwcms_update::isSkipped('template/startup.php') === false, 'template is applied');
 
 // 2. version compare
 assert(phpwcms_update::MIN_SUPPORTED_VERSION === '2.0.0');

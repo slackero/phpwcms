@@ -20,7 +20,7 @@ Displays source code as source code: the stored text is escaped and, unless the 
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else `template/inc_default/code.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else `template/sets/legacy/tmpl/code.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -28,7 +28,7 @@ Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else
 [CODE]<code>{CODE}</code>[/CODE]
 ```
 
-The shipped default `template/inc_default/code.tmpl` wraps the code in `<pre>` instead:
+The shipped default `template/sets/legacy/tmpl/code.tmpl` wraps the code in `<pre>` instead:
 
 ```html
 [CODE]<pre>{CODE}</pre>[/CODE]

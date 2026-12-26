@@ -589,7 +589,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
                 $do = 'default';
                 $p = 0;
                 include PHPWCMS_ROOT.'/include/inc_tmpl/be_start.tmpl.php';
-                include PHPWCMS_TEMPLATE.'inc_default/startup.php';
+                include PHPWCMS_TEMPLATE.'startup.php';
                 $phpwcms['be_parse_lang_process'] = true;
             } else {
                 switch ($p) {
@@ -791,7 +791,7 @@ $BE['HEADER']['phpwcms.js'] = getJavaScriptSourceLink('include/inc_js/phpwcms.mi
       // start
       default:
           include PHPWCMS_ROOT.'/include/inc_tmpl/be_start.tmpl.php';
-          include PHPWCMS_TEMPLATE.'inc_default/startup.php';
+          include PHPWCMS_TEMPLATE.'startup.php';
           $phpwcms['be_parse_lang_process'] = true;
 
     }

@@ -62,19 +62,22 @@ if( $_shop_load_cat !== false || $_shop_load_list !== false || $_shop_load_order
     );
 
     // content part template override wins over the global shop template
-    if(!empty($phpwcms['shop_cp_template']) && is_file($phpwcms['modules']['shop']['path'].'template/'.$phpwcms['shop_cp_template'])) {
-
-        $_tmpl['source'] = @file_get_contents($phpwcms['modules']['shop']['path'].'template/'.$phpwcms['shop_cp_template']);
-
-    // Check against language specific shop template
-    } elseif(is_file($phpwcms['modules']['shop']['path'].'template/'.$phpwcms['default_lang'].'.html')) {
-
-        $_tmpl['source'] = @file_get_contents($phpwcms['modules']['shop']['path'].'template/'.$phpwcms['default_lang'].'.html');
-
-    } else {
-
-        $_tmpl['source'] = @file_get_contents($phpwcms['modules']['shop']['path'].'template/default.html');
-
+    $shop_template_dir = $phpwcms['modules']['shop']['path'].'template/';
+    $shop_template_file = '';
+    if(!empty($phpwcms['shop_cp_template'])) {
+        $shop_template_file = phpwcms_template_file_path($shop_template_dir, $phpwcms['shop_cp_template']);
+        if($shop_template_file === '') {
+            $shop_template_file = phpwcms_template_set_module_file('shop', $phpwcms['shop_cp_template'], [$shop_template_dir]);
+        }
+    }
+    if($shop_template_file === '') {
+        $shop_template_file = phpwcms_template_set_module_file('shop', $phpwcms['default_lang'].'.html', [$shop_template_dir]);
+    }
+    if($shop_template_file === '') {
+        $shop_template_file = phpwcms_template_set_module_file('shop', 'default.html', [$shop_template_dir]);
+    }
+    if($shop_template_file !== '') {
+        $_tmpl['source'] = @file_get_contents($shop_template_file);
     }
 
     if($_tmpl['source']) {

@@ -7,9 +7,13 @@ sidebar_position: 5
 
 > Source: `template/lib/`, `include/inc_js/`, `include/inc_front/js.inc.php`, `include/inc_front/lib/js.jquery.default.php`, `include/build/build-css.js`, `include/build/build-js.js`
 
+## Template set assets
+
+A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files are blocked from web access by the shipped server rules. See [template sets](template-system.md#template-sets).
+
 ## template/lib/
 
-Libraries a template's markup or settings pull in. Everything under `template/lib/` belongs to the template distribution, not the core.
+Libraries a template's markup or settings pull in. Everything under `template/lib/` belongs to the template distribution, not the core; sets do not depend on it.
 
 | Directory | Purpose | Loaded by |
 | --------- | ------- | --------- |

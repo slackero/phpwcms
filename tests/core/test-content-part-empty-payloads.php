@@ -90,6 +90,12 @@ if (!function_exists('headline')) {
 if (!function_exists('render_cnt_template')) {
     function render_cnt_template($template, $key, $value) { return $value; }
 }
+if (!function_exists('phpwcms_template_set_file')) {
+    function phpwcms_template_set_file($name) { return ''; }
+}
+if (!function_exists('phpwcms_template_set_cntpart_file')) {
+    function phpwcms_template_set_cntpart_file($type, $name) { return ''; }
+}
 
 $render_cp10 = static function (string $form) use ($root): string {
     $crow = array(

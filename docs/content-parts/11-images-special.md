@@ -15,7 +15,7 @@ Global settings, top to bottom:
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/imagespecial/` (files starting with `list.` are hidden). Empty uses `template/inc_default/imagespecial.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/imagespecial/` (files starting with `list.` are hidden). Empty uses `template/sets/legacy/tmpl/imagespecial.tmpl`. |
 | Image alignment | select | Do not center | 0 none, 1 center h/v, 2 center horizontal, 3 center vertical; disabled without thumbnail size. |
 | Column / Image space | select 1–25 / number px | 1 / 0 (`imagegallery_default_*`) | Images per row and `{SPACE}` value. |
 | Thumbnail: Width / Height / Crop | number px, switch | `imagegallery_default_width` (490) / `imagegallery_default_height` (370) / off | Thumbnail size and crop. |
@@ -43,7 +43,7 @@ A WYSIWYG HTML editor (field `image_html`) sits below the entry list.
 
 ### Template selection
 
-List mode: `inc_default/list.imagespecial.tmpl` or `inc_cntpart/imagespecial/list.<selected>`; article page: `inc_default/imagespecial.tmpl` or `inc_cntpart/imagespecial/<selected>`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
+List mode: `sets/legacy/tmpl/list.imagespecial.tmpl` or `inc_cntpart/imagespecial/list.<selected>`; article page: `sets/legacy/tmpl/imagespecial.tmpl` or `inc_cntpart/imagespecial/<selected>`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
 
 ### IMAGE_SETTINGS
 

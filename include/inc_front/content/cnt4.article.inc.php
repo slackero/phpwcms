@@ -15,17 +15,15 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
-
 //bullet list
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/bulletlist.tmpl')) {
+if(empty($crow["acontent_template"]) && ($set_fallback_bulletlist = phpwcms_template_set_file('bulletlist.tmpl')) !== '') {
 
-	$crow["acontent_template"]	= render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/bulletlist.tmpl') );
+	$crow["acontent_template"]	= render_device( @file_get_contents($set_fallback_bulletlist) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/bulletlist/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('bulletlist', $crow["acontent_template"])) !== '') {
 
-	$crow["acontent_template"]	= render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/bulletlist/'.$crow["acontent_template"]) );
+	$crow["acontent_template"]	= render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

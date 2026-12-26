@@ -490,6 +490,18 @@ Behavior:
 - Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r568 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
 
+## Template set upgrade
+
+Legacy fallback templates moved from `template/inc_default/*.tmpl` to the physical legacy set `template/sets/legacy/tmpl/`. The in-app updater and `setup/upgrade.php` preserve customized old files during that move:
+
+- A file whose current hash differs from the previous `.update-manifest` entry is copied to `template/sets/legacy/custom/tmpl/<name>.tmpl` before the old copy is removed. When no previous `.update-manifest` exists, files identical to the new shipped `template/sets/legacy/tmpl/<name>.tmpl` are removed cleanly while any differing files are preserved in `template/sets/legacy/custom/tmpl/` — review those copied files after upgrading so unmodified older defaults do not shadow future shipped legacy updates. If the destination already exists with different content, neither file is overwritten: the conflicting old source stays in `template/inc_default/` for manual resolution.
+- Unmodified old files are removed; the new legacy set templates ship in the release.
+- After migration, both updaters remove the old `template/inc_default/` directory when it is empty, including a stale `.htaccess` protector; leftover conflict files keep the directory in place.
+- Site customizations under `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and keep precedence over set files.
+- Template rows without a `set` value keep resolving to `legacy`; select `bootstrap-5` or another set in the template editor when wanted.
+- `template/inc_default/startup.php` moved to `template/startup.php`; the old directory is removed. The updater backs up the old file before removing it and writes the new path from the release.
+- Manual archive upgrades: copy any customized `template/inc_default/*.tmpl` files to `template/sets/legacy/custom/tmpl/` and move any custom dashboard markup from `template/inc_default/startup.php` to `template/startup.php` before removing the old directory.
+
 ## Manual upgrade
 
 1. Back up the database **and** the protected files (`conf.inc.php`, the installation-owned config files `conf.indexpage.inc.php`, `conf.template_default.inc.php`, `feeds.ini.php`, `sitemap.custom.ini`, `sitemap.custom.php`, `iptc.inc.php`, `template/`, `filearchive/`, `content/images/`, `<storage_path>/tmp/`) and store both copies off the web server — nothing in this path does it for you.
@@ -1512,11 +1524,11 @@ Article, content-part, visibility, alias and structure writes additionally follo
 
 ## Dashboard
 
-> Source: `include/inc_tmpl/be_start.tmpl.php`, plus `template/inc_default/startup.php`
+> Source: `include/inc_tmpl/be_start.tmpl.php`, plus `template/startup.php`
 
 The dashboard (`phpwcms.php` without parameters) lists two tables: the most recently edited articles and the most recently edited [content parts](../general/concepts.md#the-content-hierarchy). For both, the top drop-down chooses the row count — 5 to 150 or all — and the value is stored in the `homeMaxArticles` / `homeMaxCntParts` cookies for one year. A hidden content type filter (`homeCntType`) narrows the content part list. Both lists offer a visibility toggle (eye icon) and an edit link per row; non-admin users only ever see their own articles here.
 
-The installation's own `template/inc_default/startup.php` renders additional dashboard widgets and can be customized per template.
+The installation's own `template/startup.php` renders additional dashboard widgets and can be customized per template.
 
 ## Header search
 
@@ -2037,7 +2049,7 @@ A category holding exactly one article shows the article directly and sets `$con
 ## 7. Layout assembly
 
 - Normal mode (`layout_render` 0/1/2 of the [page layout](../templates/template-editor.md#page-layout-editor-p8)): table markup (`get_table_block()`), div markup, or the raw `maintext` — the custom mode.
-- Print/PDF mode: `template/inc_default/print.tmpl` or `pdf.tmpl` wraps the maintext.
+- Print/PDF mode: `template/sets/legacy/tmpl/print.tmpl` or `pdf.tmpl` wraps the maintext.
 
 `{CONTENT}` is replaced, custom blocks render with `[BLOCK]`/`[BLOCK_ELSE]`, content part tab placeholders `<!-- <tabid> -->` fill, list-mode sections resolve, and `render_device()` applies its first pass.
 
@@ -2324,7 +2336,7 @@ The feed SQL selects articles that are active, not deleted and not flagged `arti
 Content part 22 pulls an *external* feed into the page:
 
 - `rssurl` — the feed URL, parsed with the SimplePie based `rss_obj`.
-- Template: selected file from `template/inc_cntpart/rssfeed/`, default `template/inc_default/rssfeed.tmpl`, hard-coded `<li>` markup as last fallback. Tags: `[RSSFEED]` wrapper with `[TITLE]`, `[SUBTITLE]`, `[ATTR_CLASS]`, `[ATTR_ID]`, `{ITEMS}`, `{FEEDINFO}`, `[LINK]`; per item `[ITEM]` loop with `LINK`, `TITLE`, `DESCRIPTION`, `CONTENT`, `AUTHOR`, `IMAGE`; the feed info header carries `IMAGE`, `TITLE`, `DESCRIPTION` and `{DIVIDER}`.
+- Template: selected file from `template/inc_cntpart/rssfeed/`, default `template/sets/legacy/tmpl/rssfeed.tmpl`, hard-coded `<li>` markup as last fallback. Tags: `[RSSFEED]` wrapper with `[TITLE]`, `[SUBTITLE]`, `[ATTR_CLASS]`, `[ATTR_ID]`, `{ITEMS}`, `{FEEDINFO}`, `[LINK]`; per item `[ITEM]` loop with `LINK`, `TITLE`, `DESCRIPTION`, `CONTENT`, `AUTHOR`, `IMAGE`; the feed info header carries `IMAGE`, `TITLE`, `DESCRIPTION` and `{DIVIDER}`.
 - `timeout` — cache seconds (default 3600), files under `content/rss/`; `cacheoff` disables caching.
 - `item` — maximum item count.
 
@@ -2348,7 +2360,7 @@ Replacement tags are `{NAME}` or `{NAME:parameter}` markers that the frontend re
 Everything the renderer produces ends up in one assembled string (`$content['all']` in `content.func.inc.php`), and the replacement cascade runs once over that string. Tags therefore work wherever you can write template text:
 
 - **Layout templates** — the page skeleton managed in the admin panel.
-- **Content part templates** — `template/inc_cntpart/**` and the defaults in `template/inc_default/`.
+- **Content part templates** — `template/inc_cntpart/**` and the defaults in `template/sets/legacy/tmpl/`.
 - **Admin header/footer code of a template** — the `HEADER` and `FOOTER` block fields stored in the template record.
 - **Custom blocks** — additional blocks a layout template defines.
 - **Structure level and article fields** — for example level keywords or a custom canonical value.
@@ -2670,7 +2682,7 @@ Access control applies: content parts where `acontent_granted` denies the curren
 
 ## Output
 
-AS output comes from `list_articles_summary()`. The default template reads `template/inc_default/article_summary_list.tmpl`; the mode block may name another one. The template fields:
+AS output comes from `list_articles_summary()`. The default template reads `template/sets/legacy/tmpl/article_summary_list.tmpl`; the mode block may name another one. The template fields:
 
 | Field | Content |
 | ----- | ------- |
@@ -2757,7 +2769,7 @@ Sections follow the guard pattern of `render_cnt_template()`: `[AUTHOR]…[/AUTH
 
 ## Article summary template fields
 
-The article detail renders through `template/inc_default/article_summary.tmpl` or a custom `template/inc_cntpart/articlesummary/article/` template. The detail renderer fills:
+The article detail renders through `template/sets/legacy/tmpl/article_summary.tmpl` or a custom `template/inc_cntpart/articlesummary/article/` template. The detail renderer fills:
 
 | Field | Content |
 | ----- | ------- |
@@ -2813,13 +2825,13 @@ Content part pagination turns one article into several pages: each content part 
 [CP_PAGINATE_MENU:menu parameters]
 ```
 
-Place them inside the article summary template (`template/inc_default/article_summary.tmpl`, a custom `template/inc_cntpart/articlesummary/article/` template, or the paginate variant in `articlesummary/article/paginate/`). Guard them with the matching bracket sections, for example `[CP_PAGINATE_PREV]…{CP_PAGINATE_PREV}…[/CP_PAGINATE_PREV]`, so markup disappears when a direction does not exist.
+Place them inside the article summary template (`template/sets/legacy/tmpl/article_summary.tmpl`, a custom `template/inc_cntpart/articlesummary/article/` template, or the paginate variant in `articlesummary/article/paginate/`). Guard them with the matching bracket sections, for example `[CP_PAGINATE_PREV]…{CP_PAGINATE_PREV}…[/CP_PAGINATE_PREV]`, so markup disappears when a direction does not exist.
 
 ## How pages are collected
 
 For each content part the backend stores a paginate page number (`acontent_paginate_page`) and an optional title (`acontent_paginate_title`). Page `0` and page `1` are the same page; content parts without a pager belong to it. The renderer collects distinct pages only from content parts in the `CONTENT` block that are visible and within their live/kill window. The requested page arrives as the part after the first dash of `aid`, so `/index.php?aid=12-2` shows page 2 of article 12.
 
-While a page greater than 1 is shown, the article summary template falls back to the paginate variant when one exists — `template/inc_cntpart/articlesummary/article/paginate/<selected template>`, `template/inc_default/article_summary_paginate.tmpl`, else a built in fallback with previous/next/number links.
+While a page greater than 1 is shown, the article summary template falls back to the paginate variant when one exists — `template/inc_cntpart/articlesummary/article/paginate/<selected template>`, `template/sets/legacy/tmpl/article_summary_paginate.tmpl`, else a built in fallback with previous/next/number links.
 
 ## Tags
 
@@ -3342,7 +3354,8 @@ phpwcms separates layout from content with three independent pieces. You edit th
 | ----- | ---------- | -------- | ------------- |
 | **Page layout** | Admin &rarr; Page layout (`p=8`) | `phpwcms_pagelayout` (serialized in `pagelayout_var`) | only through template sections, see below |
 | **Layout template** | Admin &rarr; Templates (`p=11`) | `phpwcms_template` (serialized in `template_var`) | `template/inc_settings/template_default/` overrides |
-| **Content part template** | selected per content part | filename stored in `acontent_template` | `template/inc_cntpart/<type>/`, then `template/inc_default/` |
+| **Template set** | selected in the layout template | `set` in `template_var` | `template/sets/<slug>/`, then legacy `template/sets/legacy/` |
+| **Content part template** | selected per content part | filename stored in `acontent_template` | `template/inc_cntpart/<type>/`, then the active template set |
 
 ## Layout template versus page layout
 
@@ -3370,13 +3383,16 @@ The chosen template references a page layout by ID (`template_layout`). If the t
 
 ### Which content part template is used
 
-Each content part renderer follows the same three-step chain:
+Each content part renderer follows the same chain:
 
-1. The template filename selected in the content part form (`acontent_template`) — loaded from `template/inc_cntpart/<type>/<name>.tmpl` when it exists.
-2. The type's default template `template/inc_default/<name>.tmpl` when no template was selected.
-3. A hard-coded minimal markup inside the renderer itself, when neither file exists.
+1. Selected template (`acontent_template`): unqualified `template/inc_cntpart/<type>/<name>.tmpl` site file wins, then active set `custom/cntpart/<type>/<name>.tmpl`; set-qualified `<set>:<name>` resolves the named set's `custom/cntpart/`.
+2. Active set fallback `custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`.
+3. Legacy fallback `sets/legacy/custom/tmpl/<name>.tmpl`, then `sets/legacy/tmpl/<name>.tmpl`.
+4. Hard-coded minimal markup inside the renderer, when none exists.
 
-Example from the text-with-image renderer `cnt1.article.inc.php`: `inc_default/imagetext.tmpl` &rarr; `inc_cntpart/imagetext/<selected>` &rarr; inline fallback. Type 29 (image div) additionally picks `list.images.tmpl` when the content part runs in list mode. Image special (31) picks `list.imagespecial.tmpl` accordingly.
+`template/inc_default/` is removed from the shipped tree. Leftover old `template/inc_default/*.tmpl` files are ignored by the resolver; updates migrate customized old copies to `template/sets/legacy/custom/tmpl/`. The backend dashboard template lives at `template/startup.php`.
+
+Example from the text-with-image renderer `cnt1.article.inc.php`: selected `inc_cntpart/imagetext/<name>` or set `custom/cntpart/imagetext/<name>` &rarr; active set `tmpl/imagetext.tmpl` &rarr; legacy fallback &rarr; inline fallback. Type 29 (image div) additionally picks `list.images.tmpl` when the content part runs in list mode. Image special (31) picks `list.imagespecial.tmpl` accordingly.
 
 Content part templates may carry `<!--SECTION_NAME_START//-->…<!--SECTION_NAME_END//-->` blocks that the renderer reads with `get_tmpl_section()`; unneeded sections are stripped with `replace_tmpl_section()`.
 
@@ -3398,14 +3414,55 @@ Custom blocks use the lowercase block name as directory (`<customblock>_file`). 
 
 > **Note:** Serialized templates that still hold a single CSS string (very old rows) are normalized to an array at load time.
 
+## Template sets
+
+A template set packages the fallback templates, `$template_default` overrides and framework assets for one CSS framework. Sets live in self-contained directories under `template/sets/<slug>/`:
+
+```text
+template/sets/bootstrap-5/
+  set.php                 # manifest: label, CSS/JS assets, default flag
+  template_default.php    # optional $template_default overrides
+  tmpl/                   # fallback templates (<type>.tmpl names)
+  css/                    # set-local CSS
+  js/                     # set-local JS
+  img/                    # set-local images
+  vendor/                 # bundled framework files and licenses
+  module/                 # optional module template overrides
+    shop/en.html
+    calendar/calendar.tmpl
+    glossary/default/default.tmpl
+  custom/                 # optional set overlay (shipped examples/extras)
+    template_default.php
+    tmpl/<name>.tmpl
+    cntpart/<type>/<file>.tmpl
+    settings/template_default/<file>.php
+    module/<module>/<file>
+```
+
+Set overlay resolution: `custom/` beats the set's base directory for `tmpl/`, `module/` and `settings/template_default/`; `cntpart/` lives only under `custom/cntpart/` (set-provided selectable examples). Site directories (`template/inc_cntpart/`, `template/inc_settings/template_default/`) win over set files, so user customizations stay outside sets and survive set updates.
+
+- Content part template: site `template/inc_cntpart/<type>/<file>` → active set `custom/cntpart/<type>/<file>` → fallback chain. Backend dropdown values for set-provided templates are prefixed `<set>:<file>` so selection is unambiguous across installed sets.
+- Settings overwrite: site `template/inc_settings/template_default/<file>` → active set `custom/settings/template_default/<file>` → active set `settings/template_default/<file>` → set defaults; set-provided settings choices use `<set>:<file>` too.
+- Fallback template: active set `custom/tmpl/<name>` → active set `tmpl/<name>` → legacy set `custom/tmpl/` → legacy `tmpl/`.
+- Set config: set `template_default.php` → set `custom/template_default.php` → template `overwrite` → `acat_overwrite`.
+
+`set.php` returns an array with `label` and optional `labels` (`locale => label`), `description`, `descriptions` (`locale => description`), `css`, `js`, `default`. Localized labels and descriptions stay inside the set definition; the backend selector picks the current backend language, then its base language, then falls back to `label`/`description`. Asset entries are set-relative paths to existing `.css`/`.js` files; external URLs, absolute paths and traversal are rejected. Sets are self-contained and must not depend on `template/lib/` or a CDN. `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets; its `print.tmpl`, `pdf.tmpl`, `subscribe.tmpl` and `unsubscribe.tmpl` are resolved through the set chain too.
+
+Module templates follow the same fallback idea: an explicitly selected module template wins, then an optional set override `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` (or legacy module path). Modules resolve through `phpwcms_template_set_module_file()`; shipped modules currently wired are Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). The Shop backend reads its `CONFIG` block from the module's `template/` directory because a content part can render under different layout-template sets; set overrides under `custom/module/shop/` or `module/shop/` must keep the same `CONFIG` section as the module template they replace.
+
+The layout template editor's **Template set** selector stores the slug in `template_var['set']` (form field `template_set`). Existing template rows without a value resolve to `legacy`; fresh installations seed `bootstrap-5`. The selected set applies to the whole layout template, including explicit content part templates and print/PDF output. Set assets are emitted before template CSS; templates can reference set-local files with `{SET}`, which resolves to `TEMPLATE_PATH . 'sets/<slug>/'` (empty for `legacy`). `tmpl/`, `module/`, `custom/` and the PHP manifest/config files are blocked by the shipped web server rules; `css/`, `js/`, `img/` and `vendor/` stay public.
+
+The shipped `bootstrap-5` set bundles Bootstrap 5.3 and Bootstrap Icons under its `vendor/` directory. Its fallback templates preserve existing renderer class names where the renderer contract requires them, and `css/set.css` supplies Bootstrap 5 baseline styles for legacy classes such as guestbook inputs, tabs, search results and news pagination. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting the set; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides.
+
 ## Template default overrides
 
-Two file based override layers can rewrite `$template_default` values (classes, date formats, attributes, tracking snippets, custom fields):
+Three file based override layers can rewrite `$template_default` values (classes, date formats, attributes, tracking snippets, custom fields):
 
-1. The template's `overwrite` select — a file inside `template/inc_settings/template_default/` (`block['overwrite']`).
-2. The structure level's overwrite file (`acat_overwrite`), applied after the template one.
+1. The active template set's `template_default.php`, then its `custom/template_default.php` (after built-in defaults, before template overrides).
+2. The template's `overwrite` select — a file inside `template/inc_settings/template_default/` (`block['overwrite']`).
+3. The structure level's overwrite file (`acat_overwrite`), applied after the template one.
 
-Both are filtered against `..` (no path traversal) and included as plain PHP. The template editor lists all `*.php` files in that directory (see [template editor](template-editor.md)).
+All are filtered against `..` (no path traversal) and included as plain PHP. The template editor lists all `*.php` files in that directory (see [template editor](template-editor.md)).
 
 ## Multi-device rendering with render_device
 
@@ -3433,12 +3490,13 @@ The template editor offers a **onepage** switch (`block['onepage']`). It defines
 
 ## CSS and JavaScript collection
 
-The frontend collects styles and scripts from four sources, all rendered into the page head (or before `</body>` when `$phpwcms['js_in_body']` is on, see [page rendering](../frontend/page-rendering.md)):
+The frontend collects styles and scripts from five sources, all rendered into the page head (or before `</body>` when `$phpwcms['js_in_body']` is on, see [page rendering](../frontend/page-rendering.md)):
 
-1. **Template CSS field** — multi-select of files from `template/inc_css/`; each becomes a `<link rel="stylesheet">` pointing at `TEMPLATE_PATH` + `inc_css/<file>`.
-2. **htmlhead block** — free markup the administrator maintains in the template editor; rendered verbatim into `<head>`.
-3. **`<!-- JS: … -->` / `<!-- CSS: … -->` comments** — anywhere in the page markup; registered via `renderHeadJS()`/`renderHeadCSS()`, detailed in [assets and libs](assets-and-libs.md).
-4. **`$block['custom_htmlhead']`** — array entries appended by renderers and frontend scripts (metas, scripts, links). Scripts without the `head_` key prefix can be moved above the closing body tag by `js_in_body`.
+1. **Template set assets** — CSS/JS listed in the active set's `set.php`, emitted before template CSS in manifest order. They stay in `<head>` even with `js_in_body`.
+2. **Template CSS field** — multi-select of files from `template/inc_css/`; each becomes a `<link rel="stylesheet">` pointing at `TEMPLATE_PATH` + `inc_css/<file>`.
+3. **htmlhead block** — free markup the administrator maintains in the template editor; rendered verbatim into `<head>`.
+4. **`<!-- JS: … -->` / `<!-- CSS: … -->` comments** — anywhere in the page markup; registered via `renderHeadJS()`/`renderHeadCSS()`, detailed in [assets and libs](assets-and-libs.md).
+5. **`$block['custom_htmlhead']`** — array entries appended by renderers and frontend scripts (metas, scripts, links). Scripts without the `head_` key prefix can be moved above the closing body tag by `js_in_body`.
 
 The JavaScript library itself is chosen per template (`template_jslib`); the wrapper file `include/inc_front/lib/js.<lib>.inc.php` then registers the actual `<script>` tags. When no valid library is selected, the fallback `jquery-3.8-migrate` wrapper applies. `$block['jslibload']` loads the library on every page, `$block['googleapi']` allows CDN URLs (`PHPWCMS_USE_CDN`), and `$block['frontendjs']` always loads `template/inc_js/frontend.js`.
 
@@ -3446,7 +3504,7 @@ The JavaScript library itself is chosen per template (`template_jslib`); the wra
 
 - [Layout tags](layout-tags.md) — every tag a layout template understands
 - [Template editor](template-editor.md) — the backend forms behind `phpwcms_template` and `phpwcms_pagelayout`
-- [Default templates](default-templates.md) — the files in `template/inc_default/`
+- [Default templates](default-templates.md) — the legacy set in `template/sets/legacy/tmpl/` and the module templates
 - [Assets and libs](assets-and-libs.md) — what ships under `template/lib/` and how it loads
 
 ---
@@ -3569,7 +3627,7 @@ Hand-built search forms use three markers, replaced by `get_search_action()`:
 
 ## Print mode sections
 
-`?print=1` (HTML) and `?print=2` (PDF) switch the template: `template/inc_default/print.tmpl` or `pdf.tmpl` (or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before rendering (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`). A legacy `wkhtmltopdf_path` that exists and is executable is tried first and falls back to mPDF on failure; otherwise mPDF renders the document. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. mPDF uses `<storage_path>/tmp/mpdf` as its private temp directory and streams the PDF from memory with `Content-Disposition: inline`; it is never written to a public URL.
+`?print=1` (HTML) and `?print=2` (PDF) switch the template: the active set's `print.tmpl` or `pdf.tmpl` (legacy set paths `template/sets/legacy/tmpl/print.tmpl`/`pdf.tmpl`, or `{CONTENT}<hr/>{CURRENT_URL}` when the file is missing). Both understand `{CONTENT}` and `{CURRENT_URL}`; the PDF template may hold a `[PDF_SETTINGS]…[/PDF_SETTINGS]` INI section parsed by `parse_ini_str()` before rendering (`PDF_file_prefix`, `PDF_font_size`, `PDF_page_format`, `PDF_orientation`). A legacy `wkhtmltopdf_path` that exists and is executable is tried first and falls back to mPDF on failure; otherwise mPDF renders the document. The result then flows through the regular replacement cascade, so page level tags apply to print output as well. mPDF uses `<storage_path>/tmp/mpdf` as its private temp directory and streams the PDF from memory with `Content-Disposition: inline`; it is never written to a public URL.
 
 | Section | Effect |
 | ------- | ------ |
@@ -3679,8 +3737,9 @@ Defines the content of blocks plus behavior. Saved serialized into `phpwcms_temp
 | Name | text | random if empty | List label |
 | Set as default | checkbox | off | Used when a structure level has no template |
 | Page layout | select | first entry | Which page layout assembles the block; changing it with block-relevant differences triggers a confirm warning (`doPageLayoutChange()`) |
+| Template set | select | default set (`bootstrap-5` when installed) | Fallback template package and framework assets from `template/sets/<slug>/`; stored as `set`. Existing rows without a value use `legacy`. Explicit content part templates still win, but the set's `template_default.php` applies to the whole layout template. |
 | Onepage | switch | off | Sets `IS_ONEPAGE_TEMPLATE`, see [template system](template-system.md) |
-| Overwrite | select | empty | PHP file from `template/inc_settings/template_default/` that overrides `$template_default` values |
+| Overwrite | select | empty | PHP file from `template/inc_settings/template_default/` that overrides `$template_default` values (applied after the set's defaults) |
 
 ### CSS and login URL
 
@@ -3738,9 +3797,11 @@ Both editors write a serialized PHP array. The template editor merges loaded val
 
 # Default templates
 
-> Source: `template/inc_default/`, renderers in `include/inc_front/content/`, `include/inc_front/content.article.inc.php`, `verify.php`
+> Source: `template/sets/legacy/tmpl/`, `template/startup.php`, renderers in `include/inc_front/content/`, `include/inc_front/content.article.inc.php`, `verify.php`
 
-Directory `template/inc_default/` ships one working template per feature plus the print templates and the backend dashboard snippet. Renderers use these files as step two of the [template fallback chain](template-system.md#which-content-part-template-is-used): when a content part has no template selected, the default ships; when the selected file is missing, the hard-coded fallback in the renderer applies.
+Directory `template/sets/legacy/tmpl/` is the legacy fallback set: it ships one working template per feature plus the print and newsletter templates. Renderers follow the [template fallback chain](template-system.md#which-content-part-template-is-used): selected content part template wins, then active set `custom/tmpl/` and `tmpl/`, then legacy `custom/tmpl/` and `tmpl/`, then the hard-coded fallback in the renderer. `template/startup.php` hosts the backend dashboard template; `template/inc_default/` is removed and leftover old copies are ignored by the resolver.
+
+Modern fallback templates ship in `template/sets/bootstrap-5/tmpl/` with Bootstrap 5 and Bootstrap Icons bundled under `template/sets/bootstrap-5/vendor/`. A layout template selects the set in the template editor; see [template sets](template-system.md#template-sets). The table below lists the legacy set files and the renderer for each fallback name.
 
 All files are plain text templates read with `file_get_contents()` and processed with section markers and content part tags — they run as data, not as code (the single `startup.php` below is the exception, included by the backend).
 
@@ -3806,11 +3867,7 @@ The subscription content part (CP 12) renders its form inline and does not load 
 
 | File | Used by | Notes |
 | ---- | ------- | ----- |
-| `startup.php` | Backend dashboard (`phpwcms.php` start and news screens) | PHP template; renders the support/Impressum card configured under `$phpwcms['support']` |
-
-## Unreferenced file
-
-`custom.tmpl` ships in the directory but no renderer references it — customizable content parts use the templates under `template/inc_cntpart/custom/` instead (see [template system](template-system.md#which-content-part-template-is-used)).
+| `template/startup.php` | Backend dashboard (`phpwcms.php` start and news screens) | PHP template; renders the support/Impressum card configured under `$phpwcms['support']` |
 
 ## Related
 
@@ -3825,9 +3882,13 @@ The subscription content part (CP 12) renders its form inline and does not load 
 
 > Source: `template/lib/`, `include/inc_js/`, `include/inc_front/js.inc.php`, `include/inc_front/lib/js.jquery.default.php`, `include/build/build-css.js`, `include/build/build-js.js`
 
+## Template set assets
+
+A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files are blocked from web access by the shipped server rules. See [template sets](template-system.md#template-sets).
+
 ## template/lib/
 
-Libraries a template's markup or settings pull in. Everything under `template/lib/` belongs to the template distribution, not the core.
+Libraries a template's markup or settings pull in. Everything under `template/lib/` belongs to the template distribution, not the core; sets do not depend on it.
 
 | Directory | Purpose | Loaded by |
 | --------- | ------- | --------- |
@@ -4033,25 +4094,28 @@ A type without one of these files falls back: the dialog uses `cnt0.inc.php`/`cn
 Where a content part supports templates, its renderer resolves in this order:
 
 1. The file selected in the dialog, from `template/inc_cntpart/<type>/<name>.tmpl`.
-2. The shipped default from `template/inc_default/<name>.tmpl`.
-3. A built-in skeleton hard-coded in the renderer.
+2. The active template set fallback from `template/sets/<set>/tmpl/<name>.tmpl`.
+3. The legacy set fallback from `template/sets/legacy/tmpl/<name>.tmpl`.
+4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Available shipped default templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Available shipped legacy set templates:
 
 ```text
-template/inc_default/
+template/sets/legacy/tmpl/
 article_summary.tmpl          article_summary_list.tmpl     article_summary_paginate.tmpl
-bulletlist.tmpl               code.tmpl                     custom.tmpl
-filelist.tmpl                 filelist_inline.tmpl          flashplayer.tmpl
-guestbook.tmpl                html.tmpl                     images.tmpl
-imagespecial.tmpl             imagetable.tmpl               imagetext.tmpl
-linklist.tmpl                 list.images.tmpl              list.imagespecial.tmpl
-list.teaser.tmpl              multimedia.tmpl               news.tmpl
-pdf.tmpl                      plaintext.tmpl                print.tmpl
-reference.tmpl                rssfeed.tmpl                  search.tmpl
-startup.php                   subscribe.tmpl                tabs.tmpl
-teaser.tmpl                   unsubscribe.tmpl              wysiwyg.tmpl
+bulletlist.tmpl               code.tmpl                     filelist.tmpl
+filelist_inline.tmpl          flashplayer.tmpl              guestbook.tmpl
+html.tmpl                     images.tmpl                   imagespecial.tmpl
+imagetable.tmpl               imagetext.tmpl                linklist.tmpl
+list.images.tmpl              list.imagespecial.tmpl        list.teaser.tmpl
+multimedia.tmpl               news.tmpl                     pdf.tmpl
+plaintext.tmpl                print.tmpl                    reference.tmpl
+rssfeed.tmpl                  search.tmpl                   subscribe.tmpl
+tabs.tmpl                     teaser.tmpl                   unsubscribe.tmpl
+wysiwyg.tmpl
 ```
+
+The backend dashboard template lives at `template/startup.php`.
 
 Available custom template directories:
 
@@ -4093,7 +4157,7 @@ A text block edited without a rich text editor: plain text in, formatted HTML ou
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`, else `template/inc_default/plaintext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`, else `template/sets/legacy/tmpl/plaintext.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -4101,7 +4165,7 @@ Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`,
 [TEXT]<p>{TEXT}</p>[/TEXT]
 ```
 
-The shipped default `template/inc_default/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
+The shipped default `template/sets/legacy/tmpl/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -4173,7 +4237,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl`, else `template/inc_default/imagetext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl`, else `template/sets/legacy/tmpl/imagetext.tmpl`, else this built-in skeleton:
 
 ```html
 <div class="image-with-text">{IMAGETEXT}</div>
@@ -4266,7 +4330,7 @@ The markup is stored as typed: line breaks, indentation and trailing markup are 
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else `template/inc_default/html.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else `template/sets/legacy/tmpl/html.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -4323,7 +4387,7 @@ Field groups are defined in `include/config/conf.template_default.inc.php` under
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, else `template/inc_default/wysiwyg.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, else `template/sets/legacy/tmpl/wysiwyg.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -4380,7 +4444,7 @@ Displays source code as source code: the stored text is escaped and, unless the 
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else `template/inc_default/code.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else `template/sets/legacy/tmpl/code.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -4388,7 +4452,7 @@ Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else
 [CODE]<code>{CODE}</code>[/CODE]
 ```
 
-The shipped default `template/inc_default/code.tmpl` wraps the code in `<pre>` instead:
+The shipped default `template/sets/legacy/tmpl/code.tmpl` wraps the code in `<pre>` instead:
 
 ```html
 [CODE]<pre>{CODE}</pre>[/CODE]
@@ -4444,7 +4508,7 @@ A flat bullet list: one list entry per line, each rendered through the template'
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`, else `template/inc_default/bulletlist.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`, else `template/sets/legacy/tmpl/bulletlist.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -4454,7 +4518,7 @@ Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`
 <!--BULLETLIST_ITEM_END//--></ul>[/BULLETLIST]
 ```
 
-The shipped default `template/inc_default/bulletlist.tmpl` is the same markup with `h3`/`h4` title levels and a plain `<ul>`. The `[BULLETLIST_ITEM]` section is the entry pattern: the renderer repeats it for every non-empty line, filling `{BULLETLIST_ITEM}` with the HTML-escaped line, and removes the section markers from the output.
+The shipped default `template/sets/legacy/tmpl/bulletlist.tmpl` is the same markup with `h3`/`h4` title levels and a plain `<ul>`. The `[BULLETLIST_ITEM]` section is the entry pattern: the renderer repeats it for every non-empty line, filling `{BULLETLIST_ITEM}` with the HTML-escaped line, and removes the section markers from the output.
 
 ### Template tags
 
@@ -4601,7 +4665,7 @@ https://www.phpwcms.org/
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl`, else `template/inc_default/linklist.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl`, else `template/sets/legacy/tmpl/linklist.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -4656,7 +4720,7 @@ The classic image gallery content part: a list of images from the file center, a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/imagetable/`. Empty uses `template/inc_default/imagetable.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/imagetable/`. Empty uses `template/sets/legacy/tmpl/imagetable.tmpl`. |
 | Images | multi-select | — | Images picked in the file browser (`filebrowser.php?opt=1`), sortable up/down, removable. The select order is the output order. |
 | Position | icon group 0–7 | 0 | 0 top left, 1 top center, 2 top right, 3 bottom left, 4 bottom center, 5 bottom right, 6 float left, 7 float right. |
 | Table | switch, next to Position | off | Render the image rows as an HTML `<table>` instead of `div` wrappers. |
@@ -4675,7 +4739,7 @@ The classic image gallery content part: a list of images from the file center, a
 
 ### Template selection
 
-Order: selected file from `template/inc_cntpart/imagetable/<name>.tmpl`, else `template/inc_default/imagetable.tmpl`, else the built-in wrapper (`[ATTR_CLASS]…[IMAGETABLE]{IMAGETABLE}[/IMAGETABLE]…`). The shipped default wraps the table output:
+Order: selected file from `template/inc_cntpart/imagetable/<name>.tmpl`, else `template/sets/legacy/tmpl/imagetable.tmpl`, else the built-in wrapper (`[ATTR_CLASS]…[IMAGETABLE]{IMAGETABLE}[/IMAGETABLE]…`). The shipped default wraps the table output:
 
 ```html
 <div class="image-table images-count-{IMAGE_COUNT}" id="imgtable-id-{ID}">
@@ -4764,7 +4828,7 @@ The structured successor of [Images (cp 2)](09-images.md): images render through
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/images/` (files starting with `list.` are hidden). Empty uses `template/inc_default/images.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/images/` (files starting with `list.` are hidden). Empty uses `template/sets/legacy/tmpl/images.tmpl`. |
 | Image alignment | select | Do not center | 0 no centering, 1 center horizontal/vertical, 2 center horizontal, 3 center vertical. Disabled unless max width and max height are both set. |
 | Max width / Max height | number px | `imagegallery_default_width` (490) / `imagegallery_default_height` (370) | Thumbnail size. |
 | Crop thumbnail | switch | off | Crop to the given size; disabled unless both sizes are set. |
@@ -4786,7 +4850,7 @@ There is no position selector; the renderer ignores the position value stored in
 
 ### Template selection
 
-Order: when the article renders in list mode, `inc_default/list.images.tmpl` or `inc_cntpart/images/list.<selected>`, else `inc_default/images.tmpl` or `inc_cntpart/images/<selected>`. With no template selected and no default file present nothing renders (no built-in skeleton).
+Order: when the article renders in list mode, `sets/legacy/tmpl/list.images.tmpl` or `inc_cntpart/images/list.<selected>`, else `sets/legacy/tmpl/images.tmpl` or `inc_cntpart/images/<selected>`. With no template selected and no default file present nothing renders (no built-in skeleton).
 
 The template consists of INI-like `IMAGE_SETTINGS` plus comment-marked sections `<!--IMAGES_HEADER_START//-->…`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`. Content outside these sections is ignored.
 
@@ -4883,7 +4947,7 @@ Global settings, top to bottom:
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/imagespecial/` (files starting with `list.` are hidden). Empty uses `template/inc_default/imagespecial.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/imagespecial/` (files starting with `list.` are hidden). Empty uses `template/sets/legacy/tmpl/imagespecial.tmpl`. |
 | Image alignment | select | Do not center | 0 none, 1 center h/v, 2 center horizontal, 3 center vertical; disabled without thumbnail size. |
 | Column / Image space | select 1–25 / number px | 1 / 0 (`imagegallery_default_*`) | Images per row and `{SPACE}` value. |
 | Thumbnail: Width / Height / Crop | number px, switch | `imagegallery_default_width` (490) / `imagegallery_default_height` (370) / off | Thumbnail size and crop. |
@@ -4911,7 +4975,7 @@ A WYSIWYG HTML editor (field `image_html`) sits below the entry list.
 
 ### Template selection
 
-List mode: `inc_default/list.imagespecial.tmpl` or `inc_cntpart/imagespecial/list.<selected>`; article page: `inc_default/imagespecial.tmpl` or `inc_cntpart/imagespecial/<selected>`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
+List mode: `sets/legacy/tmpl/list.imagespecial.tmpl` or `inc_cntpart/imagespecial/list.<selected>`; article page: `sets/legacy/tmpl/imagespecial.tmpl` or `inc_cntpart/imagespecial/<selected>`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
 
 ### IMAGE_SETTINGS
 
@@ -4981,7 +5045,7 @@ Embeds one media file — internal from the file center or external by URL — a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/multimedia/`. Empty uses `template/inc_default/multimedia.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/multimedia/`. Empty uses `template/sets/legacy/tmpl/multimedia.tmpl`. |
 | Media type | radio | Video | Video, Audio, Flash. Choosing Flash forces the Flash Plugin player, choosing Video/Audio switches it back. |
 | Player | radio | Quicktime | Quicktime, RealPlayer, MediaPlayer render as HTML5; Flash Plugin renders a Flash object. |
 | Show control bar | switch | off | Adds `controls` to the HTML5 element. |
@@ -5028,7 +5092,7 @@ Position 0–2 print the title/subtitle headline and wrap the code in `align` di
 
 ### Template
 
-Order: `template/inc_default/multimedia.tmpl`, else `template/inc_cntpart/multimedia/<selected>`, else built-in. Tags:
+Order: `template/sets/legacy/tmpl/multimedia.tmpl`, else `template/inc_cntpart/multimedia/<selected>`, else built-in. Tags:
 
 | Tag | Meaning |
 | --- | ------- |
@@ -5062,7 +5126,7 @@ A single media player with per-format sources (H.264, WebM, Ogg/MP3), rendered a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/flashplayer/`. Empty uses `template/inc_default/flashplayer.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/flashplayer/`. Empty uses `template/sets/legacy/tmpl/flashplayer.tmpl`. |
 | Player size | select + Width/Height px | 320 × 240 | Presets include 240p…2160p (4k), 21:9 variants and fixed sizes (`template_default['settings']['html5_player']['sizes']`). |
 | HTML5 H.264 | internal/external | Internal | `mp4, m4v, mov, m4p, m4a, mp3, aac, mpeg`; media browser filter `opt=12`. |
 | HTML5 WebM | internal/external | Internal | `webm`; `opt=13`. |
@@ -5106,7 +5170,7 @@ The fallback `<object class="vjs-flash-fallback">` carries SWFObject flashvars: 
 
 ### Template
 
-Order: `template/inc_default/flashplayer.tmpl`, else `template/inc_cntpart/flashplayer/<selected>`, else built-in wrapper. Tags:
+Order: `template/sets/legacy/tmpl/flashplayer.tmpl`, else `template/inc_cntpart/flashplayer/<selected>`, else built-in wrapper. Tags:
 
 | Tag | Meaning |
 | --- | ------- |
@@ -5141,7 +5205,7 @@ Legacy hover gallery: the first image of the list renders as the large reference
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/reference/`. Empty uses `template/inc_default/reference.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/reference/`. Empty uses `template/sets/legacy/tmpl/reference.tmpl`. |
 | Plain text | textarea | — | Text right of the images; HTML-special-chars on save, rendered with `nl2br`. |
 | Image | multi-select | — | File center images (`filebrowser.php?opt=3`), sortable. First image = large view. |
 | Caption | textarea, one line per image | — | Line n belongs to image n; used as `alt`/`title` and as text for the caption layer. |
@@ -5232,7 +5296,7 @@ Wrapper: with content part CSS class or ID set, the output is wrapped in one `<d
 
 ### Template
 
-The template file is loaded strictly from `template/inc_cntpart/map/<selected>`; there is no `inc_default` fallback. Three sections (comment markers `<!--NAME_START//-->…`):
+The template file is loaded strictly from `template/inc_cntpart/map/<selected>`; there is no template set or legacy fallback. Three sections (comment markers `<!--NAME_START//-->…`):
 
 | Section | Tags |
 | ------- | ---- |
@@ -5268,7 +5332,7 @@ Publishes files picked from the file center as an ordered download list. Each fi
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Template from `template/inc_cntpart/filelist/`. Empty uses the shipped default. The preset `download-inline` loads `template/inc_default/filelist_inline.tmpl`. |
+| Template | select | *(empty = default)* | Template from `template/inc_cntpart/filelist/`. Empty uses the shipped default. The preset `download-inline` loads `template/sets/legacy/tmpl/filelist_inline.tmpl`. |
 | Direct download | checkbox | off | Link straight to the file in `/filearchive` instead of through `download.php`. Disabled when `filearchive/.htaccess` contains a `deny` directive. |
 | Files | multi-select + sort up/down + delete | empty | Chosen files, in list order. |
 | Description | textarea | — | One line per file, pipe separated: `description \| display name \| title \| target \| imagesize \| copyright \| custom URL`. |
@@ -5280,7 +5344,7 @@ The description hint under the textarea lists the columns in order. `target` acc
 
 ### Template selection
 
-Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl`, else `template/inc_default/filelist.tmpl`, else the built-in skeleton:
+Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl`, else `template/sets/legacy/tmpl/filelist.tmpl`, else the built-in skeleton:
 
 ```html
 [HAS_FILES][ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>
@@ -5352,7 +5416,7 @@ inline_download  = (config key `inline_download`)
 
 # Teaser/link article (content part 8)
 
-> Source: `include/inc_lib/content/cnt8.readform.inc.php`, `include/inc_tmpl/content/cnt8.inc.php`, `include/inc_front/content/cnt8.article.inc.php`, `template/inc_default/teaser.tmpl`, `template/inc_default/list.teaser.tmpl`
+> Source: `include/inc_lib/content/cnt8.readform.inc.php`, `include/inc_tmpl/content/cnt8.inc.php`, `include/inc_front/content/cnt8.article.inc.php`, `template/sets/legacy/tmpl/teaser.tmpl`, `template/sets/legacy/tmpl/list.teaser.tmpl`
 
 Lists articles chosen one by one or collected automatically by sorting rule, structure level and keyword tags, each rendered from a teaser template. The same renderer also serves the news-style listing of any article selection.
 
@@ -5413,7 +5477,7 @@ For the random-plus-sort values (10–21, 26–27) the query runs twice as `(SEL
 
 ### Template selection
 
-Renderer order: in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant inside `template/inc_cntpart/teaser/`, else the selected template; then `template/inc_default/list.teaser.tmpl` in list mode, else `template/inc_default/teaser.tmpl`; otherwise the built-in skeleton:
+Renderer order: in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant inside `template/inc_cntpart/teaser/`, else the selected template; then `template/sets/legacy/tmpl/list.teaser.tmpl` in list mode, else `template/sets/legacy/tmpl/teaser.tmpl`; otherwise the built-in skeleton:
 
 ```html
 <div>…<ul class="article-link-internal">…<li><a href="{ARTICLELINK}">{TITLE}</a></li>…</ul>…</div>
@@ -5531,7 +5595,7 @@ Serialized array `alist` in `phpwcms_articlecontent.acontent_form` with the keys
 
 # News (content part 33)
 
-> Source: `include/inc_lib/content/cnt33.readform.inc.php`, `include/inc_tmpl/content/cnt33.inc.php`, `include/inc_front/content/cnt33.article.inc.php`, `include/inc_lib/news.inc.php`, `template/inc_default/news.tmpl`
+> Source: `include/inc_lib/content/cnt33.readform.inc.php`, `include/inc_tmpl/content/cnt33.inc.php`, `include/inc_front/content/cnt33.article.inc.php`, `include/inc_lib/news.inc.php`, `template/sets/legacy/tmpl/news.tmpl`
 
 Renders news records — rows in `phpwcms_content` with `cnt_module='news'`, edited in the backend news area (`include/inc_lib/news.inc.php`). The content part works without any module activation; it reads the news table directly. Each content part instance acts as list and detail renderer: when the URL carries a `newsdetail` parameter the matching record is shown, otherwise the list.
 
@@ -5541,7 +5605,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/`. Empty uses `template/inc_default/news.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/`. Empty uses `template/sets/legacy/tmpl/news.tmpl`. |
 | Sorting | select | Live date, DESC (`5` in the dialog; empty/invalid values are saved as `9`) | Sort value per table below. |
 | Use prio | checkbox | off | Prepend `cnt_prio DESC` to the sort order. |
 | Tags | text with tag autosuggest (news tags) | *(empty)* | `news_category`: values compared against `phpwcms_categories` rows with `cat_type='news'`, combined by And/or. |
@@ -5655,7 +5719,7 @@ The list compares against `cnt_ts_livedate` (live date, falling back to `cnt_cre
 
 # Search (content part 13)
 
-> Source: `include/inc_lib/content/cnt13.readform.inc.php`, `include/inc_tmpl/content/cnt13.inc.php`, `include/inc_front/content/cnt13.article.inc.php`, `include/inc_front/content/cnt_functions/cnt13.func.inc.php`, `template/inc_default/search.tmpl`
+> Source: `include/inc_lib/content/cnt13.readform.inc.php`, `include/inc_tmpl/content/cnt13.inc.php`, `include/inc_front/content/cnt13.article.inc.php`, `include/inc_front/content/cnt_functions/cnt13.func.inc.php`, `template/sets/legacy/tmpl/search.tmpl`
 
 Searches article content plus optional news records and frontend-searchable modules, ranks matches by occurrence count and paginates the result list. The same content part renders the search form and the result listing.
 
@@ -5665,7 +5729,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/`. Empty uses `template/inc_default/search.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/`. Empty uses `template/sets/legacy/tmpl/search.tmpl`. |
 | Results per page | text (5 chars) | 25 at runtime when empty | `result_per_page`; a negative value means "all" (`-1` is treated as 100000). |
 | Open in new window | checkbox | off | `newwin`: result links get `target="_blank"`. |
 | Wordlimit | text (5 chars) | 35 words at runtime when empty | Truncation of each result summary; a negative value counts characters. |
@@ -5802,7 +5866,7 @@ Serialized array `sitemap` in `phpwcms_articlecontent.acontent_form` with the ke
 
 # RSS feed (content part 22)
 
-> Source: `include/inc_lib/content/cnt22.readform.inc.php`, `include/inc_tmpl/content/cnt22.inc.php`, `include/inc_front/content/cnt22.article.inc.php`, `template/inc_default/rssfeed.tmpl`
+> Source: `include/inc_lib/content/cnt22.readform.inc.php`, `include/inc_tmpl/content/cnt22.inc.php`, `include/inc_front/content/cnt22.article.inc.php`, `template/sets/legacy/tmpl/rssfeed.tmpl`
 
 Fetches a remote feed with SimplePie and renders feed info plus item list from a template. Nothing is output while the feed cannot be read or parsed.
 
@@ -5812,7 +5876,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/`. Empty uses `template/inc_default/rssfeed.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/`. Empty uses `template/sets/legacy/tmpl/rssfeed.tmpl`. |
 | Feed URL | text | *(empty)* | `rssurl`: the feed to import; without a URL the content part renders nothing. |
 | Items | text (10 chars) | *(empty = all)* | `item`: maximum number of items (`set_item_limit`). |
 | Source content type | select | Automatic | `content_type`: input charset passed to SimplePie when the feed does not declare it; values come from the installation's charset list. |
@@ -6263,7 +6327,7 @@ The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter
 | `{IP}` `{DATE:<format>}` | Global tags from `replaceGlobalRT()`. |
 | `[SUBJECT]…[/SUBJECT]` | Subject inside the mail text; default `Newsletter verification for <site>`. |
 
-Verification pages render `template/inc_default/subscribe.tmpl` and `unsubscribe.tmpl` with `{EMAIL}` and `{PHPWCMS_URL}` replaced; both pages set `robots noindex` and refresh back to the homepage after 10 seconds.
+Verification pages render `template/sets/legacy/tmpl/subscribe.tmpl` and `unsubscribe.tmpl` with `{EMAIL}` and `{PHPWCMS_URL}` replaced; both pages set `robots noindex` and refresh back to the homepage after 10 seconds.
 
 ## Storage
 
@@ -6282,7 +6346,7 @@ Verification pages render `template/inc_default/subscribe.tmpl` and `unsubscribe
 
 # Guestbook/comment (content part 18)
 
-> Source: `include/inc_lib/content/cnt18.readform.inc.php`, `include/inc_front/content/cnt18.article.inc.php`, `include/inc_front/content/cnt_functions/cnt18.func.inc.php`, `template/inc_default/guestbook.tmpl`
+> Source: `include/inc_lib/content/cnt18.readform.inc.php`, `include/inc_front/content/cnt18.article.inc.php`, `include/inc_front/content/cnt_functions/cnt18.func.inc.php`, `template/sets/legacy/tmpl/guestbook.tmpl`
 
 A signable guestbook or comment list. Entries share one storage thread identified by the CP id (or an alias id), so several content parts can feed the same guestbook. The CP supports a WYSIWYG-free entry form, SPAF captcha, word and IP ban lists from the template, flood protection, image upload and per-entry image thumbnails with zoom.
 
@@ -6296,7 +6360,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt18` via `include/inc_tmpl/con
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/` (`BS5.tmpl` shipped); empty falls back to `template/inc_default/guestbook.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/` (`BS5.tmpl` shipped); empty falls back to `template/sets/legacy/tmpl/guestbook.tmpl`. |
 | Listing | radio + number | All entries | `All entries` renders the complete list without navigation; `Page listing` activates pagination and needs a non-zero entries-per-page value. |
 | Sort order | checkbox | — | Descending (newest first, default) when off, ascending when on. |
 | Image upload | checkbox | off | Adds the file input; stores to `content/guestbook_<cid>/`, JPG/GIF/PNG only, size-limited. |
@@ -6722,7 +6786,7 @@ In addition to the CP, templates and articles support `<!--LOGGED_IN_START//-->�
 
 # Tabs (content part 32)
 
-> Source: `include/inc_lib/content/cnt32.readform.inc.php`, `include/inc_front/content/cnt32.article.inc.php`, `include/inc_tmpl/content/cnt32.inc.php`, `template/inc_default/tabs.tmpl`, `include/inc_front/content.article.inc.php`
+> Source: `include/inc_lib/content/cnt32.readform.inc.php`, `include/inc_front/content/cnt32.article.inc.php`, `include/inc_tmpl/content/cnt32.inc.php`, `template/sets/legacy/tmpl/tabs.tmpl`, `include/inc_front/content.article.inc.php`
 
 Two related mechanisms share this page: the `Tabs` content part (several sub-tabs inside one CP, rendered from a template file) and the per-CP "Subsection" setting that groups several content parts of an article into a tab or accordion block (`$content['cptab']` in `include/inc_front/content.article.inc.php`).
 
@@ -6736,7 +6800,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt32.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `BS5-Tabs.tmpl`, `simplegmaps.tmpl`). Empty falls back to `template/inc_default/tabs.tmpl`; when no template resolves, the CP prints a plain `<dl>` outline. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `BS5-Tabs.tmpl`, `simplegmaps.tmpl`). Empty falls back to `template/sets/legacy/tmpl/tabs.tmpl`; when no template resolves, the CP prints a plain `<dl>` outline. |
 | No WYSIWYG editor | checkbox | off | Disables the editor for tab texts. |
 | Tabs | repeat list | 1 empty tab | Add, sort and delete tabs. Per tab: title (default `Tab #<n>`, `-` hides the title), headline, text (WYSIWYG; plain text input without a WYSIWYG editor), link (redirect link, same syntax as article link targets, with optional target), and an active checkbox — an inactive tab is hidden but keeps its data. |
 | Custom fields group | select (visible when defined) | — | Fieldgroup from `template_default['settings']['tabs_custom_fields']`; each tab gains the group's extra inputs. |
@@ -6745,7 +6809,7 @@ Without a WYSIWYG editor, tab text lacking `<` is converted with `plaintext_html
 
 ## Rendering
 
-Template resolution order: selected `template/inc_cntpart/tabs/<file>`, else `template/inc_default/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
+Template resolution order: selected `template/inc_cntpart/tabs/<file>`, else `template/sets/legacy/tmpl/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
 
 | Tag | Meaning |
 | --- | ------- |

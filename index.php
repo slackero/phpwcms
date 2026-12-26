@@ -139,6 +139,9 @@ $content['page_start']  .= '  <title>'.html_specialchars($content["pagetitle"]).
 $content['page_start']  .= get_body_attributes($pagelayout);
 
 // Add all CSS files here
+if (!empty($block['set_head'])) {
+    $content['page_start'] .= $block['set_head'] . LF;
+}
 if(count($block['css'])) {
     foreach($block['css'] as $value) {
         $content['page_start'] .= '  <link rel="stylesheet" type="text/css" href="'.TEMPLATE_PATH.'inc_css/' . str_replace(' ', '%20', $value) . '"'.HTML_TAG_CLOSE.LF;

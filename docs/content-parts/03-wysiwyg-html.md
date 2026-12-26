@@ -27,7 +27,7 @@ Field groups are defined in `include/config/conf.template_default.inc.php` under
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, else `template/inc_default/wysiwyg.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, else `template/sets/legacy/tmpl/wysiwyg.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

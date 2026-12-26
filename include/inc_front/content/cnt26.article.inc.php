@@ -21,8 +21,9 @@ if (!defined('PHPWCMS_ROOT')) {
 
 $crow["acontent_form"] = unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
-if(file_exists(PHPWCMS_TEMPLATE.'inc_cntpart/recipe/'.$crow["acontent_form"]['template'])) {
-	$crow["acontent_form"]['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/recipe/'.$crow["acontent_form"]['template']) );
+$recipe_tmpl_path = !empty($crow["acontent_form"]['template']) ? phpwcms_template_set_cntpart_file('recipe', $crow["acontent_form"]['template']) : '';
+if($recipe_tmpl_path !== '') {
+	$crow["acontent_form"]['template'] = render_device( @file_get_contents($recipe_tmpl_path) );
 } else {
 	$crow["acontent_form"]['template'] = '[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]<div class="recipe">[TITLE]
 	<h3>{TITLE}</h3>[/TITLE][SUBTITLE]

@@ -20,7 +20,7 @@ A flat bullet list: one list entry per line, each rendered through the template'
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`, else `template/inc_default/bulletlist.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`, else `template/sets/legacy/tmpl/bulletlist.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -30,7 +30,7 @@ Renderer order: selected file from `template/inc_cntpart/bulletlist/<name>.tmpl`
 <!--BULLETLIST_ITEM_END//--></ul>[/BULLETLIST]
 ```
 
-The shipped default `template/inc_default/bulletlist.tmpl` is the same markup with `h3`/`h4` title levels and a plain `<ul>`. The `[BULLETLIST_ITEM]` section is the entry pattern: the renderer repeats it for every non-empty line, filling `{BULLETLIST_ITEM}` with the HTML-escaped line, and removes the section markers from the output.
+The shipped default `template/sets/legacy/tmpl/bulletlist.tmpl` is the same markup with `h3`/`h4` title levels and a plain `<ul>`. The `[BULLETLIST_ITEM]` section is the entry pattern: the renderer repeats it for every non-empty line, filling `{BULLETLIST_ITEM}` with the HTML-escaped line, and removes the section markers from the output.
 
 ### Template tags
 

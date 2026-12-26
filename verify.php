@@ -12,6 +12,7 @@
 $phpwcms = [];
 require_once __DIR__ . '/include/config/conf.inc.php';
 require_once __DIR__ . '/include/inc_lib/default.inc.php';
+require_once __DIR__ . '/include/inc_lib/template_sets.inc.php';
 
 $page = '';
 $type = '';
@@ -77,7 +78,8 @@ if (!empty($_GET['s']) || !empty($_GET['u'])) {
                     headerRedirect($data[0]['address_url1']);
                 }
 
-                if (!($page = file_get_contents(PHPWCMS_TEMPLATE . 'inc_default/subscribe.tmpl'))) {
+                $subscribe_template = phpwcms_template_set_file('subscribe.tmpl');
+                if ($subscribe_template === '' || !($page = file_get_contents($subscribe_template))) {
                     $page = 'The email address <strong>{EMAIL}</strong> was verified.';
                 }
                 break;
@@ -95,7 +97,8 @@ if (!empty($_GET['s']) || !empty($_GET['u'])) {
                     headerRedirect($data[0]['address_url2']);
                 }
 
-                if (!($page = file_get_contents(PHPWCMS_TEMPLATE . 'inc_default/unsubscribe.tmpl'))) {
+                $unsubscribe_template = phpwcms_template_set_file('unsubscribe.tmpl');
+                if ($unsubscribe_template === '' || !($page = file_get_contents($unsubscribe_template))) {
                     $page = 'All Subscriptions for <strong>{EMAIL}</strong> canceled.';
                 }
 

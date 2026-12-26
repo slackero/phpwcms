@@ -34,10 +34,10 @@ $content['search']['search_keyword'] = empty($content['search']["no_keyword"]);
 $content['search']['show_summary'] = empty($content['search']["hide_summary"]); // show search tester text
 
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/search.tmpl')) {
-    $crow["acontent_template"]  = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/search.tmpl') );
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/search/'.$crow["acontent_template"])) {
-    $crow["acontent_template"]  = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/search/'.$crow["acontent_template"]) );
+if(empty($crow["acontent_template"]) && ($set_fallback_search = phpwcms_template_set_file('search.tmpl')) !== '') {
+    $crow["acontent_template"]  = render_device( @file_get_contents($set_fallback_search) );
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('search', $crow["acontent_template"])) !== '') {
+    $crow["acontent_template"]  = render_device( @file_get_contents($cntpart_tmpl) );
 } else {
     $crow["acontent_template"]  = '';
 }

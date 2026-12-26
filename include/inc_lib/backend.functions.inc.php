@@ -2313,25 +2313,27 @@ function get_template_file_select($block='', $name='', $selected='', $path='') {
         if($path === '') {
             $path = PHPWCMS_TEMPLATE . 'inc_cntpart/template-sections/' . $block;
         }
-        if(is_dir($path)) {
-            $files = get_tmpl_files($path, 'tmpl,html,tpl');
-            if(count($files)) {
-                $select = '<select name="' . $name .'" class="form-select form-select-sm mb-1">';
-                $select .= '<option value=""';
-                if($selected === '') {
+        $files = get_tmpl_files($path, 'tmpl,html,tpl');
+        if(count($files)) {
+            $select = '<select name="' . $name .'" class="form-select form-select-sm mb-1">';
+            $select .= '<option value=""';
+            if($selected === '') {
+                $select .= ' selected="selected"';
+            }
+            $select .= '>' . $GLOBALS['BL']['be_admin_template_choose_file'] . '</option>';
+            foreach($files as $file) {
+                $select .= '<option value="' . html($file) . '"';
+                if($selected === $file) {
                     $select .= ' selected="selected"';
                 }
-                $select .= '>' . $GLOBALS['BL']['be_admin_template_choose_file'] . '</option>';
-                foreach($files as $file) {
-                    $select .= '<option value="' . html($file) . '"';
-                    if($selected === $file) {
-                        $select .= ' selected="selected"';
-                    }
-                    $select .= '>inc_cntpart/template-sections/' . html($block.'/'.$file) . '</option>';
-                }
-                $select .= '</select><br />';
-                return $select;
+                $colon = strpos($file, ':');
+                $label = $colon !== false
+                    ? substr($file, 0, $colon + 1) . 'inc_cntpart/template-sections/' . $block . '/' . substr($file, $colon + 1)
+                    : 'inc_cntpart/template-sections/' . $block . '/' . $file;
+                $select .= '>' . html($label) . '</option>';
             }
+            $select .= '</select><br />';
+            return $select;
         }
         return '<input type="hidden" name="' . $name . '" value="" />';
     }

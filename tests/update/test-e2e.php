@@ -97,10 +97,10 @@ function resetDocroot(): void
 {
     rrmdir(PHPWCMS_ROOT);
     @mkdir(PHPWCMS_ROOT . '/include/inc_lib/revision', 0775, true);
-    @mkdir(PHPWCMS_ROOT . '/template/inc_default', 0775, true);
+    @mkdir(PHPWCMS_ROOT . '/template', 0775, true);
     file_put_contents(PHPWCMS_ROOT . '/phpwcms.php', 'PHPWCMS-OLD');
     file_put_contents(PHPWCMS_ROOT . '/include/inc_lib/revision/revision.php', "<?php\nconst PHPWCMS_VERSION = '2.0.0';\n");
-    file_put_contents(PHPWCMS_ROOT . '/template/inc_default/startup.php', 'TPL-OLD');
+    file_put_contents(PHPWCMS_ROOT . '/template/startup.php', 'TPL-OLD');
 }
 
 /**
@@ -143,7 +143,7 @@ resetDocroot();
 $zip1 = $base . '/rel-1.zip';
 buildReleaseZip($zip1, [
     'phpwcms.php' => 'PHPWCMS-NEW',
-    'template/inc_default/startup.php' => 'TPL-RELEASE',
+    'template/startup.php' => 'TPL-RELEASE',
     'include/inc_lib/newfile.php' => 'NEWFILE',
 ], '9.9.9', '560');
 
@@ -159,7 +159,7 @@ $backup1 = $res['backup'];
 assert($backup1 !== '', 'S1: backup dir created');
 assert(is_file($backup1 . 'database.sql.gz'), 'S1: db dump in backup');
 assert(is_file($backup1 . 'files/phpwcms.php'), 'S1: modified file mirrored in backup');
-assert(is_file($backup1 . 'files/template/inc_default/startup.php'), 'S1: template mirrored in backup');
+assert(is_file($backup1 . 'files/template/startup.php'), 'S1: template mirrored in backup');
 $report1 = file_get_contents($backup1 . 'changed-files.txt');
 assert(strpos($report1, '## ADDED') !== false, 'S1: report has ADDED');
 assert(strpos($report1, '## MODIFIED') !== false, 'S1: report has MODIFIED');
@@ -169,7 +169,7 @@ assert(reportSection($report1, 'DELETED') === '', 'S1: no deletions on fresh ins
 $zip2 = $base . '/rel-2.zip';
 buildReleaseZip($zip2, [
     'phpwcms.php' => 'PHPWCMS-NEW2',
-    'template/inc_default/startup.php' => 'TPL-RELEASE',
+    'template/startup.php' => 'TPL-RELEASE',
 ], '9.9.9'); // include/inc_lib/newfile.php dropped
 
 $u = new phpwcms_update(1, $zip2);
@@ -183,15 +183,15 @@ $report2 = file_get_contents($backup2 . 'changed-files.txt');
 assert(strpos(reportSection($report2, 'DELETED'), 'include/inc_lib/newfile.php') !== false, 'S2: report lists deletion');
 
 // --- Scenario 3: template/ file locally modified ---
-file_put_contents(PHPWCMS_ROOT . '/template/inc_default/startup.php', 'TPL-LOCAL');
+file_put_contents(PHPWCMS_ROOT . '/template/startup.php', 'TPL-LOCAL');
 $u = new phpwcms_update(1, $zip2); // zip2 still ships TPL-RELEASE
 $res = $u->run('v9.9.9');
 assert($res['success'] === true, 'S3: run succeeds: ' . ($res['error'] ?? ''));
-assert(file_get_contents(PHPWCMS_ROOT . '/template/inc_default/startup.php') === 'TPL-RELEASE', 'S3: local template overwritten by release');
+assert(file_get_contents(PHPWCMS_ROOT . '/template/startup.php') === 'TPL-RELEASE', 'S3: local template overwritten by release');
 $backup3 = $res['backup'];
-assert(file_get_contents($backup3 . 'files/template/inc_default/startup.php') === 'TPL-LOCAL', 'S3: old local version backed up');
+assert(file_get_contents($backup3 . 'files/template/startup.php') === 'TPL-LOCAL', 'S3: old local version backed up');
 $report3 = file_get_contents($backup3 . 'changed-files.txt');
-assert(strpos(reportSection($report3, 'MODIFIED'), 'template/inc_default/startup.php') !== false, 'S3: report lists MODIFIED template');
+assert(strpos(reportSection($report3, 'MODIFIED'), 'template/startup.php') !== false, 'S3: report lists MODIFIED template');
 
 // --- Scenario 4: DB dump failure aborts before download, no log row ---
 resetDocroot();

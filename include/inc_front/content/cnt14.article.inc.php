@@ -15,18 +15,16 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
-
 // WYSIWYG
 
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/wysiwyg.tmpl')) {
+if(empty($crow["acontent_template"]) && ($set_fallback_wysiwyg = phpwcms_template_set_file('wysiwyg.tmpl')) !== '') {
 
-	$crow["acontent_template"]	= render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/wysiwyg.tmpl') );
+	$crow["acontent_template"]	= render_device( @file_get_contents($set_fallback_wysiwyg) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/wysiwyg/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('wysiwyg', $crow["acontent_template"])) !== '') {
 
-	$crow["acontent_template"]	= render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/wysiwyg/'.$crow["acontent_template"]) );
+	$crow["acontent_template"]	= render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

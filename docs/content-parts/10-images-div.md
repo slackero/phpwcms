@@ -13,7 +13,7 @@ The structured successor of [Images (cp 2)](09-images.md): images render through
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/images/` (files starting with `list.` are hidden). Empty uses `template/inc_default/images.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/images/` (files starting with `list.` are hidden). Empty uses `template/sets/legacy/tmpl/images.tmpl`. |
 | Image alignment | select | Do not center | 0 no centering, 1 center horizontal/vertical, 2 center horizontal, 3 center vertical. Disabled unless max width and max height are both set. |
 | Max width / Max height | number px | `imagegallery_default_width` (490) / `imagegallery_default_height` (370) | Thumbnail size. |
 | Crop thumbnail | switch | off | Crop to the given size; disabled unless both sizes are set. |
@@ -35,7 +35,7 @@ There is no position selector; the renderer ignores the position value stored in
 
 ### Template selection
 
-Order: when the article renders in list mode, `inc_default/list.images.tmpl` or `inc_cntpart/images/list.<selected>`, else `inc_default/images.tmpl` or `inc_cntpart/images/<selected>`. With no template selected and no default file present nothing renders (no built-in skeleton).
+Order: when the article renders in list mode, `sets/legacy/tmpl/list.images.tmpl` or `inc_cntpart/images/list.<selected>`, else `sets/legacy/tmpl/images.tmpl` or `inc_cntpart/images/<selected>`. With no template selected and no default file present nothing renders (no built-in skeleton).
 
 The template consists of INI-like `IMAGE_SETTINGS` plus comment-marked sections `<!--IMAGES_HEADER_START//-->…`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`. Content outside these sections is ignored.
 

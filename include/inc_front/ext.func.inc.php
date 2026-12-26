@@ -313,7 +313,7 @@ function showSelectedContent($param='', $cpsql=null, $listmode=false) {
                     $mode[1] = trim($mode[1]);
                     if(is_numeric($mode[1])) {
                         $topcount = intval($mode[1]);
-                    } elseif(empty($mode[2]) && strlen($mode[1]) > 4 && ($mode[1] == 'default' || is_file(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/list/'.$mode[1]))) {
+                    } elseif(empty($mode[2]) && strlen($mode[1]) > 4 && ($mode[1] == 'default' || phpwcms_template_set_cntpart_file('articlesummary/list', $mode[1]) !== '')) {
                         $template = $mode[1];
                     }
                 }
@@ -321,7 +321,7 @@ function showSelectedContent($param='', $cpsql=null, $listmode=false) {
                     $mode[2] = trim($mode[2]);
                     if(is_numeric($mode[2])) {
                         $topcount = intval($mode[2]);
-                    } elseif(strlen($mode[2]) > 4 && ($mode[2] == 'default' || is_file(PHPWCMS_TEMPLATE.'inc_cntpart/articlesummary/list/'.$mode[2]))) {
+                    } elseif(strlen($mode[2]) > 4 && ($mode[2] == 'default' || phpwcms_template_set_cntpart_file('articlesummary/list', $mode[2]) !== '')) {
                         $template = $mode[2];
                     }
                 }

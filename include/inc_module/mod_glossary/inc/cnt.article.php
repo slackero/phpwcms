@@ -27,12 +27,15 @@ $glossary_template_dir = $phpwcms['modules'][$crow["acontent_module"]]['path'].'
 $glossary_template_file = !empty($content['glossary']['glossary_template'])
     ? phpwcms_template_file_path($glossary_template_dir, $content['glossary']['glossary_template'])
     : '';
+if($glossary_template_file === '' && !empty($content['glossary']['glossary_template'])) {
+    $glossary_template_file = phpwcms_template_set_module_file('glossary', $content['glossary']['glossary_template'], [$glossary_template_dir]);
+}
 
 // check for template and load default in case of error
 if($glossary_template_file === '') {
 
     // load default template
-    $glossary_template_file = phpwcms_template_file_path($glossary_template_dir, 'default/default.tmpl');
+    $glossary_template_file = phpwcms_template_set_module_file('glossary', 'default/default.tmpl', [$glossary_template_dir]);
 
 }
 

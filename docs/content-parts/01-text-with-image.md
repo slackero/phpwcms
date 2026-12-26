@@ -34,7 +34,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl`, else `template/inc_default/imagetext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl`, else `template/sets/legacy/tmpl/imagetext.tmpl`, else this built-in skeleton:
 
 ```html
 <div class="image-with-text">{IMAGETEXT}</div>

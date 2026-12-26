@@ -569,7 +569,7 @@ class phpwcms_update
 
     private function buildPlan(array $manifest, string $stageDir): array
     {
-        $plan = ['added' => [], 'modified' => [], 'deleted' => []];
+        $plan = ['added' => [], 'modified' => [], 'deleted' => [], 'migrate' => []];
         $oldManifest = [];
         $oldManifestPath = PHPWCMS_ROOT . '/.update-manifest';
         if (is_file($oldManifestPath)) {
@@ -591,11 +591,74 @@ class phpwcms_update
                 $plan['deleted'][] = $rel;
             }
         }
+        if (array_key_exists('template/startup.php', $manifest) && !array_key_exists('template/inc_default/startup.php', $manifest)) {
+            $legacyStartup = 'template/inc_default/startup.php';
+            if (is_file(PHPWCMS_ROOT . '/' . $legacyStartup) && !self::isSkipped($legacyStartup) && !in_array($legacyStartup, $plan['deleted'], true)) {
+                $plan['deleted'][] = $legacyStartup;
+            }
+        }
+
+        // Preserve customized old template/inc_default/*.tmpl files before the
+        // legacy templates move into template/sets/legacy/tmpl/.
+        foreach (glob(PHPWCMS_ROOT . '/template/inc_default/*.tmpl') ?: [] as $legacyFile) {
+            $base = basename($legacyFile);
+            $rel = 'template/inc_default/' . $base;
+            if (array_key_exists($rel, $manifest) || self::isSkipped($rel)) {
+                continue;
+            }
+            $oldHash = $oldManifest[$rel] ?? null;
+            $currentHash = hash_file('sha256', $legacyFile);
+            if ($currentHash === false) {
+                continue;
+            }
+            if ($oldHash === null) {
+                $shippedLegacy = rtrim($stageDir, '/\\') . '/template/sets/legacy/tmpl/' . $base;
+                if (is_file($shippedLegacy) && hash_file('sha256', $shippedLegacy) === $currentHash) {
+                    if (!in_array($rel, $plan['deleted'], true)) {
+                        $plan['deleted'][] = $rel;
+                    }
+                    continue;
+                }
+            }
+            if ($oldHash === null || $currentHash !== $oldHash) {
+                $targetRel = 'template/sets/legacy/custom/tmpl/' . $base;
+                $targetFile = PHPWCMS_ROOT . '/' . $targetRel;
+                if (is_file($targetFile) && hash_file('sha256', $targetFile) !== $currentHash) {
+                    $plan['deleted'] = array_values(array_diff($plan['deleted'], [$rel]));
+                    continue;
+                }
+                if (!in_array($rel, $plan['deleted'], true)) {
+                    $plan['deleted'][] = $rel;
+                }
+                $plan['migrate'][$rel] = $targetRel;
+            }
+        }
+
         return $plan;
     }
 
     private function apply(array $plan, string $stageDir, array $manifest): void
     {
+        $keepSources = [];
+        foreach ($plan['migrate'] ?? [] as $sourceRel => $targetRel) {
+            $source = PHPWCMS_ROOT . '/' . $sourceRel;
+            $target = PHPWCMS_ROOT . '/' . $targetRel;
+            if (!is_file($source)) {
+                continue;
+            }
+            if (is_file($target) && hash_file('sha256', $target) !== hash_file('sha256', $source)) {
+                $keepSources[$sourceRel] = true;
+                continue;
+            }
+            $targetDir = dirname($target);
+            if (!is_dir($targetDir) && !@mkdir($targetDir, 0775, true) && !is_dir($targetDir)) {
+                throw new RuntimeException('Failed writing ' . $targetRel);
+            }
+            if (!is_file($target) && !@copy($source, $target)) {
+                throw new RuntimeException('Failed writing ' . $targetRel);
+            }
+        }
+
         foreach (array_merge($plan['added'], $plan['modified']) as $rel) {
             $target = PHPWCMS_ROOT . '/' . $rel;
             $dir = dirname($target);
@@ -607,9 +670,20 @@ class phpwcms_update
             }
         }
         foreach ($plan['deleted'] as $rel) {
+            if (isset($keepSources[$rel])) {
+                continue;
+            }
             $target = PHPWCMS_ROOT . '/' . $rel;
             if (is_file($target)) {
                 @unlink($target);
+            }
+        }
+        $legacyDir = PHPWCMS_ROOT . '/template/inc_default';
+        if (is_dir($legacyDir)) {
+            $entries = array_values(array_diff(scandir($legacyDir) ?: [], ['.', '..']));
+            if ($entries === [] || $entries === ['.htaccess']) {
+                @unlink($legacyDir . '/.htaccess');
+                @rmdir($legacyDir);
             }
         }
         $lines = [];

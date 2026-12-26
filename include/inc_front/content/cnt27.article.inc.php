@@ -20,9 +20,10 @@ if (!defined('PHPWCMS_ROOT')) {
 $crow["acontent_form"]	= @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 $crow["acontent_image"]	= empty($crow["acontent_image"]) ? '' : explode(":", $crow["acontent_image"]);
 
-if(!empty($crow["acontent_form"]['faq_template']) && file_exists(PHPWCMS_TEMPLATE.'inc_cntpart/faq/'.$crow["acontent_form"]['faq_template'])) {
+$faq_tmpl_path = !empty($crow["acontent_form"]['faq_template']) ? phpwcms_template_set_cntpart_file('faq', $crow["acontent_form"]['faq_template']) : '';
+if($faq_tmpl_path !== '') {
 
-	$crow["acontent_form"]['faq_template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/faq/'.$crow["acontent_form"]['faq_template']) );
+	$crow["acontent_form"]['faq_template'] = render_device( @file_get_contents($faq_tmpl_path) );
 
 } else {
 	$crow["acontent_form"]['faq_template'] = '[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]<div class="faq">

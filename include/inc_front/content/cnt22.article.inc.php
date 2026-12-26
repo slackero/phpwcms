@@ -26,9 +26,10 @@ if( !empty($crow["acontent_form"]) && is_string($crow["acontent_form"]) ) {
 // Feed
 if( isset($rssfeed['rssurl']) && !empty($rssfeed['rssurl']) ) {
 
-	$rss_tmpl_path = !empty($rssfeed['template']) ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/rssfeed', $rssfeed['template']) : null;
-	if( $rss_tmpl_path === null ) {
-		$rssfeed['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/rssfeed.tmpl') );
+	$rss_tmpl_path = !empty($rssfeed['template']) ? phpwcms_template_set_cntpart_file('rssfeed', $rssfeed['template']) : '';
+	if( $rss_tmpl_path === '' ) {
+		$set_fallback_rssfeed = phpwcms_template_set_file('rssfeed.tmpl');
+		$rssfeed['template'] = $set_fallback_rssfeed !== '' ? render_device( @file_get_contents($set_fallback_rssfeed) ) : '';
 	} else {
 		$rssfeed['template'] = render_device( @file_get_contents($rss_tmpl_path) );
 	}

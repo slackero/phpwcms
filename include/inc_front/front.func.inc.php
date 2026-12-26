@@ -1232,7 +1232,8 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
 
                 if(empty($tmpllist['default'])) {
 
-                    $tmpllist['default'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_default/article_summary_list.tmpl');
+                    $set_fallback_article_summary_list = phpwcms_template_set_file('article_summary_list.tmpl');
+                    $tmpllist['default'] = $set_fallback_article_summary_list !== '' ? file_get_contents($set_fallback_article_summary_list) : '';
 
                 }
 
@@ -1241,8 +1242,8 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
             // try to read the template files
             // 1. try to check if template was read
             if(!isset($tmpllist[ $article["article_image"]['tmpllist'] ])) {
-                $tmpllist_path = phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/articlesummary/list', $article["article_image"]['tmpllist']);
-                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_path !== null ? @file_get_contents($tmpllist_path) : false;
+                $tmpllist_path = phpwcms_template_set_cntpart_file('articlesummary/list', $article["article_image"]['tmpllist']);
+                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_path !== '' ? @file_get_contents($tmpllist_path) : false;
             }
             if($tmpllist[ $article["article_image"]['tmpllist'] ]) {
 

@@ -17,7 +17,7 @@ require_once '../../../include/inc_lib/general.inc.php';
 checkLogin();
 
 $img_dir = realpath(PHPWCMS_TEMPLATE . 'inc_cntpart/map/map_img');
-$img_file = isset($_GET['i']) && is_string($_GET['i']) ? basename(sanitize_template_name(rawurldecode($_GET['i']))) : '';
+$img_file = isset($_GET['i']) && is_string($_GET['i']) ? basename(sanitize_template_name(rawurldecode($_GET['i']), false)) : '';
 $img_path = ($img_dir !== false && $img_file !== '') ? realpath($img_dir . '/' . $img_file) : false;
 $img_valid = ($img_dir !== false && $img_path !== false && str_starts_with($img_path, $img_dir . DIRECTORY_SEPARATOR) && is_file($img_path));
 $img_quality = isset($_GET['q']) && is_string($_GET['q']) && (int)$_GET['q'] > 0 && (int)$_GET['q'] <= 100 ? (int)$_GET['q'] : 85;

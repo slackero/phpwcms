@@ -59,6 +59,18 @@ Behavior:
 - Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r568 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
 
+## Template set upgrade
+
+Legacy fallback templates moved from `template/inc_default/*.tmpl` to the physical legacy set `template/sets/legacy/tmpl/`. The in-app updater and `setup/upgrade.php` preserve customized old files during that move:
+
+- A file whose current hash differs from the previous `.update-manifest` entry is copied to `template/sets/legacy/custom/tmpl/<name>.tmpl` before the old copy is removed. When no previous `.update-manifest` exists, files identical to the new shipped `template/sets/legacy/tmpl/<name>.tmpl` are removed cleanly while any differing files are preserved in `template/sets/legacy/custom/tmpl/` — review those copied files after upgrading so unmodified older defaults do not shadow future shipped legacy updates. If the destination already exists with different content, neither file is overwritten: the conflicting old source stays in `template/inc_default/` for manual resolution.
+- Unmodified old files are removed; the new legacy set templates ship in the release.
+- After migration, both updaters remove the old `template/inc_default/` directory when it is empty, including a stale `.htaccess` protector; leftover conflict files keep the directory in place.
+- Site customizations under `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and keep precedence over set files.
+- Template rows without a `set` value keep resolving to `legacy`; select `bootstrap-5` or another set in the template editor when wanted.
+- `template/inc_default/startup.php` moved to `template/startup.php`; the old directory is removed. The updater backs up the old file before removing it and writes the new path from the release.
+- Manual archive upgrades: copy any customized `template/inc_default/*.tmpl` files to `template/sets/legacy/custom/tmpl/` and move any custom dashboard markup from `template/inc_default/startup.php` to `template/startup.php` before removing the old directory.
+
 ## Manual upgrade
 
 1. Back up the database **and** the protected files (`conf.inc.php`, the installation-owned config files `conf.indexpage.inc.php`, `conf.template_default.inc.php`, `feeds.ini.php`, `sitemap.custom.ini`, `sitemap.custom.php`, `iptc.inc.php`, `template/`, `filearchive/`, `content/images/`, `<storage_path>/tmp/`) and store both copies off the web server — nothing in this path does it for you.

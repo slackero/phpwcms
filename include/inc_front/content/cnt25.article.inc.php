@@ -79,13 +79,13 @@ $fmp_data = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 if(isset($fmp_data['fmp_template'])) {
 
     // read template
-    if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/flashplayer.tmpl')) {
+    if(empty($crow["acontent_template"]) && ($set_fallback_flashplayer = phpwcms_template_set_file('flashplayer.tmpl')) !== '') {
 
-        $fmp_data['fmp_template']   = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/flashplayer.tmpl') );
+        $fmp_data['fmp_template']   = render_device( @file_get_contents($set_fallback_flashplayer) );
 
-    } elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/flashplayer/'.$crow["acontent_template"])) {
+    } elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('flashplayer', $crow["acontent_template"])) !== '') {
 
-        $fmp_data['fmp_template']   = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/flashplayer/'.$crow["acontent_template"]) );
+        $fmp_data['fmp_template']   = render_device( @file_get_contents($cntpart_tmpl) );
 
     } else {
 

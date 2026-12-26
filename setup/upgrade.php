@@ -1849,6 +1849,67 @@ function create_files_backup(string $docRoot, array $conf, string $zipPath, bool
 // Upgrade Extraction & Apply
 // -------------------------------------------------------------------------
 
+/**
+ * Preserve customized old template/inc_default/*.tmpl files in the legacy
+ * set custom overlay before removing the old fallback copies.
+ *
+ * @param array<string, string> $oldManifest
+ * @param array<string, string> $newManifest
+ */
+function upgrade_migrate_legacy_templates(string $docRoot, array $oldManifest, array $newManifest = [], string $stageRoot = ''): int {
+    $migrated = 0;
+    $stageBase = rtrim($stageRoot, '/\\');
+    foreach (glob($docRoot . '/template/inc_default/*.tmpl') ?: [] as $legacyFile) {
+        $base = basename($legacyFile);
+        $rel = 'template/inc_default/' . $base;
+        if (array_key_exists($rel, $newManifest) || ($stageBase !== '' && is_file($stageBase . '/' . $rel))) {
+            continue;
+        }
+        $oldHash = $oldManifest[$rel] ?? null;
+        $currentHash = hash_file('sha256', $legacyFile);
+        $modified = $oldHash === null || $currentHash === false || $currentHash !== $oldHash;
+        if ($oldHash === null && $currentHash !== false) {
+            $shippedLegacy = $docRoot . '/template/sets/legacy/tmpl/' . $base;
+            if (is_file($shippedLegacy) && hash_file('sha256', $shippedLegacy) === $currentHash) {
+                $modified = false;
+            }
+        }
+        if ($modified) {
+            $destDir = $docRoot . '/template/sets/legacy/custom/tmpl';
+            if (!is_dir($destDir) && !@mkdir($destDir, 0775, true) && !is_dir($destDir)) {
+                throw new RuntimeException(sprintf('Directory "%s" was not created', $destDir));
+            }
+            $dest = $destDir . '/' . $base;
+            if (is_file($dest)) {
+                $destHash = hash_file('sha256', $dest);
+                if ($destHash === false || $destHash !== $currentHash) {
+                    continue;
+                }
+            } elseif (!@copy($legacyFile, $dest)) {
+                throw new RuntimeException(sprintf('Cannot preserve legacy template "%s"', $base));
+            }
+            $migrated++;
+        }
+        @unlink($legacyFile);
+    }
+
+    $legacyDir = $docRoot . '/template/inc_default';
+    $startupShippedOld = array_key_exists('template/inc_default/startup.php', $newManifest)
+        || ($stageBase !== '' && is_file($stageBase . '/template/inc_default/startup.php'));
+    if (!$startupShippedOld && is_file($legacyDir . '/startup.php') && is_file($docRoot . '/template/startup.php')) {
+        @unlink($legacyDir . '/startup.php');
+    }
+    if (is_dir($legacyDir)) {
+        $entries = array_values(array_diff(scandir($legacyDir) ?: [], ['.', '..']));
+        if ($entries === [] || $entries === ['.htaccess']) {
+            @unlink($legacyDir . '/.htaccess');
+            @rmdir($legacyDir);
+        }
+    }
+
+    return $migrated;
+}
+
 function apply_release_zip(
     string $zipFile,
     string $docRoot,
@@ -2050,6 +2111,9 @@ function apply_release_zip(
             $skipPaths[] = $ftpPathRel . '/';
         }
 
+        $oldManifestPath = $docRoot . '/.update-manifest';
+        $oldManifest = is_file($oldManifestPath) ? parse_update_manifest((string)@file_get_contents($oldManifestPath)) : [];
+
         $log('Copying upgraded files to document root...');
         $copied = 0;
         $iterator = new RecursiveIteratorIterator(
@@ -2097,6 +2161,11 @@ function apply_release_zip(
                     $copied++;
                 }
             }
+        }
+
+        $migratedLegacyTemplates = upgrade_migrate_legacy_templates($docRoot, $oldManifest, $manifestVerified ? $manifest : [], $stageRoot);
+        if ($migratedLegacyTemplates > 0) {
+            $log("Preserved $migratedLegacyTemplates customized legacy template(s) in template/sets/legacy/custom/tmpl/.");
         }
 
         // If package included a verified manifest, copy it to docroot for future updater runs

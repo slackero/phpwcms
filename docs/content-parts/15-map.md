@@ -36,7 +36,7 @@ Wrapper: with content part CSS class or ID set, the output is wrapped in one `<d
 
 ### Template
 
-The template file is loaded strictly from `template/inc_cntpart/map/<selected>`; there is no `inc_default` fallback. Three sections (comment markers `<!--NAME_START//-->…`):
+The template file is loaded strictly from `template/inc_cntpart/map/<selected>`; there is no template set or legacy fallback. Three sections (comment markers `<!--NAME_START//-->…`):
 
 | Section | Tags |
 | ------- | ---- |

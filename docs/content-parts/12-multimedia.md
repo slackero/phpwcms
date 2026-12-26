@@ -13,7 +13,7 @@ Embeds one media file — internal from the file center or external by URL — a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/multimedia/`. Empty uses `template/inc_default/multimedia.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/multimedia/`. Empty uses `template/sets/legacy/tmpl/multimedia.tmpl`. |
 | Media type | radio | Video | Video, Audio, Flash. Choosing Flash forces the Flash Plugin player, choosing Video/Audio switches it back. |
 | Player | radio | Quicktime | Quicktime, RealPlayer, MediaPlayer render as HTML5; Flash Plugin renders a Flash object. |
 | Show control bar | switch | off | Adds `controls` to the HTML5 element. |
@@ -60,7 +60,7 @@ Position 0–2 print the title/subtitle headline and wrap the code in `align` di
 
 ### Template
 
-Order: `template/inc_default/multimedia.tmpl`, else `template/inc_cntpart/multimedia/<selected>`, else built-in. Tags:
+Order: `template/sets/legacy/tmpl/multimedia.tmpl`, else `template/inc_cntpart/multimedia/<selected>`, else built-in. Tags:
 
 | Tag | Meaning |
 | --- | ------- |

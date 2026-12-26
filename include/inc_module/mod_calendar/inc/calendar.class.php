@@ -595,16 +595,18 @@ class phpwcmsCalendar {
         $this->crop             = $default['crop'];
 
         if ($default['template'] !== '') {
-            $use_template_file = true;
             $default['template'] = preg_replace('/[\/\\:]/', '', $default['template']);
-            $template_path = $this->module_dir . 'template/' . $default['template'];
-            if (!is_file($template_path)) {
-                $template_path =  PHPWCMS_TEMPLATE . 'calendar/' . $default['template'];
-                if (!is_file($template_path)) {
-                    $use_template_file = false;
-                }
+            $template_path = phpwcms_template_file_path($this->module_dir . 'template/', $default['template']);
+            if ($template_path === '') {
+                $template_path = phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'calendar/', $default['template']);
             }
-            if ($use_template_file) {
+            if ($template_path === '') {
+                $template_path = phpwcms_template_set_module_file('calendar', $default['template'], [
+                    $this->module_dir . 'template/',
+                    PHPWCMS_TEMPLATE . 'calendar/',
+                ]);
+            }
+            if ($template_path !== '') {
                 $template = file_get_contents($template_path);
                 if ($template !== false) {
                     $template = trim($template);

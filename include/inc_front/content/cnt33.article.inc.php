@@ -19,10 +19,10 @@ if (!defined('PHPWCMS_ROOT')) {
 $news = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/news.tmpl')) {
-    $news['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/news.tmpl') );
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/news/'.$crow["acontent_template"])) {
-    $news['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/news/'.$crow["acontent_template"]) );
+if(empty($crow["acontent_template"]) && ($set_fallback_news = phpwcms_template_set_file('news.tmpl')) !== '') {
+    $news['template'] = render_device( @file_get_contents($set_fallback_news) );
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('news', $crow["acontent_template"])) !== '') {
+    $news['template'] = render_device( @file_get_contents($cntpart_tmpl) );
 } else {
     $news['template'] = '';
 }

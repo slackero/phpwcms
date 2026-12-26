@@ -39,20 +39,20 @@ if (empty($cpt_fields) && !empty($custom_data['fieldgroup']) && !empty($template
 $tmpl_file = $crow['acontent_template'] ?? '';
 $template_content = '';
 
-if (!empty($tmpl_file) && file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $tmpl_file)) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $tmpl_file);
-} elseif (!empty($cpt_module) && file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '/default.tmpl')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '/default.tmpl');
-} elseif (!empty($cpt_module) && file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '/default.html')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '/default.html');
-} elseif (!empty($cpt_module) && file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '.tmpl')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '.tmpl');
-} elseif (!empty($cpt_module) && file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '.html')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_module . '.html');
-} elseif (file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/default.tmpl')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/default.tmpl');
-} elseif (file_exists(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/default.html')) {
-    $template_content = file_get_contents(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/default.html');
+if (!empty($tmpl_file) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', $tmpl_file)) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (!empty($cpt_module) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', $cpt_module . '/default.tmpl')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (!empty($cpt_module) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', $cpt_module . '/default.html')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (!empty($cpt_module) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', $cpt_module . '.tmpl')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (!empty($cpt_module) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', $cpt_module . '.html')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', 'default.tmpl')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
+} elseif (($cntpart_tmpl = phpwcms_template_set_cntpart_file('custom', 'default.html')) !== '') {
+    $template_content = file_get_contents($cntpart_tmpl);
 }
 
 $elements = $custom_data['custom_elements'] ?? array();

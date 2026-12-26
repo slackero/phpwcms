@@ -5,7 +5,7 @@ sidebar_position: 20
 ---
 # Search (content part 13)
 
-> Source: `include/inc_lib/content/cnt13.readform.inc.php`, `include/inc_tmpl/content/cnt13.inc.php`, `include/inc_front/content/cnt13.article.inc.php`, `include/inc_front/content/cnt_functions/cnt13.func.inc.php`, `template/inc_default/search.tmpl`
+> Source: `include/inc_lib/content/cnt13.readform.inc.php`, `include/inc_tmpl/content/cnt13.inc.php`, `include/inc_front/content/cnt13.article.inc.php`, `include/inc_front/content/cnt_functions/cnt13.func.inc.php`, `template/sets/legacy/tmpl/search.tmpl`
 
 Searches article content plus optional news records and frontend-searchable modules, ranks matches by occurrence count and paginates the result list. The same content part renders the search form and the result listing.
 
@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/`. Empty uses `template/inc_default/search.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/`. Empty uses `template/sets/legacy/tmpl/search.tmpl`. |
 | Results per page | text (5 chars) | 25 at runtime when empty | `result_per_page`; a negative value means "all" (`-1` is treated as 100000). |
 | Open in new window | checkbox | off | `newwin`: result links get `target="_blank"`. |
 | Wordlimit | text (5 chars) | 35 words at runtime when empty | Truncation of each result summary; a negative value counts characters. |

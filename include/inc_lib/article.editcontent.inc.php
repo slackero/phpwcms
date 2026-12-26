@@ -15,6 +15,8 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
+require_once PHPWCMS_ROOT.'/include/inc_lib/template_sets.inc.php';
+
 $set_begin = 0;
 $set_livedate = 0;
 $set_end = 0;
@@ -525,8 +527,14 @@ if((isset($_GET['s']) && intval($_GET['s']) == 1) || isset($_GET['struct'])) { /
     }
 
     // include template defaults which should be overwritten by custom settings
-    if($article["acat_overwrite"] && is_file(PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$article["acat_overwrite"])) {
-        @include PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$article["acat_overwrite"];
+    if($article["acat_overwrite"]) {
+        $overwrite_file = phpwcms_template_file_path(PHPWCMS_TEMPLATE.'inc_settings/template_default', $article["acat_overwrite"]);
+        if($overwrite_file === '') {
+            $overwrite_file = phpwcms_template_set_settings_file($article["acat_overwrite"]);
+        }
+        if($overwrite_file !== '') {
+            @include $overwrite_file;
+        }
     }
 
     // A user without article write permission gets a read-only form; the POST

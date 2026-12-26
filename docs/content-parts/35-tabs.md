@@ -5,7 +5,7 @@ sidebar_position: 35
 ---
 # Tabs (content part 32)
 
-> Source: `include/inc_lib/content/cnt32.readform.inc.php`, `include/inc_front/content/cnt32.article.inc.php`, `include/inc_tmpl/content/cnt32.inc.php`, `template/inc_default/tabs.tmpl`, `include/inc_front/content.article.inc.php`
+> Source: `include/inc_lib/content/cnt32.readform.inc.php`, `include/inc_front/content/cnt32.article.inc.php`, `include/inc_tmpl/content/cnt32.inc.php`, `template/sets/legacy/tmpl/tabs.tmpl`, `include/inc_front/content.article.inc.php`
 
 Two related mechanisms share this page: the `Tabs` content part (several sub-tabs inside one CP, rendered from a template file) and the per-CP "Subsection" setting that groups several content parts of an article into a tab or accordion block (`$content['cptab']` in `include/inc_front/content.article.inc.php`).
 
@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt32.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `BS5-Tabs.tmpl`, `simplegmaps.tmpl`). Empty falls back to `template/inc_default/tabs.tmpl`; when no template resolves, the CP prints a plain `<dl>` outline. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `BS5-Tabs.tmpl`, `simplegmaps.tmpl`). Empty falls back to `template/sets/legacy/tmpl/tabs.tmpl`; when no template resolves, the CP prints a plain `<dl>` outline. |
 | No WYSIWYG editor | checkbox | off | Disables the editor for tab texts. |
 | Tabs | repeat list | 1 empty tab | Add, sort and delete tabs. Per tab: title (default `Tab #<n>`, `-` hides the title), headline, text (WYSIWYG; plain text input without a WYSIWYG editor), link (redirect link, same syntax as article link targets, with optional target), and an active checkbox — an inactive tab is hidden but keeps its data. |
 | Custom fields group | select (visible when defined) | — | Fieldgroup from `template_default['settings']['tabs_custom_fields']`; each tab gains the group's extra inputs. |
@@ -28,7 +28,7 @@ Without a WYSIWYG editor, tab text lacking `<` is converted with `plaintext_html
 
 ## Rendering
 
-Template resolution order: selected `template/inc_cntpart/tabs/<file>`, else `template/inc_default/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
+Template resolution order: selected `template/inc_cntpart/tabs/<file>`, else `template/sets/legacy/tmpl/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
 
 | Tag | Meaning |
 | --- | ------- |

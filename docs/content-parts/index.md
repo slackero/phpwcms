@@ -121,25 +121,28 @@ A type without one of these files falls back: the dialog uses `cnt0.inc.php`/`cn
 Where a content part supports templates, its renderer resolves in this order:
 
 1. The file selected in the dialog, from `template/inc_cntpart/<type>/<name>.tmpl`.
-2. The shipped default from `template/inc_default/<name>.tmpl`.
-3. A built-in skeleton hard-coded in the renderer.
+2. The active template set fallback from `template/sets/<set>/tmpl/<name>.tmpl`.
+3. The legacy set fallback from `template/sets/legacy/tmpl/<name>.tmpl`.
+4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Available shipped default templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Available shipped legacy set templates:
 
 ```text
-template/inc_default/
+template/sets/legacy/tmpl/
 article_summary.tmpl          article_summary_list.tmpl     article_summary_paginate.tmpl
-bulletlist.tmpl               code.tmpl                     custom.tmpl
-filelist.tmpl                 filelist_inline.tmpl          flashplayer.tmpl
-guestbook.tmpl                html.tmpl                     images.tmpl
-imagespecial.tmpl             imagetable.tmpl               imagetext.tmpl
-linklist.tmpl                 list.images.tmpl              list.imagespecial.tmpl
-list.teaser.tmpl              multimedia.tmpl               news.tmpl
-pdf.tmpl                      plaintext.tmpl                print.tmpl
-reference.tmpl                rssfeed.tmpl                  search.tmpl
-startup.php                   subscribe.tmpl                tabs.tmpl
-teaser.tmpl                   unsubscribe.tmpl              wysiwyg.tmpl
+bulletlist.tmpl               code.tmpl                     filelist.tmpl
+filelist_inline.tmpl          flashplayer.tmpl              guestbook.tmpl
+html.tmpl                     images.tmpl                   imagespecial.tmpl
+imagetable.tmpl               imagetext.tmpl                linklist.tmpl
+list.images.tmpl              list.imagespecial.tmpl        list.teaser.tmpl
+multimedia.tmpl               news.tmpl                     pdf.tmpl
+plaintext.tmpl                print.tmpl                    reference.tmpl
+rssfeed.tmpl                  search.tmpl                   subscribe.tmpl
+tabs.tmpl                     teaser.tmpl                   unsubscribe.tmpl
+wysiwyg.tmpl
 ```
+
+The backend dashboard template lives at `template/startup.php`.
 
 Available custom template directories:
 

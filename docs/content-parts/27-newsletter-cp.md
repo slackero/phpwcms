@@ -53,7 +53,7 @@ The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter
 | `{IP}` `{DATE:<format>}` | Global tags from `replaceGlobalRT()`. |
 | `[SUBJECT]…[/SUBJECT]` | Subject inside the mail text; default `Newsletter verification for <site>`. |
 
-Verification pages render `template/inc_default/subscribe.tmpl` and `unsubscribe.tmpl` with `{EMAIL}` and `{PHPWCMS_URL}` replaced; both pages set `robots noindex` and refresh back to the homepage after 10 seconds.
+Verification pages render `template/sets/legacy/tmpl/subscribe.tmpl` and `unsubscribe.tmpl` with `{EMAIL}` and `{PHPWCMS_URL}` replaced; both pages set `robots noindex` and refresh back to the homepage after 10 seconds.
 
 ## Storage
 

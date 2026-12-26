@@ -22,7 +22,7 @@ The markup is stored as typed: line breaks, indentation and trailing markup are 
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else `template/inc_default/html.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else `template/sets/legacy/tmpl/html.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

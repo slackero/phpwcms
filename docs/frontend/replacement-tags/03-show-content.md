@@ -78,7 +78,7 @@ Access control applies: content parts where `acontent_granted` denies the curren
 
 ## Output
 
-AS output comes from `list_articles_summary()`. The default template reads `template/inc_default/article_summary_list.tmpl`; the mode block may name another one. The template fields:
+AS output comes from `list_articles_summary()`. The default template reads `template/sets/legacy/tmpl/article_summary_list.tmpl`; the mode block may name another one. The template fields:
 
 | Field | Content |
 | ----- | ------- |

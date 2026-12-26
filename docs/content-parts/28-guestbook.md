@@ -5,7 +5,7 @@ sidebar_position: 28
 ---
 # Guestbook/comment (content part 18)
 
-> Source: `include/inc_lib/content/cnt18.readform.inc.php`, `include/inc_front/content/cnt18.article.inc.php`, `include/inc_front/content/cnt_functions/cnt18.func.inc.php`, `template/inc_default/guestbook.tmpl`
+> Source: `include/inc_lib/content/cnt18.readform.inc.php`, `include/inc_front/content/cnt18.article.inc.php`, `include/inc_front/content/cnt_functions/cnt18.func.inc.php`, `template/sets/legacy/tmpl/guestbook.tmpl`
 
 A signable guestbook or comment list. Entries share one storage thread identified by the CP id (or an alias id), so several content parts can feed the same guestbook. The CP supports a WYSIWYG-free entry form, SPAF captcha, word and IP ban lists from the template, flood protection, image upload and per-entry image thumbnails with zoom.
 
@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt18` via `include/inc_tmpl/con
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/` (`BS5.tmpl` shipped); empty falls back to `template/inc_default/guestbook.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/` (`BS5.tmpl` shipped); empty falls back to `template/sets/legacy/tmpl/guestbook.tmpl`. |
 | Listing | radio + number | All entries | `All entries` renders the complete list without navigation; `Page listing` activates pagination and needs a non-zero entries-per-page value. |
 | Sort order | checkbox | — | Descending (newest first, default) when off, ascending when on. |
 | Image upload | checkbox | off | Adds the file input; stores to `content/guestbook_<cid>/`, JPG/GIF/PNG only, size-limited. |

@@ -13,7 +13,7 @@ A single media player with per-format sources (H.264, WebM, Ogg/MP3), rendered a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/flashplayer/`. Empty uses `template/inc_default/flashplayer.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/flashplayer/`. Empty uses `template/sets/legacy/tmpl/flashplayer.tmpl`. |
 | Player size | select + Width/Height px | 320 × 240 | Presets include 240p…2160p (4k), 21:9 variants and fixed sizes (`template_default['settings']['html5_player']['sizes']`). |
 | HTML5 H.264 | internal/external | Internal | `mp4, m4v, mov, m4p, m4a, mp3, aac, mpeg`; media browser filter `opt=12`. |
 | HTML5 WebM | internal/external | Internal | `webm`; `opt=13`. |
@@ -57,7 +57,7 @@ The fallback `<object class="vjs-flash-fallback">` carries SWFObject flashvars: 
 
 ### Template
 
-Order: `template/inc_default/flashplayer.tmpl`, else `template/inc_cntpart/flashplayer/<selected>`, else built-in wrapper. Tags:
+Order: `template/sets/legacy/tmpl/flashplayer.tmpl`, else `template/inc_cntpart/flashplayer/<selected>`, else built-in wrapper. Tags:
 
 | Tag | Meaning |
 | --- | ------- |

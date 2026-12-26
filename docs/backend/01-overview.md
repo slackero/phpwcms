@@ -45,11 +45,11 @@ Article, content-part, visibility, alias and structure writes additionally follo
 
 ## Dashboard
 
-> Source: `include/inc_tmpl/be_start.tmpl.php`, plus `template/inc_default/startup.php`
+> Source: `include/inc_tmpl/be_start.tmpl.php`, plus `template/startup.php`
 
 The dashboard (`phpwcms.php` without parameters) lists two tables: the most recently edited articles and the most recently edited [content parts](../general/concepts.md#the-content-hierarchy). For both, the top drop-down chooses the row count — 5 to 150 or all — and the value is stored in the `homeMaxArticles` / `homeMaxCntParts` cookies for one year. A hidden content type filter (`homeCntType`) narrows the content part list. Both lists offer a visibility toggle (eye icon) and an edit link per row; non-admin users only ever see their own articles here.
 
-The installation's own `template/inc_default/startup.php` renders additional dashboard widgets and can be customized per template.
+The installation's own `template/startup.php` renders additional dashboard widgets and can be customized per template.
 
 ## Header search
 

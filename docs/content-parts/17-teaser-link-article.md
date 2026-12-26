@@ -5,7 +5,7 @@ sidebar_position: 17
 ---
 # Teaser/link article (content part 8)
 
-> Source: `include/inc_lib/content/cnt8.readform.inc.php`, `include/inc_tmpl/content/cnt8.inc.php`, `include/inc_front/content/cnt8.article.inc.php`, `template/inc_default/teaser.tmpl`, `template/inc_default/list.teaser.tmpl`
+> Source: `include/inc_lib/content/cnt8.readform.inc.php`, `include/inc_tmpl/content/cnt8.inc.php`, `include/inc_front/content/cnt8.article.inc.php`, `template/sets/legacy/tmpl/teaser.tmpl`, `template/sets/legacy/tmpl/list.teaser.tmpl`
 
 Lists articles chosen one by one or collected automatically by sorting rule, structure level and keyword tags, each rendered from a teaser template. The same renderer also serves the news-style listing of any article selection.
 
@@ -66,7 +66,7 @@ For the random-plus-sort values (10–21, 26–27) the query runs twice as `(SEL
 
 ### Template selection
 
-Renderer order: in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant inside `template/inc_cntpart/teaser/`, else the selected template; then `template/inc_default/list.teaser.tmpl` in list mode, else `template/inc_default/teaser.tmpl`; otherwise the built-in skeleton:
+Renderer order: in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant inside `template/inc_cntpart/teaser/`, else the selected template; then `template/sets/legacy/tmpl/list.teaser.tmpl` in list mode, else `template/sets/legacy/tmpl/teaser.tmpl`; otherwise the built-in skeleton:
 
 ```html
 <div>…<ul class="article-link-internal">…<li><a href="{ARTICLELINK}">{TITLE}</a></li>…</ul>…</div>

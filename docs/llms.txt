@@ -69,7 +69,7 @@
 - [Template system](docs/templates/template-system.md): Layout templates, page layouts, content part templates and how the chosen template resolves per request.
 - [Layout tags](docs/templates/layout-tags.md): Every replacement tag and block section a page layout template and its block texts understand.
 - [Template editor](docs/templates/template-editor.md): The admin forms for page layouts (p=8) and layout templates (p=11) with all fields and how they persist.
-- [Default templates](docs/templates/default-templates.md): Every shipped template in template/inc_default/ and the content part or feature that loads it.
+- [Default templates](docs/templates/default-templates.md): Every shipped legacy template in template/sets/legacy/tmpl/ and the content part or feature that loads it.
 - [Assets and libs](docs/templates/assets-and-libs.md): The template/lib inventory, include/inc_js, the JS:CSS head comment convention and build managed assets.
 
 ## Content Parts

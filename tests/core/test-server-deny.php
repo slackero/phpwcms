@@ -143,4 +143,13 @@ foreach ($configs as $name => $source) {
     check(str_contains($source, 'cmsimage|random_image|mapimage|captcha|blank'), "$name allows active img PHP endpoints");
 }
 
+// Template set internals stay private; set assets under css/js/img/vendor stay public.
+foreach ($configs as $name => $source) {
+    check(str_contains($source, 'sets/[^/]+/(?:tmpl|module|custom|settings)'), "$name blocks template set tmpl, module, custom and settings directories");
+}
+check(str_contains($configs['.htaccess'], '|template)/.*\.(php'), '.htaccess PHP rule blocks template set PHP config files');
+check(str_contains($configs['_.htaccess'], '|template)/.*\.(php'), '_.htaccess PHP rule blocks template set PHP config files');
+check(str_contains($configs['nginx.conf'], '|template|tests)/.*\.(php'), 'nginx PHP rule blocks template set PHP config files');
+check(str_contains($configs['web.config'], '|template|tests)/.*\.(php'), 'web.config PHP rule blocks template set PHP config files');
+
 exit($failures === 0 ? 0 : 1);

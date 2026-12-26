@@ -43,11 +43,12 @@ $guestbook['cid']        = intval( empty($guestbook['aliasID']) ? $crow["aconten
 $guestbook['image_dir']  = PHPWCMS_ROOT.'/'.PHPWCMS_FILES.'guestbook_'.$guestbook['cid'];
 
 // getting guestbook template
-$gb_tmpl_path = !empty($guestbook['template']) ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/guestbook', $guestbook['template']) : null;
-if($gb_tmpl_path !== null) {
+$gb_tmpl_path = !empty($guestbook['template']) ? phpwcms_template_set_cntpart_file('guestbook', $guestbook['template']) : '';
+if($gb_tmpl_path !== '') {
     $guestbook['template'] = render_device( @file_get_contents($gb_tmpl_path) );
 } else {
-    $guestbook['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/guestbook.tmpl') );
+    $set_fallback_guestbook = phpwcms_template_set_file('guestbook.tmpl');
+    $guestbook['template'] = $set_fallback_guestbook !== '' ? render_device( @file_get_contents($set_fallback_guestbook) ) : '';
 }
 
 
@@ -426,7 +427,8 @@ if($guestbook['visible']) {
                     // a host forged through the request headers
                     $mail_site_url = phpwcms_mail_site_url();
 
-                    $guestbook['notify'] = @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/guestbook/notify_email.txt');
+                    $guestbook_notify_path = phpwcms_template_set_cntpart_file('guestbook', 'notify_email.txt');
+                    $guestbook['notify'] = $guestbook_notify_path !== '' ? @file_get_contents($guestbook_notify_path) : '';
                     if(!$guestbook['notify']) {
                         $guestbook['notify'] = 'New entry - please proof:'.LF.$mail_site_url.'index.php?id='.implode(',', $aktion);
                     }

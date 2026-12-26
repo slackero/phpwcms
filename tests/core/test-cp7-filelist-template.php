@@ -60,7 +60,7 @@ check(phpwcms_template_file_path($fixture, 'missing.tmpl') === '', 'missing temp
 
 $renderer = file_get_contents($root . '/include/inc_front/content/cnt7.article.inc.php');
 check(
-    str_contains($renderer, "phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/filelist'"),
+    str_contains($renderer, "phpwcms_template_set_cntpart_file('filelist', \$crow[\"acontent_template\"])"),
     'renderer resolves the stored template through the containment helper'
 );
 check(

@@ -21,7 +21,7 @@ A text block edited without a rich text editor: plain text in, formatted HTML ou
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`, else `template/inc_default/plaintext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`, else `template/sets/legacy/tmpl/plaintext.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -29,7 +29,7 @@ Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`,
 [TEXT]<p>{TEXT}</p>[/TEXT]
 ```
 
-The shipped default `template/inc_default/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
+The shipped default `template/sets/legacy/tmpl/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

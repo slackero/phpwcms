@@ -1003,20 +1003,99 @@ function get_tmpl_files($dir = '', $ext = '', $sort = true) {
     }
     $regexp = '/(' . $c . ')$/i';
     $fa = []; //file array
-    if (is_dir($dir)) {
-        $ph = opendir($dir);
+    $scan = static function (string $scan_dir, string $prefix = '') use (&$fa, $regexp): void {
+        if (!is_dir($scan_dir)) {
+            return;
+        }
+        $ph = opendir($scan_dir);
+        if ($ph === false) {
+            return;
+        }
         while ($pf = readdir($ph)) {
-            if (!str_starts_with($pf, '.') && is_file($dir . '/' . $pf) && preg_match($regexp, $pf)) {
-                $fa[] = $pf; //add $pf to file array for current dir
+            if (!str_starts_with($pf, '.') && is_file($scan_dir . '/' . $pf) && preg_match($regexp, $pf)) {
+                $name = $prefix . $pf;
+                if (!in_array($name, $fa, true)) {
+                    $fa[] = $name;
+                }
             }
         }
         closedir($ph);
-        if ($sort === true && count($fa)) {
-            sort($fa);
+    };
+
+    $scan($dir);
+
+    if (defined('PHPWCMS_TEMPLATE')) {
+        $template_root = rtrim(str_replace('\\', '/', PHPWCMS_TEMPLATE), '/');
+        $sets_root = $template_root . '/sets';
+        $dir_norm = rtrim(str_replace('\\', '/', $dir), '/');
+        $extra_dirs = [];
+        if (is_dir($sets_root)) {
+            $slugs = [];
+            foreach (scandir($sets_root) ?: [] as $entry) {
+                if ($entry === '.' || $entry === '..') {
+                    continue;
+                }
+                if (phpwcms_is_valid_template_set_slug($entry) && is_dir($sets_root . '/' . $entry)) {
+                    $slugs[] = $entry;
+                }
+            }
+            if (str_starts_with($dir_norm, $template_root . '/inc_cntpart/')) {
+                $type = substr($dir_norm, strlen($template_root . '/inc_cntpart/'));
+                $type_valid = $type !== ''
+                    && $type !== 'map/map_img'
+                    && !str_contains($type, "\0")
+                    && !str_contains($type, '\\')
+                    && !str_starts_with($type, '/')
+                    && !preg_match('#(^|/)\.\.($|/)#', $type);
+                if ($type_valid) {
+                    foreach ($slugs as $slug) {
+                        $extra_dir = $sets_root . '/' . $slug . '/custom/cntpart/' . $type;
+                        if (is_dir($extra_dir)) {
+                            $extra_dirs[] = [$extra_dir, $slug . ':'];
+                        }
+                    }
+                }
+            } elseif ($dir_norm === $template_root . '/inc_settings/template_default') {
+                foreach ($slugs as $slug) {
+                    $custom_dir = $sets_root . '/' . $slug . '/custom/settings/template_default';
+                    if (is_dir($custom_dir)) {
+                        $extra_dirs[] = [$custom_dir, $slug . ':'];
+                    }
+                }
+                foreach ($slugs as $slug) {
+                    $shipped_dir = $sets_root . '/' . $slug . '/settings/template_default';
+                    if (is_dir($shipped_dir)) {
+                        $extra_dirs[] = [$shipped_dir, $slug . ':'];
+                    }
+                }
+            }
+        }
+        foreach ($extra_dirs as [$extra_dir, $prefix]) {
+            $scan($extra_dir, $prefix);
         }
     }
 
+    if ($sort === true && count($fa)) {
+        sort($fa);
+    }
+
     return $fa;
+}
+
+function phpwcms_is_valid_template_set_slug(string $slug): bool {
+    return function_exists('phpwcms_template_set_slug_valid')
+        ? phpwcms_template_set_slug_valid($slug)
+        : (preg_match('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/', $slug) === 1);
+}
+
+function phpwcms_template_is_list_template(mixed $value): bool {
+    $value = (string)$value;
+    $colon = strpos($value, ':');
+    if ($colon !== false) {
+        $value = substr($value, $colon + 1);
+    }
+
+    return str_starts_with($value, 'list.');
 }
 
 function get_tmpl_section($s = '', $t = '') {
@@ -2488,20 +2567,36 @@ function sanitize_quote_backslash($text) {
  * template- and file name fields stored by content part forms.
  * Unicode letters and numbers are kept, so existing installations
  * using e.g. umlauts in template file names keep working.
+ * Optionally allows a lowercase `<set>:` prefix for set-qualified templates.
  *
- * @param string $name
+ * @param mixed $name
+ * @param bool  $allow_set_prefix
  *
  * @return string
  */
-function sanitize_template_name($name) {
+function sanitize_template_name($name, bool $allow_set_prefix = true) {
     $name = (string) $name;
     if ($name === '' || $name === '.' || $name === '..' || str_contains($name, "\0")) {
         return '';
     }
-    if (basename($name) !== $name) {
+    $prefix = '';
+    $file = $name;
+    $colon = strpos($name, ':');
+    if ($colon !== false) {
+        if (!$allow_set_prefix) {
+            return '';
+        }
+        $slug = substr($name, 0, $colon);
+        if (!phpwcms_is_valid_template_set_slug($slug)) {
+            return '';
+        }
+        $prefix = $slug . ':';
+        $file = substr($name, $colon + 1);
+    }
+    if ($file === '' || $file === '.' || $file === '..' || basename($file) !== $file) {
         return '';
     }
-    return preg_match('/^[\p{L}\p{N}._ -]+$/u', $name) ? $name : '';
+    return preg_match('/^[\p{L}\p{N}._ -]+$/u', $file) ? $prefix . $file : '';
 }
 
 function saveUploadedFile($file, $target, $exttype = '', $imgtype = '', $rename = 0, $maxsize = 0) {

@@ -5,7 +5,7 @@ sidebar_position: 22
 ---
 # RSS feed (content part 22)
 
-> Source: `include/inc_lib/content/cnt22.readform.inc.php`, `include/inc_tmpl/content/cnt22.inc.php`, `include/inc_front/content/cnt22.article.inc.php`, `template/inc_default/rssfeed.tmpl`
+> Source: `include/inc_lib/content/cnt22.readform.inc.php`, `include/inc_tmpl/content/cnt22.inc.php`, `include/inc_front/content/cnt22.article.inc.php`, `template/sets/legacy/tmpl/rssfeed.tmpl`
 
 Fetches a remote feed with SimplePie and renders feed info plus item list from a template. Nothing is output while the feed cannot be read or parsed.
 
@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/`. Empty uses `template/inc_default/rssfeed.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/`. Empty uses `template/sets/legacy/tmpl/rssfeed.tmpl`. |
 | Feed URL | text | *(empty)* | `rssurl`: the feed to import; without a URL the content part renders nothing. |
 | Items | text (10 chars) | *(empty = all)* | `item`: maximum number of items (`set_item_limit`). |
 | Source content type | select | Automatic | `content_type`: input charset passed to SimplePie when the feed does not declare it; values come from the installation's charset list. |

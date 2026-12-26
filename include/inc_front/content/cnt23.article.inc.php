@@ -2415,14 +2415,15 @@ if((!empty($POST_DO) && empty($POST_ERR)) || (!empty($doubleoptin_values) && !$d
 
                         if(empty($cnt_form['verifyemail'])) {
                             $optin_tmpl_path = !empty($form_newletter_setting['optin_template'])
-                                ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/newsletter/email', trim($form_newletter_setting['optin_template']))
-                                : null;
-                            if($optin_tmpl_path === null) {
-                                $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
+                                ? phpwcms_template_set_cntpart_file('newsletter/email', trim($form_newletter_setting['optin_template']))
+                                : '';
+                            $optin_default_path = phpwcms_template_set_cntpart_file('newsletter/email', 'default.opt-in.txt');
+                            if($optin_tmpl_path === '') {
+                                $cnt_form['verifyemail'] = $optin_default_path !== '' ? file_get_contents($optin_default_path) : '';
                             } else {
                                 $cnt_form['verifyemail'] = file_get_contents($optin_tmpl_path);
-                                if(trim($cnt_form['verifyemail']) === '') {
-                                    $cnt_form['verifyemail'] = file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/newsletter/email/default.opt-in.txt');
+                                if(trim($cnt_form['verifyemail']) === '' && $optin_default_path !== '') {
+                                    $cnt_form['verifyemail'] = file_get_contents($optin_default_path);
                                 }
                             }
                             if(trim($cnt_form['verifyemail']) === '') {

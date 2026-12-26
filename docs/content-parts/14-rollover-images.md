@@ -13,7 +13,7 @@ Legacy hover gallery: the first image of the list renders as the large reference
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/reference/`. Empty uses `template/inc_default/reference.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/reference/`. Empty uses `template/sets/legacy/tmpl/reference.tmpl`. |
 | Plain text | textarea | — | Text right of the images; HTML-special-chars on save, rendered with `nl2br`. |
 | Image | multi-select | — | File center images (`filebrowser.php?opt=3`), sortable. First image = large view. |
 | Caption | textarea, one line per image | — | Line n belongs to image n; used as `alt`/`title` and as text for the caption layer. |

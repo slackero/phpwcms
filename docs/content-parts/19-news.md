@@ -5,7 +5,7 @@ sidebar_position: 19
 ---
 # News (content part 33)
 
-> Source: `include/inc_lib/content/cnt33.readform.inc.php`, `include/inc_tmpl/content/cnt33.inc.php`, `include/inc_front/content/cnt33.article.inc.php`, `include/inc_lib/news.inc.php`, `template/inc_default/news.tmpl`
+> Source: `include/inc_lib/content/cnt33.readform.inc.php`, `include/inc_tmpl/content/cnt33.inc.php`, `include/inc_front/content/cnt33.article.inc.php`, `include/inc_lib/news.inc.php`, `template/sets/legacy/tmpl/news.tmpl`
 
 Renders news records — rows in `phpwcms_content` with `cnt_module='news'`, edited in the backend news area (`include/inc_lib/news.inc.php`). The content part works without any module activation; it reads the news table directly. Each content part instance acts as list and detail renderer: when the URL carries a `newsdetail` parameter the matching record is shown, otherwise the list.
 
@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/`. Empty uses `template/inc_default/news.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/`. Empty uses `template/sets/legacy/tmpl/news.tmpl`. |
 | Sorting | select | Live date, DESC (`5` in the dialog; empty/invalid values are saved as `9`) | Sort value per table below. |
 | Use prio | checkbox | off | Prepend `cnt_prio DESC` to the sort order. |
 | Tags | text with tag autosuggest (news tags) | *(empty)* | `news_category`: values compared against `phpwcms_categories` rows with `cat_type='news'`, combined by And/or. |

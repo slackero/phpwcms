@@ -18,7 +18,6 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
 //images (gallery)
 
 $image  = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
@@ -28,21 +27,21 @@ if(empty($image['fieldgroup'])) {
 }
 
 // get template
-if($crow['acontent_template_listmode'] && empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/list.imagespecial.tmpl')) {
+if($crow['acontent_template_listmode'] && empty($crow["acontent_template"]) && ($set_fallback_list_imagespecial = phpwcms_template_set_file('list.imagespecial.tmpl')) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/list.imagespecial.tmpl') );
+    $image['template'] = render_device( @file_get_contents($set_fallback_list_imagespecial) );
 
-} elseif(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/imagespecial.tmpl')) {
+} elseif(empty($crow["acontent_template"]) && ($set_fallback_imagespecial = phpwcms_template_set_file('imagespecial.tmpl')) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/imagespecial.tmpl') );
+    $image['template'] = render_device( @file_get_contents($set_fallback_imagespecial) );
 
-} elseif($crow['acontent_template_listmode'] && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/imagespecial/list.'.$crow["acontent_template"])) {
+} elseif($crow['acontent_template_listmode'] && !empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('imagespecial', 'list.' . $crow["acontent_template"])) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/imagespecial/list.'.$crow["acontent_template"]) );
+    $image['template'] = render_device( @file_get_contents($cntpart_tmpl) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/imagespecial/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('imagespecial', $crow["acontent_template"])) !== '') {
 
-    $image['template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/imagespecial/'.$crow["acontent_template"]) );
+    $image['template'] = render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

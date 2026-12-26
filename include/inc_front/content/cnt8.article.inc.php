@@ -15,7 +15,6 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
 // Teaser (link article) content part
 
 // Check if custom array is given or parse it based on the default behavior
@@ -38,27 +37,27 @@ if((is_array($content['alink']['alink_id']) && count($content['alink']['alink_id
 
     $alink_tmpl_name = !empty($content['alink']['alink_template']) ? $content['alink']['alink_template'] : '';
     $alink_list_path = ($crow['acontent_template_listmode'] && $alink_tmpl_name !== '')
-        ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/teaser', 'list.' . $alink_tmpl_name)
-        : null;
+        ? phpwcms_template_set_cntpart_file('teaser', 'list.' . $alink_tmpl_name)
+        : '';
     $alink_tmpl_path = $alink_tmpl_name !== ''
-        ? phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/teaser', $alink_tmpl_name)
-        : null;
+        ? phpwcms_template_set_cntpart_file('teaser', $alink_tmpl_name)
+        : '';
 
-    if($alink_list_path !== null) {
+    if($alink_list_path !== '') {
 
         $content['alink']['alink_template'] = render_device( @file_get_contents($alink_list_path) );
 
-    } elseif($alink_tmpl_path !== null) {
+    } elseif($alink_tmpl_path !== '') {
 
         $content['alink']['alink_template'] = render_device( @file_get_contents($alink_tmpl_path) );
 
-    } elseif($crow['acontent_template_listmode'] && is_file(PHPWCMS_TEMPLATE.'inc_default/list.teaser.tmpl')) {
+    } elseif($crow['acontent_template_listmode'] && ($set_fallback_list_teaser = phpwcms_template_set_file('list.teaser.tmpl')) !== '') {
 
-        $content['alink']['alink_template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/list.teaser.tmpl') );
+        $content['alink']['alink_template'] = render_device( @file_get_contents($set_fallback_list_teaser) );
 
-    } elseif(is_file(PHPWCMS_TEMPLATE.'inc_default/teaser.tmpl')) {
+    } elseif(($set_fallback_teaser = phpwcms_template_set_file('teaser.tmpl')) !== '') {
 
-        $content['alink']['alink_template'] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/teaser.tmpl') );
+        $content['alink']['alink_template'] = render_device( @file_get_contents($set_fallback_teaser) );
 
     } else {
 

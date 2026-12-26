@@ -63,7 +63,7 @@ The feed SQL selects articles that are active, not deleted and not flagged `arti
 Content part 22 pulls an *external* feed into the page:
 
 - `rssurl` — the feed URL, parsed with the SimplePie based `rss_obj`.
-- Template: selected file from `template/inc_cntpart/rssfeed/`, default `template/inc_default/rssfeed.tmpl`, hard-coded `<li>` markup as last fallback. Tags: `[RSSFEED]` wrapper with `[TITLE]`, `[SUBTITLE]`, `[ATTR_CLASS]`, `[ATTR_ID]`, `{ITEMS}`, `{FEEDINFO}`, `[LINK]`; per item `[ITEM]` loop with `LINK`, `TITLE`, `DESCRIPTION`, `CONTENT`, `AUTHOR`, `IMAGE`; the feed info header carries `IMAGE`, `TITLE`, `DESCRIPTION` and `{DIVIDER}`.
+- Template: selected file from `template/inc_cntpart/rssfeed/`, default `template/sets/legacy/tmpl/rssfeed.tmpl`, hard-coded `<li>` markup as last fallback. Tags: `[RSSFEED]` wrapper with `[TITLE]`, `[SUBTITLE]`, `[ATTR_CLASS]`, `[ATTR_ID]`, `{ITEMS}`, `{FEEDINFO}`, `[LINK]`; per item `[ITEM]` loop with `LINK`, `TITLE`, `DESCRIPTION`, `CONTENT`, `AUTHOR`, `IMAGE`; the feed info header carries `IMAGE`, `TITLE`, `DESCRIPTION` and `{DIVIDER}`.
 - `timeout` — cache seconds (default 3600), files under `content/rss/`; `cacheoff` disables caching.
 - `item` — maximum item count.
 

@@ -1,0 +1,36 @@
+[SPACE]<!-- Space -->[/SPACE]
+<div class="card border-0 shadow-sm mb-4 article-list-entry[CLASS] {CLASS}[/CLASS]">
+    [IMAGE]
+    <div class="card-img-top overflow-hidden list-image">
+        [ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="d-block">[/ARTICLELINK]
+            {IMAGE}
+        [ARTICLELINK]</a>[/ARTICLELINK]
+        [CAPTION_SUPPRESS_ELSE][CAPTION]
+            <p class="list-image-caption text-muted small px-3 pt-2 mb-0">
+                {CAPTION}
+                [COPYRIGHT]<span class="copyright">{COPYRIGHT}</span>[/COPYRIGHT]
+            </p>
+        [/CAPTION][/CAPTION_SUPPRESS_ELSE]
+    </div>
+    [/IMAGE]
+    <div class="card-body d-flex flex-column">
+        [TITLE]<h3 class="card-title h4 mb-1">[ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="text-decoration-none text-dark">[/ARTICLELINK]{TITLE}[ARTICLELINK]</a>[/ARTICLELINK]</h3>[/TITLE]
+        [SUB]<h4 class="card-subtitle h6 text-muted mb-3">{SUB}</h4>[/SUB]
+        [SUMMARY]
+        <div class="card-text article-list-summary mb-3">
+            <small class="text-muted d-block mb-2">{DATE:j. F Y lang=EN}</small>
+            {SUMMARY}
+        </div>
+        [/SUMMARY]
+        [SYSTEM]
+        <div class="article-list-system mb-3">
+            {SYSTEM}
+        </div>
+        [/SYSTEM]
+        [MORE]
+        <p class="article-list-more mt-auto pt-2 mb-0">
+            <a href="{ARTICLELINK}"{TARGET} class="btn btn-outline-primary btn-sm">{MORE} &raquo;</a>
+        </p>
+        [/MORE]
+    </div>
+</div>

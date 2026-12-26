@@ -187,16 +187,16 @@ check(validate_csrf_get_token('csrftoken', false) === true, 'validate_csrf_get_t
 // 8. Template traversal confinement checks across all 5 newly hardened CPs (Phase 1D)
 $templatePairs = [
     ['include/inc_lib/article.editcontent.inc.php', 'sanitize_template_name('],
-    ['include/inc_front/content.article.inc.php', 'phpwcms_template_file_path('],
-    ['include/inc_front/front.func.inc.php', 'phpwcms_template_file_path('],
+    ['include/inc_front/content.article.inc.php', 'phpwcms_template_set_'],
+    ['include/inc_front/front.func.inc.php', 'phpwcms_template_set_'],
     ['include/inc_lib/content/cnt8.readform.inc.php', 'sanitize_template_name('],
-    ['include/inc_front/content/cnt8.article.inc.php', 'phpwcms_template_file_path('],
+    ['include/inc_front/content/cnt8.article.inc.php', 'phpwcms_template_set_'],
     ['include/inc_lib/content/cnt18.readform.inc.php', 'sanitize_template_name('],
-    ['include/inc_front/content/cnt18.article.inc.php', 'phpwcms_template_file_path('],
+    ['include/inc_front/content/cnt18.article.inc.php', 'phpwcms_template_set_'],
     ['include/inc_lib/content/cnt22.readform.inc.php', 'sanitize_template_name('],
-    ['include/inc_front/content/cnt22.article.inc.php', 'phpwcms_template_file_path('],
+    ['include/inc_front/content/cnt22.article.inc.php', 'phpwcms_template_set_'],
     ['include/inc_lib/content/cnt23.readform.inc.php', 'sanitize_template_name('],
-    ['include/inc_front/content/cnt23.article.inc.php', 'phpwcms_template_file_path('],
+    ['include/inc_front/content/cnt23.article.inc.php', 'phpwcms_template_set_'],
 ];
 foreach ($templatePairs as [$relPath, $needle]) {
     $content = (string)file_get_contents($root . '/' . $relPath);

@@ -34,11 +34,12 @@ if(($crow['attr_class_id'] = implode(' ', $crow['attr_class_id']))) {
 
 $CNT_TMP .= headline($crow["acontent_title"], $crow["acontent_subtitle"], $template_default["article"]);
 
-if(!empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_cntpart/felogin/'.$crow["acontent_template"])) {
+$felogin_tmpl_path = !empty($crow["acontent_template"]) ? phpwcms_template_set_cntpart_file('felogin', $crow["acontent_template"]) : '';
+if($felogin_tmpl_path !== '') {
 
     $_loginData                     = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
-    $_loginData['template']         = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/felogin/'.$crow["acontent_template"]) );
+    $_loginData['template']         = render_device( @file_get_contents($felogin_tmpl_path) );
 
     $_loginData['form']             = get_tmpl_section('LOGIN_FORM', $_loginData['template']);
     $_loginData['logged_in']        = get_tmpl_section('LOGIN_IS', $_loginData['template']);

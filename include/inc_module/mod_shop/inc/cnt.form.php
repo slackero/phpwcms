@@ -15,6 +15,8 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
+require_once PHPWCMS_ROOT.'/include/inc_lib/template_sets.inc.php';
+
 // Shop module content part form fields
 
 if (empty($content['shop']) || !is_array($content['shop'])) {
@@ -42,16 +44,25 @@ $opt_image_list_lightbox	= $content['shop']['options']['image_list_lightbox'] ??
 $opt_order_number_style		= $content['shop']['options']['order_number_style'] ?? '';
 $opt_cart_url				= $content['shop']['options']['cart_url'] ?? '';
 
-// Determine active template CONFIG block for placeholder/reference
+// Determine active template CONFIG block for placeholder/reference.
+// Backend has no active layout-template set context; set overrides in
+// template/sets/<slug>/module/shop/ must keep the same CONFIG section.
 $content['shop']['tmpl_file'] = '';
 $tmpl_base = $phpwcms['modules'][$content['module']]['path'] . 'template/';
-if ($content['shop']['shop_template'] !== '' && is_file($tmpl_base . $content['shop']['shop_template'])) {
-	$content['shop']['tmpl_file'] = $tmpl_base . $content['shop']['shop_template'];
-} elseif (is_file($tmpl_base . $phpwcms['default_lang'] . '.html')) {
-	$content['shop']['tmpl_file'] = $tmpl_base . $phpwcms['default_lang'] . '.html';
-} elseif (is_file($tmpl_base . 'default.html')) {
-	$content['shop']['tmpl_file'] = $tmpl_base . 'default.html';
+$shop_template_file = '';
+if ($content['shop']['shop_template'] !== '') {
+	$shop_template_file = phpwcms_template_file_path($tmpl_base, $content['shop']['shop_template']);
+	if ($shop_template_file === '') {
+		$shop_template_file = phpwcms_template_set_module_file('shop', $content['shop']['shop_template'], [$tmpl_base]);
+	}
 }
+if ($shop_template_file === '') {
+	$shop_template_file = phpwcms_template_set_module_file('shop', $phpwcms['default_lang'] . '.html', [$tmpl_base]);
+}
+if ($shop_template_file === '') {
+	$shop_template_file = phpwcms_template_set_module_file('shop', 'default.html', [$tmpl_base]);
+}
+$content['shop']['tmpl_file'] = $shop_template_file;
 
 $content['shop']['tmpl_config_raw'] = '';
 if ($content['shop']['tmpl_file'] !== '') {

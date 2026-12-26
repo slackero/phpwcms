@@ -88,7 +88,7 @@ $cnt_fieldgroups_active = isset($cnt_fieldgroup_templates['default']) ? $cnt_fie
     if(is_array($tmpllist) && count($tmpllist)) {
         foreach($tmpllist as $val) {
             // do not show listmode templates
-            if(substr($val, 0, 5) == 'list.') {
+            if(phpwcms_template_is_list_template($val)) {
                 continue;
             }
 

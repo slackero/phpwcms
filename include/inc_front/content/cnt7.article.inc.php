@@ -74,15 +74,16 @@ if ($content['files_sql']) {
 } else {
     $content['files_result'] = array();
 }
-if ($crow["acontent_template"] === 'download-inline' && !is_file(PHPWCMS_TEMPLATE . 'inc_default/filelist_inline.tmpl')) {
+$set_fallback_filelist_inline = $crow["acontent_template"] === 'download-inline' ? phpwcms_template_set_file('filelist_inline.tmpl') : '';
+if ($crow["acontent_template"] === 'download-inline' && $set_fallback_filelist_inline === '') {
     $crow["acontent_template"] = '';
 }
 // get filelist template; a stored selector must resolve inside the filelist directory
-$filelist_template_file = empty($crow["acontent_template"]) ? '' : phpwcms_template_file_path(PHPWCMS_TEMPLATE . 'inc_cntpart/filelist', $crow["acontent_template"]);
-if (empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE . 'inc_default/filelist.tmpl')) {
-    $crow["acontent_template"] = render_device(@file_get_contents(PHPWCMS_TEMPLATE . 'inc_default/filelist.tmpl'));
+$filelist_template_file = empty($crow["acontent_template"]) || $crow["acontent_template"] === 'download-inline' ? '' : phpwcms_template_set_cntpart_file('filelist', $crow["acontent_template"]);
+if (empty($crow["acontent_template"]) && ($set_fallback_filelist = phpwcms_template_set_file('filelist.tmpl')) !== '') {
+    $crow["acontent_template"] = render_device(@file_get_contents($set_fallback_filelist));
 } elseif ($crow["acontent_template"] === 'download-inline') {
-    $crow["acontent_template"] = render_device(@file_get_contents(PHPWCMS_TEMPLATE . 'inc_default/filelist_inline.tmpl'));
+    $crow["acontent_template"] = render_device(@file_get_contents($set_fallback_filelist_inline));
 } elseif ($filelist_template_file !== '') {
     $crow["acontent_template"] = render_device(@file_get_contents($filelist_template_file));
 } else {

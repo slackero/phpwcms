@@ -34,7 +34,7 @@ https://www.phpwcms.org/
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl`, else `template/inc_default/linklist.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl`, else `template/sets/legacy/tmpl/linklist.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]

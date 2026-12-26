@@ -66,29 +66,41 @@ if ($cpt_mode === 'single' && empty($content['custom_form']['custom_elements']))
       $specific_templates = array();
       $general_templates  = array();
 
-      // 1. Check dedicated subfolder: template/inc_cntpart/custom/<cpt_key>/
-      if (!empty($cpt_key) && is_dir(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_key)) {
+      // 1. Check dedicated subfolder: template/inc_cntpart/custom/<cpt_key>/ and set overlays
+      if (!empty($cpt_key)) {
           $subtmpllist = get_tmpl_files(PHPWCMS_TEMPLATE . 'inc_cntpart/custom/' . $cpt_key);
           if (is_array($subtmpllist) && count($subtmpllist)) {
               foreach ($subtmpllist as $val) {
-                  if (substr($val, 0, 5) === 'list.') continue;
-                  $specific_templates[] = $cpt_key . '/' . $val;
+                  if (phpwcms_template_is_list_template($val)) continue;
+                  $set_prefix = '';
+                  $name = $val;
+                  $colon_pos = strpos($name, ':');
+                  if ($colon_pos !== false) {
+                      $set_prefix = substr($name, 0, $colon_pos + 1);
+                      $name = substr($name, $colon_pos + 1);
+                  }
+                  $specific_templates[] = $set_prefix . $cpt_key . '/' . $name;
               }
           }
       }
 
-      // 2. Check root folder: template/inc_cntpart/custom/
+      // 2. Check root folder: template/inc_cntpart/custom/ and set overlays
       $tmpllist = get_tmpl_files(PHPWCMS_TEMPLATE . 'inc_cntpart/custom');
       if (is_array($tmpllist) && count($tmpllist)) {
           foreach ($tmpllist as $val) {
-              if (substr($val, 0, 5) === 'list.') continue;
+              if (phpwcms_template_is_list_template($val)) continue;
+              $name = $val;
+              $colon_pos = strpos($name, ':');
+              if ($colon_pos !== false) {
+                  $name = substr($name, $colon_pos + 1);
+              }
               // Match files starting with cpt_key (e.g. hero_banner.tmpl, hero_banner_dark.tmpl)
               if (!empty($cpt_key) && (
-                  $val === $cpt_key . '.tmpl' ||
-                  $val === $cpt_key . '.html' ||
-                  strpos($val, $cpt_key . '.') === 0 ||
-                  strpos($val, $cpt_key . '_') === 0 ||
-                  strpos($val, $cpt_key . '-') === 0
+                  $name === $cpt_key . '.tmpl' ||
+                  $name === $cpt_key . '.html' ||
+                  strpos($name, $cpt_key . '.') === 0 ||
+                  strpos($name, $cpt_key . '_') === 0 ||
+                  strpos($name, $cpt_key . '-') === 0
               )) {
                   $specific_templates[] = $val;
               } else {

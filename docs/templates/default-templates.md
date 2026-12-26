@@ -1,13 +1,15 @@
 ---
 title: Default templates
-description: Every shipped template in template/inc_default/ and the content part or feature that loads it.
+description: Every shipped legacy template in template/sets/legacy/tmpl/ and the content part or feature that loads it.
 sidebar_position: 4
 ---
 # Default templates
 
-> Source: `template/inc_default/`, renderers in `include/inc_front/content/`, `include/inc_front/content.article.inc.php`, `verify.php`
+> Source: `template/sets/legacy/tmpl/`, `template/startup.php`, renderers in `include/inc_front/content/`, `include/inc_front/content.article.inc.php`, `verify.php`
 
-Directory `template/inc_default/` ships one working template per feature plus the print templates and the backend dashboard snippet. Renderers use these files as step two of the [template fallback chain](template-system.md#which-content-part-template-is-used): when a content part has no template selected, the default ships; when the selected file is missing, the hard-coded fallback in the renderer applies.
+Directory `template/sets/legacy/tmpl/` is the legacy fallback set: it ships one working template per feature plus the print and newsletter templates. Renderers follow the [template fallback chain](template-system.md#which-content-part-template-is-used): selected content part template wins, then active set `custom/tmpl/` and `tmpl/`, then legacy `custom/tmpl/` and `tmpl/`, then the hard-coded fallback in the renderer. `template/startup.php` hosts the backend dashboard template; `template/inc_default/` is removed and leftover old copies are ignored by the resolver.
+
+Modern fallback templates ship in `template/sets/bootstrap-5/tmpl/` with Bootstrap 5 and Bootstrap Icons bundled under `template/sets/bootstrap-5/vendor/`. A layout template selects the set in the template editor; see [template sets](template-system.md#template-sets). The table below lists the legacy set files and the renderer for each fallback name.
 
 All files are plain text templates read with `file_get_contents()` and processed with section markers and content part tags — they run as data, not as code (the single `startup.php` below is the exception, included by the backend).
 
@@ -73,11 +75,7 @@ The subscription content part (CP 12) renders its form inline and does not load 
 
 | File | Used by | Notes |
 | ---- | ------- | ----- |
-| `startup.php` | Backend dashboard (`phpwcms.php` start and news screens) | PHP template; renders the support/Impressum card configured under `$phpwcms['support']` |
-
-## Unreferenced file
-
-`custom.tmpl` ships in the directory but no renderer references it — customizable content parts use the templates under `template/inc_cntpart/custom/` instead (see [template system](template-system.md#which-content-part-template-is-used)).
+| `template/startup.php` | Backend dashboard (`phpwcms.php` start and news screens) | PHP template; renders the support/Impressum card configured under `$phpwcms['support']` |
 
 ## Related
 

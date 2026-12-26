@@ -15,6 +15,8 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
+require_once PHPWCMS_ROOT.'/include/inc_lib/template_sets.inc.php';
+
 //predefine values
 $content['cat']                 = '';
 $content['metakey']             = '';
@@ -487,6 +489,12 @@ if(empty($template_default['attributes']['data-gallery'])) {
     $template_default['attributes']['data-gallery'] = 'gallery';
 }
 
+$GLOBALS['phpwcms']['template_set'] = phpwcms_template_set_active();
+foreach (phpwcms_template_set_config_files($GLOBALS['phpwcms']['template_set']) as $set_config_file) {
+    include $set_config_file;
+}
+$block['set_head'] = phpwcms_template_set_head($GLOBALS['phpwcms']['template_set']);
+
 // is this a onepage template, also egalize the related variable
 $block['onepage'] = !empty($block['onepage']);
 // set the one page constant
@@ -495,14 +503,22 @@ define('IS_ONEPAGE_TEMPLATE', $block['onepage']);
 // check if template_defaults should be overwritten
 if(!empty($block['overwrite'])) {
     $block['overwrite'] = str_replace('/', '', $block['overwrite']);
-    if(is_file(PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$block['overwrite'])) {
-        include PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$block['overwrite'];
+    $overwrite_file = phpwcms_template_file_path(PHPWCMS_TEMPLATE.'inc_settings/template_default', $block['overwrite']);
+    if($overwrite_file === '') {
+        $overwrite_file = phpwcms_template_set_settings_file($block['overwrite']);
+    }
+    if($overwrite_file !== '') {
+        include $overwrite_file;
     }
 }
 if(!empty($content['struct'][ $content['cat_id'] ]['acat_overwrite'])) {
     $block['overwrite'] = str_replace('/', '', $content['struct'][ $content['cat_id'] ]['acat_overwrite']);
-    if(is_file(PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$block['overwrite'])) {
-        include PHPWCMS_TEMPLATE.'inc_settings/template_default/'.$block['overwrite'];
+    $overwrite_file = phpwcms_template_file_path(PHPWCMS_TEMPLATE.'inc_settings/template_default', $block['overwrite']);
+    if($overwrite_file === '') {
+        $overwrite_file = phpwcms_template_set_settings_file($block['overwrite']);
+    }
+    if($overwrite_file !== '') {
+        include $overwrite_file;
     }
 }
 
@@ -808,9 +824,10 @@ $content['template_sections'] = [
 
 foreach($content['template_sections'] as $block_name => $tmpl_section_dir) {
     $block_name_file = $block_name . '_file';
-    if(!empty($block[$block_name_file]) && is_file(PHPWCMS_TEMPLATE_SECTIONS . $tmpl_section_dir . '/' . $block[$block_name_file])) {
-        if($block[$block_name_file] = file_get_contents(PHPWCMS_TEMPLATE_SECTIONS . $tmpl_section_dir . '/' . $block[$block_name_file])) {
-            $block[$block_name] = $block[$block_name_file];
+    if(!empty($block[$block_name_file])) {
+        $section_file = phpwcms_template_set_cntpart_file('template-sections/' . $tmpl_section_dir, $block[$block_name_file]);
+        if($section_file !== '' && ($section_content = file_get_contents($section_file))) {
+            $block[$block_name] = $section_content;
         }
     }
 }
@@ -911,7 +928,8 @@ if($aktion[2] == 0) {
 
     //if print layout should be shown
     $_print_tmpl = PRINT_PDF ? 'pdf' : 'print';
-    $content['all'] = is_file(PHPWCMS_TEMPLATE.'inc_default/'.$_print_tmpl.'.tmpl') ? @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/'.$_print_tmpl.'.tmpl') : '{CONTENT}<hr />{CURRENT_URL}';
+    $print_template_file = phpwcms_template_set_file($_print_tmpl . '.tmpl');
+    $content['all'] = $print_template_file !== '' ? @file_get_contents($print_template_file) : '{CONTENT}<hr />{CURRENT_URL}';
     if(PRINT_PDF) {
         $_print_settings    = get_tmpl_section('PDF_SETTINGS', $content['all']);
         $content['all']     = replace_tmpl_section('PDF_SETTINGS', $content['all']);
@@ -940,9 +958,10 @@ foreach($content['CB'] as $key => $value) {
         if(isset($block['customblock_'.$key])) {
             $block_name_file = 'customblock_' . $key . '_file';
             $tmpl_section_dir = strtolower($key);
-            if (!empty($block[$block_name_file]) && is_file(PHPWCMS_TEMPLATE_SECTIONS . $tmpl_section_dir . '/' . $block[$block_name_file])) {
-                if ($block[$block_name_file] = file_get_contents(PHPWCMS_TEMPLATE_SECTIONS . $tmpl_section_dir . '/' . $block[$block_name_file])) {
-                    $block['customblock_' . $key] = $block[$block_name_file];
+            if (!empty($block[$block_name_file])) {
+                $section_file = phpwcms_template_set_cntpart_file('template-sections/' . $tmpl_section_dir, $block[$block_name_file]);
+                if ($section_file !== '' && ($section_content = file_get_contents($section_file))) {
+                    $block['customblock_' . $key] = $section_content;
                 }
             }
             if ($block['customblock_' . $key] !== '') {
@@ -1007,6 +1026,12 @@ if(str_contains($content['all'], '{SHOW_CONTENT:')) {
 // include external PHP script (also normal HTML snippets) or return PHP var value
 $content['all'] = str_replace('{SITE}', PHPWCMS_URL, $content['all']);
 $content['all'] = str_replace('{TEMPLATE}', TEMPLATE_PATH, $content['all']);
+$set_slug = $GLOBALS['phpwcms']['template_set'] ?? 'legacy';
+if ($set_slug !== 'legacy') {
+    $content['all'] = str_replace('{SET}', TEMPLATE_PATH . 'sets/' . $set_slug . '/', $content['all']);
+} else {
+    $content['all'] = str_replace('{SET}', '', $content['all']);
+}
 $content['all'] = render_PHPcode($content['all']);
 
 //breadcrumb replacement

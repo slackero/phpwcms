@@ -15,7 +15,6 @@ if (!defined('PHPWCMS_ROOT')) {
 }
 // ----------------------------------------------------------------
 
-
 // tabs
 $tabs = array();
 $tabs['tabs'] = @unserialize($crow["acontent_form"], ['allowed_classes' => false]);
@@ -25,13 +24,13 @@ $tabs['tab_fieldgroup'] = empty($tabs['tabs']['tab_fieldgroup']) ? '' : $tabs['t
 unset($tabs['tabs']['tab_fieldgroup']);
 
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/tabs.tmpl')) {
+if(empty($crow["acontent_template"]) && ($set_fallback_tabs = phpwcms_template_set_file('tabs.tmpl')) !== '') {
 
-    $tabs['template']   = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/tabs.tmpl') );
+    $tabs['template']   = render_device( @file_get_contents($set_fallback_tabs) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/tabs/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('tabs', $crow["acontent_template"])) !== '') {
 
-    $tabs['template']   = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/tabs/'.$crow["acontent_template"]) );
+    $tabs['template']   = render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

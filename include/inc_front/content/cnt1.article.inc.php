@@ -18,13 +18,13 @@ if (!defined('PHPWCMS_ROOT')) {
 //image with text
 
 // read template
-if(empty($crow["acontent_template"]) && is_file(PHPWCMS_TEMPLATE.'inc_default/imagetext.tmpl')) {
+if(empty($crow["acontent_template"]) && ($set_fallback_imagetext = phpwcms_template_set_file('imagetext.tmpl')) !== '') {
 
-    $crow["acontent_template"] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_default/imagetext.tmpl') );
+    $crow["acontent_template"] = render_device( @file_get_contents($set_fallback_imagetext) );
 
-} elseif(is_file(PHPWCMS_TEMPLATE.'inc_cntpart/imagetext/'.$crow["acontent_template"])) {
+} elseif(!empty($crow["acontent_template"]) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('imagetext', $crow["acontent_template"])) !== '') {
 
-    $crow["acontent_template"] = render_device( @file_get_contents(PHPWCMS_TEMPLATE.'inc_cntpart/imagetext/'.$crow["acontent_template"]) );
+    $crow["acontent_template"] = render_device( @file_get_contents($cntpart_tmpl) );
 
 } else {
 

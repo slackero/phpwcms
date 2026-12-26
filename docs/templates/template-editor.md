@@ -41,8 +41,9 @@ Defines the content of blocks plus behavior. Saved serialized into `phpwcms_temp
 | Name | text | random if empty | List label |
 | Set as default | checkbox | off | Used when a structure level has no template |
 | Page layout | select | first entry | Which page layout assembles the block; changing it with block-relevant differences triggers a confirm warning (`doPageLayoutChange()`) |
+| Template set | select | default set (`bootstrap-5` when installed) | Fallback template package and framework assets from `template/sets/<slug>/`; stored as `set`. Existing rows without a value use `legacy`. Explicit content part templates still win, but the set's `template_default.php` applies to the whole layout template. |
 | Onepage | switch | off | Sets `IS_ONEPAGE_TEMPLATE`, see [template system](template-system.md) |
-| Overwrite | select | empty | PHP file from `template/inc_settings/template_default/` that overrides `$template_default` values |
+| Overwrite | select | empty | PHP file from `template/inc_settings/template_default/` that overrides `$template_default` values (applied after the set's defaults) |
 
 ### CSS and login URL
 
