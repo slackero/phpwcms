@@ -29,6 +29,10 @@ foreach (['plain', 'bootstrap-6', 'tailwind', 'uikit', 'bulma', 'pico', 'bootstr
 }
 check(($sets['plain']['label'] ?? '') === 'Plain', 'plain label');
 check(($sets['plain']['labels']['de'] ?? '') === 'Schlicht', 'plain localized label');
+foreach (['bootstrap-6' => 'Bootstrap 6', 'tailwind' => 'Tailwind CSS', 'uikit' => 'UIkit', 'bulma' => 'Bulma', 'pico' => 'Pico CSS'] as $labelSlug => $brandLabel) {
+    check(($sets[$labelSlug]['labels'] ?? []) === [], "$labelSlug brand label has no locale map");
+    check(($sets[$labelSlug]['label'] ?? '') === $brandLabel, "$labelSlug keeps brand label");
+}
 check(($sets['plain']['descriptions']['de'] ?? '') === 'Frameworkfreie semantische Vorlagen', 'plain localized description');
 check(($sets['bootstrap-6']['label'] ?? '') === 'Bootstrap 6', 'bootstrap-6 label');
 check(($sets['bootstrap-6']['descriptions']['de'] ?? '') === 'Bootstrap 6.0 alpha Fallback-Vorlagen', 'bootstrap-6 localized description');

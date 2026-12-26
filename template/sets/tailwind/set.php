@@ -5,7 +5,9 @@
  *
  * Template set manifest definitions:
  * - label (required): language-agnostic selector label.
- * - labels (optional): locale => localized selector label.
+ * - labels (optional): locale => localized selector label; omitted here because
+ *   the label is a brand name. Add e.g. 'labels' => ['de' => '...'] only when a
+ *   locale-specific selector label is needed.
  * - description (optional): language-agnostic manifest description.
  * - descriptions (optional): locale => localized manifest description.
  * - css / js (optional): set-relative .css/.js asset paths in manifest order.
@@ -19,6 +21,8 @@
 
 return [
     'label' => 'Tailwind CSS',
+    // Add only when a locale-specific selector label is needed:
+    // 'labels' => ['de' => 'Tailwind CSS', 'ru' => 'Тейлвинд CSS', 'zh-cn' => 'Tailwind CSS'],
     'description' => 'Tailwind CSS 4 fallback templates',
     'descriptions' => [
         'ar' => 'قوالب احتياطية Tailwind CSS 4',

@@ -5,7 +5,9 @@
  *
  * Template set manifest definitions:
  * - label (required): language-agnostic selector label.
- * - labels (optional): locale => localized selector label; omitted here because Bootstrap 5 is a brand name.
+ * - labels (optional): locale => localized selector label; omitted here because
+ *   Bootstrap 5 is a brand name. Add e.g. 'labels' => ['de' => '...'] only when a
+ *   locale-specific selector label is needed.
  * - description (optional): language-agnostic manifest description.
  * - descriptions (optional): locale => localized manifest description.
  * - css / js (optional): set-relative .css/.js asset paths in manifest order.
@@ -19,6 +21,8 @@
 
 return [
     'label' => 'Bootstrap 5',
+    // Add only when a locale-specific selector label is needed:
+    // 'labels' => ['de' => 'Bootstrap 5', 'ru' => 'Бутстрап 5', 'zh-cn' => 'Bootstrap 5'],
     'description' => 'Bootstrap 5.3 fallback templates',
     'descriptions' => [
         'ar' => 'قوالب احتياطية Bootstrap 5.3',

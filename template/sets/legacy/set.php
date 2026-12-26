@@ -5,7 +5,9 @@
  *
  * Template set manifest definitions:
  * - label (required): language-agnostic selector label.
- * - labels (optional): locale => localized selector label.
+ * - labels (optional): locale => localized selector label, e.g.
+ *   'labels' => ['de' => '...']; add a locale only when a localized selector
+ *   label is needed, otherwise 'label' is the fallback.
  * - description (optional): language-agnostic manifest description.
  * - descriptions (optional): locale => localized manifest description.
  * - css / js (optional): set-relative .css/.js asset paths in manifest order.
