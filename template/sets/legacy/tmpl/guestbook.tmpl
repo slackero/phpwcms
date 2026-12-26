@@ -1,38 +1,38 @@
-<!--
+[comment]<!--
     List of banned words - make a listing divided by simple space " ".
     shit porno fuck and so on
--->
+-->[/comment]
 <!--BAN_START//-->
 shit     fuck    porno    sex http: www.
 <!--BAN_END//-->
 
-<!--
+[comment]<!--
     List of banned IPs - make a listing divided by simple space " ".
     192.168.000.001 and so on
--->
+-->[/comment]
 <!--BAN_IP_START//-->
 192.168.0.0
 <!--BAN_IP_END//-->
 
-<!--
+[comment]<!--
     Replace banned words by this HTML code / text.
     banned OR ***
--->
+-->[/comment]
 <!--BAN_REPLACE_START//-->
 ***
 <!--BAN_REPLACE_END//-->
 
-<!--
+[comment]<!--
     Guestbook HTML form and form error message
     {EMAIL}, {NAME}, {URL}, {MSG}, {CAPTCHA}, [IMAGE_ERROR]{IMAGE_ERROR}[/IMAGE_ERROR]
--->
+-->[/comment]
 <!--FORM_START//-->
 <div class="gbInputForm">
     <h1>@@Your guestbook entry@@</h1>
 <!--FORM_ERROR_START//-->
     <div class="gbError">
         <ul>
-            <!-- you can replace {ERROR_xxx} by translated error message -->
+            [comment]<!-- you can replace {ERROR_xxx} by translated error message -->[/comment]
             [ERROR_EMAIL]<li>{ERROR_EMAIL}</li>[/ERROR_EMAIL]
             [ERROR_NAME]<li>{ERROR_NAME}</li>[/ERROR_NAME]
             [ERROR_URL]<li>{ERROR_URL}</li>[/ERROR_URL]
@@ -105,18 +105,18 @@ shit     fuck    porno    sex http: www.
 </div>
 <!--FORM_END//-->
 
-<!--
+[comment]<!--
     Success Text - displayed when guestbook entry created: {NAME}
--->
+-->[/comment]
 <!--FORM_SUCCESS_START//-->
 <div class="gbSuccess">@@Thanks@@ {NAME}! @@You have successfully signed our guestbook.@@</div>
 <!--FORM_SUCCESS_END//-->
 
-<!--
+[comment]<!--
     Guestbook navigation:
     {FIRST:HTML}, {LAST:HTML}, {BACK:HTML}, {NEXT:HTML},
     {JUMP:LISTTEXT|BUTTON|SPACER}, {PAGE:COUNT:SPACER|WRAP_ACTIVE_BEFORE|AFTER}
--->
+-->[/comment]
 <!--NAV_START//-->
 <div class="gbNav">
 
@@ -133,12 +133,12 @@ shit     fuck    porno    sex http: www.
 </div>
 <!--NAV_END//-->
 
-<!--
+[comment]<!--
     Guestbook listing:
     {EMAIL}, {NAME}, {URL:HTML}, {MSG}, {URL}, {ID},
     {DBID}, {TIMESTAMP:FORMAT} (FORMAT = d.m.Y or H:i:s),
     [IMAGE]{IMAGE:WIDTHxHEIGHTxZOOM}[/IMAGE]
--->
+-->[/comment]
 <!--GUESTBOOK_START//-->
 {FORM} {NAV}
 <div class="gbEntries">
@@ -153,16 +153,16 @@ shit     fuck    porno    sex http: www.
 </div>
 <!--GUESTBOOK_END//-->
 
-<!--
+[comment]<!--
     Comments of edited articles [c]...[/c]
--->
+-->[/comment]
 <!--COMMENT_START//-->
 <span class="gbComment">|</span>
 <!--COMMENT_END//-->
 
-<!--
+[comment]<!--
     Information shown in case login is necessary to see guestbook/comment or post
--->
+-->[/comment]
 <!--LOGIN_INFO_START//-->
 <p>
 @@Guestbook is accessible for logged in users only.@@<br>

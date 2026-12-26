@@ -38,7 +38,7 @@ Output compression (gzip/deflate) is not handled by phpwcms — the web server d
 | --- | ------- | ------ |
 | `gd_memcheck_off` | `0` | `1` disables the PHP memory pre-check before GD resizing (faster on known-good hosts, riskier on small memory limits). |
 | `version_check` | `1` | Checks the current phpwcms release online for [System update](../installation/updating.md) notifications; `0` for offline servers. |
-| `render_clean_html` | `0` | Strips HTML comments from the page source before output; marked experimental. |
+| `render_clean_html` | `0` | Compatibility switch; ordinary HTML comments are already resolved late while structural/settings comments are preserved. |
 | `recipient_count` | `0` | Legacy, no longer read in 2.x. |
 
 Frontend sessions add database work per request: keep `SESSION_FEinit` at `0` (default) when no [frontend login](../general/concepts.md) is used. Bot user agents never start sessions regardless.

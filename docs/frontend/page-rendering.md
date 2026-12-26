@@ -67,7 +67,7 @@ A category holding exactly one article shows the article directly and sets `$con
 - Normal mode (`layout_render` 0/1/2 of the [page layout](../templates/template-editor.md#page-layout-editor-p8)): table markup (`get_table_block()`), div markup, or the raw `maintext` — the custom mode.
 - Print/PDF mode: the active set's `print.tmpl` or `pdf.tmpl` (falling back to `template/sets/legacy/tmpl/`) wraps the maintext.
 
-`{CONTENT}` is replaced, custom blocks render with `[BLOCK]`/`[BLOCK_ELSE]`, content part tab placeholders `<!-- <tabid> -->` fill, list-mode sections resolve, and `render_device()` applies its first pass.
+`{CONTENT}` is replaced, custom blocks render with `[BLOCK]`/`[BLOCK_ELSE]`, `[comment]…[/comment]` blocks are removed, content part tab placeholders `<!-- <tabid> -->` fill, list-mode sections resolve, and `render_device()` applies its first pass.
 
 ## Replacement cascade
 
@@ -112,6 +112,7 @@ The assembled page then runs the replacements in exactly this order through `con
 37. `{GT:…}` spans (deprecated, `gt_mod`)
 38. Legacy `image_resized.php` img tags migrated to the `cmsimage` schema
 39. `download.php?f=` rewritten to `dl/` when rewriting is on; image extensions forced to `.webp` when `webp_enable` fits the client
+40. Late `[comment]…[/comment]` cleanup and ordinary inline HTML comment resolution; section markers, head/settings comments, device conditionals and IE conditional comments stay intact
 
 ## Final HTML assembly
 
@@ -120,7 +121,7 @@ The assembled page then runs the replacements in exactly this order through `con
 1. `page_start` builds the doctype (`PHPWCMS_DOCTYPE` per `mode_XHTML`), charset, viewport (`$phpwcms['viewport']`), `<base>` (`base_href`), `<title>` from `$content['pagetitle']`, the deprecated page-layout CSS attributes, the template CSS `<link>` files and `$block['htmlhead']`, closes `</head>`, opens `<body>` with the configured id/class plus `$content['body_id']`.
 2. With rewriting on, `url_search()` rewrites remaining `href="index.php?…"` and `onclick` URLs to `/<value><rewrite_ext>…` forms, and the `img/cmsimage.php` prefix shrinks to `im`.
 3. `page_end` appends `$block['bodyjs']`, the optional browser-update.org script and `</body></html>`.
-4. `render_clean_html` strips HTML comments when enabled.
+4. `render_clean_html` runs the safe inline HTML comment resolver when enabled; ordinary comments are already resolved in the content pass and structural/settings comments stay intact.
 
 Output: the buffered page flushes. `cache_timeout` (config, level `acat_timeout` or article `article_cache`) drives `Expires`, `Last-Modified` and `Cache-Control` response headers; per-level caching beyond headers is not implemented in the current frontend — the config key `cache_enabled` exists but the page pipeline no longer reads it. File based caches do exist for resized images, feeds and `{URL}` includes (`check_cache()`).
 

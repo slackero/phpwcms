@@ -29,34 +29,36 @@ Layout block tags such as `{CONTENT}`, `{HEADER}`, `{LEFT}`, `{RIGHT}`, `{FOOTER
 1. `404` block handling: `[404]…[/404]` when the page was not found, `[404_ELSE]…[/404_ELSE]` otherwise.
 2. Layout render (table, div or main-only) or print layout; `{CONTENT}` replaced by the rendered content, `{CURRENT_URL}` in print mode.
 3. Custom blocks: `{KEY}` filled from `$content['CB']`, wrapped by `[KEY]…[/KEY]` / `[KEY_ELSE]…[/KEY_ELSE]`.
-4. Content part tabs: `<!-- TAB_x -->` markers.
-5. `[IF_LIST_MODE]` / `[ELSE_LIST_MODE]` sections.
-6. Device conditionals: `<!--if:…-->…<!--/if-->` (first pass, `render_device()`).
-7. `{CURRENT_ARTICLEID}` and `{CURRENT_CATEGORYID}`.
-8. `[LEVEL<n>_ID]…[/LEVEL<n>_ID]` with the `{LEVEL<n>_ID}` replacer.
-9. `[IF_CAT:id,id]` / `[IF_NOTCAT:…]` sections with the `{IF_CAT_ID}` / `{IF_NOTCAT_ID}` replacers.
-10. `{SHOW_CONTENT:…}`.
-11. `{SITE}` and `{TEMPLATE}`; then `render_PHPcode()` — `{PHP:…}`, `[PHP]…[/PHP]` and `{PHPVAR:…}` (only with `$phpwcms['enable_inline_php']`).
-12. `{BREADCRUMB…}`; then `{NAV_LIST_UL:…}`; then the deprecated `NAV_*` family when `enable_deprecated` is set.
-13. Fixed date and time tags: `{DATE_LONG}`, `{DATE_MEDIUM}`, `{DATE_SHORT}`, `{DATE_ARTICLE}`, `{TIME_LONG}`, `{TIME_SHORT}`, `{TIME_ARTICLE}`.
-14. Search form placeholders `###search_input_###`.
-15. `{RELATED:…}`, `{NEW:…}`, `{RSSIMG}`, `{KEYWORD:…}`, `{URL:…}`, `{BROWSE:…}`.
-16. `html_parser()` — the text markup layer — plus all registered `$content['globalRT']` pairs. Depending on `$phpwcms['parse_html_mode']` this runs here (empty or `before`, the default), later instead (`after`), or twice (`before+after`).
-17. Frontend render scripts: `template/inc_script/frontend_render/*.php` (when `allow_ext_render`) and module frontend renders — your custom hook layer; scripts can add their own `$content['globalRT']` entries here.
-18. Device conditionals (final pass), `render_PHPcode()` again, `{LAZY_LOADING}`.
-19. Automatic `description` / `keywords` meta, Open Graph and Twitter Cards, `generator` meta.
-20. `[PRINT]` / `[PRINT_PDF]` links, then the article-level tags `{AUTHOR}`, the `{DATE:…}` family via `render_cnt_date()` and `{CATEGORY}`.
-21. `{SOCIAL_SHARE…}`; `<!-- JS: … -->` and `<!-- CSS: … -->` comments.
-22. Content part pagination: `{CP_PAGINATE}`, `{CP_PAGINATE_PREV}`, `{CP_PAGINATE_NEXT}`, `{CP_PAGINATE_CLASS}` and the `[CP_PAGINATE_MENU]`.
-23. `LOGGED_IN` / `LOGGED_OUT` sections, `[HTML]` / `[HTML_SPECIAL]` conversion.
-24. Cookie consent, tracking codes (GA/GTM/Piwik), alias URL rewriting for `index.php?aid/id` links, i18n `@@Text@@` and `[LANG:xx]` parsing, `{GT:…}` (deprecated).
-25. `index.php` assembles the final document: doctype with `{DOCTYPE_LANG}`, base href, `<title>`, CSS files, custom `<head>` code, body tag, body JS — see the pipeline description in [core concepts](../../general/concepts.md).
+4. `[comment]…[/comment]` blocks removed before global replacements (again after custom blocks); ordinary inline HTML comments are resolved late, keeping section/settings markers.
+5. Content part tabs: `<!-- TAB_x -->` markers.
+6. `[IF_LIST_MODE]` / `[ELSE_LIST_MODE]` sections.
+7. Device conditionals: `<!--if:…-->…<!--/if-->` (first pass, `render_device()`).
+8. `{CURRENT_ARTICLEID}` and `{CURRENT_CATEGORYID}`.
+9. `[LEVEL<n>_ID]…[/LEVEL<n>_ID]` with the `{LEVEL<n>_ID}` replacer.
+10. `[IF_CAT:id,id]` / `[IF_NOTCAT:…]` sections with the `{IF_CAT_ID}` / `{IF_NOTCAT_ID}` replacers.
+11. `{SHOW_CONTENT:…}`.
+12. `{SITE}` and `{TEMPLATE}`; then `render_PHPcode()` — `{PHP:…}`, `[PHP]…[/PHP]` and `{PHPVAR:…}` (only with `$phpwcms['enable_inline_php']`).
+13. `{BREADCRUMB…}`; then `{NAV_LIST_UL:…}`; then the deprecated `NAV_*` family when `enable_deprecated` is set.
+14. Fixed date and time tags: `{DATE_LONG}`, `{DATE_MEDIUM}`, `{DATE_SHORT}`, `{DATE_ARTICLE}`, `{TIME_LONG}`, `{TIME_SHORT}`, `{TIME_ARTICLE}`.
+15. Search form placeholders `###search_input_###`.
+16. `{RELATED:…}`, `{NEW:…}`, `{RSSIMG}`, `{KEYWORD:…}`, `{URL:…}`, `{BROWSE:…}`.
+17. `html_parser()` — the text markup layer — plus all registered `$content['globalRT']` pairs. Depending on `$phpwcms['parse_html_mode']` this runs here (empty or `before`, the default), later instead (`after`), or twice (`before+after`).
+18. Frontend render scripts: `template/inc_script/frontend_render/*.php` (when `allow_ext_render`) and module frontend renders — your custom hook layer; scripts can add their own `$content['globalRT']` entries here.
+19. Device conditionals (final pass), `render_PHPcode()` again, `{LAZY_LOADING}`.
+20. Automatic `description` / `keywords` meta, Open Graph and Twitter Cards, `generator` meta.
+21. `[PRINT]` / `[PRINT_PDF]` links, then the article-level tags `{AUTHOR}`, the `{DATE:…}` family via `render_cnt_date()` and `{CATEGORY}`.
+22. `{SOCIAL_SHARE…}`; `<!-- JS: … -->` and `<!-- CSS: … -->` comments.
+23. Content part pagination: `{CP_PAGINATE}`, `{CP_PAGINATE_PREV}`, `{CP_PAGINATE_NEXT}`, `{CP_PAGINATE_CLASS}` and the `[CP_PAGINATE_MENU]`.
+24. `LOGGED_IN` / `LOGGED_OUT` sections, `[HTML]` / `[HTML_SPECIAL]` conversion.
+25. Cookie consent, tracking codes (GA/GTM/Piwik), alias URL rewriting for `index.php?aid/id` links, i18n `@@Text@@` and `[LANG:xx]` parsing, `{GT:…}` (deprecated).
+26. Late `[comment]…[/comment]` cleanup and ordinary inline HTML comment resolution; section/settings markers and conditionals are preserved.
+27. `index.php` assembles the final document: doctype with `{DOCTYPE_LANG}`, base href, `<title>`, CSS files, custom `<head>` code, body tag, body JS — see the pipeline description in [core concepts](../../general/concepts.md).
 
-`render_cnt_date()` (step 20) and the fixed `{DATE_*}`/`{TIME_*}` tags (step 13) run over the whole page, so date tags resolve anywhere — layout, header/footer and content part output alike.
+`render_cnt_date()` (step 21) and the fixed `{DATE_*}`/`{TIME_*}` tags (step 14) run over the whole page, so date tags resolve anywhere — layout, header/footer and content part output alike.
 
 ## Custom replacement tags
 
-A [frontend render script](#processing-order) (step 17) registers its own tags by adding key/value pairs to `$content['globalRT']`:
+A [frontend render script](#processing-order) (step 18) registers its own tags by adding key/value pairs to `$content['globalRT']`:
 
 ```php
 $content['globalRT']['{MY_TAG}'] = 'replaced with this';

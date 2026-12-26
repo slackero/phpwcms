@@ -476,6 +476,18 @@ if(!isset($block)) {
 
 $block['bodyjs'] = [];
 
+// strip [comment] blocks from layout block templates before any rendering
+foreach (['htmlhead', 'headertext', 'maintext', 'footertext', 'lefttext', 'righttext', 'errortext'] as $block_text_key) {
+    if (isset($block[$block_text_key]) && is_string($block[$block_text_key])) {
+        $block[$block_text_key] = strip_template_comment_blocks($block[$block_text_key]);
+    }
+}
+foreach (array_keys($block) as $block_text_key) {
+    if (str_starts_with((string)$block_text_key, 'customblock_') && is_string($block[$block_text_key])) {
+        $block[$block_text_key] = strip_template_comment_blocks($block[$block_text_key]);
+    }
+}
+
 // compatibility for older releases where only
 // 1 css file could be stored per template
 if(is_string($block['css'])) {
@@ -827,7 +839,7 @@ foreach($content['template_sections'] as $block_name => $tmpl_section_dir) {
     if(!empty($block[$block_name_file])) {
         $section_file = phpwcms_template_set_cntpart_file('template-sections/' . $tmpl_section_dir, $block[$block_name_file]);
         if($section_file !== '' && ($section_content = file_get_contents($section_file))) {
-            $block[$block_name] = $section_content;
+            $block[$block_name] = strip_template_comment_blocks($section_content);
         }
     }
 }
@@ -929,7 +941,7 @@ if($aktion[2] == 0) {
     //if print layout should be shown
     $_print_tmpl = PRINT_PDF ? 'pdf' : 'print';
     $print_template_file = phpwcms_template_set_file($_print_tmpl . '.tmpl');
-    $content['all'] = $print_template_file !== '' ? @file_get_contents($print_template_file) : '{CONTENT}<hr />{CURRENT_URL}';
+    $content['all'] = $print_template_file !== '' ? strip_template_comment_blocks((string)@file_get_contents($print_template_file)) : '{CONTENT}<hr />{CURRENT_URL}';
     if(PRINT_PDF) {
         $_print_settings    = get_tmpl_section('PDF_SETTINGS', $content['all']);
         $content['all']     = replace_tmpl_section('PDF_SETTINGS', $content['all']);
@@ -951,6 +963,8 @@ $content['articles'][$aktion[1]]['article_keyword'] = isset($content['articles']
 
 // put in the complete rendered content
 $content['all'] = str_replace('{CONTENT}', $content['main'], $content['all']);
+// remove [comment] blocks before global replacement tags run
+$content['all'] = strip_template_comment_blocks($content['all']);
 // put in custom rendered content
 foreach($content['CB'] as $key => $value) {
     //first check content of custom block in current template
@@ -961,7 +975,7 @@ foreach($content['CB'] as $key => $value) {
             if (!empty($block[$block_name_file])) {
                 $section_file = phpwcms_template_set_cntpart_file('template-sections/' . $tmpl_section_dir, $block[$block_name_file]);
                 if ($section_file !== '' && ($section_content = file_get_contents($section_file))) {
-                    $block['customblock_' . $key] = $section_content;
+                    $block['customblock_' . $key] = strip_template_comment_blocks($section_content);
                 }
             }
             if ($block['customblock_' . $key] !== '') {
@@ -977,6 +991,9 @@ foreach($content['CB'] as $key => $value) {
     // Blocks should render now as [BLOCK] and [BLOCK_ELSE] if no content
     $content['all'] = render_cnt_template($content['all'], $key, $value);
 }
+
+// remove [comment] blocks inserted through custom blocks
+$content['all'] = strip_template_comment_blocks($content['all']);
 
 // render Tab replacement code
 if(count($content['cptab'])) {
@@ -2356,3 +2373,7 @@ if (PHPWCMS_REWRITE && str_contains($content['all'], 'download.php?f=')) {
 if (PHPWCMS_WEBP) {
     $content['all'] = preg_replace('/(\/[a-f0-9]{1,32}\.)(jpg|jpeg|png|gif)/', '$1webp', $content['all']);
 }
+
+// remove late [comment] blocks and resolve ordinary inline HTML comments
+$content['all'] = strip_template_comment_blocks($content['all']);
+$content['all'] = strip_template_html_comments($content['all']);

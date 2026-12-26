@@ -17,14 +17,14 @@
 <td>[CUSTCTP_STRING2]{CUSTCTP_STRING2}[/CUSTCTP_STRING2]</td>
 <td>[CUSTCTP_STRING3]{CUSTCTP_STRING3}[/CUSTCTP_STRING3]</td>
 <td>[CUSTCTP_TEXTAREA1]{CUSTCTP_TEXTAREA1}[/CUSTCTP_TEXTAREA1]</td>
-<td>[CUSTCTP_WYSIWYG1]{CUSTCTP_WYSIWYG1}[/CUSTCTP_WYSIWYG1][CUSTCTP_WYSIWYG1_ELSE]<!--nada-->[/CUSTCTP_WYSIWYG1_ELSE]</td>
+<td>[CUSTCTP_WYSIWYG1]{CUSTCTP_WYSIWYG1}[/CUSTCTP_WYSIWYG1][CUSTCTP_WYSIWYG1_ELSE][comment]<!--nada-->[/comment][/CUSTCTP_WYSIWYG1_ELSE]</td>
 </tr>
 <!--CUSTOM_ENTRY_END//-->
 
 
 <!--CUSTOM_ENTRY_SPACER_START//-->
 
-    <!-- space between entries -->
+    [comment]<!-- space between entries -->[/comment]
 
 <!--CUSTOM_ENTRY_SPACER_END//-->
 
@@ -35,7 +35,7 @@
 [ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
 <!--CUSTOM_FOOTER_END//-->
 
-<!--
+[comment]<!--
     Custom Content Part (cnt60) tag reference — sections:
     CUSTOM_HEADER / CUSTOM_ENTRY / CUSTOM_ENTRY_SPACER / CUSTOM_FOOTER
 
@@ -52,4 +52,4 @@
       [TITLE] [SUBTITLE] [TEXT] [HTML] [BEFORE] [AFTER] [ANCHOR]
       [ATTR_CLASS] [ATTR_ID] {ID} {CPT_KEY} {CPT_TITLE} {CPT_DESC}
       {DATA}         all per-entry ENTRY_DATA sections joined
--->
+-->[/comment]

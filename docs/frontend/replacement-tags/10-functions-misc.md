@@ -95,6 +95,16 @@ The search content part form uses obfuscated placeholders the cascade rewrites l
 
 Search result highlighting works with the markers `<!--SEARCH_HIGHLIGHT_START//-->` and `<!--SEARCH_HIGHLIGHT_END//-->` — with a `highlight` GET parameter the text between them gets wrapped by the configured highlight markup, otherwise the markers are removed.
 
+## [comment] and inline HTML comments
+
+`[comment]…[/comment]` removes everything between the tags at template load and as the first step of template parsing, before global replacement tags run, so it can hold explanations or hide markup and tags without rendering them or parsing anything inside. Tags are case-insensitive and nested blocks are supported; an unclosed `[comment]` is left unchanged.
+
+```
+[comment]Draft section kept out of the rendered page[/comment]
+```
+
+Shipped template-set and content-part templates use `[comment]<!-- … -->[/comment]` for explanatory comments while structural and settings comments stay HTML comments; the inner comment delimiters keep raw template output commented if rendered outside phpwcms. Ordinary inline HTML comments (`<!-- … -->`) are resolved (removed) from the rendered content at the end of the replacement cascade. Comments used for template structure or settings are preserved: section markers (`<!--NAME_START//-->` / `<!--NAME_END//-->`), head injection comments (`<!-- JS: … -->`, `<!-- CSS: … -->`), `<!--TWITTER:…-->`, `<!-- RENDER_SHOP_PAGETITLE:…-->`, device conditionals (`<!--if:…-->`, `<!--!if:…-->`), IE conditional comments and SSI directives (`<!--#…-->`).
+
 ## Other page wide tags
 
 | Tag | Description |
@@ -105,6 +115,7 @@ Search result highlighting works with the markers `<!--SEARCH_HIGHLIGHT_START//-
 | `[BACK]…[/BACK]` | `history.back()` link, class `link-back`; content is the link text. |
 | `[LANG:xx]…[/LANG:xx]` | Language split markup, kept for the active frontend language with `lang_parse` enabled; the legacy `[xx]…[/xx]` form works as well. |
 | `@@Text@@` | i18n substitution, applied when `i18n_parse` is enabled; tokens are stored per frontend language in `template/template_lang/`. |
+| `[comment]…[/comment]` | Removed before the replacement cascade; see [[comment] and inline HTML comments](#comment-and-inline-html-comments). |
 | `[HTML]…[/HTML]` | Inner text through `html_entities()`. |
 | `[HTML_SPECIAL]…[/HTML_SPECIAL]` | Inner text through `html()`. |
 | `[IF_CAT:id,id]…[/IF_CAT]` | Keeps inner content when the current level ID matches; `{IF_CAT_ID}` prints the matched ID. |

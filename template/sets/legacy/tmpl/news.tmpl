@@ -44,12 +44,12 @@ gallery_filecenter_info = 1
 
 
 <!--NEWS_LIST_ENTRY_START//-->
-	<!--
+	[comment]<!--
 		Changedate: {DATE:m/d/Y H:i:s lang=EN}
 		Livedate:   {LIVEDATE:d.m.Y H:i:s lang=EN}
 		Killdate:   {KILLDATE:d.m.Y H:i:s lang=EN}
 		Sortdate:   {SORTDATE:d.m.Y H:i:s lang=EN}
-	//-->
+	//-->[/comment]
 	<div class="newsEntry[PRIO] prio{PRIO}[/PRIO][FIRST] firstEntry[/FIRST][LAST] lastEntry[/LAST][IS_ARCHIVE] news-item-archived[/IS_ARCHIVE][IS_ARCHIVE_ELSE] news-item-live[/IS_ARCHIVE_ELSE]" id="news-{ID}">
 	[NEWS_TITLE]<h2>{NEWS_TITLE}</h2>[/NEWS_TITLE]
 	[NEWS_SUBTITLE]<h3>{NEWS_SUBTITLE}</h3>[/NEWS_SUBTITLE]
@@ -65,7 +65,7 @@ gallery_filecenter_info = 1
 			<a href="{PHPWCMS_RESIZE_IMAGE}/600x400/{IMAGE_ID}{IMAGE_EXT}"{LIGHTBOX}[LIGHTBOX_CAPTION] title="{LIGHTBOX_CAPTION}[LIGHTBOX_COPYRIGHT], {LIGHTBOX_COPYRIGHT}[/LIGHTBOX_COPYRIGHT]"[/LIGHTBOX_CAPTION]>
 				<img src="{PHPWCMS_RESIZE_IMAGE}/100x100x1/{IMAGE_ID}{IMAGE_EXT}" alt="[ALT]{ALT}[/ALT][ALT_ELSE]{IMAGE}[/ALT_ELSE]"{LAZY_LOADING}>
 			</a>
-			<!-- Full size, can be used for calculation if needed. Remove the replacers if not needed!!! {IMAGE_WIDTH}x{IMAGE_HEIGHT}px and {IMAGE_HASH} -->
+			[comment]<!-- Full size, can be used for calculation if needed. Remove the replacers if not needed!!! {IMAGE_WIDTH}x{IMAGE_HEIGHT}px and {IMAGE_HASH} -->[/comment]
 		[/ZOOM]
 	[/IMAGE]
 	[NEWS_TEASER]{NEWS_TEASER}[/NEWS_TEASER]
@@ -78,9 +78,9 @@ gallery_filecenter_info = 1
 		<div class="image-gallery">
 			<!--GALLERY_ITEM_START//-->
 			<div class="image-gallery-item">
-				<!-- Zoom -->
+				[comment]<!-- Zoom -->[/comment]
 				<a href="{PHPWCMS_RESIZE_IMAGE}/900x600/{IMAGE_HASH}.{IMAGE_EXT}"[CAPTION] title="{CAPTION}[COPYRIGHT], {COPYRIGHT}[/COPYRIGHT]"[/CAPTION] rel="lightbox" data-gallery="1">
-					<!-- Thumbnail --><!-- Full size, can be used for calculation if needed. Remove the replacers if not needed!!! {IMAGE_WIDTH}x{IMAGE_HEIGHT}px -->
+					[comment]<!-- Thumbnail -->[/comment][comment]<!-- Full size, can be used for calculation if needed. Remove the replacers if not needed!!! {IMAGE_WIDTH}x{IMAGE_HEIGHT}px -->[/comment]
 					<img src="{PHPWCMS_RESIZE_IMAGE}/50x50x1/{IMAGE_HASH}.{IMAGE_EXT}" alt="{IMAGE_NAME}"{LAZY_LOADING}>
 				</a>
 			</div>
@@ -99,13 +99,13 @@ gallery_filecenter_info = 1
 
 <!--NEWS_LIST_ENTRY_SPACE_START//-->
 
-	<!-- space between news items -->
+	[comment]<!-- space between news items -->[/comment]
 
 <!--NEWS_LIST_ENTRY_SPACE_END//-->
 
 <!--NEWS_LIST_ROW_SPACE_START//-->
 
-	<!-- space between rows of news items -->
+	[comment]<!-- space between rows of news items -->[/comment]
 	<hr>
 
 <!--NEWS_LIST_ROW_SPACE_END//-->
@@ -117,12 +117,12 @@ gallery_filecenter_info = 1
 		[TITLE]<h3>{TITLE}</h3>[/TITLE]
 		[SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
 	</div>
-	<!--
+	[comment]<!--
 		Changedate: {DATE:m/d/Y H:i:s lang=EN}
 		Livedate:   {LIVEDATE:d.m.Y H:i:s lang=EN}
 		Killdate:   {KILLDATE:d.m.Y H:i:s lang=EN}
 		Sortdate:   {SORTDATE:d.m.Y H:i:s lang=EN}
-	//-->
+	//-->[/comment]
 	[NEWS_TITLE]<h1>{NEWS_TITLE}</h1>[/NEWS_TITLE]
 	[NEWS_SUBTITLE]<h2>{NEWS_SUBTITLE}</h2>[/NEWS_SUBTITLE]
 	[NEWS_TOPIC]<p>
@@ -150,9 +150,9 @@ gallery_filecenter_info = 1
 		<div class="image-gallery">
 			<!--GALLERY_ITEM_START//-->
 			<div class="image-gallery-item">
-				<!-- Zoom -->
+				[comment]<!-- Zoom -->[/comment]
 				<a href="{PHPWCMS_RESIZE_IMAGE}/900x600/{IMAGE_HASH}.{IMAGE_EXT}"[CAPTION] title="{CAPTION}[COPYRIGHT], {COPYRIGHT}[/COPYRIGHT]"[/CAPTION] rel="lightbox" data-gallery="1">
-					<!-- Thumbnail -->
+					[comment]<!-- Thumbnail -->[/comment]
 					<img src="{PHPWCMS_RESIZE_IMAGE}/150x100x1/{IMAGE_HASH}.{IMAGE_EXT}" alt="{IMAGE_NAME}"{LAZY_LOADING}>
 				</a>
 			</div>

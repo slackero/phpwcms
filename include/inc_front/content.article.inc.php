@@ -430,9 +430,9 @@ if(isset($result[0]['article_id'])) {
             ? phpwcms_template_set_cntpart_file('articlesummary/article/paginate', $tmplfull_name)
             : '';
         if($tmplfull_paginate !== '') { // check for default cp paginate template
-            $row["article_image"]['tmplfull'] = file_get_contents($tmplfull_paginate);
+            $row["article_image"]['tmplfull'] = strip_template_comment_blocks((string)file_get_contents($tmplfull_paginate));
         } else {
-            $row["article_image"]['tmplfull'] = file_get_contents($tmplfull_path);
+            $row["article_image"]['tmplfull'] = strip_template_comment_blocks((string)file_get_contents($tmplfull_path));
         }
 
     } elseif(($set_fallback_article_summary = phpwcms_template_set_file('article_summary.tmpl')) !== '') {
@@ -440,9 +440,9 @@ if(isset($result[0]['article_id'])) {
         // load default template
 
         if($_CpPaginate && $content['aId_CpPage'] > 1 && ($set_fallback_article_summary_paginate = phpwcms_template_set_file('article_summary_paginate.tmpl')) !== '') { // check for default cp paginate template
-            $row["article_image"]['tmplfull'] = file_get_contents($set_fallback_article_summary_paginate);
+            $row["article_image"]['tmplfull'] = strip_template_comment_blocks((string)file_get_contents($set_fallback_article_summary_paginate));
         } else {
-            $row["article_image"]['tmplfull'] = file_get_contents($set_fallback_article_summary);
+            $row["article_image"]['tmplfull'] = strip_template_comment_blocks((string)file_get_contents($set_fallback_article_summary));
         }
 
     } elseif($_CpPaginate && $content['aId_CpPage'] > 1) { // template fallback

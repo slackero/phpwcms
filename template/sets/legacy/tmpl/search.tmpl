@@ -4,9 +4,9 @@
 [SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
 [TEXT]{TEXT}[/TEXT]
 [FORM]
-	<!-- The default search form, bit outdated table -->
-	<!-- { FORM } // strip out white spaces after/before {} -->
-	<!-- Or use a custom one -->
+	[comment]<!-- The default search form, bit outdated table -->[/comment]
+	[comment]<!-- { FORM } // strip out white spaces after/before {} -->[/comment]
+	[comment]<!-- Or use a custom one -->[/comment]
 	<form action="{SEARCH_ACTION}" method="post">
 		<p>
 			[SEARCH_INPUT_LABEL]<label>{SEARCH_INPUT_LABEL}</label>[/SEARCH_INPUT_LABEL]
@@ -31,20 +31,20 @@
 
 <!--SEARCH_ITEM_START//-->
 	<div class="search-item search-item-ranking-{RANKING}">
-		<!-- <a href="{LINK}"{LINK_TARGET}> Yes, this is allowed with HTML5 -->
+		[comment]<!-- <a href="{LINK}"{LINK_TARGET}> Yes, this is allowed with HTML5 -->[/comment]
 			[TITLE]<h3><a href="{LINK}"{LINK_TARGET}>{TITLE}</a></h3>[/TITLE]
 			[SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
 			<div class="search-item-details">
 				[IMAGE]<img src="{PHPWCMS_RESIZE_IMAGE}/100x100x1/{IMAGE_HASH}.{IMAGE_EXT}" alt="{IMAGE_NAME}, ID:{IMAGE_ID}" class="search-item-image"{LAZY_LOADING}>[/IMAGE]
 				[TEXT]<p>{TEXT}</p>[/TEXT]
 			</div>
-		<!-- </a> Yes, this is allowed with HTML5 -->
+		[comment]<!-- </a> Yes, this is allowed with HTML5 -->[/comment]
 	</div>
 <!--SEARCH_ITEM_END//-->
 
 
 <!--SEARCH_ITEM_SPACER_START//-->
-	<!-- space between search results -->
+	[comment]<!-- space between search results -->[/comment]
 <!--SEARCH_ITEM_SPACER_END//-->
 
 

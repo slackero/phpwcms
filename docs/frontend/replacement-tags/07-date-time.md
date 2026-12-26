@@ -41,7 +41,7 @@ The fixed date tags resolve with `international_date_format()` against `$templat
 
 ## Parametric tags
 
-`render_cnt_date()` runs over the assembled page after article rendering (step 20 of the [pipeline](index.md#processing-order)) and per entry inside article list templates, replacing:
+`render_cnt_date()` runs over the assembled page after article rendering (step 21 of the [pipeline](index.md#processing-order)) and per entry inside article list templates, replacing:
 
 | Tag | Date used |
 | --- | --------- |

@@ -148,6 +148,10 @@ There are no `{LOGIN_*}` layout tags. The frontend login form is a content part 
 | `[CP_PAGINATE_MENU]`, `[CP_PAGINATE_MENU:first|last|active|hide|wrap…]` | Title menu of the paginated content parts |
 | `[CP_PAGINATE]…[/CP_PAGINATE]` | Wraps the pagination list; the START/END comments are stripped when pagination is inactive |
 
+## Comment blocks
+
+`[comment]…[/comment]` removes the enclosed content at template load and before any tag parsing runs; use it for template notes or to hide markup and tags without parsing them. Tags are case-insensitive and nested blocks are supported. Ordinary inline HTML comments are removed at the end of the rendering cascade, while structural section markers, head injection comments, device conditionals, IE conditional comments and other settings comments are preserved.
+
 ## Head injection comments
 
 Anywhere in template or content:

@@ -141,7 +141,7 @@ See [SEO settings](../administration/seo-settings.md) for rendering details.
 | `IE7-js` | bool | `0` | Legacy IE7-js loader; obsolete, keep `0`. |
 | `render_device` | bool | `0` | Enable user-agent specific template blocks `<!--if:mobile-->`, `<!--!if:mobile-->`, `<!--!if:default-->`. |
 | `detect_pixelratio` | bool | `0` | Inject JavaScript that detects Retina devices. |
-| `render_clean_html` | bool | `0` | Strip HTML comments from output; experimental. |
+| `render_clean_html` | bool | `0` | Compatibility switch; runs the safe HTML comment resolver (ordinary comments are already resolved late and structural/settings comments are preserved). |
 | `parse_html_mode` | string | `'before'` | When replacement tags parse against raw HTML: `before`, `after`, `before+after`. |
 | `js_in_body` | bool | `0` | `1` moves `<script>` output before `</body>` instead of `<head>`. |
 | `viewport` | string | `'width=device-width, initial-scale=1'` | Content of the viewport meta tag. |

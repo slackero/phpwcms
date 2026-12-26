@@ -33,7 +33,7 @@ inline_download     = 1
     		@@Copyright:@@ {FILE_COPYRIGHT}<br>[/FILE_COPYRIGHT]
     		{FILE_EXT}, {FILE_SIZE}, @@created@@ {FILE_DATE}, @@changed@@ {FILE_CHANGEDATE}, {FILE_DOWNLOADS} @@downloads@@
     		</p>[/FILE_DESCRIPTION][FILE_LONGINFO]
-    		<!-- This uses the file information from info in file center auto wrapped by <p> -->
+		[comment]<!-- This uses the file information from info in file center auto wrapped by <p> -->[/comment]
     		{FILE_LONGINFO}[/FILE_LONGINFO]
     		[FILE_IMAGE][FILE_IMAGE_WIDTH]
     		<p>
@@ -48,4 +48,4 @@ inline_download     = 1
     </div>
     [ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
 [/HAS_FILES]
-[HAS_FILES_ELSE]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/HAS_FILES_ELSE]
+[HAS_FILES_ELSE][comment]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/comment][/HAS_FILES_ELSE]

@@ -1233,7 +1233,7 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
                 if(empty($tmpllist['default'])) {
 
                     $set_fallback_article_summary_list = phpwcms_template_set_file('article_summary_list.tmpl');
-                    $tmpllist['default'] = $set_fallback_article_summary_list !== '' ? file_get_contents($set_fallback_article_summary_list) : '';
+                    $tmpllist['default'] = $set_fallback_article_summary_list !== '' ? strip_template_comment_blocks((string)file_get_contents($set_fallback_article_summary_list)) : '';
 
                 }
 
@@ -1243,7 +1243,8 @@ function list_articles_summary($alt=NULL, $topcount=99999, $template='') {
             // 1. try to check if template was read
             if(!isset($tmpllist[ $article["article_image"]['tmpllist'] ])) {
                 $tmpllist_path = phpwcms_template_set_cntpart_file('articlesummary/list', $article["article_image"]['tmpllist']);
-                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_path !== '' ? @file_get_contents($tmpllist_path) : false;
+                $tmpllist_content = $tmpllist_path !== '' ? @file_get_contents($tmpllist_path) : false;
+                $tmpllist[ $article["article_image"]['tmpllist'] ] = $tmpllist_content !== false ? strip_template_comment_blocks($tmpllist_content) : false;
             }
             if($tmpllist[ $article["article_image"]['tmpllist'] ]) {
 
@@ -2764,6 +2765,9 @@ function build_sitemap_articlelist($cat, $counter=0, $sitemap=array()) {
 
 // render content part by replacing placeholder tags by value
 function render_cnt_template($text='', $tag='', $value='', $value_else='') {
+    if(is_string($text)) {
+        $text = strip_template_comment_blocks($text);
+    }
     $value = strval($value);
     if($value !== '') {
         $text = preg_replace('/\['.$tag.'\](.*?)\[\/'.$tag.'\]/is', '$1', $text);
@@ -2778,8 +2782,49 @@ function render_cnt_template($text='', $tag='', $value='', $value_else='') {
 }
 
 function replace_cnt_template($text='', $tag='', $value='') {
+    if(is_string($text)) {
+        $text = strip_template_comment_blocks($text);
+    }
     // replace tag by value
     return preg_replace('/\['.$tag.'\].*?\[\/'.$tag.'\]/is', strval($value), $text);
+}
+
+/**
+ * Remove global [comment]...[/comment] blocks, including nested blocks.
+ */
+function strip_template_comment_blocks(string $string): string {
+    if (stripos($string, '[comment]') === false) {
+        return $string;
+    }
+    do {
+        $previous = $string;
+        $string = preg_replace('/\[comment\](?:(?!\[comment\]|\[\/comment\]).)*\[\/comment\]/is', '', $string) ?? $string;
+    } while ($string !== $previous);
+
+    return $string;
+}
+
+/**
+ * Remove ordinary inline HTML comments while preserving template structure,
+ * head settings, device conditionals and IE conditional comments.
+ */
+function strip_template_html_comments(string $string): string {
+    if (!str_contains($string, '<!--')) {
+        return $string;
+    }
+
+    return preg_replace_callback('/<!--.*?-->/s', static function (array $match): string {
+        $inner = substr($match[0], 4, -3);
+        if (
+            preg_match('/^\s*[A-Za-z0-9_\-]+_(?:START|END)(?:\/\/)?\s*$/i', $inner)
+            || preg_match('/^\s*(?:JS|CSS|TWITTER|RENDER_SHOP_PAGETITLE)\s*:/i', $inner)
+            || preg_match('/^\s*!?if(?:\s*:|$)|^\s*\/!?if\s*$/i', $inner)
+            || preg_match('/^\s*(?:\[if\b|<!\[endif\]|<!\[if\b|\[endif\]|#)/i', $inner)
+        ) {
+            return $match[0];
+        }
+        return '';
+    }, $string) ?? $string;
 }
 
 function parse_cnt_urlencode($value) {
@@ -4707,6 +4752,8 @@ function render_device($string) {
     if(empty($string)) {
         return '';
     }
+
+    $string = strip_template_comment_blocks((string)$string);
 
     if(empty($GLOBALS['phpwcms']['render_device']) || (!str_contains($string, '<!--if:') && !str_contains($string, '<!--!if:'))) {
         return $string;

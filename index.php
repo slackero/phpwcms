@@ -194,7 +194,7 @@ if(!empty($phpwcms['browser_check']['fe'])) {
 $content['page_end'] .= LF.'</body>'.LF.'</html>';
 
 if(!empty($phpwcms['render_clean_html'])) {
-    $content['all'] = preg_replace('/<!--.+?-->/s', '', $content['all']);
+    $content['all'] = strip_template_html_comments($content['all']);
 }
 
 // return rendered content

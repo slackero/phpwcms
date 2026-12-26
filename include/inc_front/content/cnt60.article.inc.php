@@ -55,6 +55,10 @@ if (!empty($tmpl_file) && ($cntpart_tmpl = phpwcms_template_set_cntpart_file('cu
     $template_content = file_get_contents($cntpart_tmpl);
 }
 
+if (is_string($template_content)) {
+    $template_content = strip_template_comment_blocks($template_content);
+}
+
 $elements = $custom_data['custom_elements'] ?? array();
 
 if (!empty($template_content) && is_array($elements) && count($elements)) {
