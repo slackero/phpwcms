@@ -132,4 +132,62 @@ $template_default['search_highlight'] = array_replace($template_default['search_
   'prefix' => '<mark class="highlight">',
   'suffix' => '</mark>',
 ));
-$template_default['settings']['form_field_markup'] = array_replace($template_default['settings']['form_field_markup'] ?? [], []);
+$template_default['settings']['form_field_markup'] = array_replace($template_default['settings']['form_field_markup'] ?? [], array (
+  'input' => array(
+    'class' => 'form-control',
+  ),
+  'textarea' => array(
+    'class' => 'form-control',
+  ),
+  'select' => array(
+    'class' => 'form-control form-select',
+  ),
+  'list' => array(
+    'class' => 'form-select',
+  ),
+  'upload' => array(
+    'class' => 'form-control',
+  ),
+  'submit' => array(
+    'class' => 'btn btn-primary',
+  ),
+  'reset' => array(
+    'class' => 'btn btn-secondary',
+  ),
+  'checkbox' => array(
+    'wrapper' => 'form-check',
+    'wrapper_inline' => 'form-check-inline',
+    'input' => 'form-check-input',
+    'input_attributes' => '',
+    'label' => 'form-check-label',
+    'label_inline' => '',
+    'label_attributes' => '',
+  ),
+  'radio' => array(
+    'wrapper' => 'form-check',
+    'wrapper_inline' => 'form-check-inline',
+    'input' => 'form-check-input',
+    'input_attributes' => '',
+    'label' => 'form-check-label',
+    'label_inline' => '',
+    'label_attributes' => '',
+  ),
+  'checkbox_bs' => array(
+    'wrapper' => 'form-check',
+    'wrapper_inline' => 'form-check-inline',
+    'input' => 'form-check-input',
+    'input_attributes' => '',
+    'label' => 'form-check-label',
+    'label_inline' => '',
+    'label_attributes' => '',
+  ),
+  'radio_bs' => array(
+    'wrapper' => 'form-check',
+    'wrapper_inline' => 'form-check-inline',
+    'input' => 'form-check-input',
+    'input_attributes' => '',
+    'label' => 'form-check-label',
+    'label_inline' => '',
+    'label_attributes' => '',
+  ),
+));

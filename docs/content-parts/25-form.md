@@ -58,7 +58,7 @@ Type-specific notes verifiable in code:
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_choice_markup()`)
 
-Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`).
+Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`). The shipped `bootstrap-5` set defines both the plain and `_bs` checkbox/radio keys with `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`, so plain and `B3`–`B5` fields render Bootstrap markup there.
 
 | Key | Meaning | Plain default | Bootstrap default |
 | --- | ------- | ------------- | ----------------- |
@@ -99,7 +99,7 @@ Default and extra attributes for the remaining elements are set per type with `c
 | `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class`) |
 | `reset` | reset button, reset image | — |
 
-For `list`, a field class now replaces the built-in `form-select`; earlier the element carried both class attributes.
+For `list`, a field class now replaces the built-in `form-select`; earlier the element carried both class attributes. The shipped `bootstrap-5` set configures `input`, `textarea` and `upload` as `form-control`, `select` as `form-control form-select`, `list` as `form-select`, `submit` as `btn btn-primary`, and `reset` as `btn btn-secondary`.
 
 Class values are HTML-escaped. The `attributes` string is inserted verbatim (needed for `role="switch"`, `data-*`) and must come from template configuration only. Non-scalar config values are ignored.
 

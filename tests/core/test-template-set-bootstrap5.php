@@ -86,14 +86,44 @@ foreach (['classes', 'attributes', 'search_highlight'] as $key) {
     );
 }
 check(($template_default['classes']['custom'] ?? '') === 'keep', 'bootstrap-5 config preserves base class keys');
-check(
-    ($template_default['settings']['form_field_markup'] ?? null) === ($expected['settings']['form_field_markup'] ?? null),
-    'bootstrap-5 config overrides form_field_markup'
-);
+$formMarkup = $template_default['settings']['form_field_markup'] ?? [];
+$expectedFormClasses = [
+    'input' => 'form-control',
+    'textarea' => 'form-control',
+    'select' => 'form-control form-select',
+    'list' => 'form-select',
+    'upload' => 'form-control',
+    'submit' => 'btn btn-primary',
+    'reset' => 'btn btn-secondary',
+];
+foreach ($expectedFormClasses as $type => $class) {
+    check(
+        ($formMarkup[$type]['class'] ?? null) === $class,
+        "bootstrap-5 form markup defines $type class"
+    );
+}
+foreach (['checkbox', 'radio', 'checkbox_bs', 'radio_bs'] as $choiceType) {
+    check(
+        ($formMarkup[$choiceType]['wrapper'] ?? null) === 'form-check'
+        && ($formMarkup[$choiceType]['wrapper_inline'] ?? null) === 'form-check-inline'
+        && ($formMarkup[$choiceType]['input'] ?? null) === 'form-check-input'
+        && ($formMarkup[$choiceType]['label'] ?? null) === 'form-check-label'
+        && ($formMarkup[$choiceType]['label_inline'] ?? null) === '',
+        "bootstrap-5 form markup defines $choiceType classes"
+    );
+}
 check(
     ($template_default['settings']['custom_setting'] ?? false) === true,
     'bootstrap-5 config preserves other settings keys'
 );
+
+require_once $root . '/include/inc_front/content/cnt_functions/cnt23.func.inc.php';
+check(get_form_element_class_attr('input') === ' class="form-control"', 'bootstrap-5 input helper class resolves');
+check(get_form_element_class_attr('input', 'custom') === ' class="custom"', 'bootstrap-5 field class still wins');
+check(get_form_element_class_attr('select') === ' class="form-control form-select"', 'bootstrap-5 select helper class resolves');
+check(get_form_element_class_attr('submit') === ' class="btn btn-primary"', 'bootstrap-5 submit helper class resolves');
+check(get_form_choice_markup('checkbox', 0)['wrapper'] === 'form-check', 'bootstrap-5 plain checkbox markup resolves');
+check(get_form_choice_markup('radio', 5)['input'] === 'form-check-input', 'bootstrap-5 B5 radio markup resolves');
 
 $requiredTemplates = [
     'article_summary.tmpl',
