@@ -39,7 +39,10 @@ function phpwcms_remove_accents($string) {
     }
 
     if (class_exists('Normalizer')) {
-        $string = Normalizer::normalize($string, Normalizer::FORM_C);
+        $normalized = Normalizer::normalize($string, Normalizer::FORM_C);
+        if (is_string($normalized)) {
+            $string = $normalized;
+        }
     }
 
     if (!UTF8::is_utf8($string)) {
