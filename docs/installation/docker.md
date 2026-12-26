@@ -16,7 +16,7 @@ The repository ships a complete local development stack: PHP 8.5 with Apache, PH
 docker compose up -d
 ```
 
-Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Setup wizard](setup-wizard.md)). If `include/config/conf.inc.php` exists from a previous run, setup blocks and the site serves directly at `http://localhost:8080`; on a fresh database volume create the tables via setup (or import `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`). The same codebase is served by nginx + PHP-FPM on `http://localhost:8082`.
+Then open the setup wizard at `http://localhost:8080/setup/` to install (see [Setup wizard](setup-wizard.md)). If `include/config/conf.inc.php` exists from a previous run, setup blocks and the site serves directly at `http://localhost:8080`; on a fresh database volume create the tables via setup (or import `setup/default_sql/phpwcms_init.sql` and `phpwcms_inserts.sql`; the SQL dump does not contain layout template rows, so run setup step 5 or create a layout template in Admin → Templates afterwards). The same codebase is served by nginx + PHP-FPM on `http://localhost:8082`.
 
 ## Services
 

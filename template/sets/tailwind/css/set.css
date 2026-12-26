@@ -112,3 +112,28 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1rem;
 }
+
+/* Page layout presets */
+.site-header {
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.site-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .site-layout-left {
+        grid-template-columns: 16rem minmax(0, 1fr);
+    }
+
+    .site-layout-right {
+        grid-template-columns: minmax(0, 1fr) 16rem;
+    }
+}
+
+.site-footer {
+    margin-top: auto;
+}

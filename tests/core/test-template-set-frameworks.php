@@ -341,6 +341,11 @@ $bulmaNews = (string)file_get_contents($root . '/template/sets/bulma/tmpl/news.t
 check(!$hasClassToken($bulmaTemplateText, 'is-disabled'), 'bulma templates avoid non-button is-disabled state');
 check((bool)preg_match('/<button type="button" class="button is-outlined" disabled aria-disabled="true">/', $bulmaNews), 'bulma disabled pagination uses a disabled button');
 
+$newsRenderer = (string)file_get_contents($root . '/include/inc_front/content/cnt33.article.inc.php');
+$galleryRenderPos = strpos($newsRenderer, "'GALLERY', \$value['cnt_object']['cnt_files']['gallery']");
+$galleryInitPos = $galleryRenderPos === false ? false : strrpos(substr($newsRenderer, 0, $galleryRenderPos), 'initSlimbox();');
+check($galleryRenderPos !== false && $galleryInitPos !== false && ($galleryRenderPos - $galleryInitPos) < 200, 'news gallery branch initializes GLightbox before rendering the gallery');
+
 $head = phpwcms_template_set_head('bootstrap-6');
 check(str_contains($head, 'template/sets/bootstrap-6/vendor/bootstrap/bootstrap.bundle.min.js'), 'bootstrap-6 set head emits bundle');
 $head = phpwcms_template_set_head('tailwind');

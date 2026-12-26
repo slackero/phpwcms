@@ -179,6 +179,18 @@ if (is_array($mpdf_result)):
     </div>
 <?php endif; ?>
 
+<?php
+$template_preset_result = $_SESSION['setup_template_preset_result'] ?? null;
+unset($_SESSION['setup_template_preset_result']);
+if (is_array($template_preset_result)):
+    $preset_ok = !empty($template_preset_result['ok']);
+    ?>
+    <div class="alert <?php echo $preset_ok ? 'alert-success' : 'alert-warning'; ?>">
+        <i class="fa <?php echo $preset_ok ? 'fa-check-circle' : 'fa-exclamation-triangle'; ?>"></i>
+        <?php echo html_specialchars((string)($template_preset_result['message'] ?? '')); ?>
+    </div>
+<?php endif; ?>
+
 <div class="alert alert-danger fw-bold py-3 my-4">
     <i class="fa fa-exclamation-triangle"></i> ATTENTION: Delete or secure the <code>setup</code> directory before using phpwcms in production!
 </div>

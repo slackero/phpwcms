@@ -564,6 +564,31 @@ if (isset($step)) {
             } else {
                 unset($_SESSION['setup_mpdf_result']);
             }
+
+            require_once __DIR__ . '/setup.template_presets.inc.php';
+            $template_preset_sets = setup_template_preset_sets($DOCROOT, (string)($phpwcms['templates'] ?? 'template'));
+            $template_preset_selection = setup_template_preset_selection(
+                $template_preset_sets,
+                isset($_POST['install_presets']) && is_array($_POST['install_presets']) ? $_POST['install_presets'] : []
+            );
+            $_SESSION['setup_template_presets'] = $template_preset_selection;
+
+            $template_preset_result = ['ok' => false, 'installed' => 0, 'message' => 'Template layouts were not installed: database connection failed.'];
+            $preset_db_host = (string)$phpwcms['db_host'];
+            if (!empty($phpwcms['db_pers']) && !str_starts_with($preset_db_host, 'p:')) {
+                $preset_db_host = 'p:' . $preset_db_host;
+            }
+            try {
+                $preset_db = mysqli_connect($preset_db_host, $phpwcms['db_user'], $phpwcms['db_pass'], $phpwcms['db_table'], $phpwcms['db_port']);
+            } catch (Throwable) {
+                $preset_db = false;
+            }
+            if ($preset_db) {
+                $template_preset_result = setup_template_preset_install($preset_db, (string)($phpwcms['db_prepend'] ?? ''), $DOCROOT, $template_preset_selection, (string)($phpwcms['templates'] ?? 'template'));
+                mysqli_close($preset_db);
+            }
+            $_SESSION['setup_template_preset_result'] = $template_preset_result;
+
             write_conf_file($phpwcms);
             header('Location: setup.php?step=6');
             exit();

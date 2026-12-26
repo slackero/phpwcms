@@ -12,6 +12,11 @@ if (!defined('PHPWCMS_SETUP')) {
     die("You Cannot Access This Script Directly, Have a Nice Day.");
 }
 
+require_once __DIR__ . '/setup.template_presets.inc.php';
+$template_preset_sets = setup_template_preset_sets($DOCROOT, (string)($phpwcms['templates'] ?? 'template'));
+$template_preset_session = $_SESSION['setup_template_presets'] ?? null;
+$template_preset_selection = setup_template_preset_selection($template_preset_sets, is_array($template_preset_session) ? $template_preset_session : null);
+
 ?>
 <h2 class="h4 text-primary fw-normal mb-3">7. Content &amp; Media Defaults</h2>
 
@@ -124,6 +129,35 @@ if (empty($suggested_path)) {
     }
 }
 ?>
+    <?php if ($template_preset_sets !== []): ?>
+    <div class="card mb-4 border">
+        <div class="card-header bg-light fw-bold">Template Sets &amp; Page Layouts</div>
+        <div class="card-body">
+            <p class="form-text text-muted small mt-0 mb-3">Choose the shipped template sets and page layouts to install. Each set provides a full width, left sidebar and right sidebar layout template; the first selected layout becomes the default template.</p>
+            <?php foreach ($template_preset_sets as $template_preset_slug => $template_preset_set): ?>
+                <fieldset class="mb-3">
+                    <legend class="fs-6 fw-bold mb-1"><?php echo html_specialchars($template_preset_set['label']); ?></legend>
+                    <?php if ($template_preset_set['description'] !== ''): ?>
+                        <div class="form-text text-muted small mb-2"><?php echo html_specialchars($template_preset_set['description']); ?></div>
+                    <?php endif; ?>
+                    <div class="d-flex flex-wrap gap-3">
+                        <?php foreach ($template_preset_set['layouts'] as $template_preset_key => $template_preset_layout): ?>
+                            <?php
+                            $template_preset_value = $template_preset_slug . ':' . $template_preset_key;
+                            $template_preset_id = 'install_preset_' . preg_replace('/[^a-z0-9_-]/i', '_', $template_preset_value);
+                            ?>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="install_presets[]" value="<?php echo html_specialchars($template_preset_value); ?>" id="<?php echo html_specialchars($template_preset_id); ?>"<?php echo in_array($template_preset_value, $template_preset_selection, true) ? ' checked="checked"' : ''; ?> />
+                                <label class="form-check-label" for="<?php echo html_specialchars($template_preset_id); ?>"><?php echo html_specialchars($template_preset_layout['name']); ?></label>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </fieldset>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <div class="card mb-4 border">
         <div class="card-header bg-light fw-bold">PDF Export (Optional)</div>
         <div class="card-body">

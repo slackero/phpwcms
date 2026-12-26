@@ -854,6 +854,7 @@ if($news['template']) {
                 if(empty($value['cnt_object']['cnt_files']['gallery'])) {
                     $news['entries'][$key] = render_cnt_template($news['entries'][$key], 'GALLERY', '' );
                 } else {
+                    initSlimbox();
                     $news['entries'][$key] = render_cnt_template($news['entries'][$key], 'GALLERY', $value['cnt_object']['cnt_files']['gallery'] );
                 }
 
