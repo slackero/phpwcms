@@ -1,0 +1,146 @@
+<!--
+    List of banned words - make a listing divided by simple space " ".
+-->
+<!--BAN_START//-->
+shit fuck porno sex http: www.
+<!--BAN_END//-->
+
+<!--
+    List of banned IPs - make a listing divided by simple space " ".
+-->
+<!--BAN_IP_START//-->
+192.168.0.0
+<!--BAN_IP_END//-->
+
+<!--
+    Replace banned words by this HTML code / text.
+-->
+<!--BAN_REPLACE_START//-->
+***
+<!--BAN_REPLACE_END//-->
+
+<!--FORM_START//-->
+<div class="card shadow-sm border-0 mb-4 gbInputForm">
+    <div class="card-header bg-body py-3">
+        <h4 class="h5 mb-0">@@Your guestbook entry@@</h4>
+    </div>
+    <div class="card-body p-4">
+<!--FORM_ERROR_START//-->
+        <div class="alert theme-danger gbError" role="alert">
+            <ul class="mb-0">
+                [ERROR_EMAIL]<li>{ERROR_EMAIL}</li>[/ERROR_EMAIL]
+                [ERROR_NAME]<li>{ERROR_NAME}</li>[/ERROR_NAME]
+                [ERROR_URL]<li>{ERROR_URL}</li>[/ERROR_URL]
+                [ERROR_IMG]<li>{ERROR_IMG}</li>[/ERROR_IMG]
+                [ERROR_IMGUPLOAD]<li>{ERROR_IMGUPLOAD}</li>[/ERROR_IMGUPLOAD]
+                [ERROR_IMGFORMAT]<li>{ERROR_IMGFORMAT}</li>[/ERROR_IMGFORMAT]
+                [ERROR_IMGWRITE]<li>{ERROR_IMGWRITE}</li>[/ERROR_IMGWRITE]
+                [ERROR_IMGSAVE]<li>{ERROR_IMGSAVE}</li>[/ERROR_IMGSAVE]
+                [ERROR_IMGSIZE]<li>{ERROR_IMGSIZE}</li>[/ERROR_IMGSIZE]
+                [ERROR_CAPTCHA]<li>{ERROR_CAPTCHA}</li>[/ERROR_CAPTCHA]
+            </ul>
+        </div>
+<!--FORM_ERROR_END//-->
+        <div class="row row-cols-1 md:row-cols-2 g-3 gbFormFields">
+            <div class="md:col-6">
+                <label for="guestbook_email" class="form-label">@@email (obligatory)@@</label>
+                <input name="guestbook_email" type="email" id="guestbook_email" class="form-control" value="{EMAIL}" maxlength="250" autocomplete="email">
+            </div>
+            <div class="md:col-6">
+                <label for="guestbook_name" class="form-label">@@name (obligatory)@@</label>
+                <input name="guestbook_name" type="text" id="guestbook_name" class="form-control" value="{NAME}" maxlength="500" autocomplete="name">
+            </div>
+            <div class="col-12">
+                <label for="guestbook_url" class="form-label">@@website@@</label>
+                <input name="guestbook_url" type="text" id="guestbook_url" class="form-control" value="{URL}" maxlength="1000" placeholder="https://">
+            </div>
+            <div class="col-12">
+                <label for="guestbook_msg" class="form-label">@@message@@</label>
+                <textarea name="guestbook_msg" cols="50" rows="6" id="guestbook_msg" class="form-control">{MSG}</textarea>
+            </div>
+<!--IMAGE_UPLOAD_START//-->
+            <div class="col-12">
+                <label for="guestbook_image" class="form-label">@@image@@</label>
+                <input name="guestbook_image" id="guestbook_image" type="file" class="form-control" accept="image/*">
+            </div>
+<!--IMAGE_UPLOAD_END//-->
+            <div class="col-12">
+                <label class="form-label d-block">@@display@@</label>
+                <div class="form-field">
+                    <input class="radio" name="guestbook_show" type="radio" value="0" id="guestbook_show0"{GBSHOW_0}>
+                    <label for="guestbook_show0">@@show email@@</label>
+                </div>
+                <div class="form-field">
+                    <input class="radio" name="guestbook_show" type="radio" value="1" id="guestbook_show1"{GBSHOW_1}>
+                    <label for="guestbook_show1">@@hide email@@</label>
+                </div>
+                <div class="form-field">
+                    <input class="radio" name="guestbook_show" type="radio" value="2" id="guestbook_show2"{GBSHOW_2}>
+                    <label for="guestbook_show2">@@as "info at mail dot com"@@</label>
+                </div>
+            </div>
+<!--CAPTCHA_START//-->
+            <div class="col-12">
+                <label for="guestbook_captcha" class="form-label d-block">@@code@@</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <input name="guestbook_captcha" type="text" id="guestbook_captcha" class="form-control w-auto" value="" size="10" maxlength="10">
+                    {CAPTCHA}
+                </div>
+            </div>
+<!--CAPTCHA_END//-->
+            <div class="col-12 pt-2 gbFormButton">
+                <button name="guestbook_send" type="submit" id="guestbook_send" class="btn btn-solid theme-primary">@@sign guestbook@@</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--FORM_END//-->
+
+<!--FORM_SUCCESS_START//-->
+<div class="alert theme-success mb-4 gbSuccess" role="alert">@@Thanks@@ {NAME}! @@You have successfully signed our guestbook.@@</div>
+<!--FORM_SUCCESS_END//-->
+
+<!--NAV_START//-->
+<nav aria-label="@@Guestbook@@" class="gbNav d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 small">
+    <div class="gbNavLeft">
+        <strong>{FIRST:&laquo;} {BACK:&lsaquo;}</strong>
+        {PAGE:5:&nbsp;|<strong>|</strong>}
+        <strong>{NEXT:&rsaquo;} {LAST:&raquo;}</strong>
+    </div>
+    <div class="gbNavRight fg-2">
+        {ARCHIVE:%Y/%m|all entries|go|&nbsp;}&nbsp;{JUMP:page|go|&nbsp;}
+    </div>
+</nav>
+<!--NAV_END//-->
+
+<!--GUESTBOOK_START//-->
+{FORM} {NAV}
+<div class="gbEntries guestbook-entries mb-4">
+<!--GUESTBOOK_ENTRY_START//-->
+    <article class="card mb-3 border-0 shadow-sm gbListEntry" id="entry-{DBID}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-2">
+                <h5 class="h6 mb-0 fw-bold">
+                    <span class="entryID fg-2 fw-normal">entry #{ID} by </span>[URL]<a href="{URL}" target="_blank" rel="noopener noreferrer">{NAME}</a>[/URL][URL_ELSE]{NAME}[/URL_ELSE]
+                </h5>
+                <small class="fg-2">{TIMESTAMP:m/d/Y H:i}[EMAIL] &#8212; <a href="mailto:{EMAIL}">email</a>[/EMAIL]</small>
+            </div>
+            [IMAGE]<div class="gbImage my-3">{IMAGE:50x50x1}</div>[/IMAGE]
+            [MSG]<p class="fg-2 mb-0">{MSG}</p>[/MSG]
+        </div>
+    </article>
+<!--GUESTBOOK_ENTRY_END//-->
+</div>
+<!--GUESTBOOK_END//-->
+
+<!--COMMENT_START//-->
+<span class="gbComment">|</span>
+<!--COMMENT_END//-->
+
+<!--LOGIN_INFO_START//-->
+<div class="alert theme-info mb-4" role="alert">
+    <p class="mb-0">@@Guestbook is accessible for logged in users only.@@</p>
+    <p class="mb-0">@@You can post to this guestbook only when you are logged in.@@</p>
+    <p class="mb-0">@@Please log in here.@@</p>
+</div>
+<!--LOGIN_INFO_END//-->

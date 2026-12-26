@@ -1,0 +1,164 @@
+/* Pico CSS template set semantic overrides and fallback layouts. */
+
+.felogin-card {
+    max-width: 440px;
+}
+
+.gbFormFields {
+    display: grid;
+    gap: 1rem;
+}
+
+.gbError {
+    color: var(--pico-del-color, #b91c1c);
+}
+
+.form-error {
+    color: var(--pico-del-color, #b91c1c);
+}
+
+.form-success {
+    color: var(--pico-ins-color, #15803d);
+}
+
+.newsletter-align-left {
+    float: left;
+}
+
+.newsletter-align-center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-align-right {
+    float: right;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination .active,
+.pagination .disabled {
+    opacity: .7;
+}
+
+.faq-item,
+.tab-item {
+    margin-bottom: .75rem;
+}
+
+.faq-item > summary,
+.tab-item > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.form-checkbox,
+.form-radiobutton {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    margin-bottom: .4rem;
+}
+
+.field-inline,
+.checkbox-inline,
+.radio-inline {
+    display: inline-flex;
+    margin-right: 1rem;
+}
+
+.faq-answer,
+.tab-item > :not(summary) {
+    padding: .25rem 1rem 1rem;
+}
+
+.images-listmode {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.gbInputForm,
+.gbListEntry,
+.article-list-entry,
+.search-item,
+.newsEntry,
+.fileEntry,
+.feed {
+    margin-bottom: 1.5rem;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.imageEntry,
+.image-gallery-item {
+    min-width: 0;
+}
+
+.imgtxt-top-left,
+.imgtxt-bottom-left {
+    position: relative;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-right,
+.imgtxt-bottom-right {
+    position: relative;
+    float: right;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-center,
+.imgtxt-bottom-center {
+    position: relative;
+    clear: both;
+    margin: 1rem auto;
+}
+
+.imgtxt-left {
+    position: relative;
+    float: left;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-right {
+    position: relative;
+    float: right;
+    margin: 0 0 1rem 1rem;
+}
+
+.imgtxt-column-left,
+.imgtxt-column-right {
+    position: relative;
+    clear: both;
+    width: 100%;
+}
+
+.imgtxt-column-left .imgtxt-column-left-text,
+.imgtxt-column-right .imgtxt-column-right-text {
+    position: relative;
+    float: left;
+    width: 60%;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-column-left .imgtxt-column-left-image,
+.imgtxt-column-right .imgtxt-column-right-image {
+    position: relative;
+    float: left;
+    width: 35%;
+    margin: 0 0 1rem 1rem;
+}

@@ -1,0 +1,15 @@
+[TITLE]<h1>{TITLE}</h1>[/TITLE]
+<!--CP_PAGINATE_START//-->
+<nav aria-label="Article pagination">
+    <ul>
+        [CP_PAGINATE_PREV]<li><a href="{CP_PAGINATE_PREV}" class="{CP_PAGINATE_CLASS} paginate-prev" aria-label="Previous">&laquo; Previous</a></li>[/CP_PAGINATE_PREV]
+        [CP_PAGINATE]{CP_PAGINATE}[/CP_PAGINATE]
+        [CP_PAGINATE_NEXT]<li><a href="{CP_PAGINATE_NEXT}" class="{CP_PAGINATE_CLASS} paginate-next" aria-label="Next">Next &raquo;</a></li>[/CP_PAGINATE_NEXT]
+    </ul>
+</nav>
+[CP_PAGINATE_MENU]
+    <!-- when no item prefix/suffix/... is given the default will be used (ul/li) -->
+    <!-- with parameter: [ CP_PAGINATE_MENU : item_prefix|item_suffix|active_class|hide_active ] -->
+    {CP_PAGINATE_MENU}
+[/CP_PAGINATE_MENU]
+<!--CP_PAGINATE_END//-->

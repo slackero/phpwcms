@@ -20,7 +20,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt26.inc.php`).
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | Category keywords | textarea | — | Comma-separated keywords ("Zutaten" helper select offers keywords used by other recipe CPs). Normalized to a comma list. |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/recipe/`; ships `default.tmpl`, `rezept.html` plus a `search` folder. Empty uses the active set fallback (`bootstrap-5` ships `recipe.tmpl`), then the built-in skeleton. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/recipe/`; ships `default.tmpl`, `rezept.html` plus a `search` folder. Empty uses the active set fallback (shipped modern sets ship `recipe.tmpl`), then the built-in skeleton. |
 | Ingredients | textarea, one line each | — | See syntax below. |
 | Preparation time | number + text | — | Minutes and a free "additional" text. |
 | Nutritional value | number + text | — | kJ value and a free "additional" text. |

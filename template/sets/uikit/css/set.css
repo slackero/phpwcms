@@ -1,0 +1,145 @@
+/* UIkit template set baseline/helper styles. */
+
+.ui-border,
+.ui-border-top,
+.ui-border-bottom {
+    border-color: #e5e5e5;
+}
+
+.ui-border {
+    border: 1px solid #e5e5e5;
+}
+
+.ui-border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.ui-border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.ui-border-0 {
+    border: 0;
+}
+
+.uk-padding-small-top {
+    padding-top: 15px;
+}
+
+.uk-padding-small-bottom {
+    padding-bottom: 15px;
+}
+
+.uk-padding-small-left {
+    padding-left: 15px;
+}
+
+.uk-padding-small-right {
+    padding-right: 15px;
+}
+
+.felogin-card {
+    max-width: 440px;
+}
+
+.gbInputForm,
+.gbListEntry,
+.article-list-entry,
+.search-item,
+.newsEntry,
+.fileEntry,
+.feed {
+    margin-bottom: 1.5rem;
+}
+
+.gbError {
+    color: #c0392b;
+}
+
+.faq-item > summary,
+.tab-item > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.uk-card-media-top {
+    overflow: hidden;
+}
+
+.imageEntry,
+.image-gallery-item {
+    min-width: 0;
+}
+
+.imgtxt-top-left,
+.imgtxt-bottom-left {
+    position: relative;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-right,
+.imgtxt-bottom-right {
+    position: relative;
+    float: right;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-center,
+.imgtxt-bottom-center {
+    position: relative;
+    clear: both;
+    margin: 1rem auto;
+}
+
+.imgtxt-left {
+    position: relative;
+    float: left;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-right {
+    position: relative;
+    float: right;
+    margin: 0 0 1rem 1rem;
+}
+
+.imgtxt-column-left,
+.imgtxt-column-right {
+    position: relative;
+    clear: both;
+    width: 100%;
+}
+
+.imgtxt-column-left .imgtxt-column-left-text,
+.imgtxt-column-right .imgtxt-column-right-text {
+    position: relative;
+    float: left;
+    width: 60%;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-column-left .imgtxt-column-left-image,
+.imgtxt-column-right .imgtxt-column-right-image {
+    position: relative;
+    float: left;
+    width: 35%;
+    margin: 0 0 1rem 1rem;
+}
+
+
+.uk-margin-auto-top {
+    margin-top: auto;
+}
+
+.uk-pagination a.uk-active {
+    color: #333;
+    font-weight: 600;
+}
+
+.uk-pagination a.uk-disabled {
+    color: #999;
+    pointer-events: none;
+    cursor: default;
+}

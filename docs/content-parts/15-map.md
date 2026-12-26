@@ -13,7 +13,7 @@ A location map over a static graphic you upload to `template/inc_cntpart/map/map
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Files from `template/inc_cntpart/map/` (`.tmpl` and `.html`). Empty uses the active template set fallback (`bootstrap-5` ships `map.tmpl`); without a set template the built-in output below renders. |
+| Template | select | *(empty = default)* | Files from `template/inc_cntpart/map/` (`.tmpl` and `.html`). Empty uses the active template set fallback (the shipped modern sets ship `map.tmpl`); without a set template the built-in output below renders. |
 | Map image | radio list | — | JPG/GIF/PNG images in `template/inc_cntpart/map/map_img/`, with hover preview. Locations can be added only after an image is selected. |
 | X / Y | number, max 4 digits px | — | Pixel position of the next location on the map image; "open map" (`cnt51.open.php`) is a click picker that fills both. |
 | Location title | text | — | Required; saving without a title raises an error. |
@@ -44,7 +44,7 @@ The template file resolves from the selected `template/inc_cntpart/map/<selected
 | `CONTENT` | `[MAP]` `{MAP}` map image markup, `[TEXT]` `{TEXT}` intro text (`nl2br`, HTML-escaped), `[LOCATION]` `{LOCATION}` rendered location block. |
 | `LOCATION` | `{TITLE}`, `[ZIP]` `{ZIP}`, `[CITY]` `{CITY}` (HTML-escaped) and `[ENTRY]` `{ENTRY}` (the WYSIWYG entry, raw). |
 
-Shipped file: `default_map.html` (documentation with examples inside the sections). The Bootstrap 5 default template lives in the active set as `template/sets/bootstrap-5/tmpl/map.tmpl`.
+Shipped file: `default_map.html` (documentation with examples inside the sections). The default frame template lives in the active set as `template/sets/<set>/tmpl/map.tmpl` (for example `template/sets/bootstrap-5/tmpl/map.tmpl`).
 
 When no CONTENT section exists the renderer falls back to built-in output: map image floated right, text with `nl2br`, then the selected location as `<h5>` title plus ZIP (bold) and entry.
 

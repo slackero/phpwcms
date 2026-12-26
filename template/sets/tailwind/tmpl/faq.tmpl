@@ -1,0 +1,15 @@
+<!--
+    FAQ content part template (rendered by include/inc_front/content/cnt27.article.inc.php)
+    Flat template: each FAQ content part renders ONE question/answer pair.
+-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="mb-2 text-2xl font-semibold">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="mb-3 text-base font-semibold text-slate-600">{SUBTITLE}</h4>[/SUBTITLE]
+<details class="mb-3 rounded-lg border border-slate-200 bg-white p-4" id="faq-item-{FAQ_ID}">
+<summary class="cursor-pointer font-semibold text-slate-900">[FAQ_QUESTION]{FAQ_QUESTION}[/FAQ_QUESTION]</summary>
+<div class="mt-3 text-slate-700">
+[FAQ_IMAGE]<div class="mb-3">{FAQ_IMAGE}[FAQ_CAPTION]<div class="text-sm text-slate-500">{FAQ_CAPTION}</div>[/FAQ_CAPTION]</div>[/FAQ_IMAGE]
+[FAQ_ANSWER]{FAQ_ANSWER}[/FAQ_ANSWER]
+</div>
+</details>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

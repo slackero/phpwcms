@@ -1,0 +1,36 @@
+[SPACE]<!-- Space -->[/SPACE]
+<div class="rounded-lg bg-white border-0 shadow-sm mb-4 article-list-entry[CLASS] {CLASS}[/CLASS]">
+    [IMAGE]
+    <div class="overflow-hidden rounded-t-lg list-image">
+        [ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="block">[/ARTICLELINK]
+            {IMAGE}
+        [ARTICLELINK]</a>[/ARTICLELINK]
+        [CAPTION_SUPPRESS_ELSE][CAPTION]
+            <p class="list-image-caption text-slate-500 text-sm px-3 pt-2 mb-0">
+                {CAPTION}
+                [COPYRIGHT]<span class="copyright">{COPYRIGHT}</span>[/COPYRIGHT]
+            </p>
+        [/CAPTION][/CAPTION_SUPPRESS_ELSE]
+    </div>
+    [/IMAGE]
+    <div class="p-4 flex flex-col">
+        [TITLE]<h3 class="text-xl font-semibold mb-1">[ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="no-underline text-slate-900">[/ARTICLELINK]{TITLE}[ARTICLELINK]</a>[/ARTICLELINK]</h3>[/TITLE]
+        [SUB]<h4 class="text-base font-semibold text-slate-500 mb-3">{SUB}</h4>[/SUB]
+        [SUMMARY]
+        <div class="article-list-summary mb-3">
+            <small class="text-slate-500 block mb-2">{DATE:j. F Y lang=EN}</small>
+            {SUMMARY}
+        </div>
+        [/SUMMARY]
+        [SYSTEM]
+        <div class="article-list-system mb-3">
+            {SYSTEM}
+        </div>
+        [/SYSTEM]
+        [MORE]
+        <p class="article-list-more mt-auto pt-2 mb-0">
+            <a href="{ARTICLELINK}"{TARGET} class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-blue-600 text-blue-600 hover:bg-blue-50 px-2.5 py-1 text-xs">{MORE} &raquo;</a>
+        </p>
+        [/MORE]
+    </div>
+</div>

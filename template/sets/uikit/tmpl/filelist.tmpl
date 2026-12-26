@@ -1,0 +1,51 @@
+<!--FILE_SETTINGS_START//-->
+; this is formatted like WIN.INI
+; please: do not use comments for value lines
+icon_path 			= ""
+icon_name 			= ""
+thumbnail			= 1
+thumbnail_width		= 50
+thumbnail_height	= 50
+thumbnail_crop		= 1
+lightbox_init		= 0
+file_size_round		= 1
+file_size_space		= " "
+date_format			= "%m/%d/%y"
+set_locale			= "en_US.UTF-8"
+;set_locale			= "de_DE.UTF-8"
+inline_download     = 1
+<!--FILE_SETTINGS_END//-->
+[HAS_FILES]
+    [ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+    [TITLE]<h3>{TITLE}</h3>[/TITLE]
+    [SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]{TEXT}[/TEXT]
+    <div class="files files-count-{FILE_COUNT}">
+<!--FILE_ENTRY_START//-->
+    	<div class="fileEntry ui-border-bottom uk-padding-small-bottom uk-margin-small-bottom" id="file-{FILE_ID}">
+    		<h2>
+    			[FILE_IMAGE_ELSE]<img src="{FILE_ICON}" alt=""{LAZY_LOADING}>[/FILE_IMAGE_ELSE]
+    			[FILE_IMAGE]<img src="{FILE_IMAGE}" alt=""{LAZY_LOADING}>[/FILE_IMAGE]
+    			<a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} title="@@Download@@ &raquo;{FILE_NAME}&laquo;">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</a>
+    		</h2>
+    		[FILE_DESCRIPTION]<p>
+    		{FILE_DESCRIPTION}<br>[FILE_COPYRIGHT]
+    		@@Copyright:@@ {FILE_COPYRIGHT}<br>[/FILE_COPYRIGHT]
+    		{FILE_EXT}, {FILE_SIZE}, @@created@@ {FILE_DATE}, @@changed@@ {FILE_CHANGEDATE}, {FILE_DOWNLOADS} @@downloads@@
+    		</p>[/FILE_DESCRIPTION][FILE_LONGINFO]
+    		<!-- This uses the file information from info in file center auto wrapped by <p> -->
+    		{FILE_LONGINFO}[/FILE_LONGINFO]
+    		[FILE_IMAGE][FILE_IMAGE_WIDTH]
+    		<p>
+    		@@width:@@ {FILE_IMAGE_WIDTH}px, @@height:@@ {FILE_IMAGE_HEIGHT}px<br>
+    		@@mode:@@ {FILE_IMAGE_CHANNEL}, @@MIME type:@@ {FILE_IMAGE_MIME}<br>
+    		@@format:@@ [FILE_IMAGE_LANDSCAPE]@@landscape@@[/FILE_IMAGE_LANDSCAPE][FILE_IMAGE_PORTRAIT]@@portrait@@[/FILE_IMAGE_PORTRAIT]
+    		</p>
+    		[/FILE_IMAGE_WIDTH][/FILE_IMAGE]
+    	</div>
+
+<!--FILE_ENTRY_END//-->
+    </div>
+    [ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+[/HAS_FILES]
+[HAS_FILES_ELSE]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/HAS_FILES_ELSE]

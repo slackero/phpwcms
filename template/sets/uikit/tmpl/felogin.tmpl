@@ -1,0 +1,199 @@
+<!--LOGIN_SETTINGS_START//-->
+; this is formatted like WIN.INI
+; please: do not use comments for value lines
+date_format		= "%d.%m.%Y"
+set_locale		= "en"
+cookie_expire	= 7776000
+<!--LOGIN_SETTINGS_END//-->
+
+<!--LOGIN_FORM_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding">
+        [ERROR]
+        <div class="uk-alert uk-alert-danger uk-flex uk-flex-middle uk-padding-small-top uk-padding-small-bottom uk-margin-bottom" role="alert">
+            <div>@@Login and/or password not valid.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4 class="uk-card-title uk-margin-small-bottom">@@Please login@@</h4>
+        <p class="uk-text-muted uk-text-small uk-margin-bottom">@@Fill in your account data to access protected areas.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div class="uk-margin-bottom">
+                <label for="feLogin" class="uk-form-label uk-text-small uk-text-bold">@@Login or Email@@</label>
+                <div class="uk-flex">
+                    <input type="text" name="feLogin" id="feLogin" value="{LOGIN}" class="uk-input" autocomplete="username" required>
+                </div>
+            </div>
+            <div class="uk-margin-bottom">
+                <label for="fePassword" class="uk-form-label uk-text-small uk-text-bold">@@Password@@</label>
+                <div class="uk-flex">
+                    <input type="password" name="fePassword" id="fePassword" value="{PASSWORD}" class="uk-input" autocomplete="current-password" required>
+                </div>
+            </div>
+            <div class="uk-form-controls uk-margin-bottom">
+                <input type="checkbox" name="feRemember" id="feRemember" value="1"{REMEMBER} class="uk-checkbox">
+                <label class="uk-text-small uk-text-muted" for="feRemember">
+                    @@Remember login on this computer@@
+                </label>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-bottom">
+                @@Login@@
+            </button>
+        </form>
+
+        <div class="uk-flex uk-flex-between uk-flex-middle uk-text-small ui-border-top uk-padding-small-top">
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}" class="uk-link-reset">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{REMINDER_FORM}" class="uk-link-reset uk-text-muted">@@Forgot password?@@</a>
+        </div>
+    </div>
+</div>
+<!--LOGIN_FORM_END//-->
+
+<!--LOGIN_IS_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding">
+        <h4 class="uk-card-title uk-margin-small-bottom">@@Nice to see you again@@</h4>
+        <p class="uk-text-muted uk-margin-bottom">@@You are logged in as@@ <strong class="uk-text-emphasis">{LOGIN}</strong></p>
+
+        [MANAGE_PROFILE]
+        <p class="uk-margin-bottom"><a href="{MANAGE_PROFILE}" class="uk-button uk-button-default uk-button-small">@@Edit user profile@@</a></p>
+        [/MANAGE_PROFILE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <button type="submit" name="feLogout" id="feLogout" class="uk-button uk-button-default uk-button-small">
+                @@Logout@@
+            </button>
+        </form>
+    </div>
+</div>
+<!--LOGIN_IS_END//-->
+
+<!--PROFILE_REGISTER_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom">
+    <div class="uk-card-body uk-padding">
+        <h3 class="uk-card-title uk-margin-bottom">@@Register account@@</h3>
+        {FE_USER_REGISTER}
+        <div class="uk-margin-top ui-border-top uk-padding-small-top">
+            <a href="{LOGIN_URL}" class="uk-button uk-button-link uk-button-small uk-padding-remove-left uk-link-reset">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--PROFILE_REGISTER_END//-->
+
+<!--PROFILE_MANAGE_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom">
+    <div class="uk-card-body uk-padding">
+        <h3 class="uk-card-title uk-margin-bottom">@@Manage account@@</h3>
+        {FE_USER_MANAGE}
+        <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-top ui-border-top uk-padding-small-top">
+            <a href="{LOGIN_URL}" class="uk-button uk-button-link uk-button-small uk-padding-remove-left uk-link-reset">@@Back to profile@@</a>
+            <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm" class="uk-margin-remove">
+                <button type="submit" name="feLogout" id="feLogout" class="uk-button uk-button-default uk-button-small">
+                    @@Logout@@
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!--PROFILE_MANAGE_END//-->
+
+<!--REMINDER_FORM_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding">
+        [ERROR]
+        <div class="uk-alert uk-alert-danger uk-flex uk-flex-middle uk-padding-small-top uk-padding-small-bottom uk-margin-bottom" role="alert">
+            <div>@@Please check your input. It has to be valid email or login.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4 class="uk-card-title uk-margin-small-bottom">@@Password Reminder@@</h4>
+        <p class="uk-text-muted uk-text-small uk-margin-bottom">@@Fill in your login or email to receive a password reset link.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div class="uk-margin-bottom">
+                <label for="feReminder" class="uk-form-label uk-text-small uk-text-bold">@@Login or Email@@</label>
+                <div class="uk-flex">
+                    <input type="text" name="feReminder" id="feReminder" value="{REMINDER}" class="uk-input" required>
+                    <input type="hidden" name="feReminderLoginKnown" value="0">
+                </div>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-bottom">
+                @@Send reminder@@
+            </button>
+        </form>
+
+        <div class="uk-flex uk-flex-between uk-flex-middle uk-text-small ui-border-top uk-padding-small-top">
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}" class="uk-link-reset">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{LOGIN_URL}" class="uk-link-reset uk-text-muted">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--REMINDER_FORM_END//-->
+
+<!--REMINDER_SUCCESS_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding uk-text-center">
+        <h4 class="uk-card-title uk-margin-small-bottom">@@Reminder sent@@</h4>
+        <p class="uk-text-muted uk-text-small uk-margin-medium-bottom">@@Your request was successful. We have sent a reminder message to your email address.@@</p>
+        <a href="{LOGIN_URL}" class="uk-button uk-button-default uk-button-small">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_SUCCESS_END//-->
+
+<!--REMINDER_RESET_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding">
+        <h4 class="uk-card-title uk-margin-bottom">@@Choose a new password@@</h4>
+        {RESET_ERROR}
+        <form action="{FORM_TARGET}" method="post">
+            <input type="hidden" name="feResetToken" value="{RESET_TOKEN}" />
+            <div class="uk-margin-bottom">
+                <label class="uk-form-label" for="feResetPassword">@@New password@@</label>
+                <input class="uk-input" type="password" id="feResetPassword" name="feResetPassword" required="required" autocomplete="new-password" />
+            </div>
+            <div class="uk-margin-bottom">
+                <label class="uk-form-label" for="feResetPassword2">@@Repeat password@@</label>
+                <input class="uk-input" type="password" id="feResetPassword2" name="feResetPassword2" required="required" autocomplete="new-password" />
+            </div>
+            <button class="uk-button uk-button-primary" type="submit">@@Reset password@@</button>
+        </form>
+    </div>
+</div>
+<!--REMINDER_RESET_END//-->
+
+<!--REMINDER_RESET_SUCCESS_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom felogin-card">
+    <div class="uk-card-body uk-padding uk-text-center">
+        <h4 class="uk-card-title uk-margin-small-bottom">@@Password changed@@</h4>
+        <p class="uk-text-muted uk-text-small uk-margin-medium-bottom">@@Your password has been changed. You can log in now.@@</p>
+        <a href="{LOGIN_URL}" class="uk-button uk-button-default uk-button-small">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_RESET_SUCCESS_END//-->
+
+<!--REMINDER_EMAIL_START//-->
+[SUBJECT]
+@@Your account reminder@@
+[/SUBJECT]
+
+[LOGIN_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Your login:@@ {LOGIN}
+
+{LOGIN_URL}
+[/LOGIN_EMAIL]
+
+[PASSWORD_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Open this link to choose a new password. The link is valid for one hour and can be used once:@@
+
+{RESET_URL}
+
+@@If you did not request this, ignore this message. Your password is unchanged.@@
+[/PASSWORD_EMAIL]
+<!--REMINDER_EMAIL_END//-->

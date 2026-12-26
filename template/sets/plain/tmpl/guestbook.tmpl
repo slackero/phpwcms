@@ -1,0 +1,146 @@
+<!--
+    List of banned words - make a listing divided by simple space " ".
+-->
+<!--BAN_START//-->
+shit fuck porno sex http: www.
+<!--BAN_END//-->
+
+<!--
+    List of banned IPs - make a listing divided by simple space " ".
+-->
+<!--BAN_IP_START//-->
+192.168.0.0
+<!--BAN_IP_END//-->
+
+<!--
+    Replace banned words by this HTML code / text.
+-->
+<!--BAN_REPLACE_START//-->
+***
+<!--BAN_REPLACE_END//-->
+
+<!--FORM_START//-->
+<div class="gbInputForm">
+    <div>
+        <h4>@@Your guestbook entry@@</h4>
+    </div>
+    <div>
+<!--FORM_ERROR_START//-->
+        <div class="gbError" role="alert">
+            <ul>
+                [ERROR_EMAIL]<li>{ERROR_EMAIL}</li>[/ERROR_EMAIL]
+                [ERROR_NAME]<li>{ERROR_NAME}</li>[/ERROR_NAME]
+                [ERROR_URL]<li>{ERROR_URL}</li>[/ERROR_URL]
+                [ERROR_IMG]<li>{ERROR_IMG}</li>[/ERROR_IMG]
+                [ERROR_IMGUPLOAD]<li>{ERROR_IMGUPLOAD}</li>[/ERROR_IMGUPLOAD]
+                [ERROR_IMGFORMAT]<li>{ERROR_IMGFORMAT}</li>[/ERROR_IMGFORMAT]
+                [ERROR_IMGWRITE]<li>{ERROR_IMGWRITE}</li>[/ERROR_IMGWRITE]
+                [ERROR_IMGSAVE]<li>{ERROR_IMGSAVE}</li>[/ERROR_IMGSAVE]
+                [ERROR_IMGSIZE]<li>{ERROR_IMGSIZE}</li>[/ERROR_IMGSIZE]
+                [ERROR_CAPTCHA]<li>{ERROR_CAPTCHA}</li>[/ERROR_CAPTCHA]
+            </ul>
+        </div>
+<!--FORM_ERROR_END//-->
+        <div class="gbFormFields">
+            <div>
+                <label for="guestbook_email">@@email (obligatory)@@</label>
+                <input name="guestbook_email" type="email" id="guestbook_email" value="{EMAIL}" maxlength="250" autocomplete="email">
+            </div>
+            <div>
+                <label for="guestbook_name">@@name (obligatory)@@</label>
+                <input name="guestbook_name" type="text" id="guestbook_name" value="{NAME}" maxlength="500" autocomplete="name">
+            </div>
+            <div>
+                <label for="guestbook_url">@@website@@</label>
+                <input name="guestbook_url" type="text" id="guestbook_url" value="{URL}" maxlength="1000" placeholder="https://">
+            </div>
+            <div>
+                <label for="guestbook_msg">@@message@@</label>
+                <textarea name="guestbook_msg" cols="50" rows="6" id="guestbook_msg">{MSG}</textarea>
+            </div>
+<!--IMAGE_UPLOAD_START//-->
+            <div>
+                <label for="guestbook_image">@@image@@</label>
+                <input name="guestbook_image" id="guestbook_image" type="file" accept="image/*">
+            </div>
+<!--IMAGE_UPLOAD_END//-->
+            <div>
+                <label>@@display@@</label>
+                <div>
+                    <input name="guestbook_show" type="radio" value="0" id="guestbook_show0"{GBSHOW_0}>
+                    <label for="guestbook_show0">@@show email@@</label>
+                </div>
+                <div>
+                    <input name="guestbook_show" type="radio" value="1" id="guestbook_show1"{GBSHOW_1}>
+                    <label for="guestbook_show1">@@hide email@@</label>
+                </div>
+                <div>
+                    <input name="guestbook_show" type="radio" value="2" id="guestbook_show2"{GBSHOW_2}>
+                    <label for="guestbook_show2">@@as "info at mail dot com"@@</label>
+                </div>
+            </div>
+<!--CAPTCHA_START//-->
+            <div>
+                <label for="guestbook_captcha">@@code@@</label>
+                <div>
+                    <input name="guestbook_captcha" type="text" id="guestbook_captcha" value="" size="10" maxlength="10">
+                    {CAPTCHA}
+                </div>
+            </div>
+<!--CAPTCHA_END//-->
+            <div class="gbFormButton">
+                <button name="guestbook_send" type="submit" id="guestbook_send">@@sign guestbook@@</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--FORM_END//-->
+
+<!--FORM_SUCCESS_START//-->
+<div class="gbSuccess" role="alert">@@Thanks@@ {NAME}! @@You have successfully signed our guestbook.@@</div>
+<!--FORM_SUCCESS_END//-->
+
+<!--NAV_START//-->
+<nav aria-label="@@Guestbook@@" class="gbNav">
+    <div class="gbNavLeft">
+        <strong>{FIRST:&laquo;} {BACK:&lsaquo;}</strong>
+        {PAGE:5:&nbsp;|<strong>|</strong>}
+        <strong>{NEXT:&rsaquo;} {LAST:&raquo;}</strong>
+    </div>
+    <div class="gbNavRight">
+        {ARCHIVE:%Y/%m|all entries|go|&nbsp;}&nbsp;{JUMP:page|go|&nbsp;}
+    </div>
+</nav>
+<!--NAV_END//-->
+
+<!--GUESTBOOK_START//-->
+{FORM} {NAV}
+<div class="gbEntries guestbook-entries">
+<!--GUESTBOOK_ENTRY_START//-->
+    <article class="gbListEntry" id="entry-{DBID}">
+        <div>
+            <div>
+                <h5>
+                    <span class="entryID">entry #{ID} by </span>[URL]<a href="{URL}" target="_blank" rel="noopener noreferrer">{NAME}</a>[/URL][URL_ELSE]{NAME}[/URL_ELSE]
+                </h5>
+                <small>{TIMESTAMP:m/d/Y H:i}[EMAIL] &#8212; <a href="mailto:{EMAIL}">email</a>[/EMAIL]</small>
+            </div>
+            [IMAGE]<div class="gbImage">{IMAGE:50x50x1}</div>[/IMAGE]
+            [MSG]<p>{MSG}</p>[/MSG]
+        </div>
+    </article>
+<!--GUESTBOOK_ENTRY_END//-->
+</div>
+<!--GUESTBOOK_END//-->
+
+<!--COMMENT_START//-->
+<span class="gbComment">|</span>
+<!--COMMENT_END//-->
+
+<!--LOGIN_INFO_START//-->
+<div role="alert">
+    <p>@@Guestbook is accessible for logged in users only.@@</p>
+    <p>@@You can post to this guestbook only when you are logged in.@@</p>
+    <p>@@Please log in here.@@</p>
+</div>
+<!--LOGIN_INFO_END//-->

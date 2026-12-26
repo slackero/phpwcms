@@ -3453,7 +3453,20 @@ Module templates follow the same fallback idea: an explicitly selected module te
 
 The layout template editor's **Template set** selector stores the slug in `template_var['set']` (form field `template_set`). Existing template rows without a value resolve to `legacy`; fresh installations seed both shipped layout templates with `bootstrap-5`. The selected set applies to the whole layout template, including explicit content part templates and print/PDF output. Set assets are emitted before template CSS; templates can reference set-local files with `{SET}`, which resolves to `TEMPLATE_PATH . 'sets/<slug>/'` (empty for `legacy`). `tmpl/`, `module/`, `custom/` and the PHP manifest/config files are blocked by the shipped web server rules; `css/`, `js/`, `img/` and `vendor/` stay public.
 
-The shipped `bootstrap-5` set bundles Bootstrap 5.3 and Bootstrap Icons under its `vendor/` directory. Its fallback templates preserve existing renderer class names where the renderer contract requires them, and `css/set.css` supplies Bootstrap 5 baseline styles for legacy classes such as guestbook inputs, tabs, search results and news pagination. Its `template_default.php` also aligns `cnt23` form fields with Bootstrap controls (`form-control`, `form-select`, `btn` and `form-check` markup). It also ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks; `template/inc_cntpart/` ships no BS5-named duplicates. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting the set; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides.
+Shipped sets:
+
+| Slug | Bundled assets | Notes |
+| --- | --- | --- |
+| `bootstrap-5` | Bootstrap 5.3 CSS/JS, Bootstrap Icons | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
+| `bootstrap-6` | Bootstrap 6.0 alpha.2 CSS/JS, Bootstrap Icons | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
+| `plain` | `css/set.css` | Framework-free semantic templates, native `<details>` FAQ/tabs, no framework classes, input selectors excluding hidden/button controls, `.newsletter-align-*` and `.form-error`/`.form-success` baseline rules. |
+| `tailwind` | `vendor/tailwind/tailwind.css` | Tailwind CSS 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
+| `uikit` | UIkit 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
+| `bulma` | Bulma 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
+| `pico` | Pico CSS 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
+| `legacy` | none | Legacy fallback templates; existing rows without `set` resolve here. |
+
+Except `legacy`, every shipped set carries a complete fallback template tree, including `faq.tmpl`, `felogin.tmpl`, `map.tmpl`, `recipe.tmpl`, print/PDF and newsletter wrappers, keeps the canonical `bs-row-container` `cpgroup_custom` key, and aligns `cnt23`/`cnt12` form markup via `$template_default['settings']['form_field_markup']` and `newsletter-align-*`. A template that still includes Bootstrap or Bootstrap Icons manually in its `htmlhead` gets duplicate assets after selecting `bootstrap-5`; remove those manual links or stay on `legacy`. Explicit legacy content part templates relying on old `$template_default` class values can also change appearance when a modern set is selected; use template or category `overwrite` files for individual overrides. `bootstrap-5` remains the default set.
 
 ## Template default overrides
 
@@ -3738,7 +3751,7 @@ Defines the content of blocks plus behavior. Saved serialized into `phpwcms_temp
 | Name | text | random if empty | List label |
 | Set as default | checkbox | off | Used when a structure level has no template |
 | Page layout | select | first entry | Which page layout assembles the block; changing it with block-relevant differences triggers a confirm warning (`doPageLayoutChange()`) |
-| Template set | select | default set (`bootstrap-5` when installed) | Fallback template package and framework assets from `template/sets/<slug>/`; stored as `set`. Existing rows without a value use `legacy`; fresh installs seed both shipped layout templates with `bootstrap-5`. Explicit content part templates still win, but the set's `template_default.php` applies to the whole layout template. |
+| Template set | select | default set (`bootstrap-5` when installed) | Fallback template package and framework assets from `template/sets/<slug>/`; stored as `set`. Existing rows without a value use `legacy`; fresh installs seed both shipped layout templates with `bootstrap-5`. Shipped choices: `bootstrap-5`, `bootstrap-6` (alpha), `plain`, `tailwind`, `uikit`, `bulma`, `pico`, `legacy`. Explicit content part templates still win, but the set's `template_default.php` applies to the whole layout template. |
 | Onepage | switch | off | Sets `IS_ONEPAGE_TEMPLATE`, see [template system](template-system.md) |
 | Overwrite | select | empty | PHP file from `template/inc_settings/template_default/` that overrides `$template_default` values (applied after the set's defaults) |
 
@@ -3802,7 +3815,7 @@ Both editors write a serialized PHP array. The template editor merges loaded val
 
 Directory `template/sets/legacy/tmpl/` is the legacy fallback set: it ships one working template per feature plus the print and newsletter templates. Renderers follow the [template fallback chain](template-system.md#which-content-part-template-is-used): selected content part template wins, then active set `custom/tmpl/` and `tmpl/`, then legacy `custom/tmpl/` and `tmpl/`, then the hard-coded fallback in the renderer. `template/startup.php` hosts the backend dashboard template; `template/inc_default/` is removed and leftover old copies are ignored by the resolver.
 
-Modern fallback templates ship in `template/sets/bootstrap-5/tmpl/` with Bootstrap 5 and Bootstrap Icons bundled under `template/sets/bootstrap-5/vendor/`. The bootstrap-5 set additionally supplies `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks; the legacy set has no default for those four types. A layout template selects the set in the template editor; see [template sets](template-system.md#template-sets). The table below lists the legacy set files and the renderer for each fallback name.
+Modern fallback templates ship in `template/sets/bootstrap-5/tmpl/` with Bootstrap 5 and Bootstrap Icons bundled under `template/sets/bootstrap-5/vendor/`. The bootstrap-5 set additionally supplies `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks; the legacy set has no default for those four types. The `plain`, `bootstrap-6` (Bootstrap 6.0 alpha.2 preview), `tailwind` (Tailwind CSS 4), `uikit` (UIkit 3), `bulma` (Bulma 1.0) and `pico` (Pico CSS 2) sets ship complete fallback template trees as well; `bootstrap-5` remains the default. A layout template selects the set in the template editor; see [template sets](template-system.md#template-sets). The table below lists the legacy set files and the renderer for each fallback name.
 
 All files are plain text templates read with `file_get_contents()` and processed with section markers and content part tags — they run as data, not as code (the single `startup.php` below is the exception, included by the backend).
 
@@ -3885,7 +3898,7 @@ The subscription content part (CP 12) renders its form inline and does not load 
 
 ## Template set assets
 
-A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files are blocked from web access by the shipped server rules. See [template sets](template-system.md#template-sets).
+A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files are blocked from web access by the shipped server rules. The `tailwind` set's `vendor/tailwind/tailwind.css` is compiled from `template/sets/tailwind/css/source.css`; rebuild it after editing `tmpl/`, `template_default.php` or `css/set.css`. See [template sets](template-system.md#template-sets).
 
 ## template/lib/
 
@@ -4099,7 +4112,7 @@ Where a content part supports templates, its renderer resolves in this order:
 3. The legacy set fallback from `template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`.
 4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. Available shipped legacy set templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. The other shipped modern sets (`bootstrap-6`, `plain`, `tailwind`, `uikit`, `bulma`, `pico`) ship the same complete fallback tree. Available shipped legacy set templates:
 
 ```text
 template/sets/legacy/tmpl/
@@ -5274,7 +5287,7 @@ A location map over a static graphic you upload to `template/inc_cntpart/map/map
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Files from `template/inc_cntpart/map/` (`.tmpl` and `.html`). Empty uses the active template set fallback (`bootstrap-5` ships `map.tmpl`); without a set template the built-in output below renders. |
+| Template | select | *(empty = default)* | Files from `template/inc_cntpart/map/` (`.tmpl` and `.html`). Empty uses the active template set fallback (the shipped modern sets ship `map.tmpl`); without a set template the built-in output below renders. |
 | Map image | radio list | — | JPG/GIF/PNG images in `template/inc_cntpart/map/map_img/`, with hover preview. Locations can be added only after an image is selected. |
 | X / Y | number, max 4 digits px | — | Pixel position of the next location on the map image; "open map" (`cnt51.open.php`) is a click picker that fills both. |
 | Location title | text | — | Required; saving without a title raises an error. |
@@ -5305,7 +5318,7 @@ The template file resolves from the selected `template/inc_cntpart/map/<selected
 | `CONTENT` | `[MAP]` `{MAP}` map image markup, `[TEXT]` `{TEXT}` intro text (`nl2br`, HTML-escaped), `[LOCATION]` `{LOCATION}` rendered location block. |
 | `LOCATION` | `{TITLE}`, `[ZIP]` `{ZIP}`, `[CITY]` `{CITY}` (HTML-escaped) and `[ENTRY]` `{ENTRY}` (the WYSIWYG entry, raw). |
 
-Shipped file: `default_map.html` (documentation with examples inside the sections). The Bootstrap 5 default template lives in the active set as `template/sets/bootstrap-5/tmpl/map.tmpl`.
+Shipped file: `default_map.html` (documentation with examples inside the sections). The default frame template lives in the active set as `template/sets/<set>/tmpl/map.tmpl` (for example `template/sets/bootstrap-5/tmpl/map.tmpl`).
 
 When no CONTENT section exists the renderer falls back to built-in output: map image floated right, text with `nl2br`, then the selected location as `<h5>` title plus ZIP (bold) and entry.
 
@@ -6094,21 +6107,23 @@ Type-specific notes verifiable in code:
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_choice_markup()`)
 
-Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`). The shipped `bootstrap-5` set defines both the plain and `_bs` checkbox/radio keys with `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`, so plain and `B3`–`B5` fields render Bootstrap markup there.
+Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`). The shipped `bootstrap-5` set defines both the plain and `_bs` checkbox/radio keys with `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`, so plain and `B3`–`B5` fields render Bootstrap markup there. `bootstrap-6` uses `form-field` with `check`/`radio` inputs, `uikit` uses `uk-form-controls` with `uk-checkbox`/`uk-radio`, `bulma` uses `field`, `pico` styles semantic inputs, `plain` clears framework classes and `tailwind` supplies utility classes.
 
 | Key | Meaning | Plain default | Bootstrap default |
 | --- | ------- | ------------- | ----------------- |
 | `wrapper` | wrapper `class` | `form-checkbox` / `form-radiobutton` | `form-check` |
-| `wrapper_inline` | added when the field renders inline | — | `form-check-inline` |
+| `wrapper_inline` | added when inline (or replaces `wrapper` if `wrapper_inline_replace` is `true`) | — | `form-check-inline` |
+| `wrapper_inline_replace` | boolean; when `true`, `wrapper_inline` replaces `wrapper` instead of appending | `false` | `false` |
 | `input` | input `class` | — | `form-check-input` |
 | `input_attributes` | extra input attributes, inserted verbatim | — | — |
 | `label` | label `class` | — | `form-check-label` |
-| `label_inline` | label `class` when inline | `checkbox-inline` / `radio-inline` | — |
+| `label_inline` | label `class` when inline; falls back to `label` when empty | `checkbox-inline` / `radio-inline` | — |
 | `label_attributes` | extra label attributes, inserted verbatim | — | — |
+| `label_position` | `'wrap'` (input inside `<label>`) or `'after'` (input and `<label>` as siblings) | `'wrap'` | `'after'` (`B4`/`B5`), `'wrap'` (`B3`) |
 
 Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input.
 
-Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` uses a plain `<div>` with the field `class` as wrapper (the `wrapper` key does not apply); its input and label follow the plain `checkbox` keys.
+Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` always renders a single input using the configured `checkbox` wrapper, input and label keys (not grouped as `<fieldset>`). Newsletter fields in `cnt23` reuse the `checkbox` / `checkbox_bs` keys, and `cnt12` newsletter subscriptions read `checkbox` (`wrapper`, `input`, `label`, `label_position`) plus `$template_default['classes']['newsletter-align-left']`, `newsletter-align-center` and `newsletter-align-right`.
 
 Example Bootstrap switch in `B4` mode — applies to every `checkbox` field with `M/R = B4`:
 
@@ -6123,19 +6138,27 @@ $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_element_markup()`)
 
-Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value **replaces** the configured/built-in class; configured attributes are appended either way.
+Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. An explicit field `class` value **replaces** the configured default class, while validation error classes are always appended without stripping default control classes; configured attributes are appended either way.
 
 | Type key | Elements | Built-in default `class` |
 | -------- | -------- | ------------------------ |
 | `input` | text, email, tel, url, number, date, time, password, range, special, captcha, mathspam | — |
 | `textarea` | textarea | — |
-| `select` | select, selectemail, country | `form-control form-select` |
-| `list` | list (single or multiple select) | `form-select` |
+| `select` | select, selectemail, country | — |
+| `list` | list (single or multiple select) | — |
 | `upload` | upload | — |
-| `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class`) |
+| `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class` when reCAPTCHA is active) |
 | `reset` | reset button, reset image | — |
+| `field_label` | `<label>`, `<legend>`, or non-labelable `<span>` | `form-label` |
+| `field_wrapper` | field container `<div>`/`<fieldset>` in DIV layout (`labelpos = 3`) | `form-field` |
+| `field_error` | inline field error and top error summary box (plus `cnt12` error text) | `form-error` |
+| `field_success` | double-opt-in success message wrapper | `form-success` |
+| `field_group` | spacing class added to field containers (`labelpos = 3` and `cnt12`) | — |
+| `form` | extra `<form>` `attributes` (no default `data-bs-toggle` or `role`) | — |
 
-For `list`, a field class now replaces the built-in `form-select`; earlier the element carried both class attributes. The shipped `bootstrap-5` set configures `input`, `textarea` and `upload` as `form-control`, `select` as `form-control form-select`, `list` as `form-select`, `submit` as `btn btn-primary`, and `reset` as `btn btn-secondary`.
+In `labelpos` 0/1/3, field-level errors render inline (`<div id="<name>-error">` linked via `aria-describedby`), while the top summary block shows only errors not attached to a rendered field (e.g. spam or `checktofrom` errors). Table layouts (`labelpos = 0` / `1`) use `form-label-cell` and `form-field-cell` on `<td>` elements so framework `.form-field` rules do not disrupt table layout. Multi-choice groups (`checkbox`, `radio`, `newsletter`) render `<fieldset><legend>` in DIV mode, and non-labelable types use `<span>` instead of a dangling `<label for>`.
+
+The shipped `bootstrap-5` set configures `input`, `textarea` and `upload` as `form-control`, `select` as `form-control form-select`, `list` as `form-select`, `submit` as `btn btn-primary`, and `reset` as `btn btn-secondary`; `bootstrap-6` maps controls to `form-control`, submit to `btn btn-solid theme-primary` and reset to `btn btn-outline theme-secondary`; `uikit` uses `uk-input`/`uk-textarea`/`uk-select` and `uk-button` classes; `bulma` uses `input`/`textarea` and `button` classes (clearing `select`/`list` so the native dropdown arrow remains visible); `pico` styles native controls semantically; `tailwind` uses utility classes and `plain` leaves classes empty for its stylesheet.
 
 Class values are HTML-escaped. The `attributes` string is inserted verbatim (needed for `role="switch"`, `data-*`) and must come from template configuration only. Non-scalar config values are ignored.
 
@@ -6177,7 +6200,7 @@ The default form settings (`subject`, `label_wrap` = `|:`, `error_class` = `erro
 
 ### Label position
 
-Four modes selected in the fields tab; `0` = table rows label/field, `1` = table rows field only (label above), `3` = DIV-based modern markup, `2` = your custom template. Required fields get the required mark appended to the label and a `required` class; each row gets `form-type-<type>` and optional `ftc-<class>`. The form element carries `id="phpwcmsForm<CP id>"`, `data-bs-toggle="validator"`, `novalidate` when set, `enctype="multipart/form-data"` with an upload field, a hidden `cpID<CP id>` identity field, all hidden fields and the form tracking token; `anchor_off`/`anchor_name` control the form anchor.
+Four modes selected in the fields tab; `0` = table rows label/field, `1` = table rows field only (label above), `3` = DIV-based modern markup, `2` = your custom template. Required fields get the required mark appended to the label and a `required` class; each row gets `form-type-<type>` and every whitespace-separated field class token prefixed with `ftc-` and HTML-escaped. The form element carries `id="phpwcmsForm<CP id>"`, any extra attributes from `$template_default['settings']['form_field_markup']['form']['attributes']` (none by default — no hard-coded `data-bs-toggle="validator"` or `role="form"`), `novalidate` when set, `enctype="multipart/form-data"` with an upload field, a hidden `cpID<CP id>` identity field, all hidden fields and the form tracking token; `anchor_off`/`anchor_name` control the form anchor.
 
 ### Custom HTML tags
 
@@ -6296,7 +6319,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt12.inc.php`).
 | ----- | ---- | ------- | ----------- |
 | Subscription | option transfer | — | Left list = offered subscriptions, right = available ones: every active entry of `phpwcms_subscription` plus entry `0` = all subscriptions. Stored as subscription ID list. |
 | Label email | text, max 100 | `@@email:@@` | Form label for the email input. |
-| Alignment | select | Default | `0` default, `1` left float, `2` center, `3` right float; class comes from `template_default['classes']['newsletter-table']`. |
+| Alignment | select | Default | `0` default, `1` left float, `2` center, `3` right float; classes come from `template_default['classes']['newsletter-table']` plus `newsletter-align-left`, `newsletter-align-center` and `newsletter-align-right` (Bootstrap fallback defaults when unset). |
 | Label name | text, max 100 | `@@name:@@` | Form label for the optional name input. |
 | Button text | text, max 50 | `@@Subscribe@@` | Submit label. |
 | Label subscriptions | text, max 100 | `@@subscribe to:@@` | Fieldset legend for the subscription checkboxes. |
@@ -6315,7 +6338,7 @@ Empty mail texts fall back to a built-in template that asks the subscriber to ve
 
 ## Rendering
 
-The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter_email`, `newsletter_name` and `email_subscription[<id>]` checkboxes. With exactly one subscription the CP emits one hidden field instead of checkboxes. Validation failures print `formError` paragraphs: subscription not chosen, reCAPTCHA error (`@@recaptcha-error:<code>@@`) or mail send error. Success prints the success text with `{NEWSLETTER_EMAIL}` replaced.
+The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter_email`, `newsletter_name` and `email_subscription[<id>]` checkboxes. Field wrappers, labels, error alerts and subscription checkboxes follow `$template_default['settings']['form_field_markup']` (`field_group`, `field_label`, `field_error`, and `checkbox` `wrapper`/`input`/`label`/`label_position`). The `plain` and `pico` sets define matching `.newsletter-align-*`, `.form-error` and `.form-success` rules in their `css/set.css`. With exactly one subscription the CP emits one hidden field instead of checkboxes. Validation failures print error paragraphs with `role="alert"` (default class `formError`): subscription not chosen, reCAPTCHA error (`@@recaptcha-error:<code>@@`) or mail send error. Success prints the success text with `{NEWSLETTER_EMAIL}` replaced.
 
 ### Verification mail tags
 
@@ -6361,7 +6384,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt18` via `include/inc_tmpl/con
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/`; empty falls back through the active set (`bootstrap-5` and `legacy` both ship `guestbook.tmpl`). |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/`; empty falls back through the active set (all shipped modern sets and `legacy` ship `guestbook.tmpl`). |
 | Listing | radio + number | All entries | `All entries` renders the complete list without navigation; `Page listing` activates pagination and needs a non-zero entries-per-page value. |
 | Sort order | checkbox | — | Descending (newest first, default) when off, ascending when on. |
 | Image upload | checkbox | off | Adds the file input; stores to `content/guestbook_<cid>/`, JPG/GIF/PNG only, size-limited. |
@@ -6593,7 +6616,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt26.inc.php`).
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | Category keywords | textarea | — | Comma-separated keywords ("Zutaten" helper select offers keywords used by other recipe CPs). Normalized to a comma list. |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/recipe/`; ships `default.tmpl`, `rezept.html` plus a `search` folder. Empty uses the active set fallback (`bootstrap-5` ships `recipe.tmpl`), then the built-in skeleton. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/recipe/`; ships `default.tmpl`, `rezept.html` plus a `search` folder. Empty uses the active set fallback (shipped modern sets ship `recipe.tmpl`), then the built-in skeleton. |
 | Ingredients | textarea, one line each | — | See syntax below. |
 | Preparation time | number + text | — | Minutes and a free "additional" text. |
 | Nutritional value | number + text | — | kJ value and a free "additional" text. |
@@ -6659,7 +6682,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt27.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/faq/` (`default.tmpl` shipped). Empty uses the active set fallback (`bootstrap-5` ships `faq.tmpl`), then the built-in skeleton in `cnt27.article.inc.php`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/faq/` (`default.tmpl` shipped). Empty uses the active set fallback (shipped modern sets ship `faq.tmpl`), then the built-in skeleton in `cnt27.article.inc.php`. |
 | Question | textarea | — | Stored as plain text, HTML-escaped at render time. |
 | Answer | WYSIWYG | — | Free HTML. |
 | Image | file select + delete | none | From the file center; preview thumbnail shown next to the caption field. |
@@ -6691,7 +6714,7 @@ Built-in fallback skeleton:
 | `[FAQ_CAPTION]` `{FAQ_CAPTION}` | Caption text. |
 | `{FAQ_ID}` | Content part record ID. |
 
-`template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. The legacy set has no FAQ fallback and uses the built-in skeleton.
+`template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. `bootstrap-6` emits a `<details class="accordion-item">` accordion, `uikit` a `uk-accordion` list, and `plain`, `tailwind`, `bulma` and `pico` native `<details>` items (Bulma adds `box faq-item`). The legacy set has no FAQ fallback and uses the built-in skeleton.
 
 ## Storage
 
@@ -6727,7 +6750,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt28.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = active set fallback)* | File from `template/inc_cntpart/felogin/` (`fe_login.tmpl`). Empty uses the active set fallback (`bootstrap-5` ships `felogin.tmpl`); the legacy set has no fallback and renders nothing. |
+| Template | select | *(empty = active set fallback)* | File from `template/inc_cntpart/felogin/` (`fe_login.tmpl`). Empty uses the active set fallback (shipped modern sets ship `felogin.tmpl`); the legacy set has no fallback and renders nothing. |
 | Cookie runtime | number, seconds | 2592000 (30 days) | Lifetime of the remember-me cookie `phpwcmsFeLoginRemember`, only set when "Remember" is checked and the value is non-zero. |
 | Date format | text | `%m/%d/%y` | `strftime()` format used by the profile editor. |
 | Locale | text | — | `setlocale()` value for the profile editor (`de`, `de_DE`). |
@@ -6801,7 +6824,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt32.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `simplegmaps.tmpl`). Empty uses the active set fallback (`bootstrap-5` and `legacy` both ship `tabs.tmpl`); when no template resolves, the CP prints a plain `<dl>` outline. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `simplegmaps.tmpl`). Empty uses the active set fallback (all shipped modern sets and `legacy` ship `tabs.tmpl`); when no template resolves, the CP prints a plain `<dl>` outline. |
 | No WYSIWYG editor | checkbox | off | Disables the editor for tab texts. |
 | Tabs | repeat list | 1 empty tab | Add, sort and delete tabs. Per tab: title (default `Tab #<n>`, `-` hides the title), headline, text (WYSIWYG; plain text input without a WYSIWYG editor), link (redirect link, same syntax as article link targets, with optional target), and an active checkbox — an inactive tab is hidden but keeps its data. |
 | Custom fields group | select (visible when defined) | — | Fieldgroup from `template_default['settings']['tabs_custom_fields']`; each tab gains the group's extra inputs. |
@@ -6847,7 +6870,7 @@ At render time (`content.article.inc.php`) content parts sharing the same block 
 
 - **Tabs (type 1)** — `<div id="tab-<hash>">` with a navigation `<ul>` (`tab-navigation`, `tab-item-<n>`, `tab-first`/`tab-last` classes) linking to per-tab `<div id="tab-<title-hash>-<n>">` content containers (`tab-content`, `tab-content-item`).
 - **Group/accordion (type 2)** — `<div id="cpgroup-<hash>">` containing per-item heading `<h3>` (`cpgroup-title`) with either a `<span data-cpgroupid="…">` or a link (attribute `cpgroup = 'href'`), and content wrappers (`cpgroup`, `cpgroup-<n>`, `cpgroup-content`, first/last classes).
-- **Custom group types** — wrap each part with the `prefix`/`suffix` patterns of `$template_default['attributes']['cpgroup_custom'][<type>]`, where `%1$s` is the group title and `%2$s` the group id.
+- **Custom group types** — wrap each part with the `prefix`/`suffix` patterns of `$template_default['attributes']['cpgroup_custom'][<type>]`, where `%1$s` is the group title and `%2$s` the group id. All shipped modern template sets keep the canonical `bs-row-container` key so saved group assignments stay intact when switching sets.
 
 ## Related
 

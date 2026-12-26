@@ -1,0 +1,54 @@
+<!--TABS_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="tabs bs-tabs bs-tabs-6">
+[TITLE]    <h3 class="h4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]    <h4 class="h6 fg-2 mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TABS_ENTRIES]    <div class="tab-content" id="bs-tabs-content-{ID}">
+{TABS_ENTRIES}
+    </div>
+    <!-- JS:
+    document.addEventListener('DOMContentLoaded', function(){
+        var root = document.getElementById('bs-tabs-content-{ID}');
+        if(!root) return;
+        var panes = root.querySelectorAll(':scope > .tab-pane');
+        if(!panes.length) return;
+        var nav = document.createElement('ul');
+        nav.className = 'nav nav-tabs mb-3';
+        nav.setAttribute('role', 'tablist');
+        panes.forEach(function(pane, i){
+            var label = pane.getAttribute('data-tab-label') || ('Tab ' + (i + 1));
+            var paneId = pane.id || ('bs-tab-pane-{ID}-' + (i + 1));
+            pane.id = paneId;
+            if(i === 0) pane.classList.add('show', 'active');
+            var li = document.createElement('li');
+            li.className = 'nav-item';
+            li.setAttribute('role', 'presentation');
+            var btn = document.createElement('button');
+            btn.className = 'nav-link' + (i === 0 ? ' active' : '');
+            btn.type = 'button';
+            btn.setAttribute('data-bs-toggle', 'tab');
+            btn.setAttribute('data-bs-target', '#' + paneId);
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-controls', paneId);
+            btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+            btn.textContent = label;
+            li.appendChild(btn);
+            nav.appendChild(li);
+        });
+        root.parentNode.insertBefore(nav, root);
+    });
+    -->
+[/TABS_ENTRIES]
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--TABS_END//-->
+
+<!--TABS_ENTRY_START//-->
+ [TABCONTENT]
+    <div role="tabpanel" class="tab-pane fade" id="tab{ID}-{TABID}" data-tab-label="{TABTITLE}">
+        [TABHEADLINE]<h3 class="h5 mt-2">{TABHEADLINE}</h3>[/TABHEADLINE]
+        [TABTEXT]<div class="tab-text">{TABTEXT}</div>[/TABTEXT]
+        [TABLINK]<p class="mt-3"><a href="{TABLINK}"{TARGET} class="btn btn-sm btn-outline theme-primary">@@read more@@</a></p>[/TABLINK]
+    </div>
+[/TABCONTENT]
+<!--TABS_ENTRY_END//-->

@@ -269,15 +269,18 @@ if($content["newsletter"]["success"]) {
 
     switch($content["newsletter"]["pos"]) {
         case 1:
-            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' float-start');
+            $nl_align_class = $template_default['classes']['newsletter-align-left'] ?? 'float-start';
+            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' '.$nl_align_class);
             break;
 
         case 2:
-            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' mx-auto d-block');
+            $nl_align_class = $template_default['classes']['newsletter-align-center'] ?? 'mx-auto d-block';
+            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' '.$nl_align_class);
             break;
 
         case 3:
-            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' float-end');
+            $nl_align_class = $template_default['classes']['newsletter-align-right'] ?? 'float-end';
+            $content["newsletter"]["class"] = trim($template_default['classes']['newsletter-table'].' '.$nl_align_class);
             break;
 
         default:
@@ -286,21 +289,28 @@ if($content["newsletter"]["success"]) {
 
     $CNT_TMP .= ' class="'.$content["newsletter"]["class"].$label_pos.'">' . LF;
 
+    $nl_label_class = $template_default['settings']['form_field_markup']['field_label']['class'] ?? 'formLabel';
+    $nl_error_class = $template_default['settings']['form_field_markup']['field_error']['class'] ?? 'formError';
+    $nl_group_class = $template_default['settings']['form_field_markup']['field_group']['class'] ?? 'mb-2';
+    $nl_choice_wrapper = $template_default['settings']['form_field_markup']['checkbox']['wrapper'] ?? 'checkbox';
+    $nl_choice_input = $template_default['settings']['form_field_markup']['checkbox']['input'] ?? '';
+    $nl_choice_label = $template_default['settings']['form_field_markup']['checkbox']['label'] ?? '';
+
     if($content["newsletter"]["newsletter_error"]) {
-        $CNT_TMP .= '<p class="formError">'.$content["newsletter"]["newsletter_error"].'</p>' . LF;
+        $CNT_TMP .= '<p class="'.html($nl_error_class).'" role="alert">'.$content["newsletter"]["newsletter_error"].'</p>' . LF;
     } elseif($content["newsletter"]["email_address_error"]) {
-        $CNT_TMP .= '<p class="formError">'.$template_default["article"]["newsletter_error"].'</p>' . LF;
+        $CNT_TMP .= '<p class="'.html($nl_error_class).'" role="alert">'.$template_default["article"]["newsletter_error"].'</p>' . LF;
     }
 
     $CNT_TMP .= '<fieldset class="subscriber">';
 
-    $CNT_TMP .= '<div class="mb-2">';
-    $CNT_TMP .= '<label class="formLabel" for="newsletter_email">' . ($content["newsletter"]["label_email"] ? $content["newsletter"]["label_email"] : "@@email:@@") . '</label> ';
+    $CNT_TMP .= '<div'.($nl_group_class !== '' ? ' class="'.html($nl_group_class).'"' : '').'>';
+    $CNT_TMP .= '<label'.($nl_label_class !== '' ? ' class="'.html($nl_label_class).'"' : '').' for="newsletter_email">' . ($content["newsletter"]["label_email"] ? $content["newsletter"]["label_email"] : "@@email:@@") . '</label> ';
     $CNT_TMP .= '<input name="newsletter_email" id="newsletter_email" type="email" class="'.$template_default['classes']['newsletter-input-email'].'" size="30" maxlength="250" ';
     $CNT_TMP .= 'value="'.$content["newsletter"]["email_address"].'" required="required" placeholder="@@newsletter email@@" /></div>';
 
-    $CNT_TMP .= '<div class="mb-2">';
-    $CNT_TMP .= '<label class="formLabel" for="newsletter_name">' . ($content["newsletter"]["label_name"] ? $content["newsletter"]["label_name"] : '@@name:@@') . '</label> ';
+    $CNT_TMP .= '<div'.($nl_group_class !== '' ? ' class="'.html($nl_group_class).'"' : '').'>';
+    $CNT_TMP .= '<label'.($nl_label_class !== '' ? ' class="'.html($nl_label_class).'"' : '').' for="newsletter_name">' . ($content["newsletter"]["label_name"] ? $content["newsletter"]["label_name"] : '@@name:@@') . '</label> ';
     $CNT_TMP .= '<input name="newsletter_name" id="newsletter_name" type="text" class="'.$template_default['classes']['newsletter-input-name'].'" size="30" maxlength="250" ';
     $CNT_TMP .= 'value="'.$content["newsletter"]["email_name"].'" placeholder="@@newsletter name@@" /></div>';
 
@@ -330,15 +340,25 @@ if($content["newsletter"]["success"]) {
                 continue;
             }
 
-            $content["newsletter"]['t'] .= '<li class="'.$template_default['classes']['newsletter-checkbox-item'].'">';
-            $content["newsletter"]['t'] .= '<div class="checkbox"><label for="email_subscription_'.$nlkey.'">';
-            $content["newsletter"]['t'] .= '<input name="email_subscription['.$nlkey.']" type="checkbox" value="'.$nlkey.'"';
-            if(isset($content["newsletter"]["email_subscription"][$nlkey])) {
-                $content["newsletter"]['t'] .= ' checked="checked"';
+            $nl_choice_pos = $template_default['settings']['form_field_markup']['checkbox']['label_position'] ?? 'wrap';
+            $nl_checkbox_html = '<input name="email_subscription['.$nlkey.']" type="checkbox" value="'.$nlkey.'"';
+            if($nl_choice_input !== '') {
+                $nl_checkbox_html .= ' class="'.html($nl_choice_input).'"';
             }
-            $content["newsletter"]['t'] .= ' id="email_subscription_'.$nlkey.'" /> ';
-            $content["newsletter"]['t'] .= html($nlvalue);
-            $content["newsletter"]['t'] .= '</label></div></li>';
+            if(isset($content["newsletter"]["email_subscription"][$nlkey])) {
+                $nl_checkbox_html .= ' checked="checked"';
+            }
+            $nl_checkbox_html .= ' id="email_subscription_'.$nlkey.'" />';
+            $nl_label_open = '<label'.($nl_choice_label !== '' ? ' class="'.html($nl_choice_label).'"' : '').' for="email_subscription_'.$nlkey.'">';
+
+            $content["newsletter"]['t'] .= '<li class="'.$template_default['classes']['newsletter-checkbox-item'].'">';
+            $content["newsletter"]['t'] .= '<div'.($nl_choice_wrapper !== '' ? ' class="'.html($nl_choice_wrapper).'"' : '').'>';
+            if($nl_choice_pos === 'after') {
+                $content["newsletter"]['t'] .= $nl_checkbox_html . ' ' . $nl_label_open . html($nlvalue) . '</label>';
+            } else {
+                $content["newsletter"]['t'] .= $nl_label_open . $nl_checkbox_html . ' ' . html($nlvalue) . '</label>';
+            }
+            $content["newsletter"]['t'] .= '</div></li>';
 
             $content["newsletter"]['c']++;
 

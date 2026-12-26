@@ -1,0 +1,36 @@
+[SPACE]<!-- Space -->[/SPACE]
+<div class="card is-borderless has-shadow mb-4 article-list-entry[CLASS] {CLASS}[/CLASS]">
+    [IMAGE]
+    <div class="card-image is-clipped list-image">
+        [ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="is-block">[/ARTICLELINK]
+            {IMAGE}
+        [ARTICLELINK]</a>[/ARTICLELINK]
+        [CAPTION_SUPPRESS_ELSE][CAPTION]
+            <p class="list-image-caption has-text-grey is-size-7 px-3 pt-2 mb-0">
+                {CAPTION}
+                [COPYRIGHT]<span class="copyright">{COPYRIGHT}</span>[/COPYRIGHT]
+            </p>
+        [/CAPTION][/CAPTION_SUPPRESS_ELSE]
+    </div>
+    [/IMAGE]
+    <div class="card-content is-flex is-flex-direction-column">
+        [TITLE]<h3 class="title is-5 mb-1">[ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="is-no-underline">[/ARTICLELINK]{TITLE}[ARTICLELINK]</a>[/ARTICLELINK]</h3>[/TITLE]
+        [SUB]<h4 class="subtitle is-6 has-text-grey mb-3">{SUB}</h4>[/SUB]
+        [SUMMARY]
+        <div class="article-list-summary mb-3">
+            <small class="has-text-grey is-block mb-2">{DATE:j. F Y lang=EN}</small>
+            {SUMMARY}
+        </div>
+        [/SUMMARY]
+        [SYSTEM]
+        <div class="article-list-system mb-3">
+            {SYSTEM}
+        </div>
+        [/SYSTEM]
+        [MORE]
+        <p class="article-list-more is-align-self-flex-end pt-2 mb-0">
+            <a href="{ARTICLELINK}"{TARGET} class="button is-outlined is-primary is-small">{MORE} &raquo;</a>
+        </p>
+        [/MORE]
+    </div>
+</div>

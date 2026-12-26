@@ -1,0 +1,28 @@
+<p class="uk-alert uk-alert-primary uk-text-small"><strong>location point setting</strong><br>
+INT border, INT width, INT height, HEX background color, HEX fill color
+(no spaces please)</p>
+<p>
+<!--VAR_START//-->1,9,9,FFFFFF,FF4000<!--VAR_END//-->
+</p>
+
+<p class="uk-alert uk-alert-primary uk-text-small"><strong>content formatting</strong><br>
+[TEXT]{TEXT}[/TEXT], [MAP]{MAP}[/MAP], [LOCATION]{LOCATION}[/LOCATION]</p>
+<p>
+<!--CONTENT_START//-->
+[MAP]<div class="uk-height-medium uk-margin-bottom">{MAP}</div>[/MAP]
+[TEXT]<p class="articleText">{TEXT}</p>[/TEXT]
+[LOCATION]{LOCATION}[/LOCATION]
+<!--CONTENT_END//-->
+
+<p class="uk-alert uk-alert-primary uk-text-small"><strong>content formatting</strong><br>
+{TITLE}, [ZIP]{ZIP}[/ZIP], [CITY]{CITY}[/CITY], [ENTRY]{ENTRY}[/ENTRY]</p>
+<p>
+<!--LOCATION_START//-->
+<div class="uk-card uk-card-default ui-border-0 uk-box-shadow-small uk-margin-bottom">
+    <div class="uk-card-body">
+        [TITLE]<h3 class="uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+        <p class="uk-margin-small-bottom">[ZIP]<strong>{ZIP}</strong> [/ZIP][CITY]<strong>{CITY}</strong>[/CITY]</p>
+        [ENTRY]<p class="uk-text-muted uk-text-small uk-margin-remove-bottom">{ENTRY}</p>[/ENTRY]
+    </div>
+</div>
+<!--LOCATION_END//-->

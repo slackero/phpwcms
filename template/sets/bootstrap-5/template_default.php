@@ -102,6 +102,9 @@ $template_default['classes'] = array_replace($template_default['classes'] ?? [],
   'newsletter-input-name' => 'form-control',
   'newsletter-checkbox-item' => 'form-row-checkbox',
   'newsletter-submit-button' => 'btn btn-primary',
+  'newsletter-align-left' => 'float-start',
+  'newsletter-align-center' => 'mx-auto d-block',
+  'newsletter-align-right' => 'float-end',
 ));
 $template_default['attributes'] = array_replace($template_default['attributes'] ?? [], array (
   'navlist-bs-dropdown-data' => 'data-bs-toggle="dropdown"',
@@ -154,6 +157,21 @@ $template_default['settings']['form_field_markup'] = array_replace($template_def
   'reset' => array(
     'class' => 'btn btn-secondary',
   ),
+  'field_label' => array(
+    'class' => 'form-label',
+  ),
+  'field_wrapper' => array(
+    'class' => '',
+  ),
+  'field_error' => array(
+    'class' => 'invalid-feedback d-block',
+  ),
+  'field_success' => array(
+    'class' => 'alert alert-success',
+  ),
+  'field_group' => array(
+    'class' => 'mb-3',
+  ),
   'checkbox' => array(
     'wrapper' => 'form-check',
     'wrapper_inline' => 'form-check-inline',
@@ -162,6 +180,7 @@ $template_default['settings']['form_field_markup'] = array_replace($template_def
     'label' => 'form-check-label',
     'label_inline' => '',
     'label_attributes' => '',
+    'label_position' => 'after',
   ),
   'radio' => array(
     'wrapper' => 'form-check',
@@ -171,6 +190,7 @@ $template_default['settings']['form_field_markup'] = array_replace($template_def
     'label' => 'form-check-label',
     'label_inline' => '',
     'label_attributes' => '',
+    'label_position' => 'after',
   ),
   'checkbox_bs' => array(
     'wrapper' => 'form-check',

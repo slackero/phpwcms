@@ -1,0 +1,146 @@
+<!--
+    List of banned words - make a listing divided by simple space " ".
+-->
+<!--BAN_START//-->
+shit fuck porno sex http: www.
+<!--BAN_END//-->
+
+<!--
+    List of banned IPs - make a listing divided by simple space " ".
+-->
+<!--BAN_IP_START//-->
+192.168.0.0
+<!--BAN_IP_END//-->
+
+<!--
+    Replace banned words by this HTML code / text.
+-->
+<!--BAN_REPLACE_START//-->
+***
+<!--BAN_REPLACE_END//-->
+
+<!--FORM_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 gbInputForm">
+    <div class="border-b border-slate-200 px-4 py-3 bg-white">
+        <h4 class="text-lg font-semibold mb-0">@@Your guestbook entry@@</h4>
+    </div>
+    <div class="p-4">
+<!--FORM_ERROR_START//-->
+        <div class="rounded-md border px-4 py-3 border-red-200 bg-red-50 text-red-900 gbError" role="alert">
+            <ul class="mb-0">
+                [ERROR_EMAIL]<li>{ERROR_EMAIL}</li>[/ERROR_EMAIL]
+                [ERROR_NAME]<li>{ERROR_NAME}</li>[/ERROR_NAME]
+                [ERROR_URL]<li>{ERROR_URL}</li>[/ERROR_URL]
+                [ERROR_IMG]<li>{ERROR_IMG}</li>[/ERROR_IMG]
+                [ERROR_IMGUPLOAD]<li>{ERROR_IMGUPLOAD}</li>[/ERROR_IMGUPLOAD]
+                [ERROR_IMGFORMAT]<li>{ERROR_IMGFORMAT}</li>[/ERROR_IMGFORMAT]
+                [ERROR_IMGWRITE]<li>{ERROR_IMGWRITE}</li>[/ERROR_IMGWRITE]
+                [ERROR_IMGSAVE]<li>{ERROR_IMGSAVE}</li>[/ERROR_IMGSAVE]
+                [ERROR_IMGSIZE]<li>{ERROR_IMGSIZE}</li>[/ERROR_IMGSIZE]
+                [ERROR_CAPTCHA]<li>{ERROR_CAPTCHA}</li>[/ERROR_CAPTCHA]
+            </ul>
+        </div>
+<!--FORM_ERROR_END//-->
+        <div class="grid grid-cols-1 gap-3 gbFormFields md:grid-cols-2">
+            <div>
+                <label for="guestbook_email" class="mb-1 block text-sm font-medium text-slate-700">@@email (obligatory)@@</label>
+                <input name="guestbook_email" type="email" id="guestbook_email" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" value="{EMAIL}" maxlength="250" autocomplete="email">
+            </div>
+            <div>
+                <label for="guestbook_name" class="mb-1 block text-sm font-medium text-slate-700">@@name (obligatory)@@</label>
+                <input name="guestbook_name" type="text" id="guestbook_name" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" value="{NAME}" maxlength="500" autocomplete="name">
+            </div>
+            <div class="col-span-full">
+                <label for="guestbook_url" class="mb-1 block text-sm font-medium text-slate-700">@@website@@</label>
+                <input name="guestbook_url" type="text" id="guestbook_url" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" value="{URL}" maxlength="1000" placeholder="https://">
+            </div>
+            <div class="col-span-full">
+                <label for="guestbook_msg" class="mb-1 block text-sm font-medium text-slate-700">@@message@@</label>
+                <textarea name="guestbook_msg" cols="50" rows="6" id="guestbook_msg" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">{MSG}</textarea>
+            </div>
+<!--IMAGE_UPLOAD_START//-->
+            <div class="col-span-full">
+                <label for="guestbook_image" class="mb-1 block text-sm font-medium text-slate-700">@@image@@</label>
+                <input name="guestbook_image" id="guestbook_image" type="file" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" accept="image/*">
+            </div>
+<!--IMAGE_UPLOAD_END//-->
+            <div class="col-span-full">
+                <label class="mb-1 block text-sm font-medium text-slate-700">@@display@@</label>
+                <div class="flex items-center gap-2">
+                    <input class="h-4 w-4 border-slate-300 text-blue-600" name="guestbook_show" type="radio" value="0" id="guestbook_show0"{GBSHOW_0}>
+                    <label class="text-sm text-slate-700" for="guestbook_show0">@@show email@@</label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input class="h-4 w-4 border-slate-300 text-blue-600" name="guestbook_show" type="radio" value="1" id="guestbook_show1"{GBSHOW_1}>
+                    <label class="text-sm text-slate-700" for="guestbook_show1">@@hide email@@</label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input class="h-4 w-4 border-slate-300 text-blue-600" name="guestbook_show" type="radio" value="2" id="guestbook_show2"{GBSHOW_2}>
+                    <label class="text-sm text-slate-700" for="guestbook_show2">@@as "info at mail dot com"@@</label>
+                </div>
+            </div>
+<!--CAPTCHA_START//-->
+            <div class="col-span-full">
+                <label for="guestbook_captcha" class="mb-1 block text-sm font-medium text-slate-700">@@code@@</label>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <input name="guestbook_captcha" type="text" id="guestbook_captcha" class="block rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 w-auto" value="" size="10" maxlength="10">
+                    {CAPTCHA}
+                </div>
+            </div>
+<!--CAPTCHA_END//-->
+            <div class="col-span-full pt-2 gbFormButton">
+                <button name="guestbook_send" type="submit" id="guestbook_send" class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors cursor-pointer bg-blue-600 text-white hover:bg-blue-700">@@sign guestbook@@</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--FORM_END//-->
+
+<!--FORM_SUCCESS_START//-->
+<div class="rounded-md border px-4 py-3 border-green-200 bg-green-50 text-green-900 mb-4 gbSuccess" role="alert">@@Thanks@@ {NAME}! @@You have successfully signed our guestbook.@@</div>
+<!--FORM_SUCCESS_END//-->
+
+<!--NAV_START//-->
+<nav aria-label="@@Guestbook@@" class="gbNav flex justify-between items-center mb-4 flex-wrap gap-2 text-sm">
+    <div class="gbNavLeft">
+        <strong>{FIRST:&laquo;} {BACK:&lsaquo;}</strong>
+        {PAGE:5:&nbsp;|<strong>|</strong>}
+        <strong>{NEXT:&rsaquo;} {LAST:&raquo;}</strong>
+    </div>
+    <div class="gbNavRight text-slate-500">
+        {ARCHIVE:%Y/%m|all entries|go|&nbsp;}&nbsp;{JUMP:page|go|&nbsp;}
+    </div>
+</nav>
+<!--NAV_END//-->
+
+<!--GUESTBOOK_START//-->
+{FORM} {NAV}
+<div class="gbEntries guestbook-entries mb-4">
+<!--GUESTBOOK_ENTRY_START//-->
+    <article class="rounded-lg bg-white mb-3 border-0 shadow-sm gbListEntry" id="entry-{DBID}">
+        <div class="p-4">
+            <div class="flex justify-between items-baseline flex-wrap gap-2 mb-2">
+                <h5 class="text-base mb-0 font-bold">
+                    <span class="entryID text-slate-500 font-normal">entry #{ID} by </span>[URL]<a href="{URL}" target="_blank" rel="noopener noreferrer">{NAME}</a>[/URL][URL_ELSE]{NAME}[/URL_ELSE]
+                </h5>
+                <small class="text-slate-500">{TIMESTAMP:m/d/Y H:i}[EMAIL] &#8212; <a href="mailto:{EMAIL}">email</a>[/EMAIL]</small>
+            </div>
+            [IMAGE]<div class="gbImage my-3">{IMAGE:50x50x1}</div>[/IMAGE]
+            [MSG]<p class="text-slate-600 mb-0">{MSG}</p>[/MSG]
+        </div>
+    </article>
+<!--GUESTBOOK_ENTRY_END//-->
+</div>
+<!--GUESTBOOK_END//-->
+
+<!--COMMENT_START//-->
+<span class="gbComment">|</span>
+<!--COMMENT_END//-->
+
+<!--LOGIN_INFO_START//-->
+<div class="rounded-md border px-4 py-3 border-blue-200 bg-blue-50 text-blue-900 mb-4" role="alert">
+    <p class="mb-0">@@Guestbook is accessible for logged in users only.@@</p>
+    <p class="mb-0">@@You can post to this guestbook only when you are logged in.@@</p>
+    <p class="mb-0">@@Please log in here.@@</p>
+</div>
+<!--LOGIN_INFO_END//-->

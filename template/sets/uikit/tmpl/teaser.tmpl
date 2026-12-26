@@ -1,0 +1,45 @@
+<!--TEASER_HEAD_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="uk-text-muted uk-margin-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+[TEASER]
+<div class="teaser">
+<div class="uk-grid uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-child-width-1-3@l" uk-grid>
+<!--TEASER_HEAD_END//-->
+
+<!--TEASER_ENTRY_START//-->
+    <!-- AID: {ARTICLEID}, CID: {CATEGORYID} -->
+    <div class="uk-width-1-1">
+        <div class="uk-card uk-card-default uk-height-1-1 uk-box-shadow-small ui-border-0 teaser col-{COLUMN} row-{ROW}[PRIO] prio-{PRIO}[/PRIO][CLASS] {CLASS}[/CLASS][ACTIVE] active[/ACTIVE]">
+            [IMAGE]<a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="uk-display-block uk-overflow-hidden uk-link-reset">{IMAGE}</a>[CAPTION_SUPPRESS]<!-- Caption is suppressed -->[/CAPTION_SUPPRESS][CAPTION_SUPPRESS_ELSE][CAPTION]<p class="uk-text-muted uk-text-small uk-margin-small-top uk-margin-remove-bottom uk-padding-small-left uk-padding-small-right">{CAPTION}</p>[/CAPTION][/CAPTION_SUPPRESS_ELSE][/IMAGE]
+            <div class="uk-card-body uk-flex uk-flex-column">
+                <h3 class="uk-card-title uk-margin-small-bottom">
+                    [ARTICLELINK]<a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="uk-link-reset">[/ARTICLELINK]
+                        [CATEGORY]{CATEGORY}: [/CATEGORY][MENUTITLE]{MENUTITLE}[/MENUTITLE][MENUTITLE_ELSE]{TITLE}[/MENUTITLE_ELSE]
+                    [ARTICLELINK]</a>[/ARTICLELINK]
+                </h3>
+                [CAPTION_ALT]<p class="uk-text-muted uk-text-small uk-margin-small-bottom">{CAPTION_ALT}</p>[/CAPTION_ALT]
+                [CAPTION_TITLE]<p class="uk-text-muted uk-text-small uk-margin-small-bottom">{CAPTION_TITLE}</p>[/CAPTION_TITLE]
+                [SUMMARY]<p class="uk-text-muted uk-flex-1">{SUMMARY}</p>[/SUMMARY]
+                [ARTICLELINK]<p class="uk-margin-auto-top uk-margin-remove-bottom"><a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="uk-button uk-button-default uk-button-small">@@read more@@ &raquo;</a></p>[/ARTICLELINK]
+            </div>
+        </div>
+    </div>
+<!--TEASER_ENTRY_END//-->
+
+<!--TEASER_ENTRY_SPACER_START//-->
+    <!-- next teaser please -->
+<!--TEASER_ENTRY_SPACER_END//-->
+
+<!--TEASER_ROW_SPACER_START//-->
+    <!-- start new row {ROW} -->
+<!--TEASER_ROW_SPACER_END//-->
+
+<!--TEASER_FOOTER_START//-->
+</div>
+</div>
+[/TEASER]
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--TEASER_FOOTER_END//-->
+
+<!--TEASER_COLUMN_OVERWRITE_START//--><!--TEASER_COLUMN_OVERWRITE_END//-->

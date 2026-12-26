@@ -1,0 +1,44 @@
+<!--ITEM_START//-->
+	<li>
+		[TITLE]<h3>[LINK]<a href="{LINK}" target="_blank">[/LINK]{TITLE}[LINK]</a>[/LINK]</h3>[/TITLE]
+		<p>{DATE:D, j F Y H:i lang=EN}[AUTHOR] by {AUTHOR}[/AUTHOR]</p>
+		[IMAGE]<p class="feeditem-image"><img src="{IMAGE}" alt=""{LAZY_LOADING}></p>[/IMAGE]
+		[DESCRIPTION]<div class="feed-description">{DESCRIPTION}</div>[/DESCRIPTION]
+		[CONTENT]<!-- {CONTENT} -->[/CONTENT]
+		<!-- {DIVIDER} -->
+	</li>
+<!--ITEM_END//-->
+
+<!--DIVIDER_START//-->
+<hr>
+<!--DIVIDER_END//-->
+
+<!--FEEDINFO_START//-->
+	[TITLE]<h2>{TITLE}</h2>[/TITLE]
+[DESCRIPTION]
+	<div class="feed-description">
+		[IMAGE]<span class="feed-image uk-float-left uk-margin-small-right">{IMAGE}</span>[/IMAGE]
+		{DESCRIPTION}
+	</div>
+[/DESCRIPTION][DESCRIPTION_ELSE]
+[IMAGE]	<p class="feed-image">{IMAGE}</p>[/IMAGE]
+[/DESCRIPTION_ELSE]
+<!--FEEDINFO_END//-->
+
+<!--RSSFEED_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="feed">
+[TITLE]<h3>{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
+{FEEDINFO}
+[ITEMS]
+{DIVIDER}
+<ul>
+{ITEMS}
+</ul>
+{DIVIDER}
+[/ITEMS]
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--RSSFEED_END//-->
+

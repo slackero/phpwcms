@@ -1,0 +1,20 @@
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="recipe uk-card uk-card-default ui-border-0 uk-box-shadow-small uk-margin-medium-bottom">
+    <div class="uk-card-body">
+        [TITLE]<h3 class="uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+        [SUBTITLE]<h4 class="uk-text-muted uk-margin-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+
+        [INGREDIENTS]<p class="uk-margin-bottom">{INGREDIENTS}</p>[/INGREDIENTS]
+        [INGREDIENTSTABLE]<div class="uk-overflow-auto uk-margin-bottom">{INGREDIENTSTABLE}</div>[/INGREDIENTSTABLE]
+
+        [CALORIES]<p class="uk-text-muted uk-text-small uk-margin-bottom">{CALORIES} kJ / {KCAL} kcal[CALORIESADD] ({CALORIESADD})[/CALORIESADD]</p>[/CALORIES]
+        [PREPARATION]<div class="recipe-preparation uk-margin-bottom">{PREPARATION}</div>[/PREPARATION]
+
+        <div class="uk-flex uk-flex-wrap uk-flex-middle">
+            [TIME]<span class="uk-badge uk-background-muted uk-text-emphasis ui-border">{TIME} @@min@@[TIMEADD], {TIMEADD}[/TIMEADD]</span>[/TIME]
+            [SEVERITY]<span class="uk-badge uk-background-muted uk-text-emphasis">@@Difficulty@@: {SEVERITY}</span>[/SEVERITY]
+            [CAT]<span class="uk-badge uk-background-primary uk-light">{CAT}</span>[/CAT]
+        </div>
+    </div>
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt32.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `simplegmaps.tmpl`). Empty uses the active set fallback (`bootstrap-5` and `legacy` both ship `tabs.tmpl`); when no template resolves, the CP prints a plain `<dl>` outline. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/tabs/` (`Accordion.tmpl`, `simplegmaps.tmpl`). Empty uses the active set fallback (all shipped modern sets and `legacy` ship `tabs.tmpl`); when no template resolves, the CP prints a plain `<dl>` outline. |
 | No WYSIWYG editor | checkbox | off | Disables the editor for tab texts. |
 | Tabs | repeat list | 1 empty tab | Add, sort and delete tabs. Per tab: title (default `Tab #<n>`, `-` hides the title), headline, text (WYSIWYG; plain text input without a WYSIWYG editor), link (redirect link, same syntax as article link targets, with optional target), and an active checkbox — an inactive tab is hidden but keeps its data. |
 | Custom fields group | select (visible when defined) | — | Fieldgroup from `template_default['settings']['tabs_custom_fields']`; each tab gains the group's extra inputs. |
@@ -65,7 +65,7 @@ At render time (`content.article.inc.php`) content parts sharing the same block 
 
 - **Tabs (type 1)** — `<div id="tab-<hash>">` with a navigation `<ul>` (`tab-navigation`, `tab-item-<n>`, `tab-first`/`tab-last` classes) linking to per-tab `<div id="tab-<title-hash>-<n>">` content containers (`tab-content`, `tab-content-item`).
 - **Group/accordion (type 2)** — `<div id="cpgroup-<hash>">` containing per-item heading `<h3>` (`cpgroup-title`) with either a `<span data-cpgroupid="…">` or a link (attribute `cpgroup = 'href'`), and content wrappers (`cpgroup`, `cpgroup-<n>`, `cpgroup-content`, first/last classes).
-- **Custom group types** — wrap each part with the `prefix`/`suffix` patterns of `$template_default['attributes']['cpgroup_custom'][<type>]`, where `%1$s` is the group title and `%2$s` the group id.
+- **Custom group types** — wrap each part with the `prefix`/`suffix` patterns of `$template_default['attributes']['cpgroup_custom'][<type>]`, where `%1$s` is the group title and `%2$s` the group id. All shipped modern template sets keep the canonical `bs-row-container` key so saved group assignments stay intact when switching sets.
 
 ## Related
 

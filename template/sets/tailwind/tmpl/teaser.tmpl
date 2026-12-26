@@ -1,0 +1,45 @@
+<!--TEASER_HEAD_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="text-xl font-semibold mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="text-base font-semibold text-slate-500 mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TEASER]
+<div class="teaser">
+<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+<!--TEASER_HEAD_END//-->
+
+<!--TEASER_ENTRY_START//-->
+    <!-- AID: {ARTICLEID}, CID: {CATEGORYID} -->
+    <div>
+        <div class="rounded-lg bg-white h-full shadow-sm border-0 teaser col-{COLUMN} row-{ROW}[PRIO] prio-{PRIO}[/PRIO][CLASS] {CLASS}[/CLASS][ACTIVE] active[/ACTIVE]">
+            [IMAGE]<a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="block overflow-hidden no-underline">{IMAGE}</a>[CAPTION_SUPPRESS]<!-- Caption is suppressed -->[/CAPTION_SUPPRESS][CAPTION_SUPPRESS_ELSE][CAPTION]<p class="text-slate-500 text-sm mt-2 mb-0 px-3">{CAPTION}</p>[/CAPTION][/CAPTION_SUPPRESS_ELSE][/IMAGE]
+            <div class="p-4 flex flex-col">
+                <h3 class="text-lg font-semibold mb-2">
+                    [ARTICLELINK]<a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="no-underline">[/ARTICLELINK]
+                        [CATEGORY]{CATEGORY}: [/CATEGORY][MENUTITLE]{MENUTITLE}[/MENUTITLE][MENUTITLE_ELSE]{TITLE}[/MENUTITLE_ELSE]
+                    [ARTICLELINK]</a>[/ARTICLELINK]
+                </h3>
+                [CAPTION_ALT]<p class="text-slate-500 text-sm mb-1">{CAPTION_ALT}</p>[/CAPTION_ALT]
+                [CAPTION_TITLE]<p class="text-slate-500 text-sm mb-1">{CAPTION_TITLE}</p>[/CAPTION_TITLE]
+                [SUMMARY]<p class="text-slate-600 grow">{SUMMARY}</p>[/SUMMARY]
+                [ARTICLELINK]<p class="mt-auto mb-0"><a href="{ARTICLELINK}"[ARTICLELINK_TARGET]{ARTICLELINK_TARGET}[/ARTICLELINK_TARGET] class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer px-2.5 py-1 text-xs border border-blue-600 text-blue-600 hover:bg-blue-50">@@read more@@ &raquo;</a></p>[/ARTICLELINK]
+            </div>
+        </div>
+    </div>
+<!--TEASER_ENTRY_END//-->
+
+<!--TEASER_ENTRY_SPACER_START//-->
+    <!-- next teaser please -->
+<!--TEASER_ENTRY_SPACER_END//-->
+
+<!--TEASER_ROW_SPACER_START//-->
+    <!-- start new row {ROW} -->
+<!--TEASER_ROW_SPACER_END//-->
+
+<!--TEASER_FOOTER_START//-->
+</div>
+</div>
+[/TEASER]
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--TEASER_FOOTER_END//-->
+
+<!--TEASER_COLUMN_OVERWRITE_START//--><!--TEASER_COLUMN_OVERWRITE_END//-->

@@ -1,0 +1,20 @@
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="recipe rounded-lg bg-white border-0 shadow-sm mb-4">
+    <div class="p-4">
+        [TITLE]<h3 class="text-xl font-semibold mb-2">{TITLE}</h3>[/TITLE]
+        [SUBTITLE]<h4 class="text-base font-semibold text-slate-500 mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+
+        [INGREDIENTS]<p class="mb-3">{INGREDIENTS}</p>[/INGREDIENTS]
+        [INGREDIENTSTABLE]<div class="overflow-x-auto mb-3">{INGREDIENTSTABLE}</div>[/INGREDIENTSTABLE]
+
+        [CALORIES]<p class="text-slate-500 text-sm mb-3">{CALORIES} kJ / {KCAL} kcal[CALORIESADD] ({CALORIESADD})[/CALORIESADD]</p>[/CALORIES]
+        [PREPARATION]<div class="recipe-preparation mb-3">{PREPARATION}</div>[/PREPARATION]
+
+        <div class="flex flex-wrap gap-3 items-center">
+            [TIME]<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-900 border border-slate-200">{TIME} @@min@@[TIMEADD], {TIMEADD}[/TIMEADD]</span>[/TIME]
+            [SEVERITY]<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-amber-100 text-amber-900">@@Difficulty@@: {SEVERITY}</span>[/SEVERITY]
+            [CAT]<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-blue-600 text-white">{CAT}</span>[/CAT]
+        </div>
+    </div>
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

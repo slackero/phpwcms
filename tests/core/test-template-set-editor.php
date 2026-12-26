@@ -33,7 +33,7 @@ check(
     'form options come from ordered template sets'
 );
 check(
-    str_contains($source, "\$template['set'] ?? 'legacy'"),
+    str_contains($source, "\$template['set'] ?: 'legacy'"),
     'existing row without set falls back to legacy in form'
 );
 check(

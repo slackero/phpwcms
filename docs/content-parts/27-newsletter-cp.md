@@ -21,7 +21,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt12.inc.php`).
 | ----- | ---- | ------- | ----------- |
 | Subscription | option transfer | — | Left list = offered subscriptions, right = available ones: every active entry of `phpwcms_subscription` plus entry `0` = all subscriptions. Stored as subscription ID list. |
 | Label email | text, max 100 | `@@email:@@` | Form label for the email input. |
-| Alignment | select | Default | `0` default, `1` left float, `2` center, `3` right float; class comes from `template_default['classes']['newsletter-table']`. |
+| Alignment | select | Default | `0` default, `1` left float, `2` center, `3` right float; classes come from `template_default['classes']['newsletter-table']` plus `newsletter-align-left`, `newsletter-align-center` and `newsletter-align-right` (Bootstrap fallback defaults when unset). |
 | Label name | text, max 100 | `@@name:@@` | Form label for the optional name input. |
 | Button text | text, max 50 | `@@Subscribe@@` | Submit label. |
 | Label subscriptions | text, max 100 | `@@subscribe to:@@` | Fieldset legend for the subscription checkboxes. |
@@ -40,7 +40,7 @@ Empty mail texts fall back to a built-in template that asks the subscriber to ve
 
 ## Rendering
 
-The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter_email`, `newsletter_name` and `email_subscription[<id>]` checkboxes. With exactly one subscription the CP emits one hidden field instead of checkboxes. Validation failures print `formError` paragraphs: subscription not chosen, reCAPTCHA error (`@@recaptcha-error:<code>@@`) or mail send error. Success prints the success text with `{NEWSLETTER_EMAIL}` replaced.
+The form is hard-coded, id `subscribe-newsletter-form<CP id>`, posts `newsletter_email`, `newsletter_name` and `email_subscription[<id>]` checkboxes. Field wrappers, labels, error alerts and subscription checkboxes follow `$template_default['settings']['form_field_markup']` (`field_group`, `field_label`, `field_error`, and `checkbox` `wrapper`/`input`/`label`/`label_position`). The `plain` and `pico` sets define matching `.newsletter-align-*`, `.form-error` and `.form-success` rules in their `css/set.css`. With exactly one subscription the CP emits one hidden field instead of checkboxes. Validation failures print error paragraphs with `role="alert"` (default class `formError`): subscription not chosen, reCAPTCHA error (`@@recaptcha-error:<code>@@`) or mail send error. Success prints the success text with `{NEWSLETTER_EMAIL}` replaced.
 
 ### Verification mail tags
 

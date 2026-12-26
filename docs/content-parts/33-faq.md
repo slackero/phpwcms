@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt27.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/faq/` (`default.tmpl` shipped). Empty uses the active set fallback (`bootstrap-5` ships `faq.tmpl`), then the built-in skeleton in `cnt27.article.inc.php`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/faq/` (`default.tmpl` shipped). Empty uses the active set fallback (shipped modern sets ship `faq.tmpl`), then the built-in skeleton in `cnt27.article.inc.php`. |
 | Question | textarea | — | Stored as plain text, HTML-escaped at render time. |
 | Answer | WYSIWYG | — | Free HTML. |
 | Image | file select + delete | none | From the file center; preview thumbnail shown next to the caption field. |
@@ -51,7 +51,7 @@ Built-in fallback skeleton:
 | `[FAQ_CAPTION]` `{FAQ_CAPTION}` | Caption text. |
 | `{FAQ_ID}` | Content part record ID. |
 
-`template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. The legacy set has no FAQ fallback and uses the built-in skeleton.
+`template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. `bootstrap-6` emits a `<details class="accordion-item">` accordion, `uikit` a `uk-accordion` list, and `plain`, `tailwind`, `bulma` and `pico` native `<details>` items (Bulma adds `box faq-item`). The legacy set has no FAQ fallback and uses the built-in skeleton.
 
 ## Storage
 

@@ -1,0 +1,36 @@
+[SPACE]<!-- Space -->[/SPACE]
+<div class="article-list-entry[CLASS] {CLASS}[/CLASS]">
+    [IMAGE]
+    <div class="list-image">
+        [ARTICLELINK]<a href="{ARTICLELINK}"{TARGET}>[/ARTICLELINK]
+            {IMAGE}
+        [ARTICLELINK]</a>[/ARTICLELINK]
+        [CAPTION_SUPPRESS_ELSE][CAPTION]
+            <p class="list-image-caption">
+                {CAPTION}
+                [COPYRIGHT]<span class="copyright">{COPYRIGHT}</span>[/COPYRIGHT]
+            </p>
+        [/CAPTION][/CAPTION_SUPPRESS_ELSE]
+    </div>
+    [/IMAGE]
+    <div>
+        [TITLE]<h3>[ARTICLELINK]<a href="{ARTICLELINK}"{TARGET}>[/ARTICLELINK]{TITLE}[ARTICLELINK]</a>[/ARTICLELINK]</h3>[/TITLE]
+        [SUB]<h4>{SUB}</h4>[/SUB]
+        [SUMMARY]
+        <div class="article-list-summary">
+            <small>{DATE:j. F Y lang=EN}</small>
+            {SUMMARY}
+        </div>
+        [/SUMMARY]
+        [SYSTEM]
+        <div class="article-list-system">
+            {SYSTEM}
+        </div>
+        [/SYSTEM]
+        [MORE]
+        <p class="article-list-more">
+            <a href="{ARTICLELINK}"{TARGET}>{MORE} &raquo;</a>
+        </p>
+        [/MORE]
+    </div>
+</div>

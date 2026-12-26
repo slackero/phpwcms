@@ -1,0 +1,20 @@
+<!--TABS_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="mb-2 text-2xl font-semibold">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="mb-3 text-base font-semibold text-slate-600">{SUBTITLE}</h4>[/SUBTITLE]
+[TABS_ENTRIES]<div class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+{TABS_ENTRIES}
+</div>[/TABS_ENTRIES]
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--TABS_END//-->
+
+<!--TABS_ENTRY_START//-->
+[TABCONTENT]<details class="group p-4" id="tab{ID}-{TABID}">
+<summary class="cursor-pointer font-semibold text-slate-900">[TABTITLE]{TABTITLE}[/TABTITLE][TABTITLE_ELSE]Tab #{TABID}[/TABTITLE_ELSE]</summary>
+<div class="mt-3 text-slate-700">
+[TABHEADLINE]<h3 class="mb-2 text-lg font-semibold">{TABHEADLINE}</h3>[/TABHEADLINE]
+[TABTEXT]<div class="tab-text">{TABTEXT}</div>[/TABTEXT]
+[TABLINK]<p class="mt-3"><a href="{TABLINK}"{TARGET} class="font-medium text-blue-600 hover:underline">@@read more@@</a></p>[/TABLINK]
+</div>
+</details>[/TABCONTENT]
+<!--TABS_ENTRY_END//-->

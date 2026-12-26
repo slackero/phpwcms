@@ -1,0 +1,1 @@
+Bootstrap 6 alpha ships an ES module only. `bootstrap.bundle.min.js` here is the upstream alpha bundle with its trailing `export{...}` rewritten to `window.bootstrap={...}` so the set loads as a classic script. Original license retained.

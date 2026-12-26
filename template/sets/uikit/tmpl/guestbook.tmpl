@@ -1,0 +1,146 @@
+<!--
+    List of banned words - make a listing divided by simple space " ".
+-->
+<!--BAN_START//-->
+shit fuck porno sex http: www.
+<!--BAN_END//-->
+
+<!--
+    List of banned IPs - make a listing divided by simple space " ".
+-->
+<!--BAN_IP_START//-->
+192.168.0.0
+<!--BAN_IP_END//-->
+
+<!--
+    Replace banned words by this HTML code / text.
+-->
+<!--BAN_REPLACE_START//-->
+***
+<!--BAN_REPLACE_END//-->
+
+<!--FORM_START//-->
+<div class="uk-card uk-card-default uk-box-shadow-small ui-border-0 uk-margin-medium-bottom gbInputForm">
+    <div class="uk-card-header uk-background-default uk-padding-small-top uk-padding-small-bottom">
+        <h4 class="uk-card-title uk-margin-remove-bottom">@@Your guestbook entry@@</h4>
+    </div>
+    <div class="uk-card-body uk-padding">
+<!--FORM_ERROR_START//-->
+        <div class="uk-alert uk-alert-danger gbError" role="alert">
+            <ul class="uk-margin-remove-bottom">
+                [ERROR_EMAIL]<li>{ERROR_EMAIL}</li>[/ERROR_EMAIL]
+                [ERROR_NAME]<li>{ERROR_NAME}</li>[/ERROR_NAME]
+                [ERROR_URL]<li>{ERROR_URL}</li>[/ERROR_URL]
+                [ERROR_IMG]<li>{ERROR_IMG}</li>[/ERROR_IMG]
+                [ERROR_IMGUPLOAD]<li>{ERROR_IMGUPLOAD}</li>[/ERROR_IMGUPLOAD]
+                [ERROR_IMGFORMAT]<li>{ERROR_IMGFORMAT}</li>[/ERROR_IMGFORMAT]
+                [ERROR_IMGWRITE]<li>{ERROR_IMGWRITE}</li>[/ERROR_IMGWRITE]
+                [ERROR_IMGSAVE]<li>{ERROR_IMGSAVE}</li>[/ERROR_IMGSAVE]
+                [ERROR_IMGSIZE]<li>{ERROR_IMGSIZE}</li>[/ERROR_IMGSIZE]
+                [ERROR_CAPTCHA]<li>{ERROR_CAPTCHA}</li>[/ERROR_CAPTCHA]
+            </ul>
+        </div>
+<!--FORM_ERROR_END//-->
+        <div class="uk-grid uk-grid-small gbFormFields" uk-grid>
+            <div class="uk-width-1-1 uk-width-1-2@m">
+                <label for="guestbook_email" class="uk-form-label">@@email (obligatory)@@</label>
+                <input name="guestbook_email" type="email" id="guestbook_email" class="uk-input" value="{EMAIL}" maxlength="250" autocomplete="email">
+            </div>
+            <div class="uk-width-1-1 uk-width-1-2@m">
+                <label for="guestbook_name" class="uk-form-label">@@name (obligatory)@@</label>
+                <input name="guestbook_name" type="text" id="guestbook_name" class="uk-input" value="{NAME}" maxlength="500" autocomplete="name">
+            </div>
+            <div class="uk-width-1-1">
+                <label for="guestbook_url" class="uk-form-label">@@website@@</label>
+                <input name="guestbook_url" type="text" id="guestbook_url" class="uk-input" value="{URL}" maxlength="1000" placeholder="https://">
+            </div>
+            <div class="uk-width-1-1">
+                <label for="guestbook_msg" class="uk-form-label">@@message@@</label>
+                <textarea name="guestbook_msg" cols="50" rows="6" id="guestbook_msg" class="uk-textarea">{MSG}</textarea>
+            </div>
+<!--IMAGE_UPLOAD_START//-->
+            <div class="uk-width-1-1">
+                <label for="guestbook_image" class="uk-form-label">@@image@@</label>
+                <input name="guestbook_image" id="guestbook_image" type="file" accept="image/*">
+            </div>
+<!--IMAGE_UPLOAD_END//-->
+            <div class="uk-width-1-1">
+                <label class="uk-form-label uk-display-block">@@display@@</label>
+                <div class="uk-form-controls uk-display-inline-block">
+                    <input name="guestbook_show" type="radio" value="0" id="guestbook_show0"{GBSHOW_0} class="uk-radio">
+                    <label for="guestbook_show0">@@show email@@</label>
+                </div>
+                <div class="uk-form-controls uk-display-inline-block">
+                    <input name="guestbook_show" type="radio" value="1" id="guestbook_show1"{GBSHOW_1} class="uk-radio">
+                    <label for="guestbook_show1">@@hide email@@</label>
+                </div>
+                <div class="uk-form-controls uk-display-inline-block">
+                    <input name="guestbook_show" type="radio" value="2" id="guestbook_show2"{GBSHOW_2} class="uk-radio">
+                    <label for="guestbook_show2">@@as "info at mail dot com"@@</label>
+                </div>
+            </div>
+<!--CAPTCHA_START//-->
+            <div class="uk-width-1-1">
+                <label for="guestbook_captcha" class="uk-form-label uk-display-block">@@code@@</label>
+                <div class="uk-flex uk-flex-middle uk-flex-wrap">
+                    <input name="guestbook_captcha" type="text" id="guestbook_captcha" class="uk-input uk-width-auto" value="" size="10" maxlength="10">
+                    {CAPTCHA}
+                </div>
+            </div>
+<!--CAPTCHA_END//-->
+            <div class="uk-width-1-1 uk-padding-small-top gbFormButton">
+                <button name="guestbook_send" type="submit" id="guestbook_send" class="uk-button uk-button-primary">@@sign guestbook@@</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--FORM_END//-->
+
+<!--FORM_SUCCESS_START//-->
+<div class="uk-alert uk-alert-success uk-margin-medium-bottom gbSuccess" role="alert">@@Thanks@@ {NAME}! @@You have successfully signed our guestbook.@@</div>
+<!--FORM_SUCCESS_END//-->
+
+<!--NAV_START//-->
+<nav aria-label="@@Guestbook@@" class="gbNav uk-flex uk-flex-between uk-flex-middle uk-margin-medium-bottom uk-flex-wrap uk-text-small">
+    <div class="gbNavLeft">
+        <strong>{FIRST:&laquo;} {BACK:&lsaquo;}</strong>
+        {PAGE:5:&nbsp;|<strong>|</strong>}
+        <strong>{NEXT:&rsaquo;} {LAST:&raquo;}</strong>
+    </div>
+    <div class="gbNavRight uk-text-muted">
+        {ARCHIVE:%Y/%m|all entries|go|&nbsp;}&nbsp;{JUMP:page|go|&nbsp;}
+    </div>
+</nav>
+<!--NAV_END//-->
+
+<!--GUESTBOOK_START//-->
+{FORM} {NAV}
+<div class="gbEntries guestbook-entries uk-margin-medium-bottom">
+<!--GUESTBOOK_ENTRY_START//-->
+    <article class="uk-card uk-card-default uk-margin-bottom ui-border-0 uk-box-shadow-small gbListEntry" id="entry-{DBID}">
+        <div class="uk-card-body">
+            <div class="uk-flex uk-flex-between uk-flex-middle uk-flex-wrap uk-margin-small-bottom">
+                <h5 class="uk-card-title uk-margin-remove-bottom uk-text-bold">
+                    <span class="entryID uk-text-muted">entry #{ID} by </span>[URL]<a href="{URL}" target="_blank" rel="noopener noreferrer">{NAME}</a>[/URL][URL_ELSE]{NAME}[/URL_ELSE]
+                </h5>
+                <small class="uk-text-muted">{TIMESTAMP:m/d/Y H:i}[EMAIL] &#8212; <a href="mailto:{EMAIL}">email</a>[/EMAIL]</small>
+            </div>
+            [IMAGE]<div class="gbImage uk-margin-small-top uk-margin-small-bottom">{IMAGE:50x50x1}</div>[/IMAGE]
+            [MSG]<p class="uk-text-muted uk-margin-remove-bottom">{MSG}</p>[/MSG]
+        </div>
+    </article>
+<!--GUESTBOOK_ENTRY_END//-->
+</div>
+<!--GUESTBOOK_END//-->
+
+<!--COMMENT_START//-->
+<span class="gbComment">|</span>
+<!--COMMENT_END//-->
+
+<!--LOGIN_INFO_START//-->
+<div class="uk-alert uk-alert-primary uk-margin-medium-bottom" role="alert">
+    <p class="uk-margin-remove-bottom">@@Guestbook is accessible for logged in users only.@@</p>
+    <p class="uk-margin-remove-bottom">@@You can post to this guestbook only when you are logged in.@@</p>
+    <p class="uk-margin-remove-bottom">@@Please log in here.@@</p>
+</div>
+<!--LOGIN_INFO_END//-->

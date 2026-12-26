@@ -16,14 +16,20 @@ extract_fn($source, 'get_form_element_markup');
 extract_fn($source, 'get_form_element_class');
 extract_fn($source, 'get_form_element_class_attr');
 extract_fn($source, 'get_form_element_attributes');
+extract_fn($source, 'get_form_field_class_tokens');
+extract_fn($source, 'get_form_field_aria_attrs');
 
 unset($GLOBALS['template_default']);
 
 check(get_form_element_class_attr('input') === '', 'input has no default class');
 check(get_form_element_class_attr('textarea') === '', 'textarea has no default class');
-check(get_form_element_class_attr('select') === ' class="form-control form-select"', 'select keeps its default class');
-check(get_form_element_class_attr('list') === ' class="form-select"', 'list keeps its default class');
+check(get_form_element_class_attr('select') === '', 'select has no framework default class');
+check(get_form_element_class_attr('list') === '', 'list has no framework default class');
 check(get_form_element_class_attr('submit') === '', 'submit has no default class');
+check(get_form_element_class_attr('field_label') === ' class="form-label"', 'field_label keeps semantic default');
+check(get_form_element_class_attr('field_wrapper') === ' class="form-field"', 'field_wrapper keeps semantic default');
+check(get_form_element_class_attr('field_error') === ' class="form-error"', 'field_error keeps semantic default');
+check(get_form_element_class_attr('field_success') === ' class="form-success"', 'field_success keeps semantic default');
 check(get_form_element_class_attr('input', 'my-field') === ' class="my-field"', 'field class wins over the default');
 check(get_form_element_class_attr('input', 'x" onmouseover="y') === ' class="x&quot; onmouseover=&quot;y"', 'class attribute is escaped, no breakout');
 check(get_form_element_attributes('input') === '', 'no attributes by default');
@@ -34,6 +40,8 @@ $GLOBALS['template_default']['settings']['form_field_markup']['input'] = array(
 );
 check(get_form_element_class_attr('input') === ' class="form-control"', 'configured default class is used');
 check(get_form_element_class_attr('input', 'custom') === ' class="custom"', 'field class still wins');
+check(get_form_element_class_attr('input', '', 'error') === ' class="form-control error"', 'error class keeps configured default class');
+check(get_form_element_class_attr('input', 'custom', 'error') === ' class="custom error"', 'error class appends to custom field class');
 check(get_form_element_attributes('input') === ' autocomplete="off"', 'configured attributes are emitted');
 
 $GLOBALS['template_default']['settings']['form_field_markup']['select'] = array('class' => '');
@@ -48,7 +56,18 @@ check(get_form_element_class_attr('submit') === ' class="btn btn-primary"', 'sub
 check(get_form_element_class('submit') === 'btn btn-primary', 'raw class is available for forced prefixes');
 
 $GLOBALS['template_default']['settings']['form_field_markup'] = 'broken';
-check(get_form_element_class_attr('select') === ' class="form-control form-select"', 'broken config falls back to defaults');
+check(get_form_element_class_attr('select') === '', 'broken config falls back to empty select default');
+check(get_form_element_class_attr('field_label') === ' class="form-label"', 'broken config falls back to semantic field_label default');
+
+check(get_form_field_class_tokens('col-md-6 my"class') === 'ftc-col-md-6 ftc-my&quot;class', 'every field class token is prefixed and escaped');
+check(get_form_field_aria_attrs(true, true, 'email-error', 'email-hint') === ' required="required" aria-required="true" aria-invalid="true" aria-describedby="email-hint email-error"', 'aria helper emits required, invalid, and describedby');
+check(get_form_field_aria_attrs(false, false) === '', 'aria helper emits nothing when optional and valid');
+
+$articleSource = (string)file_get_contents($root . '/include/inc_front/content/cnt23.article.inc.php');
+check(
+    (bool)preg_match('/\$form_error = "<tr>";.*?field_error_class_cfg.*?\$form_error \.= implode\("<br \/>", \$summary_errors\)/s', $articleSource),
+    'table error summary combines configured field_error class'
+);
 
 
 if ($failures) {

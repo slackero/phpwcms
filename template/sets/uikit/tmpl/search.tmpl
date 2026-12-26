@@ -1,0 +1,63 @@
+<!--SEARCH_HEADER_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="uk-text-muted uk-margin-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="uk-margin-bottom">{TEXT}</div>[/TEXT]
+[FORM]
+    <form action="{SEARCH_ACTION}" method="post" class="uk-margin-medium-bottom">
+        <div class="uk-flex">
+            [SEARCH_INPUT_LABEL]<span class="uk-text-muted">{SEARCH_INPUT_LABEL}</span>[/SEARCH_INPUT_LABEL]
+            <input type="text" name="{SEARCH_INPUT}" value="{SEARCH_VALUE}" class="uk-input" placeholder="@@Search...@@">
+            <button type="submit" class="uk-button uk-button-primary">{SEARCH_BUTTON}</button>
+        </div>
+    </form>
+[/FORM]
+[RESULTS]
+<div class="search-results">
+[PAGINATE_TOP]
+    <div class="uk-margin-bottom">
+        {PAGINATE_TOP}
+    </div>
+[/PAGINATE_TOP]
+    <div class="search-listing">
+        {RESULTS}
+[/RESULTS]
+<!--SEARCH_HEADER_END//-->
+
+<!--SEARCH_ITEM_START//-->
+    <article class="uk-card uk-card-default ui-border-0 uk-box-shadow-small uk-margin-bottom search-item search-item-ranking-{RANKING}">
+        <div class="uk-card-body">
+            <div class="uk-flex">
+                [IMAGE]<div class="uk-flex-none">[TITLE]<a href="{LINK}"{LINK_TARGET} class="uk-link-reset">[/TITLE]<img src="{PHPWCMS_RESIZE_IMAGE}/100x100x1/{IMAGE_HASH}.{IMAGE_EXT}" alt="{IMAGE_NAME}, ID:{IMAGE_ID}" class="uk-border-rounded search-item-image"{LAZY_LOADING}>[TITLE]</a>[/TITLE]</div>[/IMAGE]
+                <div class="uk-flex-1">
+                    [TITLE]<h3 class="uk-margin-small-bottom"><a href="{LINK}"{LINK_TARGET} class="uk-link-reset">{TITLE}</a></h3>[/TITLE]
+                    [SUBTITLE]<h4 class="uk-text-muted uk-margin-small-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+                    [TEXT]<p class="uk-text-muted uk-margin-remove-bottom">{TEXT}</p>[/TEXT]
+                </div>
+            </div>
+        </div>
+    </article>
+<!--SEARCH_ITEM_END//-->
+
+<!--SEARCH_ITEM_SPACER_START//-->
+    <!-- space between search results -->
+<!--SEARCH_ITEM_SPACER_END//-->
+
+<!--SEARCH_FOOTER_START//-->
+[RESULTS]
+    </div>
+[PAGINATE_BOTTOM]
+    <div class="uk-margin-top">
+        {PAGINATE_BOTTOM}
+    </div>
+[/PAGINATE_BOTTOM]
+</div>
+[/RESULTS]
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--SEARCH_FOOTER_END//-->
+
+<!--SEARCH_PAGINATE_START//-->
+<nav aria-label="Search pagination" class="search-pagination uk-flex uk-flex-center uk-flex-middle uk-flex-wrap uk-margin-small-top uk-margin-small-bottom">
+    [PREV]{PREV:&laquo; Previous} | [/PREV]Page #/## | Results ###-####[NAVI] | {NAVI:1-3}[/NAVI][NEXT] | {NEXT:Next &raquo;}[/NEXT]
+</nav>
+<!--SEARCH_PAGINATE_END//-->

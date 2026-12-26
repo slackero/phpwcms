@@ -1,0 +1,114 @@
+/* Tailwind CSS template set baseline/component styles. */
+
+@layer base {
+    body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        color: #0f172a;
+        background: #fff;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    details > summary {
+        list-style: none;
+    }
+
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
+}
+
+.felogin-card {
+    max-width: 440px;
+}
+
+.article-summary-image img,
+.list-image img,
+.search-item-image,
+.imageEntry img,
+.image-gallery-item img {
+    max-width: 100%;
+    height: auto;
+}
+
+.search-results .pagination,
+.news-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+
+.imageEntry,
+.image-gallery-item {
+    min-width: 0;
+}
+
+.imgtxt-top-left,
+.imgtxt-bottom-left {
+    position: relative;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-right,
+.imgtxt-bottom-right {
+    position: relative;
+    float: right;
+    clear: both;
+    margin: 1rem 0;
+}
+
+.imgtxt-top-center,
+.imgtxt-bottom-center {
+    position: relative;
+    clear: both;
+    margin: 1rem auto;
+}
+
+.imgtxt-left {
+    position: relative;
+    float: left;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-right {
+    position: relative;
+    float: right;
+    margin: 0 0 1rem 1rem;
+}
+
+.imgtxt-column-left,
+.imgtxt-column-right {
+    position: relative;
+    clear: both;
+    width: 100%;
+}
+
+.imgtxt-column-left .imgtxt-column-left-text,
+.imgtxt-column-right .imgtxt-column-right-text {
+    position: relative;
+    float: left;
+    width: 60%;
+    margin: 0 1rem 1rem 0;
+}
+
+.imgtxt-column-left .imgtxt-column-left-image,
+.imgtxt-column-right .imgtxt-column-right-image {
+    position: relative;
+    float: left;
+    width: 35%;
+    margin: 0 0 1rem 1rem;
+}
+
+
+.images-listmode {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}

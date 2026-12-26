@@ -13,8 +13,10 @@ function html($string, $double_encode = false) {
 }
 
 extract_fn($source, 'get_form_choice_markup');
+extract_fn($source, 'get_form_choice_wrapper_class');
 extract_fn($source, 'get_form_choice_input_markup');
 extract_fn($source, 'get_form_choice_label_markup');
+extract_fn($source, 'render_form_choice_item');
 
 unset($GLOBALS['template_default']);
 
@@ -52,6 +54,20 @@ check(get_form_choice_input_markup(get_form_choice_markup('checkbox', 0)) === ''
 check(get_form_choice_label_markup(array('label' => 'form-check-label')) === ' class="form-check-label"', 'label markup emits its class');
 check(get_form_choice_label_markup(array('label_inline' => 'checkbox-inline'), true) === ' class="checkbox-inline"', 'inline label markup uses the inline class');
 check(get_form_choice_label_markup(array('label' => 'x', 'label_attributes' => 'data-x="1"')) === ' class="x" data-x="1"', 'label markup appends attributes');
+check(get_form_choice_wrapper_class(array('wrapper' => 'form-check', 'wrapper_inline' => 'form-check-inline'), 'error', true) === 'form-check form-check-inline error', 'inline wrapper appends by default');
+check(get_form_choice_wrapper_class(array('wrapper' => 'flex items-center', 'wrapper_inline' => 'inline-flex items-center', 'wrapper_inline_replace' => true), 'error', true) === 'inline-flex items-center error', 'inline wrapper replaces when configured');
+check(render_form_choice_item('<input id="a" />', 'Yes', array('label' => 'lbl', 'label_position' => 'after'), 'a', ' style="color:red"') === '<input id="a" /> <label for="a" style="color:red" class="lbl">Yes</label>', 'after label_position renders sibling with style');
+check(render_form_choice_item('<input id="a" />', 'Yes', array('label' => 'lbl', 'label_position' => 'wrap'), 'a') === '<label for="a" class="lbl"><input id="a" /> Yes</label>', 'wrap label_position nests input inside label');
+check(get_form_choice_label_markup(array('label' => 'form-check-label', 'label_inline' => ''), true) === ' class="form-check-label"', 'inline label falls back to label class when label_inline is empty');
+
+$template_default = [];
+include $root . '/template/sets/bootstrap-5/template_default.php';
+$GLOBALS['template_default'] = $template_default;
+check(get_form_choice_markup('checkbox', 3)['label_position'] === 'wrap', 'bootstrap-5 B3 checkbox uses wrap label position');
+check(get_form_choice_markup('checkbox', 4)['label_position'] === 'after', 'bootstrap-5 B4 checkbox uses after label position');
+check(get_form_choice_markup('radio', 3)['label_position'] === 'wrap', 'bootstrap-5 B3 radio uses wrap label position');
+check(get_form_choice_markup('radio', 5)['label_position'] === 'after', 'bootstrap-5 B5 radio uses after label position');
+unset($GLOBALS['template_default']);
 
 if ($failures) {
     echo "\n$failures check(s) failed\n";

@@ -525,7 +525,7 @@ if(!isset($_GET["s"])) {
                             <div class="col-sm-5">
                                 <select name="template_set" class="form-select form-select-sm" id="template_set">
                                     <?php
-                                    $current_set = $template['set'] ?? 'legacy';
+                                    $current_set = $template['set'] ?: 'legacy';
                                     foreach (phpwcms_template_set_options() as $set_slug => $set_manifest) {
                                         $set_description = phpwcms_template_set_description($set_manifest);
                                         $set_title = $set_description !== '' ? ' title="' . html($set_description) . '"' : '';

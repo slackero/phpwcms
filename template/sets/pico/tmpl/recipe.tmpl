@@ -1,0 +1,20 @@
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="recipe">
+    <div>
+        [TITLE]<h3>{TITLE}</h3>[/TITLE]
+        [SUBTITLE]<h4>{SUBTITLE}</h4>[/SUBTITLE]
+
+        [INGREDIENTS]<p>{INGREDIENTS}</p>[/INGREDIENTS]
+        [INGREDIENTSTABLE]<div>{INGREDIENTSTABLE}</div>[/INGREDIENTSTABLE]
+
+        [CALORIES]<p>{CALORIES} kJ / {KCAL} kcal[CALORIESADD] ({CALORIESADD})[/CALORIESADD]</p>[/CALORIES]
+        [PREPARATION]<div class="recipe-preparation">{PREPARATION}</div>[/PREPARATION]
+
+        <div>
+            [TIME]<span>{TIME} @@min@@[TIMEADD], {TIMEADD}[/TIMEADD]</span>[/TIME]
+            [SEVERITY]<span>@@Difficulty@@: {SEVERITY}</span>[/SEVERITY]
+            [CAT]<span>{CAT}</span>[/CAT]
+        </div>
+    </div>
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

@@ -30,6 +30,8 @@ function r569_is_obsolete_template(mixed $name): bool
 
 /**
  * Clear obsolete serialized template selections for a content part type.
+ *
+ * @param array<string, mixed> $form
  */
 function r569_clean_content_form(int $type, array &$form): bool
 {

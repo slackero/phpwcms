@@ -1,0 +1,199 @@
+<!--LOGIN_SETTINGS_START//-->
+; this is formatted like WIN.INI
+; please: do not use comments for value lines
+date_format		= "%d.%m.%Y"
+set_locale		= "en"
+cookie_expire	= 7776000
+<!--LOGIN_SETTINGS_END//-->
+
+<!--LOGIN_FORM_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4">
+        [ERROR]
+        <div class="rounded-md border px-4 py-3 border-red-200 bg-red-50 text-red-900 flex items-center py-2 mb-3" role="alert">
+            <div>@@Login and/or password not valid.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4 class="text-lg font-semibold mb-2">@@Please login@@</h4>
+        <p class="text-slate-500 text-sm mb-3">@@Fill in your account data to access protected areas.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div class="mb-3">
+                <label for="feLogin" class="mb-1 block text-sm text-slate-700 font-semibold">@@Login or Email@@</label>
+                <div class="flex">
+                    <input type="text" name="feLogin" id="feLogin" value="{LOGIN}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" autocomplete="username" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="fePassword" class="mb-1 block text-sm text-slate-700 font-semibold">@@Password@@</label>
+                <div class="flex">
+                    <input type="password" name="fePassword" id="fePassword" value="{PASSWORD}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" autocomplete="current-password" required>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mb-3">
+                <input class="h-4 w-4 rounded border-slate-300 text-blue-600" type="checkbox" name="feRemember" id="feRemember" value="1"{REMEMBER}>
+                <label class="text-sm text-slate-500" for="feRemember">
+                    @@Remember login on this computer@@
+                </label>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit" class="inline-flex justify-center items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors cursor-pointer bg-blue-600 text-white hover:bg-blue-700 w-full mb-3">
+                @@Login@@
+            </button>
+        </form>
+
+        <div class="flex justify-between items-center text-sm border-t border-slate-200 pt-3">
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}" class="no-underline">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{REMINDER_FORM}" class="no-underline text-slate-500">@@Forgot password?@@</a>
+        </div>
+    </div>
+</div>
+<!--LOGIN_FORM_END//-->
+
+<!--LOGIN_IS_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4">
+        <h4 class="text-lg font-semibold mb-2">@@Nice to see you again@@</h4>
+        <p class="text-slate-500 mb-3">@@You are logged in as@@ <strong class="text-slate-900">{LOGIN}</strong></p>
+
+        [MANAGE_PROFILE]
+        <p class="mb-3"><a href="{MANAGE_PROFILE}" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-blue-600 text-blue-600 hover:bg-blue-50 px-2.5 py-1 text-xs">@@Edit user profile@@</a></p>
+        [/MANAGE_PROFILE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <button type="submit" name="feLogout" id="feLogout" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-slate-400 text-slate-700 hover:bg-slate-100 px-2.5 py-1 text-xs">
+                @@Logout@@
+            </button>
+        </form>
+    </div>
+</div>
+<!--LOGIN_IS_END//-->
+
+<!--PROFILE_REGISTER_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4">
+    <div class="p-4">
+        <h3 class="text-xl font-semibold mb-3">@@Register account@@</h3>
+        {FE_USER_REGISTER}
+        <div class="mt-3 border-t border-slate-200 pt-3">
+            <a href="{LOGIN_URL}" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer text-blue-600 hover:underline px-2.5 py-1 text-xs ps-0">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--PROFILE_REGISTER_END//-->
+
+<!--PROFILE_MANAGE_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4">
+    <div class="p-4">
+        <h3 class="text-xl font-semibold mb-3">@@Manage account@@</h3>
+        {FE_USER_MANAGE}
+        <div class="flex justify-between items-center mt-3 border-t border-slate-200 pt-3">
+            <a href="{LOGIN_URL}" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer text-blue-600 hover:underline px-2.5 py-1 text-xs ps-0">@@Back to profile@@</a>
+            <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm" class="m-0">
+                <button type="submit" name="feLogout" id="feLogout" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-slate-400 text-slate-700 hover:bg-slate-100 px-2.5 py-1 text-xs">
+                    @@Logout@@
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!--PROFILE_MANAGE_END//-->
+
+<!--REMINDER_FORM_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4">
+        [ERROR]
+        <div class="rounded-md border px-4 py-3 border-red-200 bg-red-50 text-red-900 flex items-center py-2 mb-3" role="alert">
+            <div>@@Please check your input. It has to be valid email or login.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4 class="text-lg font-semibold mb-2">@@Password Reminder@@</h4>
+        <p class="text-slate-500 text-sm mb-3">@@Fill in your login or email to receive a password reset link.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div class="mb-3">
+                <label for="feReminder" class="mb-1 block text-sm text-slate-700 font-semibold">@@Login or Email@@</label>
+                <div class="flex">
+                    <input type="text" name="feReminder" id="feReminder" value="{REMINDER}" class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <input type="hidden" name="feReminderLoginKnown" value="0">
+                </div>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit" class="inline-flex justify-center items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors cursor-pointer bg-blue-600 text-white hover:bg-blue-700 w-full mb-3">
+                @@Send reminder@@
+            </button>
+        </form>
+
+        <div class="flex justify-between items-center text-sm border-t border-slate-200 pt-3">
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}" class="no-underline">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{LOGIN_URL}" class="no-underline text-slate-500">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--REMINDER_FORM_END//-->
+
+<!--REMINDER_SUCCESS_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4 text-center">
+        <h4 class="text-lg font-semibold mb-2">@@Reminder sent@@</h4>
+        <p class="text-slate-500 text-sm mb-4">@@Your request was successful. We have sent a reminder message to your email address.@@</p>
+        <a href="{LOGIN_URL}" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-blue-600 text-blue-600 hover:bg-blue-50 px-2.5 py-1 text-xs">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_SUCCESS_END//-->
+
+<!--REMINDER_RESET_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4">
+        <h4 class="text-lg font-semibold mb-3">@@Choose a new password@@</h4>
+        {RESET_ERROR}
+        <form action="{FORM_TARGET}" method="post">
+            <input type="hidden" name="feResetToken" value="{RESET_TOKEN}" />
+            <div class="mb-3">
+                <label class="mb-1 block text-sm font-medium text-slate-700" for="feResetPassword">@@New password@@</label>
+                <input class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="feResetPassword" name="feResetPassword" required="required" autocomplete="new-password" />
+            </div>
+            <div class="mb-3">
+                <label class="mb-1 block text-sm font-medium text-slate-700" for="feResetPassword2">@@Repeat password@@</label>
+                <input class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="feResetPassword2" name="feResetPassword2" required="required" autocomplete="new-password" />
+            </div>
+            <button class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium no-underline transition-colors cursor-pointer bg-blue-600 text-white hover:bg-blue-700" type="submit">@@Reset password@@</button>
+        </form>
+    </div>
+</div>
+<!--REMINDER_RESET_END//-->
+
+<!--REMINDER_RESET_SUCCESS_START//-->
+<div class="rounded-lg bg-white shadow-sm border-0 mb-4 felogin-card">
+    <div class="p-4 text-center">
+        <h4 class="text-lg font-semibold mb-2">@@Password changed@@</h4>
+        <p class="text-slate-500 text-sm mb-4">@@Your password has been changed. You can log in now.@@</p>
+        <a href="{LOGIN_URL}" class="inline-flex items-center gap-1.5 rounded-md font-medium no-underline transition-colors cursor-pointer border border-blue-600 text-blue-600 hover:bg-blue-50 px-2.5 py-1 text-xs">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_RESET_SUCCESS_END//-->
+
+<!--REMINDER_EMAIL_START//-->
+[SUBJECT]
+@@Your account reminder@@
+[/SUBJECT]
+
+[LOGIN_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Your login:@@ {LOGIN}
+
+{LOGIN_URL}
+[/LOGIN_EMAIL]
+
+[PASSWORD_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Open this link to choose a new password. The link is valid for one hour and can be used once:@@
+
+{RESET_URL}
+
+@@If you did not request this, ignore this message. Your password is unchanged.@@
+[/PASSWORD_EMAIL]
+<!--REMINDER_EMAIL_END//-->

@@ -1,0 +1,20 @@
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+<div class="recipe card is-borderless has-shadow mb-4">
+    <div class="card-content">
+        [TITLE]<h3 class="title is-4 mb-2">{TITLE}</h3>[/TITLE]
+        [SUBTITLE]<h4 class="title is-6 has-text-grey mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+
+        [INGREDIENTS]<p class="mb-3">{INGREDIENTS}</p>[/INGREDIENTS]
+        [INGREDIENTSTABLE]<div class="table-container mb-3">{INGREDIENTSTABLE}</div>[/INGREDIENTSTABLE]
+
+        [CALORIES]<p class="has-text-grey is-size-7 mb-3">{CALORIES} kJ / {KCAL} kcal[CALORIESADD] ({CALORIESADD})[/CALORIESADD]</p>[/CALORIES]
+        [PREPARATION]<div class="recipe-preparation mb-3">{PREPARATION}</div>[/PREPARATION]
+
+        <div class="is-flex is-flex-wrap-wrap is-gap-3 is-align-items-center">
+            [TIME]<span class="tag has-background-light has-text-dark is-bordered">{TIME} @@min@@[TIMEADD], {TIMEADD}[/TIMEADD]</span>[/TIME]
+            [SEVERITY]<span class="tag has-background-warning has-text-dark">@@Difficulty@@: {SEVERITY}</span>[/SEVERITY]
+            [CAT]<span class="tag has-background-primary has-text-white">{CAT}</span>[/CAT]
+        </div>
+    </div>
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

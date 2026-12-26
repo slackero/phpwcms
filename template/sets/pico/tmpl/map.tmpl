@@ -1,0 +1,28 @@
+<p><strong>location point setting</strong><br>
+INT border, INT width, INT height, HEX background color, HEX fill color
+(no spaces please)</p>
+<p>
+<!--VAR_START//-->1,9,9,FFFFFF,FF4000<!--VAR_END//-->
+</p>
+
+<p><strong>content formatting</strong><br>
+[TEXT]{TEXT}[/TEXT], [MAP]{MAP}[/MAP], [LOCATION]{LOCATION}[/LOCATION]</p>
+<p>
+<!--CONTENT_START//-->
+[MAP]<div>{MAP}</div>[/MAP]
+[TEXT]<p class="articleText">{TEXT}</p>[/TEXT]
+[LOCATION]{LOCATION}[/LOCATION]
+<!--CONTENT_END//-->
+
+<p><strong>content formatting</strong><br>
+{TITLE}, [ZIP]{ZIP}[/ZIP], [CITY]{CITY}[/CITY], [ENTRY]{ENTRY}[/ENTRY]</p>
+<p>
+<!--LOCATION_START//-->
+<div>
+    <div>
+        [TITLE]<h3>{TITLE}</h3>[/TITLE]
+        <p>[ZIP]<strong>{ZIP}</strong> [/ZIP][CITY]<strong>{CITY}</strong>[/CITY]</p>
+        [ENTRY]<p>{ENTRY}</p>[/ENTRY]
+    </div>
+</div>
+<!--LOCATION_END//-->

@@ -58,21 +58,23 @@ Type-specific notes verifiable in code:
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_choice_markup()`)
 
-Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`). The shipped `bootstrap-5` set defines both the plain and `_bs` checkbox/radio keys with `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`, so plain and `B3`–`B5` fields render Bootstrap markup there.
+Default markup depends on the `M/R` mode: plain fields use `form-checkbox`/`form-radiobutton` wrappers and `checkbox-inline`/`radio-inline` labels; `B3`–`B5` use Bootstrap `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`. Override classes or add attributes per template in `$template_default['settings']['form_field_markup']` (`include/config/conf.template_default.inc.php`). The shipped `bootstrap-5` set defines both the plain and `_bs` checkbox/radio keys with `form-check`, `form-check-inline`, `form-check-input` and `form-check-label`, so plain and `B3`–`B5` fields render Bootstrap markup there. `bootstrap-6` uses `form-field` with `check`/`radio` inputs, `uikit` uses `uk-form-controls` with `uk-checkbox`/`uk-radio`, `bulma` uses `field`, `pico` styles semantic inputs, `plain` clears framework classes and `tailwind` supplies utility classes.
 
 | Key | Meaning | Plain default | Bootstrap default |
 | --- | ------- | ------------- | ----------------- |
 | `wrapper` | wrapper `class` | `form-checkbox` / `form-radiobutton` | `form-check` |
-| `wrapper_inline` | added when the field renders inline | — | `form-check-inline` |
+| `wrapper_inline` | added when inline (or replaces `wrapper` if `wrapper_inline_replace` is `true`) | — | `form-check-inline` |
+| `wrapper_inline_replace` | boolean; when `true`, `wrapper_inline` replaces `wrapper` instead of appending | `false` | `false` |
 | `input` | input `class` | — | `form-check-input` |
 | `input_attributes` | extra input attributes, inserted verbatim | — | — |
 | `label` | label `class` | — | `form-check-label` |
-| `label_inline` | label `class` when inline | `checkbox-inline` / `radio-inline` | — |
+| `label_inline` | label `class` when inline; falls back to `label` when empty | `checkbox-inline` / `radio-inline` | — |
 | `label_attributes` | extra label attributes, inserted verbatim | — | — |
+| `label_position` | `'wrap'` (input inside `<label>`) or `'after'` (input and `<label>` as siblings) | `'wrap'` | `'after'` (`B4`/`B5`), `'wrap'` (`B3`) |
 
 Use the keys `checkbox`, `radio` for plain markup and `checkbox_bs`, `radio_bs` for `B3`–`B5`. Class values are HTML-escaped; `input_attributes` and `label_attributes` are inserted verbatim, so they must come from template configuration only — never from request or database input.
 
-Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` uses a plain `<div>` with the field `class` as wrapper (the `wrapper` key does not apply); its input and label follow the plain `checkbox` keys.
+Limits: these settings apply template-wide, not per field. A field's `class` value is appended to the wrapper class (`form-check … your-class`); there are no per-field input, label or attribute overrides. `checkboxcopy` always renders a single input using the configured `checkbox` wrapper, input and label keys (not grouped as `<fieldset>`). Newsletter fields in `cnt23` reuse the `checkbox` / `checkbox_bs` keys, and `cnt12` newsletter subscriptions read `checkbox` (`wrapper`, `input`, `label`, `label_position`) plus `$template_default['classes']['newsletter-align-left']`, `newsletter-align-center` and `newsletter-align-right`.
 
 Example Bootstrap switch in `B4` mode — applies to every `checkbox` field with `M/R = B4`:
 
@@ -87,19 +89,27 @@ $template_default['settings']['form_field_markup']['checkbox_bs'] = array(
 
 > Source: `include/inc_front/content/cnt_functions/cnt23.func.inc.php` (`get_form_element_markup()`)
 
-Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. A field's own `class` value **replaces** the configured/built-in class; configured attributes are appended either way.
+Default and extra attributes for the remaining elements are set per type with `class` and `attributes` keys in `$template_default['settings']['form_field_markup']`. An explicit field `class` value **replaces** the configured default class, while validation error classes are always appended without stripping default control classes; configured attributes are appended either way.
 
 | Type key | Elements | Built-in default `class` |
 | -------- | -------- | ------------------------ |
 | `input` | text, email, tel, url, number, date, time, password, range, special, captcha, mathspam | — |
 | `textarea` | textarea | — |
-| `select` | select, selectemail, country | `form-control form-select` |
-| `list` | list (single or multiple select) | `form-select` |
+| `select` | select, selectemail, country | — |
+| `list` | list (single or multiple select) | — |
 | `upload` | upload | — |
-| `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class`) |
+| `submit` | submit button, submit image | — (plus the internal `phpwcms-recaptcha-class` when reCAPTCHA is active) |
 | `reset` | reset button, reset image | — |
+| `field_label` | `<label>`, `<legend>`, or non-labelable `<span>` | `form-label` |
+| `field_wrapper` | field container `<div>`/`<fieldset>` in DIV layout (`labelpos = 3`) | `form-field` |
+| `field_error` | inline field error and top error summary box (plus `cnt12` error text) | `form-error` |
+| `field_success` | double-opt-in success message wrapper | `form-success` |
+| `field_group` | spacing class added to field containers (`labelpos = 3` and `cnt12`) | — |
+| `form` | extra `<form>` `attributes` (no default `data-bs-toggle` or `role`) | — |
 
-For `list`, a field class now replaces the built-in `form-select`; earlier the element carried both class attributes. The shipped `bootstrap-5` set configures `input`, `textarea` and `upload` as `form-control`, `select` as `form-control form-select`, `list` as `form-select`, `submit` as `btn btn-primary`, and `reset` as `btn btn-secondary`.
+In `labelpos` 0/1/3, field-level errors render inline (`<div id="<name>-error">` linked via `aria-describedby`), while the top summary block shows only errors not attached to a rendered field (e.g. spam or `checktofrom` errors). Table layouts (`labelpos = 0` / `1`) use `form-label-cell` and `form-field-cell` on `<td>` elements so framework `.form-field` rules do not disrupt table layout. Multi-choice groups (`checkbox`, `radio`, `newsletter`) render `<fieldset><legend>` in DIV mode, and non-labelable types use `<span>` instead of a dangling `<label for>`.
+
+The shipped `bootstrap-5` set configures `input`, `textarea` and `upload` as `form-control`, `select` as `form-control form-select`, `list` as `form-select`, `submit` as `btn btn-primary`, and `reset` as `btn btn-secondary`; `bootstrap-6` maps controls to `form-control`, submit to `btn btn-solid theme-primary` and reset to `btn btn-outline theme-secondary`; `uikit` uses `uk-input`/`uk-textarea`/`uk-select` and `uk-button` classes; `bulma` uses `input`/`textarea` and `button` classes (clearing `select`/`list` so the native dropdown arrow remains visible); `pico` styles native controls semantically; `tailwind` uses utility classes and `plain` leaves classes empty for its stylesheet.
 
 Class values are HTML-escaped. The `attributes` string is inserted verbatim (needed for `role="switch"`, `data-*`) and must come from template configuration only. Non-scalar config values are ignored.
 
@@ -141,7 +151,7 @@ The default form settings (`subject`, `label_wrap` = `|:`, `error_class` = `erro
 
 ### Label position
 
-Four modes selected in the fields tab; `0` = table rows label/field, `1` = table rows field only (label above), `3` = DIV-based modern markup, `2` = your custom template. Required fields get the required mark appended to the label and a `required` class; each row gets `form-type-<type>` and optional `ftc-<class>`. The form element carries `id="phpwcmsForm<CP id>"`, `data-bs-toggle="validator"`, `novalidate` when set, `enctype="multipart/form-data"` with an upload field, a hidden `cpID<CP id>` identity field, all hidden fields and the form tracking token; `anchor_off`/`anchor_name` control the form anchor.
+Four modes selected in the fields tab; `0` = table rows label/field, `1` = table rows field only (label above), `3` = DIV-based modern markup, `2` = your custom template. Required fields get the required mark appended to the label and a `required` class; each row gets `form-type-<type>` and every whitespace-separated field class token prefixed with `ftc-` and HTML-escaped. The form element carries `id="phpwcmsForm<CP id>"`, any extra attributes from `$template_default['settings']['form_field_markup']['form']['attributes']` (none by default — no hard-coded `data-bs-toggle="validator"` or `role="form"`), `novalidate` when set, `enctype="multipart/form-data"` with an upload field, a hidden `cpID<CP id>` identity field, all hidden fields and the form tracking token; `anchor_off`/`anchor_name` control the form anchor.
 
 ### Custom HTML tags
 

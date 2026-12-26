@@ -1,0 +1,5 @@
+/* Rebuild: npx @tailwindcss/cli -i css/source.css -o vendor/tailwind/tailwind.css --minify */
+@import "tailwindcss" source(none);
+@source "../tmpl";
+@source "../template_default.php";
+@source "./set.css";

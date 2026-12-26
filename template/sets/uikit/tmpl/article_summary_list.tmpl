@@ -1,0 +1,36 @@
+[SPACE]<!-- Space -->[/SPACE]
+<div class="uk-card uk-card-default ui-border-0 uk-box-shadow-small uk-margin-medium-bottom article-list-entry[CLASS] {CLASS}[/CLASS]">
+    [IMAGE]
+    <div class="uk-card-media-top uk-overflow-hidden list-image">
+        [ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="uk-display-block">[/ARTICLELINK]
+            {IMAGE}
+        [ARTICLELINK]</a>[/ARTICLELINK]
+        [CAPTION_SUPPRESS_ELSE][CAPTION]
+            <p class="list-image-caption uk-text-muted uk-text-small uk-padding-small-left uk-padding-small-right uk-padding-small-top uk-margin-remove-bottom">
+                {CAPTION}
+                [COPYRIGHT]<span class="copyright">{COPYRIGHT}</span>[/COPYRIGHT]
+            </p>
+        [/CAPTION][/CAPTION_SUPPRESS_ELSE]
+    </div>
+    [/IMAGE]
+    <div class="uk-card-body uk-flex uk-flex-column">
+        [TITLE]<h3 class="uk-card-title uk-margin-small-bottom">[ARTICLELINK]<a href="{ARTICLELINK}"{TARGET} class="uk-link-reset uk-text-emphasis">[/ARTICLELINK]{TITLE}[ARTICLELINK]</a>[/ARTICLELINK]</h3>[/TITLE]
+        [SUB]<h4 class="uk-text-meta uk-text-muted uk-margin-bottom">{SUB}</h4>[/SUB]
+        [SUMMARY]
+        <div class="article-list-summary uk-margin-bottom">
+            <small class="uk-text-muted uk-display-block uk-margin-small-bottom">{DATE:j. F Y lang=EN}</small>
+            {SUMMARY}
+        </div>
+        [/SUMMARY]
+        [SYSTEM]
+        <div class="article-list-system uk-margin-bottom">
+            {SYSTEM}
+        </div>
+        [/SYSTEM]
+        [MORE]
+        <p class="article-list-more uk-margin-auto-top uk-padding-small-top uk-margin-remove-bottom">
+            <a href="{ARTICLELINK}"{TARGET} class="uk-button uk-button-default uk-button-small">{MORE} &raquo;</a>
+        </p>
+        [/MORE]
+    </div>
+</div>

@@ -1,0 +1,204 @@
+<!--LOGIN_SETTINGS_START//-->
+; this is formatted like WIN.INI
+; please: do not use comments for value lines
+date_format		= "%d.%m.%Y"
+set_locale		= "en"
+cookie_expire	= 7776000
+<!--LOGIN_SETTINGS_END//-->
+
+<!--LOGIN_FORM_START//-->
+<div class="felogin-card">
+    <div>
+        [ERROR]
+        <div role="alert">
+            <div>@@Login and/or password not valid.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4>@@Please login@@</h4>
+        <p>@@Fill in your account data to access protected areas.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div>
+                <label for="feLogin">@@Login or Email@@</label>
+                <div>
+                    <span></span>
+                    <input type="text" name="feLogin" id="feLogin" value="{LOGIN}" autocomplete="username" required>
+                </div>
+            </div>
+            <div>
+                <label for="fePassword">@@Password@@</label>
+                <div>
+                    <span></span>
+                    <input type="password" name="fePassword" id="fePassword" value="{PASSWORD}" autocomplete="current-password" required>
+                </div>
+            </div>
+            <div>
+                <input type="checkbox" name="feRemember" id="feRemember" value="1"{REMEMBER}>
+                <label for="feRemember">
+                    @@Remember login on this computer@@
+                </label>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit">
+                @@Login@@
+            </button>
+        </form>
+
+        <div>
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{REMINDER_FORM}">@@Forgot password?@@</a>
+        </div>
+    </div>
+</div>
+<!--LOGIN_FORM_END//-->
+
+<!--LOGIN_IS_START//-->
+<div class="felogin-card">
+    <div>
+        <h4>@@Nice to see you again@@</h4>
+        <p>@@You are logged in as@@ <strong>{LOGIN}</strong></p>
+
+        [MANAGE_PROFILE]
+        <p><a href="{MANAGE_PROFILE}">@@Edit user profile@@</a></p>
+        [/MANAGE_PROFILE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <button type="submit" name="feLogout" id="feLogout">
+                @@Logout@@
+            </button>
+        </form>
+    </div>
+</div>
+<!--LOGIN_IS_END//-->
+
+<!--PROFILE_REGISTER_START//-->
+<div>
+    <div>
+        <h3>@@Register account@@</h3>
+        {FE_USER_REGISTER}
+        <div>
+            <a href="{LOGIN_URL}">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--PROFILE_REGISTER_END//-->
+
+<!--PROFILE_MANAGE_START//-->
+<div>
+    <div>
+        <h3>@@Manage account@@</h3>
+        {FE_USER_MANAGE}
+        <div>
+            <a href="{LOGIN_URL}">@@Back to profile@@</a>
+            <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+                <button type="submit" name="feLogout" id="feLogout">
+                    @@Logout@@
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!--PROFILE_MANAGE_END//-->
+
+<!--REMINDER_FORM_START//-->
+<div class="felogin-card">
+    <div>
+        [ERROR]
+        <div role="alert">
+            <div>@@Please check your input. It has to be valid email or login.@@</div>
+        </div>
+        [/ERROR]
+        [ERROR_ELSE]
+        <h4>@@Password Reminder@@</h4>
+        <p>@@Fill in your login or email to receive a password reset link.@@</p>
+        [/ERROR_ELSE]
+
+        <form action="{FORM_TARGET}" method="post" name="feLoginForm" id="feLoginForm">
+            <div>
+                <label for="feReminder">@@Login or Email@@</label>
+                <div>
+                    <span></span>
+                    <input type="text" name="feReminder" id="feReminder" value="{REMINDER}" required>
+                    <input type="hidden" name="feReminderLoginKnown" value="0">
+                </div>
+            </div>
+            <button type="submit" name="feSubmit" id="feSubmit">
+                @@Send reminder@@
+            </button>
+        </form>
+
+        <div>
+            [REGISTER_PROFILE]<a href="{REGISTER_PROFILE}">@@Register@@</a>[/REGISTER_PROFILE]
+            <a href="{LOGIN_URL}">@@Back to login@@</a>
+        </div>
+    </div>
+</div>
+<!--REMINDER_FORM_END//-->
+
+<!--REMINDER_SUCCESS_START//-->
+<div class="felogin-card">
+    <div>
+        <div></div>
+        <h4>@@Reminder sent@@</h4>
+        <p>@@Your request was successful. We have sent a reminder message to your email address.@@</p>
+        <a href="{LOGIN_URL}">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_SUCCESS_END//-->
+
+<!--REMINDER_RESET_START//-->
+<div class="felogin-card">
+    <div>
+        <h4>@@Choose a new password@@</h4>
+        {RESET_ERROR}
+        <form action="{FORM_TARGET}" method="post">
+            <input type="hidden" name="feResetToken" value="{RESET_TOKEN}" />
+            <div>
+                <label for="feResetPassword">@@New password@@</label>
+                <input type="password" id="feResetPassword" name="feResetPassword" required="required" autocomplete="new-password" />
+            </div>
+            <div>
+                <label for="feResetPassword2">@@Repeat password@@</label>
+                <input type="password" id="feResetPassword2" name="feResetPassword2" required="required" autocomplete="new-password" />
+            </div>
+            <button type="submit">@@Reset password@@</button>
+        </form>
+    </div>
+</div>
+<!--REMINDER_RESET_END//-->
+
+<!--REMINDER_RESET_SUCCESS_START//-->
+<div class="felogin-card">
+    <div>
+        <div></div>
+        <h4>@@Password changed@@</h4>
+        <p>@@Your password has been changed. You can log in now.@@</p>
+        <a href="{LOGIN_URL}">@@Back to login@@</a>
+    </div>
+</div>
+<!--REMINDER_RESET_SUCCESS_END//-->
+
+<!--REMINDER_EMAIL_START//-->
+[SUBJECT]
+@@Your account reminder@@
+[/SUBJECT]
+
+[LOGIN_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Your login:@@ {LOGIN}
+
+{LOGIN_URL}
+[/LOGIN_EMAIL]
+
+[PASSWORD_EMAIL]
+@@You have requested this reminder email.@@
+
+@@Open this link to choose a new password. The link is valid for one hour and can be used once:@@
+
+{RESET_URL}
+
+@@If you did not request this, ignore this message. Your password is unchanged.@@
+[/PASSWORD_EMAIL]
+<!--REMINDER_EMAIL_END//-->
