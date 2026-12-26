@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.13] - 2026-12-26
 
 ### Added
 - **Additional template sets:** `plain` (framework-free semantic templates with a small baseline stylesheet), `bootstrap-6` (Bootstrap 6.0 alpha.2 assets, v6 component templates, Bootstrap Icons, and classic global bundle wrapper), `tailwind` (Tailwind CSS 4 utility templates with compiled `vendor/tailwind/tailwind.css`), `uikit` (UIkit 3 CSS/JS, icons and component templates), `bulma` (Bulma 1.0 CSS and templates) and `pico` (Pico CSS 2 semantic templates). `bootstrap-5` remains the default set; `bootstrap-6` is preview while upstream remains alpha. Covered by `tests/core/test-template-set-frameworks.php`.
@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Fresh install index page seeding:** setup now quotes the `NO_AUTO_VALUE_ON_ZERO` `sql_mode` value and aborts the import on failure, so the seeded Home category is stored as `acat_id=0` instead of `acat_id=1`. Revision `r568` removes the empty duplicate Home row left by 2.0.0-beta.12 fresh installs; rows with articles or child categories are left untouched. `tests/update/test-r568.php` covers the cleanup.
 - **News sort date handling:** restored the `cnt_sort_date`/`cnt_sort_time` template data keys, read the `calendar_sort_date`/`calendar_sort_time` POST fields, and stopped storing a negative timestamp for an empty sort date.
 - **SimplePie PHP 8.5 deprecations:** local vendor backport of upstream commits `48788f4ca7` (#949) and `51a716faca` (#979) removes the "Using null as an array offset" deprecation for scheme-less IRIs in `include/vendor/simplepie/simplepie/src/IRI.php`; re-apply after `composer update` until a SimplePie release ships both fixes. Covered by `tests/core/test-simplepie-iri-php85.php`.
+- **Charset helper:** `phpwcms_remove_accents()` keeps the original string when `Normalizer::normalize()` returns `false`, matching the `voku/portable-utf8` 7.2.3 `UTF8::to_utf8()` template contract.
 
 ## [2.0.0-beta.12] - 2026-12-24
 
