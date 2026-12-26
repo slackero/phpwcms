@@ -93,6 +93,11 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://github.com/twbs/bootstrap/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
+        <a href="https://bulma.io/" target="_blank" rel="noopener noreferrer"><strong>Bulma</strong></a>,
+        Copyright &copy; Jeremy Thomas,
+        <a href="https://github.com/jgthms/bulma/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </li>
+    <li>
         <a href="https://ckeditor.com" target="_blank" rel="noopener noreferrer"><strong>CKEditor</strong></a>,
         Copyright &copy; CKSource Holding sp. z o.o.,
         <a href="https://ckeditor.com/legal/ckeditor-oss-license/" target="_blank" rel="noopener noreferrer">GPL / LGPL / MPL</a>
@@ -212,6 +217,11 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://github.com/PHPOffice/PhpSpreadsheet/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
+        <a href="https://picocss.com/" target="_blank" rel="noopener noreferrer"><strong>Pico CSS</strong></a>,
+        Copyright &copy; Pico,
+        <a href="https://github.com/picocss/pico/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </li>
+    <li>
         <a href="https://github.com/voku/portable-utf8" target="_blank" rel="noopener noreferrer"><strong>Portable UTF-8</strong></a>,
         Copyright &copy; Lars M&ouml;lleken,
         <a href="https://github.com/voku/portable-utf8/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License / Apache-2.0</a>
@@ -262,6 +272,11 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://github.com/symfony/polyfill/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
+        <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer"><strong>Tailwind CSS</strong></a>,
+        Copyright &copy; Tailwind Labs, Inc.,
+        <a href="https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </li>
+    <li>
         <a href="https://github.com/textile/php-textile" target="_blank" rel="noopener noreferrer"><strong>Textile Parser</strong></a>,
         Copyright &copy; Netcarver, Dean Allen,
         <a href="https://github.com/textile/php-textile/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">BSD 3-Clause License</a>
@@ -275,6 +290,11 @@ if (!defined('PHPWCMS_ROOT')) {
         <a href="https://tom-select.js.org/" target="_blank" rel="noopener noreferrer"><strong>Tom Select</strong></a>,
         Copyright &copy; Brian Reavis / Orchid Software,
         <a href="https://github.com/tom-select/tom-select/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
+    </li>
+    <li>
+        <a href="https://getuikit.com/" target="_blank" rel="noopener noreferrer"><strong>UIkit</strong></a>,
+        Copyright &copy; YOOtheme GmbH,
+        <a href="https://github.com/uikit/uikit/blob/develop/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT License</a>
     </li>
     <li>
         <a href="https://github.com/flack/UniversalFeedCreator" target="_blank" rel="noopener noreferrer"><strong>UniversalFeedCreator</strong></a>,

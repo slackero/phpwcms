@@ -369,6 +369,8 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Ace Editor](https://ace.c9.io/)**: High-performance in-browser code and template editor (BSD-3-Clause).
 * **[Bootstrap 5](https://getbootstrap.com/)**: Responsive HTML/CSS backend and template component framework (MIT).
 * **[Bootstrap Icons](https://icons.getbootstrap.com/)**: SVG icon set used by the backend and default templates (MIT).
+* **[Bootstrap 6](https://getbootstrap.com/)**: Bootstrap 6.0 alpha.2 CSS/JS bundled for the preview `bootstrap-6` template set (MIT).
+* **[Bulma](https://bulma.io/)**: CSS framework bundled for the `bulma` template set (MIT).
 * **[CKEditor](https://ckeditor.com/)**: Legacy WYSIWYG rich text editor (GPL / LGPL / MPL; shipped 4.22.1 carries the independent in-house CVE-2024-24815 CDATA parser backport).
 * **[CookieConsent](https://cookieconsent.orestbida.com/)**: Modern cookie consent banner engine (MIT).
 * **[Day.js](https://day.js.org/)**: Fast 2kB alternative to Moment.js with internationalized date handling (MIT).
@@ -379,12 +381,15 @@ Many thanks to **[JetBrains](https://www.jetbrains.com/)** for supporting **phpw
 * **[Font Awesome Free](https://fontawesome.com)**: Comprehensive vector icon library (CC BY 4.0 / SIL OFL 1.1 / MIT).
 * **[GLightbox](https://biati-digital.github.io/glightbox/)**: Pure JavaScript responsive image and media lightbox (MIT).
 * **[jQuery](https://jquery.com/)**: Core JavaScript library (MIT).
+* **[Pico CSS](https://picocss.com/)**: Minimal semantic CSS framework bundled for the `pico` template set (MIT).
 * **[SimpleGMaps](https://github.com/SubZane/simplegmaps)**: Google Maps integration (MIT).
 * **[SortableJS](https://sortablejs.github.io/Sortable/)**: Reorderable drag-and-drop lists (MIT).
 * **[Splide](https://splidejs.com/)**: Accessible, lightweight slider and carousel (MIT).
 * **[SWFObject](https://github.com/swfobject/swfobject)**: Flash embedding helper kept for legacy content parts (MIT).
+* **[Tailwind CSS](https://tailwindcss.com/)**: Utility-first CSS framework with compiled stylesheet bundled for the `tailwind` template set (MIT).
 * **[TinyMCE](https://www.tiny.cloud/)**: Default rich-text WYSIWYG editor (MIT).
 * **[Tom Select](https://tom-select.js.org/)**: Versatile select UI control with autocomplete (Apache-2.0).
+* **[UIkit](https://getuikit.com/)**: Lightweight front-end framework (CSS, JS, icons) bundled for the `uikit` template set (MIT).
 * **[Video.js](https://videojs.com/)**: HTML5 web video player framework (Apache-2.0).
 
 Extensions and third-party libraries are copyright of their respective owners. Complete licensing details can also be inspected directly in the backend under **About** (`phpwcms.php?do=about`).
