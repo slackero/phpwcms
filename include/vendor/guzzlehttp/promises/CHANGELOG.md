@@ -1,6 +1,20 @@
 # CHANGELOG
 
 
+## 3.2.1 - 2026-12-25
+
+### Fixed
+
+- Fixed quadratic memory use of chains of pending promises
+- Fixed `EachPromise` skipping an item when its concurrency limit drops
+- Fixed `EachPromise` throwing when settled while its iterator advances
+- Fixed quadratic memory use when cancelling chains of promises
+- Fixed `Utils::some()` returning winners in key order
+- Fixed `Utils::some()` losing winners when keys repeat
+- Fixed `Utils::some()` rejecting when the count is zero
+- Fixed `Coroutine::cancel()` cancelling its current promise twice
+
+
 ## 3.2.0 - 2026-11-21
 
 ### Changed

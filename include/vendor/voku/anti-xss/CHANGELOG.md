@@ -1,5 +1,28 @@
 # Changelog
 
+### 4.2.4 (2026-12-25)
+
+- fix: "addNeverAllowedRegex()" also takes a list, e.g. `['foo123']`: a match is replaced with the replacement from "setReplacement()", also if that is set later. Before, every "0" in the text was replaced instead (#260, #265)
+- fix: "addNeverAllowedRegex()" can change the replacement of a regex that was already added or is a default one, e.g. `['<!--' => '[comment]']`: before, the new replacement was ignored (#260). "setReplacement()" keeps it, too (#264)
+- fix: "removeNeverAllowedOnEventsAfterwards()" (#261), "removeEvilHtmlTags()" (#262) and "removeEvilAttributes()" (#264) find a name in any case, e.g. "onabort" for "onAbort" or "STYLE" for "style": before, such a call did nothing. So check your calls: if the case was different until now, the event handler, tag or attribute is allowed after the update
+- fix: "removeNeverAllowedCallStrings()", "removeNeverAllowedStrAfterwards()", "addDoNotCloseHtmlTags()" and "removeDoNotCloseHtmlTags()" find a name in any case, too, and `addEvilAttributes(['SRCDOC'])` uses the same checks as "srcdoc". So `<B` is also kept after `addDoNotCloseHtmlTags(['b'])` (#266)
+- fix: "addDoNotCloseHtmlTags()" works for names with a digit, a "-", "_" or ".", e.g. "h1" or "my-tag" (#266)
+- fix: "addNeverAllowedCallStrings()" works for names like "web+foo": before, the string was used as a regex, so that "web+foo:" was never found (#266)
+- fix: "addNaughtyJavascriptPatterns()" works for a regex, e.g. `['\$\.ajax']` for "$.ajax(...)", also if it has groups: before, "eval(1)" lost its "1" then (#266). An entry that is no valid regex, e.g. "$(" or "foo[]", is used as text: before, a string with it was encoded completely, with PHP warnings (#268)
+- fix: more than one regex with a back reference (e.g. "\1") or a named group can be used in "addNeverAllowedRegex()": before, such a regex was never found or everything was encoded (#266)
+- fix: "setReplacement()" works for strings like "US$1", "\0" or "404": before, a part of the removed string was inserted again or the char in front of it was lost (#266)
+- fix: no PHP warnings for names with less than three chars in "addNeverAllowedOnEventsAfterwards()" (#266)
+
+### 4.2.3 (2026-12-24)
+
+- fix: harmless attributes without quotes or without a value are kept in "a", "img", "audio", "video" and "source" tags (e.g. `<img src=a.png width=96>` or `<a href="/a.pdf" download>`): before, only the quoted attributes were kept and the input was reported as XSS. All attributes of the tag have to be harmless, and "id" and "name" still need quotes
+- fix: a tag with only harmless attributes is not changed anymore because of a space before the ">" or a repeated attribute (e.g. `<a href="/x" >`), and it is not reported as XSS
+- fix: a "data:" address in the "href" / "src" of these tags is also removed if some of its chars are encoded, or if a quoted value in front of it contains a ">" (images like "data:image/png;base64,..." in the "src" are still kept)
+- fix: attributes from "addEvilAttributes()" are also removed if they have no value, from every tag (e.g. `<p download>`)
+- fix: the "href" / "src" of these tags is also checked in a new line, directly behind another attribute, with whitespace in front of the "=" and behind a similar name (e.g. "data-href")
+- fix: text in "data-href" / "data-src" is not taken for a link anymore, e.g. `<a data-href="window.foo" href="/x">` is kept
+- tests: add the html from the test suites of three other sanitizers (OWASP Java HTML Sanitizer, OWASP AntiSamy and HtmlSanitizer for .NET), also as a browser test
+
 ### 4.2.2 (2026-12-23)
 
 - fix: "setStripe4byteChars(true)" removes the 4-byte chars (e.g. emojis) from every returned string: before, they were kept if no XSS was found, because the original string was returned (this option is disabled by default)

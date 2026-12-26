@@ -453,8 +453,6 @@ final class ASCII
      * @psalm-pure
      *
      * @return ($asOrigReplaceArray is true ? array{orig: list<string>, replace: list<string>} : array<string, string>)
-     *
-     * @phpstan-param ASCII::*_LANGUAGE_CODE $language
      */
     public static function charsArrayWithOneLanguage(
         string $language = self::ENGLISH_LANGUAGE_CODE,
@@ -1066,8 +1064,6 @@ final class ASCII
      *
      * @return string
      *                <p>A string that contains only ASCII characters.</p>
-     *
-     * @phpstan-param ASCII::*_LANGUAGE_CODE $language
      */
     public static function to_ascii(
         string $str,
@@ -1092,13 +1088,29 @@ final class ASCII
 
         $languageName = $language;
         $language = self::get_language($language);
-        /** @phpstan-var ASCII::*_LANGUAGE_CODE $language - hack for phpstan */
 
         // "en_US" or "uk_UA", not "en", "de-AT" or "de_DE": only the language has a map, so the characters without a
         // mapping are transliterated as in a language without a map
         $isRegionOnly = $languageName !== $language
             &&
             !\in_array(\str_replace('-', '_', \strtolower($languageName)), [$language, $language . '_' . $language], true);
+
+        // Presentation forms of Arabic letters (U+FB50 - U+FEFC, e.g. in text from PDF files) are the same letters for a
+        // language map and its word rules. Without a map, ASCII::to_transliterate() has their values.
+        if (
+            \strpos($str, "\xEF") !== false
+            &&
+            \preg_match('/\xEF(?:\xAD[\x90-\xBF]|[\xAE-\xB7\xB9\xBA]|\xBB[\x80-\xBC])/', $str) === 1
+        ) {
+            self::prepareAsciiMaps();
+            if (isset(self::$ASCII_MAPS[$language])) {
+                static $ARABIC_FORMS = null;
+                if ($ARABIC_FORMS === null) {
+                    $ARABIC_FORMS = self::getData('ascii_arabic_forms');
+                }
+                $str = \strtr($str, $ARABIC_FORMS);
+            }
+        }
 
         // the input of the word rules (null: the rules did not run; else valid UTF-8): for the default language these are
         // the Greek rules, which can replace all its Greek letters (e.g. "μπ" at the end of a word), so the check for
@@ -1261,15 +1273,18 @@ final class ASCII
      * @param string $str               <p>The string input.</p>
      * @param bool   $use_transliterate [optional] <p>Use ASCII::to_transliterate() first (default), otherwise
      *                                  characters outside of ASCII are removed. Forbidden characters, e.g. "/", are
-     *                                  removed in both cases.</p>
+     *                                  removed in both cases, so that the result is one name and no path. ".." stays:
+     *                                  check it before you use the result in a path.</p>
      * @param string $fallback_char     [optional] <p>Replaces whitespace and, with $use_transliterate, characters
      *                                  that have no ASCII form. It is also allowed in the name, so do not use a
-     *                                  forbidden character such as "/". (default is "-")</p>
+     *                                  forbidden character such as "/". Two or more characters, e.g. "%20", are
+     *                                  used as a whole. (default is "-")</p>
      *
      * @psalm-pure
      *
      * @return string
-     *                <p>A string that contains only ASCII letters, digits, ".", "-" and $fallback_char.</p>
+     *                <p>A string that contains only ASCII letters, digits, ".", "-" and the characters of
+     *                $fallback_char.</p>
      */
     public static function to_filename(
         string $str,
@@ -1285,18 +1300,41 @@ final class ASCII
         }
 
         $modifier = '';
-        $replacement = $fallback_char;
+        $fallback_char_escaped = \preg_quote($fallback_char, '/');
         if (isset($fallback_char[1])) {
-            $replacement = \addcslashes($fallback_char, '\\$'); // "$1" is no back reference
             if (\preg_match('/[^\x00-\x7F]/u', $fallback_char) === 1 && !self::is_ascii($str)) {
                 // "/u", so that the character is allowed and not each of its bytes: this needs
                 // valid UTF-8 (an invalid $fallback_char does not match above)
                 $modifier = 'u';
                 $str = self::clean($str, false, false, false, false);
             }
-        }
 
-        $fallback_char_escaped = \preg_quote($fallback_char, '/');
+            if (\preg_match('/^.\z/su', $fallback_char) !== 1) {
+                // More than one character, e.g. "%20": only the whole text and its signs ("%") are separators.
+                // Its letters and digits ("2" and "0") can be part of the name, as in "report 2020".
+                $sign = '(?![\pL\pM\pN\s])[' . $fallback_char_escaped . ']';
+                $separator = '(?:' . $fallback_char_escaped . '|\s|' . $sign . ')';
+
+                return (string) \preg_replace(
+                    [
+                        // 1) remove un-needed chars
+                        '/[^' . $fallback_char_escaped . '.\\-a-zA-Z0-9\\s]/' . $modifier,
+                        // 2) remove separators at both ends ("(*SKIP)" checks each group only once: long names)
+                        '/\A' . $separator . '++|' . $separator . '++(*SKIP)\z/' . $modifier,
+                        // 3) convert each group of separators to one $fallback_char, but keep a group that has
+                        //    only signs, e.g. "_" in "my_file" with "__"
+                        '/(?<!' . $sign . ')(?:(?!' . $fallback_char_escaped . ')' . $sign . ')*+'
+                        . '(?:' . $fallback_char_escaped . '|\s)' . $separator . '*+/' . $modifier,
+                    ],
+                    [
+                        '',
+                        '',
+                        \addcslashes($fallback_char, '\\$'), // "$1" is no back reference
+                    ],
+                    $str
+                );
+            }
+        }
 
         $str = (string) \preg_replace(
             [
@@ -1306,8 +1344,8 @@ final class ASCII
             ],
             [
                 '',
-                $replacement,
-                $replacement,
+                $fallback_char,
+                $fallback_char,
             ],
             $str
         );
@@ -1338,8 +1376,6 @@ final class ASCII
      *
      * @return string
      *                <p>The URL-friendly slug.</p>
-     *
-     * @phpstan-param ASCII::*_LANGUAGE_CODE $language
      */
     public static function to_slugify(
         string $str,
@@ -1802,8 +1838,6 @@ final class ASCII
      * present in the input avoids feeding the full replacement table to strtr()
      * without introducing per-input cache growth.
      *
-     * @phpstan-param ASCII::*_LANGUAGE_CODE $language
-     *
      * @param bool|null $isValidUtf8      <p>out: false if a short string is not valid UTF-8 (then it is returned as it is)</p>
      * @param bool|null $isPrintableAscii <p>out: true if the output is known to be printable ASCII</p>
      *
@@ -2226,8 +2260,6 @@ final class ASCII
     }
 
     /**
-     * @phpstan-param ASCII::*_LANGUAGE_CODE $language
-     *
      * @return array<string, string>
      */
     private static function getAsciiLanguageReplacementMap(

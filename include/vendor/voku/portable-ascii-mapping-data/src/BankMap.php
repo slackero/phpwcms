@@ -30,6 +30,7 @@ final class BankMap
         'x016' => true,
         'x017' => true,
         'x018' => true,
+        'x01c' => true,
         'x01d' => true,
         'x01e' => true,
         'x01f' => true,

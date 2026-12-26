@@ -6,6 +6,35 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+## [2.11.5] - 2026-12-25
+
+### Changed
+- Text in a footnote whose first indented line has eight or more spaces is now a code block, as on GitHub; indent it by four spaces to keep it a paragraph (#1253)
+
+### Fixed
+- Fixed `<search>` not being recognized as the start of an HTML block in all the places CommonMark 0.31 allows it, and `<source>` still interrupting a paragraph; the tag list change announced in 2.5.3 had missed the regex used for parsing (#1252)
+- Fixed footnotes losing characters from the start of a line when their first indented line is indented by more than four spaces (#1253)
+
+## [2.11.4] - 2026-12-24
+
+### Changed
+- Footnote definitions whose labels differ only in letter case, such as `[^A]:` and `[^a]:`, now count as the same label, as on GitHub: only the first is used, and the others are left out of the output (#1248)
+
+### Fixed
+- Fixed footnote references not matching a definition in a different letter case, such as `[^Note]` and `[^note]:`, which left the reference as text and dropped the footnote; now they match, as on GitHub (#1248)
+
+## [2.11.3] - 2026-12-24
+
+### Changed
+- Text that starts with `[^label]:` and has no space after the colon is now a footnote definition, as on GitHub, which changes the output of some documents (#1247):
+  - `[text][^1]` with `[^1]:https://example.com` is now a footnote reference instead of a link, and likewise for images
+  - Text such as `[^abc]:def` at the start of a paragraph or list item is left out of the output if nothing references it; write `\[^abc]:def` to keep the text
+  - Lines that follow the definition can now be part of the footnote, by the same rules as after a definition with a space; for example, a link reference definition directly below it no longer defines a link
+
+### Fixed
+- Fixed inline links and images not being recognized when a tab separates the parts inside the parentheses, such as between the destination and the title (#1246)
+- Fixed footnote definitions without a space after the colon, such as `[^1]:text`, not being recognized; a single word or URL, as in `[^1]:https://example.com`, was missing from the output entirely (#1247)
+
 ## [2.11.2] - 2026-12-23
 
 ### Fixed
@@ -1041,7 +1070,10 @@ No changes were introduced since the previous release.
     - Alternative 1: Use `CommonMarkConverter` or `GithubFlavoredMarkdownConverter` if you don't need to customize the environment
     - Alternative 2: Instantiate a new `Environment` and add the necessary extensions yourself
 
-[unreleased]: https://github.com/thephpleague/commonmark/compare/2.11.2...HEAD
+[unreleased]: https://github.com/thephpleague/commonmark/compare/2.11.5...HEAD
+[2.11.5]: https://github.com/thephpleague/commonmark/compare/2.11.4...2.11.5
+[2.11.4]: https://github.com/thephpleague/commonmark/compare/2.11.3...2.11.4
+[2.11.3]: https://github.com/thephpleague/commonmark/compare/2.11.2...2.11.3
 [2.11.2]: https://github.com/thephpleague/commonmark/compare/2.11.1...2.11.2
 [2.11.1]: https://github.com/thephpleague/commonmark/compare/2.11.0...2.11.1
 [2.11.0]: https://github.com/thephpleague/commonmark/compare/2.10.16...2.11.0
