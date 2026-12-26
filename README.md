@@ -24,6 +24,7 @@ Created and lovingly maintained by [Oliver Georgi](https://www.phpwcms.org).
 ## Key Features 🌟
 
 * **Highly Flexible Framework**: Adaptive template system supporting standard web standards, semantic layouts, and designated block replacement tags (`{CONTENT}`, `{HEADER}`, `{NAV_LIST_UL}`).
+* **Template Sets & Page Layout Presets**: Self-contained framework template sets (`bootstrap-5`, `bootstrap-6`, `tailwind`, `uikit`, `bulma`, `pico`, `plain`) under `template/sets/`, each shipping fallback content-part templates, assets and setup-only page layout presets (full width, left sidebar, right sidebar) selectable during installation.
 * **Optional PDF Export**: Frontend `?print=2` / `[PRINT_PDF]` renders pages as PDF through the optional mPDF addon (`phpwcms-mpdf-addon.zip`, Composer, or setup wizard checkbox) with `enable_pdf = 1`; not bundled by default.
 * **Built-in System Updater**: One-click in-app self-update engine (**Admin -> System Update**) and standalone CLI/web updater (`setup/upgrade.php`) with automated database dumps, file backups, rollback capabilities, and optional Ed25519 verification of signed `.update-manifest` releases.
 * **Modern Administration UI**: Clean Bootstrap 5 backend with theme switching (Auto / Light / Dark modes), FontAwesome 7 icon set, accessible toggle switches, and centralized modal confirmations.
