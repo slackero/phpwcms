@@ -15,7 +15,7 @@ Replacement tags are `{NAME}` or `{NAME:parameter}` markers that the frontend re
 Everything the renderer produces ends up in one assembled string (`$content['all']` in `content.func.inc.php`), and the replacement cascade runs once over that string. Tags therefore work wherever you can write template text:
 
 - **Layout templates** — the page skeleton managed in the admin panel.
-- **Content part templates** — `template/inc_cntpart/**` and the defaults in `template/sets/legacy/tmpl/`.
+- **Content part templates** — `template/inc_cntpart/**`, active set `custom/cntpart/**` and defaults in `template/sets/<set>/tmpl/` with `template/sets/legacy/tmpl/` fallback.
 - **Admin header/footer code of a template** — the `HEADER` and `FOOTER` block fields stored in the template record.
 - **Custom blocks** — additional blocks a layout template defines.
 - **Structure level and article fields** — for example level keywords or a custom canonical value.

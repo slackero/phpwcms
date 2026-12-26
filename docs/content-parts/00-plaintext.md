@@ -13,7 +13,7 @@ A text block edited without a rich text editor: plain text in, formatted HTML ou
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/plaintext/`. Empty uses the shipped default. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/plaintext/` or active set `custom/cntpart/plaintext/`. Empty uses the active set fallback `template/sets/<set>/tmpl/plaintext.tmpl`, then the legacy set. |
 | Format | radio buttons | Plain text | Output format: "Plain text", MarkDown or Textile. Invalid values fall back to Plain text. |
 | Plain text | textarea, 12 rows | — | The text. Edits in a plain code editor (Ace) whose syntax mode follows the selected format: `text`, `markdown` or `textile`. Stored exactly as typed, without trimming. |
 
@@ -21,7 +21,7 @@ A text block edited without a rich text editor: plain text in, formatted HTML ou
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`, else `template/sets/legacy/tmpl/plaintext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl` or active set `custom/cntpart/plaintext/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/plaintext.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/plaintext.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]
@@ -29,7 +29,7 @@ Renderer order: selected file from `template/inc_cntpart/plaintext/<name>.tmpl`,
 [TEXT]<p>{TEXT}</p>[/TEXT]
 ```
 
-The shipped default `template/sets/legacy/tmpl/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
+The legacy set default `template/sets/legacy/tmpl/plaintext.tmpl` wraps title and subtitle in `h3`/`h4` and outputs the text unwrapped:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

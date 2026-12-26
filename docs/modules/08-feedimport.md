@@ -37,8 +37,8 @@ Available to usergroups with the feed import module enabled. URL: `phpwcms.php?d
 | Title | text | – | Feed name in the listing |
 | Feed URL | text | – | Validated as URL; reachable via HEAD request with HTTP 200 check |
 | Category | select | – | Structure level the imported articles land in |
-| Detail template | select | – | Article summary templates from `template/inc_cntpart/articlesummary/` |
-| List template | select | – | Article list templates from the same source |
+| Detail template | select | – | Article detail templates from `template/inc_cntpart/articlesummary/article/` and set-provided templates; default uses the active set fallback |
+| List template | select | – | Article list templates from `template/inc_cntpart/articlesummary/list/` and set-provided templates; default uses the active set fallback |
 | Image folder | select | – | File storage directory where enclosure images are stored |
 | Image URL replace | text | – | `search>replace` string pair applied to image URLs |
 | Enable custom update intervals | checkbox + select | 14400 (4 hours) | Interval for the next import, 60 seconds to 1 month |

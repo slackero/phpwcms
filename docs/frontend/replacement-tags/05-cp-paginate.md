@@ -21,13 +21,13 @@ Content part pagination turns one article into several pages: each content part 
 [CP_PAGINATE_MENU:menu parameters]
 ```
 
-Place them inside the article summary template (`template/sets/legacy/tmpl/article_summary.tmpl`, a custom `template/inc_cntpart/articlesummary/article/` template, or the paginate variant in `articlesummary/article/paginate/`). Guard them with the matching bracket sections, for example `[CP_PAGINATE_PREV]…{CP_PAGINATE_PREV}…[/CP_PAGINATE_PREV]`, so markup disappears when a direction does not exist.
+Place them inside the article summary template (active set fallback `article_summary.tmpl`, a custom `template/inc_cntpart/articlesummary/article/` or active set `custom/cntpart/articlesummary/article/` template, or the paginate variant in `articlesummary/article/paginate/`). Guard them with the matching bracket sections, for example `[CP_PAGINATE_PREV]…{CP_PAGINATE_PREV}…[/CP_PAGINATE_PREV]`, so markup disappears when a direction does not exist.
 
 ## How pages are collected
 
 For each content part the backend stores a paginate page number (`acontent_paginate_page`) and an optional title (`acontent_paginate_title`). Page `0` and page `1` are the same page; content parts without a pager belong to it. The renderer collects distinct pages only from content parts in the `CONTENT` block that are visible and within their live/kill window. The requested page arrives as the part after the first dash of `aid`, so `/index.php?aid=12-2` shows page 2 of article 12.
 
-While a page greater than 1 is shown, the article summary template falls back to the paginate variant when one exists — `template/inc_cntpart/articlesummary/article/paginate/<selected template>`, `template/sets/legacy/tmpl/article_summary_paginate.tmpl`, else a built in fallback with previous/next/number links.
+While a page greater than 1 is shown, the article summary template falls back to the paginate variant when one exists — `template/inc_cntpart/articlesummary/article/paginate/<selected template>`, the active set fallback `article_summary_paginate.tmpl`, the legacy set fallback, else a built-in fallback with previous/next/number links.
 
 ## Tags
 

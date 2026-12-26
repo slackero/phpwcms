@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/imagetext/`. Empty uses the shipped default. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/imagetext/` or active set `custom/cntpart/imagetext/`. Empty uses the active set fallback `template/sets/<set>/tmpl/imagetext.tmpl`, then the legacy set. |
 | Text | WYSIWYG / HTML | — | Main content. Edits with the configured rich text editor or source mode, per user preference. |
 | Image | file select + delete | none | Image from the file center via image browser. Stored as file ID. |
 | Position | icon group | 0 | One of 0–9: 0 top left, 1 top center, 2 top right, 3 bottom left, 4 bottom center, 5 bottom right, 6 float left, 7 float right, 8 column left, 9 column right. |
@@ -34,7 +34,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl`, else `template/sets/legacy/tmpl/imagetext.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/imagetext/<name>.tmpl` or active set `custom/cntpart/imagetext/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/imagetext.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/imagetext.tmpl`, else this built-in skeleton:
 
 ```html
 <div class="image-with-text">{IMAGETEXT}</div>

@@ -13,7 +13,7 @@ The rich text block edited in the WYSIWYG editor configured per backend user —
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/wysiwyg/`. Changing it reloads the dialog when template-bound field groups exist. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/wysiwyg/` or active set `custom/cntpart/wysiwyg/`. Empty uses the active set fallback `template/sets/<set>/tmpl/wysiwyg.tmpl`, then the legacy set. Changing it reloads the dialog when template-bound field groups exist. |
 | HTML text | WYSIWYG editor, 15 rows | — | Main content, edited with the user's configured editor, 400 px height. |
 | Custom fields | mixed | — | Optional. Each field renders from the definition in `$template_default['settings']['wysiwyg_custom_fields']` (`include/config/conf.template_default.inc.php`). Supported types: `str`, `textarea` (optionally with `render: 'wysiwyg'`), `option`, `select`, `int`, `float`, `bool`. Common definition keys: `legend`, `placeholder`, `default`, `class`, `hr`; textarea adds `rows`/`height`; `int`/`float` add `min`/`max`/`step`; `option`/`select` carry a `values` list where the `empty` key means "no value". A textarea with `render: 'wysiwyg'` gets the user's editor; other render modes stay plain. |
 
@@ -27,7 +27,7 @@ Field groups are defined in `include/config/conf.template_default.inc.php` under
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl`, else `template/sets/legacy/tmpl/wysiwyg.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/wysiwyg/<name>.tmpl` or active set `custom/cntpart/wysiwyg/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/wysiwyg.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/wysiwyg.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

@@ -13,7 +13,7 @@ A list of external links edited as plain text: one entry per line, each line a n
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/linklist/`. Empty uses the shipped default. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/linklist/` or active set `custom/cntpart/linklist/`. Empty uses the active set fallback `template/sets/<set>/tmpl/linklist.tmpl`, then the legacy set. |
 | Linklist | textarea, 20 rows | — | One entry per line: `name | link | title`. |
 
 ### Line syntax
@@ -34,7 +34,7 @@ https://www.phpwcms.org/
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl`, else `template/sets/legacy/tmpl/linklist.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/linklist/<name>.tmpl` or active set `custom/cntpart/linklist/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/linklist.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/linklist.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h4>{TITLE}</h4>[/TITLE]

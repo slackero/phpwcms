@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt18` via `include/inc_tmpl/con
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/` (`BS5.tmpl` shipped); empty falls back to `template/sets/legacy/tmpl/guestbook.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/guestbook/`; empty falls back through the active set (`bootstrap-5` and `legacy` both ship `guestbook.tmpl`). |
 | Listing | radio + number | All entries | `All entries` renders the complete list without navigation; `Page listing` activates pagination and needs a non-zero entries-per-page value. |
 | Sort order | checkbox | — | Descending (newest first, default) when off, ascending when on. |
 | Image upload | checkbox | off | Adds the file input; stores to `content/guestbook_<cid>/`, JPG/GIF/PNG only, size-limited. |

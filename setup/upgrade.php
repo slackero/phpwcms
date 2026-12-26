@@ -1910,6 +1910,47 @@ function upgrade_migrate_legacy_templates(string $docRoot, array $oldManifest, a
     return $migrated;
 }
 
+/**
+ * Remove obsolete opt-in Bootstrap 5 content part templates from inc_cntpart.
+ */
+function upgrade_remove_obsolete_bs5_templates(string $docRoot, string $stageRoot = ''): int {
+    $removed = 0;
+    $stageBase = rtrim($stageRoot, '/\\');
+    $rootBase = rtrim(str_replace('\\', '/', $docRoot), '/');
+    $obsolete = [
+        'BS5.tmpl' => true,
+        'BS5-Accordion.tmpl' => true,
+        'BS5-Cards.tmpl' => true,
+        'BS5-Carousel.tmpl' => true,
+        'BS5-Grid.tmpl' => true,
+        'BS5-Inline.tmpl' => true,
+        'BS5-ListGroup.tmpl' => true,
+        'BS5-Tabs.tmpl' => true,
+    ];
+    $patterns = [
+        $docRoot . '/template/inc_cntpart/*/BS5*.tmpl',
+        $docRoot . '/template/inc_cntpart/*/*/BS5*.tmpl',
+        $docRoot . '/template/inc_cntpart/*/*/*/BS5*.tmpl',
+    ];
+    foreach ($patterns as $pattern) {
+        foreach (glob($pattern) ?: [] as $file) {
+            if (!isset($obsolete[basename($file)])) {
+                continue;
+            }
+            $fileNorm = str_replace('\\', '/', $file);
+            $rel = substr($fileNorm, strlen($rootBase) + 1);
+            if ($stageBase !== '' && $rel !== '' && is_file($stageBase . '/' . $rel)) {
+                continue;
+            }
+            if (is_file($file) && @unlink($file)) {
+                $removed++;
+            }
+        }
+    }
+
+    return $removed;
+}
+
 function apply_release_zip(
     string $zipFile,
     string $docRoot,
@@ -2166,6 +2207,10 @@ function apply_release_zip(
         $migratedLegacyTemplates = upgrade_migrate_legacy_templates($docRoot, $oldManifest, $manifestVerified ? $manifest : [], $stageRoot);
         if ($migratedLegacyTemplates > 0) {
             $log("Preserved $migratedLegacyTemplates customized legacy template(s) in template/sets/legacy/custom/tmpl/.");
+        }
+        $removedBs5Templates = upgrade_remove_obsolete_bs5_templates($docRoot, $stageRoot);
+        if ($removedBs5Templates > 0) {
+            $log("Removed $removedBs5Templates obsolete BS5 content part template(s).");
         }
 
         // If package included a verified manifest, copy it to docroot for future updater runs

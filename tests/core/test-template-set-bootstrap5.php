@@ -101,6 +101,8 @@ $requiredTemplates = [
     'article_summary_paginate.tmpl',
     'bulletlist.tmpl',
     'code.tmpl',
+    'faq.tmpl',
+    'felogin.tmpl',
     'filelist.tmpl',
     'filelist_inline.tmpl',
     'flashplayer.tmpl',
@@ -114,9 +116,11 @@ $requiredTemplates = [
     'list.images.tmpl',
     'list.imagespecial.tmpl',
     'list.teaser.tmpl',
+    'map.tmpl',
     'multimedia.tmpl',
     'news.tmpl',
     'plaintext.tmpl',
+    'recipe.tmpl',
     'reference.tmpl',
     'rssfeed.tmpl',
     'search.tmpl',
@@ -124,6 +128,12 @@ $requiredTemplates = [
     'teaser.tmpl',
     'wysiwyg.tmpl',
 ];
+$bs5SelectableFiles = array_merge(
+    glob($root . '/template/inc_cntpart/*/BS5*') ?: [],
+    glob($root . '/template/inc_cntpart/*/*/BS5*') ?: [],
+    glob($root . '/template/inc_cntpart/*/*/*/BS5*') ?: []
+);
+check($bs5SelectableFiles === [], 'no BS5 selectable templates remain in inc_cntpart');
 $forbidden = ['data-slide=', 'class="indicators"', 'class="controls"', '<table', 'style="', 'data-toggle=', 'img-responsive', 'class="caret"'];
 foreach ($requiredTemplates as $templateName) {
     $templateFile = $setDir . '/tmpl/' . $templateName;
@@ -161,6 +171,14 @@ $articleSummaryTemplate = (string)@file_get_contents($setDir . '/tmpl/article_su
 check(str_contains($articleSummaryTemplate, 'page-item') && str_contains($articleSummaryTemplate, '[CP_PAGINATE_PREV]'), 'article summary keeps pagination with BS5 classes');
 $listImagesTemplate = (string)@file_get_contents($setDir . '/tmpl/list.images.tmpl');
 check(str_contains($listImagesTemplate, '[HIDDEN] hidden[/HIDDEN]'), 'list images uses hidden attribute for limited images');
+$faqTemplate = (string)@file_get_contents($setDir . '/tmpl/faq.tmpl');
+check(str_contains($faqTemplate, '[FAQ_QUESTION]') && str_contains($faqTemplate, 'accordion'), 'faq template keeps accordion contract');
+$feloginTemplate = (string)@file_get_contents($setDir . '/tmpl/felogin.tmpl');
+check(str_contains($feloginTemplate, 'LOGIN_FORM_START') && str_contains($feloginTemplate, 'REMINDER_EMAIL_START'), 'felogin template keeps section contract');
+$mapTemplate = (string)@file_get_contents($setDir . '/tmpl/map.tmpl');
+check(str_contains($mapTemplate, 'VAR_START') && str_contains($mapTemplate, 'LOCATION_START'), 'map template keeps section contract');
+$recipeTemplate = (string)@file_get_contents($setDir . '/tmpl/recipe.tmpl');
+check(str_contains($recipeTemplate, '[INGREDIENTS]') && str_contains($recipeTemplate, '[PREPARATION]'), 'recipe template keeps field tags');
 
 if ($failures) {
     echo "\n$failures check(s) failed\n";

@@ -18,7 +18,7 @@ foreach ($matches as $match) {
 }
 
 check(isset($rows[1], $rows[2]), 'fresh install template rows are readable');
-check(($rows[1]['set'] ?? '') === 'legacy', 'default template row uses legacy set');
+check(($rows[1]['set'] ?? '') === 'bootstrap-5', 'default template row uses bootstrap-5 set');
 check(($rows[2]['set'] ?? '') === 'bootstrap-5', 'Bootstrap 5 template row uses bootstrap-5 set');
 check(!str_contains($rows[2]['htmlhead'] ?? '', 'template/lib/bootstrap5/'), 'Bootstrap 5 seed htmlhead has no manual Bootstrap CSS');
 check(!str_contains($rows[2]['htmlhead'] ?? '', 'template/lib/bootstrap-icons/'), 'Bootstrap 5 seed htmlhead has no manual Bootstrap Icons CSS');

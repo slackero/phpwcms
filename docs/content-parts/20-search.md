@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/`. Empty uses `template/sets/legacy/tmpl/search.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/search/` or active set `custom/cntpart/search/`. Empty uses the active set fallback `template/sets/<set>/tmpl/search.tmpl`, then the legacy set. |
 | Results per page | text (5 chars) | 25 at runtime when empty | `result_per_page`; a negative value means "all" (`-1` is treated as 100000). |
 | Open in new window | checkbox | off | `newwin`: result links get `target="_blank"`. |
 | Wordlimit | text (5 chars) | 35 words at runtime when empty | Truncation of each result summary; a negative value counts characters. |

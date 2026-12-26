@@ -21,6 +21,9 @@ $crow["acontent_form"]	= @unserialize($crow["acontent_form"], ['allowed_classes'
 $crow["acontent_image"]	= empty($crow["acontent_image"]) ? '' : explode(":", $crow["acontent_image"]);
 
 $faq_tmpl_path = !empty($crow["acontent_form"]['faq_template']) ? phpwcms_template_set_cntpart_file('faq', $crow["acontent_form"]['faq_template']) : '';
+if($faq_tmpl_path === '') {
+	$faq_tmpl_path = phpwcms_template_set_file('faq.tmpl');
+}
 if($faq_tmpl_path !== '') {
 
 	$crow["acontent_form"]['faq_template'] = render_device( @file_get_contents($faq_tmpl_path) );

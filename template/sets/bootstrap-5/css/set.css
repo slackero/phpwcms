@@ -153,3 +153,7 @@
     margin: 0 1rem 1rem 0;
     width: 35%;
 }
+
+.felogin-card {
+    max-width: 440px;
+}

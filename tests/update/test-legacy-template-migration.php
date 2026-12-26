@@ -117,6 +117,7 @@ file_put_contents($sa . '/template/inc_default/.htaccess', "Require all denied\n
 file_put_contents($sa . '/template/startup.php', 'NEW STARTUP');
 $upgradeSource = file_get_contents($root . '/setup/upgrade.php');
 extract_fn($upgradeSource, 'upgrade_migrate_legacy_templates');
+extract_fn($upgradeSource, 'upgrade_remove_obsolete_bs5_templates');
 $migrated = upgrade_migrate_legacy_templates($sa, ['template/inc_default/unmodified.tmpl' => hash('sha256', $unmodified)]);
 check($migrated === 1, 'standalone upgrade reports one migrated template');
 check(is_file($sa . '/template/sets/legacy/custom/tmpl/custom.tmpl'), 'standalone upgrade preserves modified legacy template');
@@ -141,6 +142,29 @@ upgrade_migrate_legacy_templates($oldPackage, [], ['template/inc_default/keep.tm
 check(is_file($oldPackage . '/template/inc_default/startup.php'), 'standalone keeps old startup template when new startup.php is absent');
 check(is_file($oldPackage . '/template/inc_default/keep.tmpl'), 'standalone keeps inc_default template present in release manifest');
 check(!is_file($oldPackage . '/template/sets/legacy/custom/tmpl/keep.tmpl'), 'standalone does not migrate inc_default template present in release manifest');
+
+// Standalone upgrade removes obsolete BS5 content part templates.
+$bs5Root = $tmp . '/bs5-cleanup';
+@mkdir($bs5Root . '/template/inc_cntpart/images', 0775, true);
+@mkdir($bs5Root . '/template/inc_cntpart/articlesummary/article', 0775, true);
+file_put_contents($bs5Root . '/template/inc_cntpart/images/BS5-Grid.tmpl', 'OLD BS5');
+file_put_contents($bs5Root . '/template/inc_cntpart/images/BS5-MyCustom.tmpl', 'CUSTOM');
+file_put_contents($bs5Root . '/template/inc_cntpart/images/keep.tmpl', 'KEEP');
+file_put_contents($bs5Root . '/template/inc_cntpart/articlesummary/article/BS5.tmpl', 'OLD BS5');
+$removedBs5 = upgrade_remove_obsolete_bs5_templates($bs5Root);
+check($removedBs5 === 2, 'standalone upgrade reports removed BS5 content part templates');
+check(!is_file($bs5Root . '/template/inc_cntpart/images/BS5-Grid.tmpl'), 'standalone upgrade removes nested BS5 template');
+check(!is_file($bs5Root . '/template/inc_cntpart/articlesummary/article/BS5.tmpl'), 'standalone upgrade removes deeper BS5 template');
+check(is_file($bs5Root . '/template/inc_cntpart/images/keep.tmpl'), 'standalone upgrade keeps non-BS5 content part templates');
+check(is_file($bs5Root . '/template/inc_cntpart/images/BS5-MyCustom.tmpl'), 'standalone upgrade keeps custom BS5 lookalike template');
+
+// A package that still ships an old BS5 template keeps it.
+$bs5Stage = $bs5Root . '/stage';
+@mkdir($bs5Stage . '/template/inc_cntpart/images', 0775, true);
+file_put_contents($bs5Root . '/template/inc_cntpart/images/BS5-Grid.tmpl', 'OLD BS5');
+file_put_contents($bs5Stage . '/template/inc_cntpart/images/BS5-Grid.tmpl', 'OLD BS5');
+$removedBs5Kept = upgrade_remove_obsolete_bs5_templates($bs5Root, $bs5Stage);
+check($removedBs5Kept === 0 && is_file($bs5Root . '/template/inc_cntpart/images/BS5-Grid.tmpl'), 'standalone upgrade keeps obsolete BS5 template shipped by the package');
 
 if ($failures) {
     echo "\n$failures check(s) failed\n";

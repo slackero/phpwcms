@@ -48,7 +48,7 @@ Sections follow the guard pattern of `render_cnt_template()`: `[AUTHOR]…[/AUTH
 
 ## Article summary template fields
 
-The article detail renders through `template/sets/legacy/tmpl/article_summary.tmpl` or a custom `template/inc_cntpart/articlesummary/article/` template. The detail renderer fills:
+The article detail renders through the active set fallback `article_summary.tmpl` (then the legacy set fallback) or a custom template from `template/inc_cntpart/articlesummary/article/` or active set `custom/cntpart/articlesummary/article/`. The detail renderer fills:
 
 | Field | Content |
 | ----- | ------- |

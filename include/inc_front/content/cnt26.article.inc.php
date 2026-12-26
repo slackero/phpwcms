@@ -22,6 +22,9 @@ if (!defined('PHPWCMS_ROOT')) {
 $crow["acontent_form"] = unserialize($crow["acontent_form"], ['allowed_classes' => false]);
 
 $recipe_tmpl_path = !empty($crow["acontent_form"]['template']) ? phpwcms_template_set_cntpart_file('recipe', $crow["acontent_form"]['template']) : '';
+if($recipe_tmpl_path === '') {
+	$recipe_tmpl_path = phpwcms_template_set_file('recipe.tmpl');
+}
 if($recipe_tmpl_path !== '') {
 	$crow["acontent_form"]['template'] = render_device( @file_get_contents($recipe_tmpl_path) );
 } else {

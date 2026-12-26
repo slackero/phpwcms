@@ -120,12 +120,12 @@ A type without one of these files falls back: the dialog uses `cnt0.inc.php`/`cn
 
 Where a content part supports templates, its renderer resolves in this order:
 
-1. The file selected in the dialog, from `template/inc_cntpart/<type>/<name>.tmpl`.
-2. The active template set fallback from `template/sets/<set>/tmpl/<name>.tmpl`.
-3. The legacy set fallback from `template/sets/legacy/tmpl/<name>.tmpl`.
+1. The file selected in the dialog, from `template/inc_cntpart/<type>/<name>.tmpl` or the active set's `custom/cntpart/<type>/<name>.tmpl` (set-provided choices are `<set>:` qualified).
+2. The active template set fallback from `template/sets/<set>/custom/tmpl/<name>.tmpl`, then `template/sets/<set>/tmpl/<name>.tmpl`.
+3. The legacy set fallback from `template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`.
 4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Available shipped legacy set templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. Available shipped legacy set templates:
 
 ```text
 template/sets/legacy/tmpl/

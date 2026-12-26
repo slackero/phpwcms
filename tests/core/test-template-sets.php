@@ -428,6 +428,20 @@ check(
     'calendar explicit template check precedes set override'
 );
 
+$rendererFallbacks = [
+    'faq.tmpl' => 'cnt27.article.inc.php',
+    'felogin.tmpl' => 'cnt28.article.inc.php',
+    'map.tmpl' => 'cnt51.article.inc.php',
+    'recipe.tmpl' => 'cnt26.article.inc.php',
+];
+foreach ($rendererFallbacks as $fallbackTemplate => $rendererFile) {
+    $rendererSource = file_get_contents($root . '/include/inc_front/content/' . $rendererFile);
+    check(
+        str_contains($rendererSource, "phpwcms_template_set_file('$fallbackTemplate')"),
+        "$rendererFile falls back through $fallbackTemplate"
+    );
+}
+
 if ($failures) {
     echo "\n$failures check(s) failed\n";
     exit(1);

@@ -19,7 +19,7 @@ Fields top to bottom (`include/inc_tmpl/content/cnt28.inc.php`).
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty)* | File from `template/inc_cntpart/felogin/` (`fe_login.tmpl`, `BS5.tmpl`). Without a file nothing renders. |
+| Template | select | *(empty = active set fallback)* | File from `template/inc_cntpart/felogin/` (`fe_login.tmpl`). Empty uses the active set fallback (`bootstrap-5` ships `felogin.tmpl`); the legacy set has no fallback and renders nothing. |
 | Cookie runtime | number, seconds | 2592000 (30 days) | Lifetime of the remember-me cookie `phpwcmsFeLoginRemember`, only set when "Remember" is checked and the value is non-zero. |
 | Date format | text | `%m/%d/%y` | `strftime()` format used by the profile editor. |
 | Locale | text | — | `setlocale()` value for the profile editor (`de`, `de_DE`). |

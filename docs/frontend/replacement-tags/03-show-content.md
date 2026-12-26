@@ -25,7 +25,7 @@ sidebar_position: 3
 | 1 | mode, optional `|count` / `|template` | — | Mode table below; the part before the first comma may carry `|count` and/or `|template` (AS modes only). |
 | 2…n | id list | — | Article IDs (`AS*`) or content part IDs (`CP*`). Non numeric entries are dropped; only numeric IDs greater than 0 load. |
 
-The `|count` / `|template` suffixes (AS modes): `AS|10` limits output to 10 articles, `AS|10|custom.tmpl` also names a list template, `AS|custom.tmpl` names the template only. A template name is accepted when a file `template/inc_cntpart/articlesummary/list/<name>` exists, or the literal `default`.
+The `|count` / `|template` suffixes (AS modes): `AS|10` limits output to 10 articles, `AS|10|custom.tmpl` also names a list template, `AS|custom.tmpl` names the template only. A template name is accepted when a file `template/inc_cntpart/articlesummary/list/<name>` or active set `custom/cntpart/articlesummary/list/<name>` exists, or the literal `default`.
 
 ## AS modes — article summaries
 
@@ -78,7 +78,7 @@ Access control applies: content parts where `acontent_granted` denies the curren
 
 ## Output
 
-AS output comes from `list_articles_summary()`. The default template reads `template/sets/legacy/tmpl/article_summary_list.tmpl`; the mode block may name another one. The template fields:
+AS output comes from `list_articles_summary()`. The default template reads the active set fallback `article_summary_list.tmpl` (then the legacy set fallback); the mode block may name another one. The template fields:
 
 | Field | Content |
 | ----- | ------- |

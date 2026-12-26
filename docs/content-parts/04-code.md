@@ -13,14 +13,14 @@ Displays source code as source code: the stored text is escaped and, unless the 
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/code/`. Empty uses the shipped default. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/code/` or active set `custom/cntpart/code/`. Empty uses the active set fallback `template/sets/<set>/tmpl/code.tmpl`, then the legacy set. |
 | Code | textarea, 15 rows | — | The code. Edits in the Ace code editor in PHP mode. Stored without trimming, so leading blank lines of the snippet survive. |
 
 ## Rendering
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else `template/sets/legacy/tmpl/code.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl` or active set `custom/cntpart/code/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/code.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/code.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]
@@ -28,7 +28,7 @@ Renderer order: selected file from `template/inc_cntpart/code/<name>.tmpl`, else
 [CODE]<code>{CODE}</code>[/CODE]
 ```
 
-The shipped default `template/sets/legacy/tmpl/code.tmpl` wraps the code in `<pre>` instead:
+The legacy set default `template/sets/legacy/tmpl/code.tmpl` wraps the code in `<pre>` instead:
 
 ```html
 [CODE]<pre>{CODE}</pre>[/CODE]

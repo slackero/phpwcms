@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default `<ul><li>`)* | File from `template/inc_cntpart/teaser/`. Files with a `list.` prefix are hidden here; they apply only in list mode (see Rendering). |
+| Template | select | *(empty = default `<ul><li>`)* | File from `template/inc_cntpart/teaser/` or active set `custom/cntpart/teaser/`. Empty uses the active set fallback `template/sets/<set>/tmpl/teaser.tmpl`, then the legacy set (or the built-in `<ul><li>` list). Files with a `list.` prefix are hidden here; they apply only in list mode (see Rendering). |
 | Unique teaser entry | checkbox | off | Skip articles that an earlier teaser content part on the same page has already output. |
 | Columns | text (3 chars) | *(empty)* | Teasers per row. The template's `TEASER_COLUMN_OVERWRITE` value wins when it holds an unsigned integer. |
 | Check against category alias | checkbox | off | When the article sits in a structure level containing exactly one article, link to that level's URL instead of the article. |
@@ -66,7 +66,7 @@ For the random-plus-sort values (10–21, 26–27) the query runs twice as `(SEL
 
 ### Template selection
 
-Renderer order: in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant inside `template/inc_cntpart/teaser/`, else the selected template; then `template/sets/legacy/tmpl/list.teaser.tmpl` in list mode, else `template/sets/legacy/tmpl/teaser.tmpl`; otherwise the built-in skeleton:
+Renderer order: with an explicit template in list mode (rendered through `{SHOW_CONTENT}`, flag `acontent_template_listmode`) the `list.<name>` variant from site `template/inc_cntpart/teaser/` or active set `custom/cntpart/teaser/`, else the selected file; empty selection uses the active set fallback `list.teaser.tmpl` in list mode or `teaser.tmpl`, then the legacy set fallback; otherwise the built-in skeleton:
 
 ```html
 <div>…<ul class="article-link-internal">…<li><a href="{ARTICLELINK}">{TITLE}</a></li>…</ul>…</div>

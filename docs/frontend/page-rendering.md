@@ -65,7 +65,7 @@ A category holding exactly one article shows the article directly and sets `$con
 ## 7. Layout assembly
 
 - Normal mode (`layout_render` 0/1/2 of the [page layout](../templates/template-editor.md#page-layout-editor-p8)): table markup (`get_table_block()`), div markup, or the raw `maintext` — the custom mode.
-- Print/PDF mode: `template/sets/legacy/tmpl/print.tmpl` or `pdf.tmpl` wraps the maintext.
+- Print/PDF mode: the active set's `print.tmpl` or `pdf.tmpl` (falling back to `template/sets/legacy/tmpl/`) wraps the maintext.
 
 `{CONTENT}` is replaced, custom blocks render with `[BLOCK]`/`[BLOCK_ELSE]`, content part tab placeholders `<!-- <tabid> -->` fill, list-mode sections resolve, and `render_device()` applies its first pass.
 

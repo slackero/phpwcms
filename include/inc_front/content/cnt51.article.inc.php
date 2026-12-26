@@ -63,6 +63,9 @@ if(isset($map['result'][0]['map_x'])) {
 }
 
 $map_tmpl_path = !empty($map['template']) ? phpwcms_template_set_cntpart_file('map', $map['template']) : '';
+if($map_tmpl_path === '') {
+    $map_tmpl_path = phpwcms_template_set_file('map.tmpl');
+}
 $map['template']        = $map_tmpl_path !== '' ? render_device( @file_get_contents($map_tmpl_path) ) : '';
 $map['tmpl_var']        = get_tmpl_section('VAR', $map['template']);
 $map['tmpl_content']    = get_tmpl_section('CONTENT', $map['template']);

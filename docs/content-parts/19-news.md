@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/`. Empty uses `template/sets/legacy/tmpl/news.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/news/` or active set `custom/cntpart/news/`. Empty uses the active set fallback `template/sets/<set>/tmpl/news.tmpl`, then the legacy set. |
 | Sorting | select | Live date, DESC (`5` in the dialog; empty/invalid values are saved as `9`) | Sort value per table below. |
 | Use prio | checkbox | off | Prepend `cnt_prio DESC` to the sort order. |
 | Tags | text with tag autosuggest (news tags) | *(empty)* | `news_category`: values compared against `phpwcms_categories` rows with `cat_type='news'`, combined by And/or. |

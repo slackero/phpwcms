@@ -42,7 +42,7 @@ The wizard's final step displays the required warning itself: **delete or secure
 
 ## Verify the install
 
-- Frontend loads a default page on `https://your-domain.com/`; backend at `https://your-domain.com/login.php`.
+- Frontend loads a default page on `https://your-domain.com/`; backend at `https://your-domain.com/login.php`. The two seeded layout templates use the `bootstrap-5` set.
 - Admin → phpinfo shows the expected PHP version and extensions ([Admin panel](../administration/admin-panel.md)).
 - Uploading an image to the file center generates a thumbnail — confirms the [image engine](../administration/image-processing.md) works.
 

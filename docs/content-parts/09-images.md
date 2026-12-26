@@ -13,7 +13,7 @@ The classic image gallery content part: a list of images from the file center, a
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(default)* | Template file from `template/inc_cntpart/imagetable/`. Empty uses `template/sets/legacy/tmpl/imagetable.tmpl`. |
+| Template | select | *(default)* | Template file from `template/inc_cntpart/imagetable/` or active set `custom/cntpart/imagetable/`. Empty uses the active set fallback `template/sets/<set>/tmpl/imagetable.tmpl`, then the legacy set. |
 | Images | multi-select | — | Images picked in the file browser (`filebrowser.php?opt=1`), sortable up/down, removable. The select order is the output order. |
 | Position | icon group 0–7 | 0 | 0 top left, 1 top center, 2 top right, 3 bottom left, 4 bottom center, 5 bottom right, 6 float left, 7 float right. |
 | Table | switch, next to Position | off | Render the image rows as an HTML `<table>` instead of `div` wrappers. |
@@ -32,7 +32,7 @@ The classic image gallery content part: a list of images from the file center, a
 
 ### Template selection
 
-Order: selected file from `template/inc_cntpart/imagetable/<name>.tmpl`, else `template/sets/legacy/tmpl/imagetable.tmpl`, else the built-in wrapper (`[ATTR_CLASS]…[IMAGETABLE]{IMAGETABLE}[/IMAGETABLE]…`). The shipped default wraps the table output:
+Order: selected file from `template/inc_cntpart/imagetable/<name>.tmpl` or active set `custom/cntpart/imagetable/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/imagetable.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/imagetable.tmpl`, else the built-in wrapper (`[ATTR_CLASS]…[IMAGETABLE]{IMAGETABLE}[/IMAGETABLE]…`). The legacy set default wraps the table output:
 
 ```html
 <div class="image-table images-count-{IMAGE_COUNT}" id="imgtable-id-{ID}">

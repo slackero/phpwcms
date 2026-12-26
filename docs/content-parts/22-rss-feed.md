@@ -15,7 +15,7 @@ Fields as they appear in the content part dialog, top to bottom.
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/`. Empty uses `template/sets/legacy/tmpl/rssfeed.tmpl`. |
+| Template | select | *(empty = default)* | File from `template/inc_cntpart/rssfeed/` or active set `custom/cntpart/rssfeed/`. Empty uses the active set fallback `template/sets/<set>/tmpl/rssfeed.tmpl`, then the legacy set. |
 | Feed URL | text | *(empty)* | `rssurl`: the feed to import; without a URL the content part renders nothing. |
 | Items | text (10 chars) | *(empty = all)* | `item`: maximum number of items (`set_item_limit`). |
 | Source content type | select | Automatic | `content_type`: input charset passed to SimplePie when the feed does not declare it; values come from the installation's charset list. |

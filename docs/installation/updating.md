@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Updating
 
-> Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r568.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
+> Source: `include/inc_lib/update/update.php`, `update.api.php`, `update.backup.php`, `include/inc_tmpl/admin.update.tmpl.php`, `setup/upgrade.php`, `include/inc_lib/revision/` (`r401.php`–`r569.php`, `revision.php`), `README.md` (Upgrading), `CHANGELOG.md`
 
 Always back up the database and files before updating, and confirm the host runs PHP 8.5+. Three paths cover every situation; all of them run the same database revision chain afterward.
 
@@ -56,7 +56,7 @@ Behavior:
 - Authentication uses your admin backend credentials, including Two-Factor (TOTP or backup codes) when enabled; database migrations are gated behind that login.
 - Detects the actual database table prefix (including legacy `cmsgo` and namespaced tables) and migrates it into `$phpwcms['db_prepend']` in `conf.inc.php`, removing the retired `brand_table_prefix` line; a missing `whitelabel_key` line is seeded when needed (`conf.inc.cmsgo-backup.php` keeps the original). The first update to a release with private storage runs revision `r565`, which moves `content/{tmp,cache,log,backup,form}` into `<storage_path>/` and leaves a deny file behind when an entry could not be moved. Form links in mail sent before the update pointed at `content/form/` and stop working.
 - Dumps the database and builds a files zip below `<storage_path>/backup/<timestamp>/` (excluding `content/images/`, `<storage_path>/tmp/`, `<storage_path>/cache/`, `content/rss/`, `<storage_path>/backup/` itself and `.git*` from the archive), then applies the release zip with the same preserved-paths rules as the in-app engine.
-- Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r568 at the time of writing.
+- Runs `phpwcms_revision_check()` up to the staged release revision, bringing the schema to r569 at the time of writing.
 - CLI options: `--reinstall` or `--force` (overwrite the currently installed version again), `--allow-unverified` (upgrade legacy packages without a manifest).
 
 ## Template set upgrade
@@ -69,7 +69,8 @@ Legacy fallback templates moved from `template/inc_default/*.tmpl` to the physic
 - Site customizations under `template/inc_cntpart/` and `template/inc_settings/template_default/` stay in place and keep precedence over set files.
 - Template rows without a `set` value keep resolving to `legacy`; select `bootstrap-5` or another set in the template editor when wanted.
 - `template/inc_default/startup.php` moved to `template/startup.php`; the old directory is removed. The updater backs up the old file before removing it and writes the new path from the release.
-- Manual archive upgrades: copy any customized `template/inc_default/*.tmpl` files to `template/sets/legacy/custom/tmpl/` and move any custom dashboard markup from `template/inc_default/startup.php` to `template/startup.php` before removing the old directory.
+- **Removed opt-in Bootstrap 5 templates:** all shipped `template/inc_cntpart/**/BS5*.tmpl` files are removed (pre-release breaking change). The in-app updater removes old shipped copies through its file plan; `setup/upgrade.php` removes the obsolete shipped BS5 basenames after applying the package while preserving custom BS5-* lookalikes. The `bootstrap-5` set's `tmpl/` defaults replace duplicate `BS5.tmpl` files; FAQ, FE Login, Map and Recipe now ship as set fallback templates (`template/sets/bootstrap-5/tmpl/faq.tmpl`, `felogin.tmpl`, `map.tmpl`, `recipe.tmpl`) and their renderers resolve those fallbacks when no content part template is selected. Revision `r569` clears stored `BS5*.tmpl` selections in `phpwcms_articlecontent.acontent_template` and the serialized template fields (guestbook/recipe/map/rssfeed `template`, FAQ `faq_template`, reference `tmpl`, link-articles `alink_template`), and resets `phpwcms_article.article_image` `tmpllist`/`tmplfull` values to `default`, so the active set fallback or legacy built-in output applies. Removed variants without a shipped set equivalent (`BS5-Cards.tmpl`, `BS5-Carousel.tmpl`, `BS5-Grid.tmpl`, `BS5-Inline.tmpl`, `BS5-ListGroup.tmpl`, `BS5-Tabs.tmpl`, custom CPT `BS5-*.tmpl`) are not mapped to a replacement file; re-select a template afterwards if the variant matters. The revision report counts cleared content part rows and article rows. The legacy set never had FAQ/FE Login/Map/Recipe fallbacks and keeps its built-in/no-template behavior.
+- Manual archive upgrades: copy any customized `template/inc_default/*.tmpl` files to `template/sets/legacy/custom/tmpl/` and move any custom dashboard markup from `template/inc_default/startup.php` to `template/startup.php` before removing the old directory; remove the obsolete shipped `template/inc_cntpart/**/BS5*.tmpl` files after upgrading. The first backend login or `setup/upgrade.php` run then applies revision `r569` to clear stale BS5 template selections.
 
 ## Manual upgrade
 
@@ -87,7 +88,7 @@ The archive is for manual updates only. The in-app engine and `setup/upgrade.php
 
 ## Database revision mechanism
 
-`include/inc_lib/revision/revision.php` defines `PHPWCMS_REVISION`; the chain `r401.php` … `r568.php` contains the schema and data migrations since the revision tracking was introduced (r401). `phpwcms_revision_check()` compares the installed revision and runs each missing revision script in order, recording failures. The in-app updater refuses new runs until a failed migration is resolved; backend login or `setup/upgrade.php` retries the chain.
+`include/inc_lib/revision/revision.php` defines `PHPWCMS_REVISION`; the chain `r401.php` … `r569.php` contains the schema and data migrations since the revision tracking was introduced (r401). `phpwcms_revision_check()` compares the installed revision and runs each missing revision script in order, recording failures. The in-app updater refuses new runs until a failed migration is resolved; backend login or `setup/upgrade.php` retries the chain.
 
 Database revisions are one-way transformations. If a revision fails half-applied, restore the database **and** files from your pre-update backup (see the backup rule at the top), then retry with the cause fixed.
 

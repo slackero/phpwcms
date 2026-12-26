@@ -13,7 +13,7 @@ A pass-through block for your own HTML. You edit the markup in a source editor; 
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/html/`. Empty uses the shipped default. |
+| Template | select | *(empty = default)* | Content part template from `template/inc_cntpart/html/` or active set `custom/cntpart/html/`. Empty uses the active set fallback `template/sets/<set>/tmpl/html.tmpl`, then the legacy set. |
 | Plain html | textarea, 20 rows | — | The HTML source. Edits in the Ace code editor in HTML mode. |
 
 The markup is stored as typed: line breaks, indentation and trailing markup are preserved. This part has no rich text editor, so no editor cleanup runs on save.
@@ -22,7 +22,7 @@ The markup is stored as typed: line breaks, indentation and trailing markup are 
 
 ### Template selection
 
-Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl`, else `template/sets/legacy/tmpl/html.tmpl`, else this built-in skeleton:
+Renderer order: selected file from `template/inc_cntpart/html/<name>.tmpl` or active set `custom/cntpart/html/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/html.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/html.tmpl`, else this built-in skeleton:
 
 ```html
 [TITLE]<h3>{TITLE}</h3>[/TITLE]

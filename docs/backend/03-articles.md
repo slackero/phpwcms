@@ -77,8 +77,8 @@ Two independent images each combine a file picker (`filebrowser.php?opt=0`), siz
 | End date / Ends (`set_end` + `article_end`) | datetime (flatpickr) | off | Scheduled end. |
 | Sort value (`article_sort`) | number | 0 | Manual position; drag-drop or arrow sorting rewrites these values. |
 | Prioritization (`article_priorize`) | select −30…+30 | 0 | Weight used by teasers ordering. |
-| Article listing template (`article_tmpllist`) | select | default | Template from `template/inc_cntpart/articlesummary/list/`. |
-| Article detail template (`article_tmplfull`) | select | default | Template from `template/inc_cntpart/articlesummary/article/`. |
+| Article listing template (`article_tmpllist`) | select | default | Template from `template/inc_cntpart/articlesummary/list/` or active set `custom/cntpart/articlesummary/list/` (`<set>:` qualified); empty/default uses the active set fallback, then the legacy set. |
+| Article detail template (`article_tmplfull`) | select | default | Template from `template/inc_cntpart/articlesummary/article/` or active set `custom/cntpart/articlesummary/article/` (`<set>:` qualified); empty/default uses the active set fallback, then the legacy set. |
 | CSS class (`article_meta_class`) | text | — | Class added to frontend output, max 250 chars. |
 | Summary: max words (`article_listmaxwords`) | number | — | Truncates the summary shown in listings. |
 | Hide summary text (`article_hidesummary`) | checkbox | 0 | Summary block is not output on the detail page. |

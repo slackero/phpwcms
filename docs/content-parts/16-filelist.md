@@ -13,7 +13,7 @@ Publishes files picked from the file center as an ordered download list. Each fi
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| Template | select | *(empty = default)* | Template from `template/inc_cntpart/filelist/`. Empty uses the shipped default. The preset `download-inline` loads `template/sets/legacy/tmpl/filelist_inline.tmpl`. |
+| Template | select | *(empty = default)* | Template from `template/inc_cntpart/filelist/` or active set `custom/cntpart/filelist/`. Empty uses the active set fallback `template/sets/<set>/tmpl/filelist.tmpl`, then the legacy set. The preset `download-inline` uses the active set fallback `filelist_inline.tmpl`, then the legacy set. |
 | Direct download | checkbox | off | Link straight to the file in `/filearchive` instead of through `download.php`. Disabled when `filearchive/.htaccess` contains a `deny` directive. |
 | Files | multi-select + sort up/down + delete | empty | Chosen files, in list order. |
 | Description | textarea | — | One line per file, pipe separated: `description \| display name \| title \| target \| imagesize \| copyright \| custom URL`. |
@@ -25,7 +25,7 @@ The description hint under the textarea lists the columns in order. `target` acc
 
 ### Template selection
 
-Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl`, else `template/sets/legacy/tmpl/filelist.tmpl`, else the built-in skeleton:
+Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl` or active set `custom/cntpart/filelist/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/filelist.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/filelist.tmpl`, else the built-in skeleton:
 
 ```html
 [HAS_FILES][ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>
