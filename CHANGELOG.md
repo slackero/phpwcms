@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **News sort date handling:** restored the `cnt_sort_date`/`cnt_sort_time` template data keys, read the `calendar_sort_date`/`calendar_sort_time` POST fields, and stopped storing a negative timestamp for an empty sort date.
 - **SimplePie PHP 8.5 deprecations:** local vendor backport of upstream commits `48788f4ca7` (#949) and `51a716faca` (#979) removes the "Using null as an array offset" deprecation for scheme-less IRIs in `include/vendor/simplepie/simplepie/src/IRI.php`; re-apply after `composer update` until a SimplePie release ships both fixes. Covered by `tests/core/test-simplepie-iri-php85.php`.
 - **Charset helper:** `phpwcms_remove_accents()` keeps the original string when `Normalizer::normalize()` returns `false`, matching the `voku/portable-utf8` 7.2.3 `UTF8::to_utf8()` template contract.
+- **Release package autoloader:** full-install packages are built with a production Composer autoloader (`composer dump-autoload --no-dev`), so the shipped vendor tree no longer references the excluded `phpstan/phpstan/bootstrap.php`; earlier 2.0 beta full-install zips failed on every request. The manual incremental package ships the matching `autoload_files.php` and `autoload_static.php`.
 
 ## [2.0.0-beta.12] - 2026-12-24
 
