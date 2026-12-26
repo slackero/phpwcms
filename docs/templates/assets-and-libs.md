@@ -11,6 +11,20 @@ sidebar_position: 5
 
 A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files (including the setup-only `presets.php` page layout presets) are blocked from web access by the shipped server rules. The `tailwind` set's `vendor/tailwind/tailwind.css` is compiled from `template/sets/tailwind/css/source.css`; rebuild it after editing `tmpl/`, `template_default.php` or `css/set.css`. See [template sets](template-system.md#template-sets).
 
+### Bundled framework libraries and licenses
+
+| Set | Bundled library | License |
+| --- | --- | --- |
+| `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap-icons/LICENSE) |
+| `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap-icons/LICENSE) |
+| `tailwind` | [Tailwind CSS](https://tailwindcss.com/) 4 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/tailwind/vendor/tailwind/LICENSE) |
+| `uikit` | [UIkit](https://getuikit.com/) 3 (CSS, JS, icons) | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/uikit/vendor/uikit/LICENSE.md) |
+| `bulma` | [Bulma](https://bulma.io/) 1.0 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bulma/vendor/bulma/LICENSE) |
+| `pico` | [Pico CSS](https://picocss.com/) 2 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/pico/vendor/pico/LICENSE.md) |
+| `plain`, `legacy` | none | — |
+
+Image galleries and lightboxes use core [GLightbox](https://biati-digital.github.io/glightbox/) (MIT) in `template/lib/glightbox/`, initialized by `initGlightbox()`/`initSlimbox()`; the `uikit` set does not use `uk-lightbox`. The complete library list is in [Third-party libraries](../requirements/02-third-party-libraries.md), the [README third-party section](https://github.com/slackero/phpwcms/blob/v2-dev/README.md#third-party-libraries--acknowledgements-) and the backend **About** page.
+
 ## template/lib/
 
 Libraries a template's markup or settings pull in. Everything under `template/lib/` belongs to the template distribution, not the core; sets do not depend on it.

@@ -15,7 +15,7 @@ phpwcms is built for speed and for the separation of layout and content: you def
 | Section | Contents |
 | ------- | -------- |
 | [General](general/concepts.md) | Core concepts: structure levels, articles, content parts, templates, URLs |
-| [Requirements](requirements/index.md) | Server, PHP, database and extension requirements |
+| [Requirements](requirements/index.md) | Server, PHP, database and extension requirements, third-party libraries |
 | [Installation & updates](installation/fresh-install.md) | Fresh installation, setup wizard, Docker, upgrading from 1.x |
 | [Administration](administration/admin-panel.md) | Admin panel, users and usergroups, file storage, SEO and cache settings |
 | [Backend](backend/01-overview.md) | Working inside the backend: structure, articles, files, messaging, profile |
@@ -265,6 +265,89 @@ A complete local stack (PHP 8.5 with Apache and nginx/PHP-FPM, MariaDB 10.11, ph
 
 - [Fresh installation](../installation/fresh-install.md)
 - [Setup wizard](../installation/setup-wizard.md)
+- [Third-party libraries](02-third-party-libraries.md)
+
+---
+
+<!-- docs/requirements/02-third-party-libraries.md -->
+
+# Third-party libraries
+
+> Source: `README.md` (Third-Party Libraries & Acknowledgements), `include/inc_tmpl/about.tmpl.php`, `composer.json`, `package.json`, `template/sets/*/vendor/`
+
+phpwcms incorporates and builds upon open-source libraries and components. This page lists the main third-party packages; the complete license texts ship with their files, the backend **About** page (`phpwcms.php?do=about`) lists the acknowledgements, and the repository [README third-party section](https://github.com/slackero/phpwcms/blob/v2-dev/README.md#third-party-libraries--acknowledgements-) mirrors this list.
+
+## Backend and PHP packages (Composer)
+
+| Library | Purpose | License |
+| ------- | ------- | ------- |
+| [AntiXSS](https://github.com/voku/anti-xss) | XSS filtering for user supplied HTML | MIT |
+| [CommonMark](https://commonmark.thephpleague.com/) | Markdown parser based on the CommonMark specification | BSD-3-Clause |
+| [Guzzle](https://github.com/guzzle/guzzle) | Extensible PHP HTTP client and PSR-7 implementation | MIT |
+| [HTML Purifier](https://htmlpurifier.org/) | Standards-compliant HTML filter and purification library | LGPL-2.1+ |
+| [Html2Text](https://github.com/mtibben/html2text) | Converts HTML into clean, formatted plain text | GPL-2.0+ |
+| [IDNA Convert](https://github.com/algo26-matthias/idna-convert) | Internationalized domain name encoder/decoder | LGPL-2.1+ |
+| [MediaWiki Components](https://www.mediawiki.org) | IPTC and SVG Reader classes | GPL-2.0 |
+| [mPDF](https://mpdf.github.io/) | Optional PDF export backend for `?print=2` (`enable_pdf = 1`), Composer or `phpwcms-mpdf-addon.zip` | GPL-2.0-only |
+| [OAuth2 Client](https://github.com/thephpleague/oauth2-client) | OAuth 2.0 client framework with Google provider | MIT |
+| [Microsoft Entra ID Provider](https://bitbucket.org/ipwsystems/oauth2-entraid-provider) | Bundled Entra ID provider in `include/inc_lib/classes/oauth2-entraid/` | MIT |
+| [PHPMailer](https://github.com/PHPMailer/PHPMailer) | Email creation and transport with XOAUTH2 support | LGPL-2.1 |
+| [PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet) | Reading and writing spreadsheet files | MIT |
+| [Portable UTF-8](https://github.com/voku/portable-utf8) | Charset conversion, UTF-8 validation and slug generation | MIT / Apache-2.0 |
+| [Google2FA](https://github.com/antonioribeiro/google2fa) & [BaconQrCode](https://github.com/Bacon/BaconQrCode) | Two-Factor Authentication (TOTP) and QR code generation | MIT / BSD-2-Clause |
+| [SimplePie](http://simplepie.org/) | RSS and Atom feed parser | BSD-3-Clause |
+| [SVG Sanitize](https://github.com/darylldoyle/svg-sanitizer) | SVG cleaning and sanitization utility | GPL-2.0+ |
+| [Symfony Polyfills](https://github.com/symfony/polyfill) & [strftime Polyfill](https://github.com/php81-bc/strftime) | PHP 8.0-era function and `strftime()` compatibility | MIT |
+| [Textile Parser](https://github.com/textile/php-textile) | Textile markup parser | BSD-3-Clause |
+| [UniversalFeedCreator](https://github.com/flack/UniversalFeedCreator) | Feed generation for RSS, Atom and OPML | LGPL-2.1+ |
+| [ZipStream-PHP](https://github.com/maennchen/ZipStream-PHP) | Streaming zip archive generator used with PhpSpreadsheet | MIT |
+
+## Frontend libraries and client assets
+
+| Library | Purpose | License |
+| ------- | ------- | ------- |
+| [Ace Editor](https://ace.c9.io/) | In-browser code and template editor | BSD-3-Clause |
+| [Bootstrap 5](https://getbootstrap.com/) | Backend UI and `bootstrap-5` template set framework | MIT |
+| [Bootstrap Icons](https://icons.getbootstrap.com/) | SVG icon set for backend and template sets | MIT |
+| [CKEditor](https://ckeditor.com/) | Legacy WYSIWYG rich text editor (4.22.1 with in-house CVE-2024-24815 backport) | GPL / LGPL / MPL |
+| [CookieConsent](https://cookieconsent.orestbida.com/) | Cookie consent banner engine | MIT |
+| [Day.js](https://day.js.org/) | Internationalized date handling | MIT |
+| [Dropzone](https://www.dropzone.dev/) | Drag-and-drop file upload interface | MIT |
+| [exif-js](https://github.com/exif-js/exif-js) | Client-side EXIF metadata reader | MIT |
+| [Flag Icons](https://flagicons.lipis.dev/) | SVG flag icons for language selection | MIT |
+| [Flatpickr](https://flatpickr.js.org/) | Lightweight datetime picker | MIT |
+| [Font Awesome Free](https://fontawesome.com) | Vector icon library | CC BY 4.0 / SIL OFL 1.1 / MIT |
+| [GLightbox](https://biati-digital.github.io/glightbox/) | Responsive image and media lightbox | MIT |
+| [jQuery](https://jquery.com/) | Core JavaScript library | MIT |
+| [SimpleGMaps](https://github.com/SubZane/simplegmaps) | Google Maps integration | MIT |
+| [SortableJS](https://sortablejs.github.io/Sortable/) | Reorderable drag-and-drop lists | MIT |
+| [Splide](https://splidejs.com/) | Accessible slider and carousel | MIT |
+| [SWFObject](https://github.com/swfobject/swfobject) | Flash embedding helper for legacy content parts | MIT |
+| [TinyMCE](https://www.tiny.cloud/) | Default rich-text WYSIWYG editor | MIT |
+| [Tom Select](https://tom-select.js.org/) | Select UI control with autocomplete | Apache-2.0 |
+| [Video.js](https://videojs.com/) | HTML5 web video player framework | Apache-2.0 |
+
+## Template set frameworks
+
+Modern template sets vendor their framework files and license files under `template/sets/<slug>/vendor/`:
+
+| Set | Bundled library | License |
+| --- | --- | --- |
+| `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap-icons/LICENSE) |
+| `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap-icons/LICENSE) |
+| `tailwind` | [Tailwind CSS](https://tailwindcss.com/) 4 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/tailwind/vendor/tailwind/LICENSE) |
+| `uikit` | [UIkit](https://getuikit.com/) 3 (CSS, JS, icons) | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/uikit/vendor/uikit/LICENSE.md) |
+| `bulma` | [Bulma](https://bulma.io/) 1.0 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bulma/vendor/bulma/LICENSE) |
+| `pico` | [Pico CSS](https://picocss.com/) 2 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/pico/vendor/pico/LICENSE.md) |
+| `plain`, `legacy` | none | — |
+
+See [Assets and libs](../templates/assets-and-libs.md) for the `template/lib/` inventory and `template/sets/` resolution rules.
+
+## Related
+
+- [System requirements](index.md)
+- [Assets and libs](../templates/assets-and-libs.md)
+- [Template system](../templates/template-system.md)
 
 ---
 
@@ -3473,13 +3556,13 @@ Shipped sets:
 
 | Slug | Bundled assets | Notes |
 | --- | --- | --- |
-| `bootstrap-5` | Bootstrap 5.3 CSS/JS, Bootstrap Icons | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
-| `bootstrap-6` | Bootstrap 6.0 alpha.2 CSS/JS, Bootstrap Icons | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
+| `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
+| `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
 | `plain` | `css/set.css` | Framework-free semantic templates, native `<details>` FAQ/tabs, no framework classes, input selectors excluding hidden/button controls, `.newsletter-align-*` and `.form-error`/`.form-success` baseline rules. |
-| `tailwind` | `vendor/tailwind/tailwind.css` | Tailwind CSS 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
-| `uikit` | UIkit 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
-| `bulma` | Bulma 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
-| `pico` | Pico CSS 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
+| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
+| `uikit` | [UIkit](https://getuikit.com/) 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
+| `bulma` | [Bulma](https://bulma.io/) 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
+| `pico` | [Pico CSS](https://picocss.com/) 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
 | `legacy` | none | Legacy fallback templates; existing rows without `set` resolve here. |
 
 ### JavaScript and interactive templates
@@ -3927,6 +4010,20 @@ The subscription content part (CP 12) renders its form inline and does not load 
 ## Template set assets
 
 A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files (including the setup-only `presets.php` page layout presets) are blocked from web access by the shipped server rules. The `tailwind` set's `vendor/tailwind/tailwind.css` is compiled from `template/sets/tailwind/css/source.css`; rebuild it after editing `tmpl/`, `template_default.php` or `css/set.css`. See [template sets](template-system.md#template-sets).
+
+### Bundled framework libraries and licenses
+
+| Set | Bundled library | License |
+| --- | --- | --- |
+| `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-5/vendor/bootstrap-icons/LICENSE) |
+| `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2, [Bootstrap Icons](https://icons.getbootstrap.com/) | MIT — [bootstrap](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap/LICENSE), [icons](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bootstrap-6/vendor/bootstrap-icons/LICENSE) |
+| `tailwind` | [Tailwind CSS](https://tailwindcss.com/) 4 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/tailwind/vendor/tailwind/LICENSE) |
+| `uikit` | [UIkit](https://getuikit.com/) 3 (CSS, JS, icons) | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/uikit/vendor/uikit/LICENSE.md) |
+| `bulma` | [Bulma](https://bulma.io/) 1.0 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/bulma/vendor/bulma/LICENSE) |
+| `pico` | [Pico CSS](https://picocss.com/) 2 | MIT — [license](https://github.com/slackero/phpwcms/blob/v2-dev/template/sets/pico/vendor/pico/LICENSE.md) |
+| `plain`, `legacy` | none | — |
+
+Image galleries and lightboxes use core [GLightbox](https://biati-digital.github.io/glightbox/) (MIT) in `template/lib/glightbox/`, initialized by `initGlightbox()`/`initSlimbox()`; the `uikit` set does not use `uk-lightbox`. The complete library list is in [Third-party libraries](../requirements/02-third-party-libraries.md), the [README third-party section](https://github.com/slackero/phpwcms/blob/v2-dev/README.md#third-party-libraries--acknowledgements-) and the backend **About** page.
 
 ## template/lib/
 

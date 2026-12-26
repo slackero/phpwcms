@@ -57,3 +57,4 @@ A complete local stack (PHP 8.5 with Apache and nginx/PHP-FPM, MariaDB 10.11, ph
 
 - [Fresh installation](../installation/fresh-install.md)
 - [Setup wizard](../installation/setup-wizard.md)
+- [Third-party libraries](02-third-party-libraries.md)

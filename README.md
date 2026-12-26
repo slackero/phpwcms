@@ -264,7 +264,7 @@ The complete reference lives in [`docs/`](docs/index.md):
 | Section | Entry point |
 |:---|:---|
 | Core concepts (structure levels, articles, content parts, templates) | [`docs/general/concepts.md`](docs/general/concepts.md) |
-| Requirements | [`docs/requirements/index.md`](docs/requirements/index.md) |
+| Requirements and third-party libraries | [`docs/requirements/index.md`](docs/requirements/index.md), [`docs/requirements/02-third-party-libraries.md`](docs/requirements/02-third-party-libraries.md) |
 | Installation & updates (incl. 1.x → 2.x migration) | [`docs/installation/fresh-install.md`](docs/installation/fresh-install.md), [`docs/installation/updating.md`](docs/installation/updating.md) |
 | Administration (users, usergroups, config keys, cache, images) | [`docs/administration/admin-panel.md`](docs/administration/admin-panel.md) |
 | Backend (structure, articles, file center, messaging, profile) | [`docs/backend/01-overview.md`](docs/backend/01-overview.md) |

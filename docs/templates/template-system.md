@@ -117,13 +117,13 @@ Shipped sets:
 
 | Slug | Bundled assets | Notes |
 | --- | --- | --- |
-| `bootstrap-5` | Bootstrap 5.3 CSS/JS, Bootstrap Icons | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
-| `bootstrap-6` | Bootstrap 6.0 alpha.2 CSS/JS, Bootstrap Icons | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
+| `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
+| `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
 | `plain` | `css/set.css` | Framework-free semantic templates, native `<details>` FAQ/tabs, no framework classes, input selectors excluding hidden/button controls, `.newsletter-align-*` and `.form-error`/`.form-success` baseline rules. |
-| `tailwind` | `vendor/tailwind/tailwind.css` | Tailwind CSS 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
-| `uikit` | UIkit 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
-| `bulma` | Bulma 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
-| `pico` | Pico CSS 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
+| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
+| `uikit` | [UIkit](https://getuikit.com/) 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
+| `bulma` | [Bulma](https://bulma.io/) 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
+| `pico` | [Pico CSS](https://picocss.com/) 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
 | `legacy` | none | Legacy fallback templates; existing rows without `set` resolve here. |
 
 ### JavaScript and interactive templates

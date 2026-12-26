@@ -17,7 +17,7 @@ phpwcms is built for speed and for the separation of layout and content: you def
 | Section | Contents |
 | ------- | -------- |
 | [General](general/concepts.md) | Core concepts: structure levels, articles, content parts, templates, URLs |
-| [Requirements](requirements/index.md) | Server, PHP, database and extension requirements |
+| [Requirements](requirements/index.md) | Server, PHP, database and extension requirements, third-party libraries |
 | [Installation & updates](installation/fresh-install.md) | Fresh installation, setup wizard, Docker, upgrading from 1.x |
 | [Administration](administration/admin-panel.md) | Admin panel, users and usergroups, file storage, SEO and cache settings |
 | [Backend](backend/01-overview.md) | Working inside the backend: structure, articles, files, messaging, profile |

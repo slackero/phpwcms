@@ -15,6 +15,7 @@
 ## Requirements
 
 - [System requirements](docs/requirements/index.md): Server, PHP, database and extension requirements for running phpwcms 2.x.
+- [Third-party libraries](docs/requirements/02-third-party-libraries.md): Open-source libraries, frameworks and assets bundled with or supported by phpwcms.
 
 ## Installation & Updates
 
