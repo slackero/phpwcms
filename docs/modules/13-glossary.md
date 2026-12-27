@@ -18,6 +18,8 @@ Available to usergroups with the glossary module enabled. Entry fields: title, k
 
 Selecting "Plug-in" content part type (30) with module *glossary* renders a keyword list on the article page (alphabet navigation, definition list rendering — `include/inc_module/mod_glossary/inc/cnt.*.php`).
 
+The content part template select lists files from `include/inc_module/mod_glossary/template/` and set overlays from `template/sets/<set>/custom/module/glossary/` as `<set>:<file>` choices; shipped `template/sets/<set>/module/glossary/` templates stay fallback-only. An empty selection falls back through the active set to `default/default.tmpl` in the module directory. The selected value may include a subdirectory, for example `default/default.tmpl`, and is validated on save with `phpwcms_template_set_module_file()`.
+
 ## Frontend highlighting
 
 The registered frontend render script wraps matching text with an abbreviation tooltip:

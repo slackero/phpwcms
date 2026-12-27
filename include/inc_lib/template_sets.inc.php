@@ -457,6 +457,10 @@ function phpwcms_template_set_module_file(string $module, string $name, array $f
         return '';
     }
 
+    if (preg_match('/^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?):(.+)$/', $name, $match)) {
+        return phpwcms_template_set_lookup($match[1], 'module/' . $module, $match[2]);
+    }
+
     $path = phpwcms_template_set_lookup(phpwcms_template_set_active(), 'module/' . $module, $name);
     if ($path !== '') {
         return $path;

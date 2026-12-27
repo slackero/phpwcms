@@ -21,10 +21,11 @@ if (!defined('PHPWCMS_ROOT')) {
 $content['glossary'] = array();
 $content['glossary']['glossary_template']	= '';
 $glossary_template = clean_slweg($_POST['glossary_template'] ?? '');
-if ($glossary_template !== '' && phpwcms_template_file_path(
-    ($GLOBALS['phpwcms']['modules'][$content['module']]['path'] ?? '') . 'template/',
-    $glossary_template
-) !== '') {
+$glossary_template_dir = ($GLOBALS['phpwcms']['modules'][$content['module']]['path'] ?? '') . 'template/';
+if ($glossary_template !== '' && (
+    phpwcms_template_file_path($glossary_template_dir, $glossary_template) !== '' ||
+    phpwcms_template_set_module_file($content['module'], $glossary_template, [$glossary_template_dir]) !== ''
+)) {
 	$content['glossary']['glossary_template'] = $glossary_template;
 }
 $content['glossary']['glossary_filter']		= clean_slweg($_POST['glossary_filter']);

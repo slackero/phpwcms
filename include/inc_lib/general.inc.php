@@ -1068,6 +1068,30 @@ function get_tmpl_files($dir = '', $ext = '', $sort = true) {
                         $extra_dirs[] = [$shipped_dir, $slug . ':'];
                     }
                 }
+            } else {
+                $modules = $GLOBALS['phpwcms']['modules'] ?? [];
+                if (is_array($modules)) {
+                    foreach ($modules as $module_key => $module_config) {
+                        if (!is_string($module_config['path'] ?? null) || $module_config['path'] === '') {
+                            continue;
+                        }
+                        $module_template_dir = rtrim(str_replace('\\', '/', $module_config['path']), '/') . '/template';
+                        if ($module_template_dir !== $dir_norm) {
+                            continue;
+                        }
+                        $module_name = (string)($module_config['name'] ?? $module_key);
+                        if ($module_name === '') {
+                            continue;
+                        }
+                        foreach ($slugs as $slug) {
+                            $module_dir = $sets_root . '/' . $slug . '/custom/module/' . $module_name;
+                            if (is_dir($module_dir)) {
+                                $extra_dirs[] = [$module_dir, $slug . ':'];
+                            }
+                        }
+                        break;
+                    }
+                }
             }
         }
         foreach ($extra_dirs as [$extra_dir, $prefix]) {

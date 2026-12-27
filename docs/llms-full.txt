@@ -3548,7 +3548,7 @@ Set overlay resolution: `custom/` beats the set's base directory for `tmpl/`, `m
 
 `set.php` returns an array with `label` and optional `labels` (`locale => label`), `description`, `descriptions` (`locale => description`), `css`, `js`, `default`. Brand-name sets (`bootstrap-5`, `bootstrap-6`, `tailwind`, `uikit`, `bulma`, `pico`) omit `labels` and fall back to `label`; add locale entries only when a locale-specific selector label is needed, and keep localizable descriptions in `descriptions`. Localized labels and descriptions stay inside the set definition; the backend selector picks the current backend language, then its base language, then falls back to `label`/`description`. Asset entries are set-relative paths to existing `.css`/`.js` files; external URLs, absolute paths and traversal are rejected. Sets are self-contained and must not depend on `template/lib/` or a CDN. `legacy` is a physical set in `template/sets/legacy/` with the same `tmpl/` contract and no assets; its `print.tmpl`, `pdf.tmpl`, `subscribe.tmpl` and `unsubscribe.tmpl` are resolved through the set chain too.
 
-Module templates follow the same fallback idea: an explicitly selected module template wins, then an optional set override `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` (or legacy module path). Modules resolve through `phpwcms_template_set_module_file()`; shipped modules currently wired are Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). The Shop backend reads its `CONFIG` block from the module's `template/` directory because a content part can render under different layout-template sets; set overrides under `custom/module/shop/` or `module/shop/` must keep the same `CONFIG` section as the module template they replace.
+Module templates follow the same fallback idea: an explicitly selected module template wins, then an optional set override `template/sets/<set>/custom/module/<module>/<name>`, then `template/sets/<set>/module/<module>/<name>`, then the module's own `template/` (or legacy module path). Module CP editors list `custom/module/<module>/` overlays from all sets as `<set>:<name>` choices; shipped `module/<module>/` templates stay fallback-only. Modules resolve through `phpwcms_template_set_module_file()`; shipped modules currently wired are Shop (`shop`), Calendar (`calendar`) and Glossary (`glossary`). The Shop backend reads its `CONFIG` block from the module's `template/` directory because a content part can render under different layout-template sets; set overrides under `custom/module/shop/` or `module/shop/` must keep the same `CONFIG` section as the module template they replace.
 
 The layout template editor's **Template set** selector stores the slug in `template_var['set']` (form field `template_set`). Existing template rows without a value resolve to `legacy`. Fresh installations do not seed hardcoded template rows: setup step 5 lists checkboxes per set and layout (`<slug>:<layout>`) from each set's `presets.php`, with all `bootstrap-5` layouts selected by default. The submitted selection is inserted as `phpwcms_template` rows; the first selected layout becomes the default template, and unchecking everything falls back to `bootstrap-5:full`. The shared `Default Pagelayout` row (`layout_render=2`) is still seeded by `phpwcms_inserts.sql`. The selected set applies to the whole layout template, including explicit content part templates and print/PDF output. Set assets are emitted before template CSS; templates can reference set-local files with `{SET}`, which resolves to `TEMPLATE_PATH . 'sets/<slug>/'` (empty for `legacy`). `tmpl/`, `module/`, `custom/` and the PHP manifest/config files are blocked by the shipped web server rules; `css/`, `js/`, `img/` and `vendor/` stay public.
 
@@ -4237,7 +4237,7 @@ Where a content part supports templates, its renderer resolves in this order:
 3. The legacy set fallback from `template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`.
 4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. The other shipped modern sets (`bootstrap-6`, `plain`, `tailwind`, `uikit`, `bulma`, `pico`) ship the same complete fallback tree. Available shipped legacy set templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Module content parts (type 30) resolve templates through `phpwcms_template_set_module_file()`: their editors list the module's own `template/` files plus `template/sets/<set>/custom/module/<module>/` overlays as `<set>:<name>` choices, while shipped set templates in `template/sets/<set>/module/<module>/` remain fallback-only. See [Template system](../templates/template-system.md#template-sets) for the full module fallback order. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. The other shipped modern sets (`bootstrap-6`, `plain`, `tailwind`, `uikit`, `bulma`, `pico`) ship the same complete fallback tree. Available shipped legacy set templates:
 
 ```text
 template/sets/legacy/tmpl/
@@ -7135,6 +7135,8 @@ Content part **type 30** ("Plug-in") carries all module content parts; its numbe
 
 Content parts of type 30 whose module no longer exists are skipped silently on the frontend and in the article overview (`content.article.inc.php` line 582, `admin.functions.inc.php` line 359).
 
+Module content part editors list templates from the module's `template/` directory and set overlays from `template/sets/<set>/custom/module/<module>/` as `<set>:<name>` choices; shipped `template/sets/<set>/module/<module>/` templates remain fallback-only. Module renderers resolve the selected value through `phpwcms_template_set_module_file()` (see [Template sets](../templates/template-system.md)).
+
 ## Module activation overview
 
 | Module | Internal name | Type | Content part | Frontend hooks |
@@ -7244,7 +7246,7 @@ The module provides content parts through the generic Plug-in content part 30 �
 | `order` | `{SHOP_ORDER_PROCESS}` | Cart and checkout page |
 | `smallcart` | `{CART_SMALL}` | Compact cart summary |
 
-The content part form offers the shop template selection (`template/default.html`, `en.html`, `de.html`), per-action options in an accordion, and a custom INI overrides textarea — documented on [Shop – product options](04-shop-options.md#content-part-options-and-accordion). When several shop content parts sit on one page, the first one defines the template and settings — the engine renders one template per page (`inc/cnt.article.php`).
+The content part form offers the shop template selection (`template/default.html`, `en.html`, `de.html` plus set overlays in `template/sets/<set>/custom/module/shop/`, listed as `<set>:<file>`), per-action options in an accordion, and a custom INI overrides textarea — documented on [Shop – product options](04-shop-options.md#content-part-options-and-accordion). When several shop content parts sit on one page, the first one defines the template and settings — the engine renders one template per page (`inc/cnt.article.php`).
 
 ## Related
 
@@ -7592,7 +7594,7 @@ The shop [content part](01-shop.md#shop-content-part-plug-in-type-30) form selec
 
 Additional fields on the form:
 
-- **Template select** — overrides the shop template file (`default.html`, `en.html`, `de.html` shipped in `include/inc_module/mod_shop/template/`).
+- **Template select** — overrides the shop template file. Lists `.html` files from `include/inc_module/mod_shop/template/` (`default.html`, `en.html`, `de.html` shipped) and set overlays from `template/sets/<set>/custom/module/shop/` as `<set>:<file>` choices. Shipped `template/sets/<set>/module/shop/` files stay fallback-only. Empty uses the active set's `en.html`/`<lang>.html` then `default.html` fallback, then the module directory.
 - **Custom INI overrides** (`shop_config`) — a textarea merged over the CONFIG block of the chosen template at render time (`frontend.render.php`); the form displays the template's CONFIG block as reference.
 
 The content part saves its settings serialized in the article content part row (`acontent_form`); the frontend content part emits only its replacement tag — see the tag table on the [overview page](01-shop.md#shop-content-part-plug-in-type-30).
@@ -8203,6 +8205,8 @@ Available to usergroups with the glossary module enabled. Entry fields: title, k
 ## Content part
 
 Selecting "Plug-in" content part type (30) with module *glossary* renders a keyword list on the article page (alphabet navigation, definition list rendering — `include/inc_module/mod_glossary/inc/cnt.*.php`).
+
+The content part template select lists files from `include/inc_module/mod_glossary/template/` and set overlays from `template/sets/<set>/custom/module/glossary/` as `<set>:<file>` choices; shipped `template/sets/<set>/module/glossary/` templates stay fallback-only. An empty selection falls back through the active set to `default/default.tmpl` in the module directory. The selected value may include a subdirectory, for example `default/default.tmpl`, and is validated on save with `phpwcms_template_set_module_file()`.
 
 ## Frontend highlighting
 

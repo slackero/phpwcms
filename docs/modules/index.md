@@ -66,6 +66,8 @@ Content part **type 30** ("Plug-in") carries all module content parts; its numbe
 
 Content parts of type 30 whose module no longer exists are skipped silently on the frontend and in the article overview (`content.article.inc.php` line 582, `admin.functions.inc.php` line 359).
 
+Module content part editors list templates from the module's `template/` directory and set overlays from `template/sets/<set>/custom/module/<module>/` as `<set>:<name>` choices; shipped `template/sets/<set>/module/<module>/` templates remain fallback-only. Module renderers resolve the selected value through `phpwcms_template_set_module_file()` (see [Template sets](../templates/template-system.md)).
+
 ## Module activation overview
 
 | Module | Internal name | Type | Content part | Frontend hooks |

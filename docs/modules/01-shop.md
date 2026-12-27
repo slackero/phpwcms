@@ -70,7 +70,7 @@ The module provides content parts through the generic Plug-in content part 30 �
 | `order` | `{SHOP_ORDER_PROCESS}` | Cart and checkout page |
 | `smallcart` | `{CART_SMALL}` | Compact cart summary |
 
-The content part form offers the shop template selection (`template/default.html`, `en.html`, `de.html`), per-action options in an accordion, and a custom INI overrides textarea — documented on [Shop – product options](04-shop-options.md#content-part-options-and-accordion). When several shop content parts sit on one page, the first one defines the template and settings — the engine renders one template per page (`inc/cnt.article.php`).
+The content part form offers the shop template selection (`template/default.html`, `en.html`, `de.html` plus set overlays in `template/sets/<set>/custom/module/shop/`, listed as `<set>:<file>`), per-action options in an accordion, and a custom INI overrides textarea — documented on [Shop – product options](04-shop-options.md#content-part-options-and-accordion). When several shop content parts sit on one page, the first one defines the template and settings — the engine renders one template per page (`inc/cnt.article.php`).
 
 ## Related
 

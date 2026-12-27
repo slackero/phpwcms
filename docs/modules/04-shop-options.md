@@ -84,7 +84,7 @@ The shop [content part](01-shop.md#shop-content-part-plug-in-type-30) form selec
 
 Additional fields on the form:
 
-- **Template select** — overrides the shop template file (`default.html`, `en.html`, `de.html` shipped in `include/inc_module/mod_shop/template/`).
+- **Template select** — overrides the shop template file. Lists `.html` files from `include/inc_module/mod_shop/template/` (`default.html`, `en.html`, `de.html` shipped) and set overlays from `template/sets/<set>/custom/module/shop/` as `<set>:<file>` choices. Shipped `template/sets/<set>/module/shop/` files stay fallback-only. Empty uses the active set's `en.html`/`<lang>.html` then `default.html` fallback, then the module directory.
 - **Custom INI overrides** (`shop_config`) — a textarea merged over the CONFIG block of the chosen template at render time (`frontend.render.php`); the form displays the template's CONFIG block as reference.
 
 The content part saves its settings serialized in the article content part row (`acontent_form`); the frontend content part emits only its replacement tag — see the tag table on the [overview page](01-shop.md#shop-content-part-plug-in-type-30).
