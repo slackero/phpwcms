@@ -102,6 +102,19 @@ template/sets/bootstrap-5/
 Set overlay resolution: `custom/` beats the set's base directory for `tmpl/`, `module/` and `settings/template_default/`; `cntpart/` lives only under `custom/cntpart/` (set-provided selectable examples). Site directories (`template/inc_cntpart/`, `template/inc_settings/template_default/`) win over set files, so user customizations stay outside sets and survive set updates.
 
 - Content part template: site `template/inc_cntpart/<type>/<file>` → active set `custom/cntpart/<type>/<file>` → fallback chain. Backend dropdown values for set-provided templates are prefixed `<set>:<file>` so selection is unambiguous across installed sets.
+
+Every shipped set provides selectable custom content part variants under `custom/cntpart/`:
+
+| Type | Shipped variant | Applies to |
+| --- | --- | --- |
+| `images` | `gallery-cards.tmpl`, `gallery-grid.tmpl` | All sets |
+| `imagespecial` | `gallery-cards.tmpl` | All sets |
+| `filelist` | `cards.tmpl` (download cards), `singleline.tmpl` (compact rows) | All sets |
+| `faq` | `cards.tmpl` (always visible), `accordion.tmpl` (open by default) | All sets |
+| `tabs` | `pills.tmpl` | `bootstrap-5`, `bootstrap-6` |
+| `tabs` | `accordion.tmpl` | `tailwind`, `uikit`, `bulma`, `pico`, `plain`, `legacy` |
+
+These appear in the matching CP template select as `<set>:<file>`, for example `bootstrap-5:gallery-cards.tmpl` or `tailwind:accordion.tmpl`. Each variant uses the owning set's utility classes (or semantic markup for `plain` and `legacy`).
 - Settings overwrite: site `template/inc_settings/template_default/<file>` → active set `custom/settings/template_default/<file>` → active set `settings/template_default/<file>` → set defaults; set-provided settings choices use `<set>:<file>` too.
 - Fallback template: active set `custom/tmpl/<name>` → active set `tmpl/<name>` → legacy set `custom/tmpl/` → legacy `tmpl/`.
 - Set config: set `template_default.php` → set `custom/template_default.php` → template `overwrite` → `acat_overwrite`.
@@ -120,7 +133,7 @@ Shipped sets:
 | `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
 | `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
 | `plain` | `css/set.css` | Framework-free semantic templates, native `<details>` FAQ/tabs, no framework classes, input selectors excluding hidden/button controls, `.newsletter-align-*` and `.form-error`/`.form-success` baseline rules. |
-| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
+| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css` scanning `tmpl/`, `custom/cntpart/`, `template_default.php` and `css/set.css`, with base resets inside `@layer base`. |
 | `uikit` | [UIkit](https://getuikit.com/) 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
 | `bulma` | [Bulma](https://bulma.io/) 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
 | `pico` | [Pico CSS](https://picocss.com/) 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |

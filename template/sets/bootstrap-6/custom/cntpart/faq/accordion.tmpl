@@ -1,0 +1,18 @@
+[comment]<!-- Bootstrap 6 custom FAQ variant: boxed accordion item, open by default. -->[/comment]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="h4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="h6 fg-2 mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+
+<details class="accordion-item shadow-sm rounded-3 mb-4" id="faq-item-{FAQ_ID}" open>
+<summary class="accordion-header">
+<span>[FAQ_QUESTION]{FAQ_QUESTION}[/FAQ_QUESTION]</span>
+<span class="accordion-icon" aria-hidden="true">&#9662;</span>
+</summary>
+<div class="accordion-body">
+[FAQ_IMAGE]<div class="mb-3">{FAQ_IMAGE}[FAQ_CAPTION]<div class="small fg-2">{FAQ_CAPTION}</div>[/FAQ_CAPTION]</div>[/FAQ_IMAGE]
+[FAQ_ANSWER]{FAQ_ANSWER}[/FAQ_ANSWER]
+</div>
+</details>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

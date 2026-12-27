@@ -1,0 +1,42 @@
+<!--FILE_SETTINGS_START//-->
+; Bulma custom File list variant: download cards
+icon_path           = ""
+icon_name           = ""
+thumbnail           = 1
+thumbnail_width     = 64
+thumbnail_height    = 64
+thumbnail_crop      = 1
+lightbox_init       = 0
+file_size_round     = 1
+file_size_space     = " "
+date_format         = "%m/%d/%y"
+set_locale          = "en_US.UTF-8"
+inline_download     = 1
+<!--FILE_SETTINGS_END//-->
+[HAS_FILES]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="title is-4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="subtitle is-6 has-text-grey mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="content mb-4">{TEXT}</div>[/TEXT]
+
+<div class="columns is-multiline files files-count-{FILE_COUNT}">
+<!--FILE_ENTRY_START//-->
+    <div class="column is-one-third-desktop is-half-tablet">
+        <div class="box fileEntry" id="file-{FILE_ID}">
+            <div class="mb-3">
+                [FILE_IMAGE_ELSE]<img src="{FILE_ICON}" alt=""{LAZY_LOADING}>[/FILE_IMAGE_ELSE]
+                [FILE_IMAGE]<img src="{FILE_IMAGE}" alt=""{LAZY_LOADING}>[/FILE_IMAGE]
+            </div>
+            <h2 class="title is-5 mb-2">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</h2>
+            [FILE_DESCRIPTION]<p class="mb-2">{FILE_DESCRIPTION}</p>[/FILE_DESCRIPTION]
+            <p class="is-size-7 has-text-grey mb-3">{FILE_EXT} &middot; {FILE_SIZE} &middot; {FILE_DATE}[FILE_COPYRIGHT] &middot; &copy; {FILE_COPYRIGHT}[/FILE_COPYRIGHT]</p>
+            <p class="mb-0"><a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} title="@@Download@@ &raquo;{FILE_NAME}&laquo;" class="button is-small is-outlined is-primary">@@Download@@</a></p>
+        </div>
+    </div>
+<!--FILE_ENTRY_END//-->
+</div>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+[/HAS_FILES]
+[HAS_FILES_ELSE][comment]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/comment][/HAS_FILES_ELSE]

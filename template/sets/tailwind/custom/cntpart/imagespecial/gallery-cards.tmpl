@@ -1,0 +1,49 @@
+<!--IMAGE_SETTINGS_START//-->
+; Tailwind CSS custom Images Special variant: card grid
+width          = 600
+height         = 400
+crop           = 1
+width_zoom     = 1600
+height_zoom    = 1200
+crop_zoom      = 0
+col            = 3
+space          = 24
+zoom           = 1
+lightbox       = 1
+nocaption      = 0
+center         = 0
+thumb_class    = w-full
+text_render    = html
+<!--IMAGE_SETTINGS_END//-->
+
+<!--IMAGES_HEADER_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="mb-2 text-2xl font-semibold">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="mb-3 text-base font-semibold text-slate-600">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="mb-4">{TEXT}</div>[/TEXT]
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 images images-count-{IMAGE_COUNT}" id="images{ID}">
+<!--IMAGES_HEADER_END//-->
+
+<!--IMAGES_ENTRY_START//-->
+    <div class="imageEntry[FIRST] first[/FIRST][LAST] last[/LAST][ROW] row{ROW}[/ROW]" id="img{IMGID}">
+        <article class="flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-hidden">{IMAGE}</div>
+            <div class="flex grow flex-col gap-2 p-4">
+                [CAPTION]<h3 class="mb-0 font-semibold text-slate-900">{CAPTION}</h3>[/CAPTION][CAPTION_ELSE]<h3 class="mb-0 font-semibold text-slate-900">{IMGNAME}</h3>[/CAPTION_ELSE]
+                [COPYRIGHT]<p class="mb-0 text-xs text-slate-500">&copy; {COPYRIGHT}</p>[/COPYRIGHT]
+                [INFOTEXT]<div class="text-sm text-slate-600">{INFOTEXT}</div>[/INFOTEXT]
+                [URL]<p class="mb-0 mt-auto"><a href="{URL}"[URL_TARGET] target="{URL_TARGET}"[/URL_TARGET] class="inline-block rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">@@more@@ &raquo;</a></p>[/URL]
+            </div>
+        </article>
+    </div>
+<!--IMAGES_ENTRY_END//-->
+
+<!--IMAGES_ENTRY_SPACER_START//--><!--IMAGES_ENTRY_SPACER_END//-->
+<!--IMAGES_ROW_SPACER_START//--><!--IMAGES_ROW_SPACER_END//-->
+
+<!--IMAGES_FOOTER_START//-->
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--IMAGES_FOOTER_END//-->

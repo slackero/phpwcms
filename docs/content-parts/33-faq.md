@@ -53,6 +53,8 @@ Built-in fallback skeleton:
 
 `template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. `bootstrap-6` emits a `<details class="accordion-item">` accordion, `uikit` a `uk-accordion` list, and `plain`, `tailwind`, `bulma` and `pico` native `<details>` items (Bulma adds `box faq-item`). The legacy set has no FAQ fallback and uses the built-in skeleton.
 
+Every shipped set also provides selectable `custom/cntpart/faq/cards.tmpl` (always-visible card) and `accordion.tmpl` (collapsible accordion item, open by default) variants, listed as `<set>:cards.tmpl` and `<set>:accordion.tmpl`.
+
 ## Storage
 
 | Column | Content |

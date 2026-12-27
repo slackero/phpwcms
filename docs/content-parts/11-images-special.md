@@ -43,7 +43,9 @@ A WYSIWYG HTML editor (field `image_html`) sits below the entry list.
 
 ### Template selection
 
-With an explicit template, list mode tries `template/inc_cntpart/imagespecial/list.<selected>` or active set `custom/cntpart/imagespecial/list.<selected>`, and the article page tries the unqualified selected file; empty selection uses the active set fallback `template/sets/<set>/tmpl/list.imagespecial.tmpl` in list mode or `imagespecial.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton). Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
+With an explicit template, list mode tries `template/inc_cntpart/imagespecial/list.<selected>` or active set `custom/cntpart/imagespecial/list.<selected>`, and the article page tries the unqualified selected file; empty selection uses the active set fallback `template/sets/<set>/tmpl/list.imagespecial.tmpl` in list mode or `imagespecial.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton).
+
+Every shipped set provides a selectable `custom/cntpart/imagespecial/gallery-cards.tmpl` caption-overlay card gallery, listed as `<set>:gallery-cards.tmpl`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
 
 ### IMAGE_SETTINGS
 

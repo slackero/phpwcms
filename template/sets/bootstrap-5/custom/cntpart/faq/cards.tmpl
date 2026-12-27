@@ -1,0 +1,17 @@
+[comment]<!-- Bootstrap 5 custom FAQ variant: one card per question, answer always visible. -->[/comment]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="h4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="h6 text-muted mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+
+<div class="card border-0 shadow-sm mb-4" id="faq-card-{FAQ_ID}">
+    <div class="card-header bg-body border-bottom">
+        <h2 class="h5 mb-0">[FAQ_QUESTION]{FAQ_QUESTION}[/FAQ_QUESTION]</h2>
+    </div>
+    <div class="card-body">
+        [FAQ_IMAGE]<div class="mb-3">{FAQ_IMAGE}[FAQ_CAPTION]<div class="small text-muted">{FAQ_CAPTION}</div>[/FAQ_CAPTION]</div>[/FAQ_IMAGE]
+        <div class="mb-0">[FAQ_ANSWER]{FAQ_ANSWER}[/FAQ_ANSWER]</div>
+    </div>
+</div>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

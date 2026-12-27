@@ -27,6 +27,17 @@ The description hint under the textarea lists the columns in order. `target` acc
 
 Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl` or active set `custom/cntpart/filelist/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/filelist.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/filelist.tmpl`, else the built-in skeleton:
 
+### Shipped set variants
+
+All shipped sets (`bootstrap-5`, `bootstrap-6`, `tailwind`, `uikit`, `bulma`, `pico`, `plain`, `legacy`) include selectable custom file list templates under `custom/cntpart/filelist/`:
+
+| Variant | Selector value | Markup |
+| --- | --- | --- |
+| `cards.tmpl` | `<set>:cards.tmpl` | Card grid with file icon or thumbnail (`thumbnail = 1`, 64×64), linked title, description, `{FILE_EXT}`, `{FILE_SIZE}`, `{FILE_DATE}`, `{FILE_COPYRIGHT}` and a Download button. |
+| `singleline.tmpl` | `<set>:singleline.tmpl` | Compact single-line rows with file icon (`thumbnail = 0`), linked title, inline description and `{FILE_EXT}` / `{FILE_SIZE}` metadata. |
+
+Both templates honor `{TITLE}`, `{SUBTITLE}`, `{TEXT}`, `{ATTR_CLASS}` and `{ATTR_ID}` and wrap their output in `[HAS_FILES]`, so an empty file list renders nothing.
+
 ```html
 [HAS_FILES][ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>
 [TITLE]<h4>{TITLE}</h4>[/TITLE][SUBTITLE]<h5>{SUBTITLE}</h5>[/SUBTITLE][TEXT]{TEXT}[/TEXT]

@@ -1,0 +1,14 @@
+[comment]<!-- UIkit custom FAQ variant: card with the answer always visible. -->[/comment]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+[TITLE]<h3 class="uk-heading-small uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="uk-text-meta uk-margin-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+<div class="uk-card uk-card-default uk-margin-bottom" id="faq-card-{FAQ_ID}">
+<div class="uk-card-header">
+<h2 class="uk-card-title">[FAQ_QUESTION]{FAQ_QUESTION}[/FAQ_QUESTION]</h2>
+</div>
+<div class="uk-card-body">
+[FAQ_IMAGE]<div class="uk-margin-small-bottom">{FAQ_IMAGE}[FAQ_CAPTION]<div class="uk-text-meta">{FAQ_CAPTION}</div>[/FAQ_CAPTION]</div>[/FAQ_IMAGE]
+[FAQ_ANSWER]{FAQ_ANSWER}[/FAQ_ANSWER]
+</div>
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]

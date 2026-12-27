@@ -1,0 +1,38 @@
+<!--FILE_SETTINGS_START//-->
+; UIkit custom File list variant: compact single-line rows
+icon_path           = ""
+icon_name           = ""
+thumbnail           = 0
+thumbnail_width     = 50
+thumbnail_height    = 50
+thumbnail_crop      = 1
+lightbox_init       = 0
+file_size_round     = 1
+file_size_space     = " "
+date_format         = "%m/%d/%y"
+set_locale          = "en_US.UTF-8"
+inline_download     = 1
+<!--FILE_SETTINGS_END//-->
+[HAS_FILES]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="uk-heading-small uk-margin-small-bottom">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="uk-text-meta uk-margin-bottom">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="uk-margin-small-bottom">{TEXT}</div>[/TEXT]
+
+<ul class="uk-list uk-list-divider files files-count-{FILE_COUNT}">
+<!--FILE_ENTRY_START//-->
+    <li class="uk-flex uk-flex-middle fileEntry" id="file-{FILE_ID}">
+        <span class="uk-flex-none uk-margin-small-right"><img src="{FILE_ICON}" alt=""{LAZY_LOADING}></span>
+        <div class="uk-width-expand">
+            <a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} title="@@Download@@ &raquo;{FILE_NAME}&laquo;" class="uk-text-bold">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</a>
+            [FILE_DESCRIPTION]<div class="uk-text-small">{FILE_DESCRIPTION}</div>[/FILE_DESCRIPTION]
+        </div>
+        <span class="uk-text-meta uk-text-nowrap">{FILE_EXT} &middot; {FILE_SIZE}</span>
+    </li>
+<!--FILE_ENTRY_END//-->
+</ul>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+[/HAS_FILES]
+[HAS_FILES_ELSE][comment]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/comment][/HAS_FILES_ELSE]

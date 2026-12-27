@@ -37,6 +37,8 @@ There is no position selector; the renderer ignores the position value stored in
 
 Order: with an explicit template, `template/inc_cntpart/images/<name>.tmpl` or active set `custom/cntpart/images/<name>.tmpl` resolves first (in list mode the `list.<name>` variant before the unqualified name). Empty selection uses the active set fallback `template/sets/<set>/tmpl/list.images.tmpl` in list mode or `images.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton).
 
+Every shipped set provides selectable `custom/cntpart/images/gallery-cards.tmpl` (card grid) and `gallery-grid.tmpl` (compact thumbnail grid) variants, listed as `<set>:gallery-cards.tmpl` and `<set>:gallery-grid.tmpl`.
+
 The template consists of INI-like `IMAGE_SETTINGS` plus comment-marked sections `<!--IMAGES_HEADER_START//-->…`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`. Content outside these sections is ignored.
 
 ### IMAGE_SETTINGS

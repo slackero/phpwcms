@@ -1,0 +1,38 @@
+<!--FILE_SETTINGS_START//-->
+; Bootstrap 5 custom File list variant: compact single-line rows
+icon_path           = ""
+icon_name           = ""
+thumbnail           = 0
+thumbnail_width     = 50
+thumbnail_height    = 50
+thumbnail_crop      = 1
+lightbox_init       = 0
+file_size_round     = 1
+file_size_space     = " "
+date_format         = "%m/%d/%y"
+set_locale          = "en_US.UTF-8"
+inline_download     = 1
+<!--FILE_SETTINGS_END//-->
+[HAS_FILES]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="h4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="h6 text-muted mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="mb-3">{TEXT}</div>[/TEXT]
+
+<div class="list-group files files-count-{FILE_COUNT}">
+<!--FILE_ENTRY_START//-->
+    <div class="list-group-item fileEntry d-flex align-items-center gap-3" id="file-{FILE_ID}">
+        <span class="flex-shrink-0"><img src="{FILE_ICON}" alt=""{LAZY_LOADING}></span>
+        <div class="flex-grow-1">
+            <a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} title="@@Download@@ &raquo;{FILE_NAME}&laquo;" class="fw-semibold text-decoration-none">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</a>
+            [FILE_DESCRIPTION]<div class="small text-muted">{FILE_DESCRIPTION}</div>[/FILE_DESCRIPTION]
+        </div>
+        <small class="text-muted text-nowrap">{FILE_EXT} &middot; {FILE_SIZE}</small>
+    </div>
+<!--FILE_ENTRY_END//-->
+</div>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+[/HAS_FILES]
+[HAS_FILES_ELSE][comment]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/comment][/HAS_FILES_ELSE]

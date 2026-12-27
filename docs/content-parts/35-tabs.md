@@ -28,7 +28,9 @@ Without a WYSIWYG editor, tab text lacking `<` is converted with `plaintext_html
 
 ## Rendering
 
-Template resolution order: selected `template/inc_cntpart/tabs/<file>` (or active set `custom/cntpart/tabs/<file>`), else the active set fallback `template/sets/<set>/tmpl/tabs.tmpl`, then `template/sets/legacy/tmpl/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
+Template resolution order: selected `template/inc_cntpart/tabs/<file>` (or active set `custom/cntpart/tabs/<file>`), else the active set fallback `template/sets/<set>/tmpl/tabs.tmpl`, then `template/sets/legacy/tmpl/tabs.tmpl`.
+
+Bootstrap sets provide a selectable `custom/cntpart/tabs/pills.tmpl` pill-navigation variant; the other shipped sets provide `custom/cntpart/tabs/accordion.tmpl`, listed as `<set>:pills.tmpl` and `<set>:accordion.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
 
 | Tag | Meaning |
 | --- | ------- |

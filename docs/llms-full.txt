@@ -3541,6 +3541,19 @@ template/sets/bootstrap-5/
 Set overlay resolution: `custom/` beats the set's base directory for `tmpl/`, `module/` and `settings/template_default/`; `cntpart/` lives only under `custom/cntpart/` (set-provided selectable examples). Site directories (`template/inc_cntpart/`, `template/inc_settings/template_default/`) win over set files, so user customizations stay outside sets and survive set updates.
 
 - Content part template: site `template/inc_cntpart/<type>/<file>` → active set `custom/cntpart/<type>/<file>` → fallback chain. Backend dropdown values for set-provided templates are prefixed `<set>:<file>` so selection is unambiguous across installed sets.
+
+Every shipped set provides selectable custom content part variants under `custom/cntpart/`:
+
+| Type | Shipped variant | Applies to |
+| --- | --- | --- |
+| `images` | `gallery-cards.tmpl`, `gallery-grid.tmpl` | All sets |
+| `imagespecial` | `gallery-cards.tmpl` | All sets |
+| `filelist` | `cards.tmpl` (download cards), `singleline.tmpl` (compact rows) | All sets |
+| `faq` | `cards.tmpl` (always visible), `accordion.tmpl` (open by default) | All sets |
+| `tabs` | `pills.tmpl` | `bootstrap-5`, `bootstrap-6` |
+| `tabs` | `accordion.tmpl` | `tailwind`, `uikit`, `bulma`, `pico`, `plain`, `legacy` |
+
+These appear in the matching CP template select as `<set>:<file>`, for example `bootstrap-5:gallery-cards.tmpl` or `tailwind:accordion.tmpl`. Each variant uses the owning set's utility classes (or semantic markup for `plain` and `legacy`).
 - Settings overwrite: site `template/inc_settings/template_default/<file>` → active set `custom/settings/template_default/<file>` → active set `settings/template_default/<file>` → set defaults; set-provided settings choices use `<set>:<file>` too.
 - Fallback template: active set `custom/tmpl/<name>` → active set `tmpl/<name>` → legacy set `custom/tmpl/` → legacy `tmpl/`.
 - Set config: set `template_default.php` → set `custom/template_default.php` → template `overwrite` → `acat_overwrite`.
@@ -3559,7 +3572,7 @@ Shipped sets:
 | `bootstrap-5` | [Bootstrap 5](https://getbootstrap.com/) 5.3 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Default set. Preserves renderer class names; `css/set.css` styles legacy fallback classes and `template_default.php` aligns `cnt23` forms (`form-control`, `form-select`, `btn`, `form-check`, `field_*`, `label_position`) and `cnt12` alignment. Ships `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl` fallbacks. |
 | `bootstrap-6` | [Bootstrap 6](https://getbootstrap.com/) 6.0 alpha.2 CSS/JS, [Bootstrap Icons](https://icons.getbootstrap.com/) | Preview while upstream remains alpha. Uses v6 templates (`btn-solid theme-primary`, `form-field` with `check`/`radio`, `md:row-cols-*`, `<details>` accordion, `fg-contrast-warning`), omits dangling sourcemap comments and exposes the ESM bundle as classic `window.bootstrap`. |
 | `plain` | `css/set.css` | Framework-free semantic templates, native `<details>` FAQ/tabs, no framework classes, input selectors excluding hidden/button controls, `.newsletter-align-*` and `.form-error`/`.form-success` baseline rules. |
-| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css`, `tmpl/` and `template_default.php`, with base resets inside `@layer base`. |
+| `tailwind` | `vendor/tailwind/tailwind.css` | [Tailwind CSS](https://tailwindcss.com/) 4 utility templates; compiled stylesheet built from `css/source.css` scanning `tmpl/`, `custom/cntpart/`, `template_default.php` and `css/set.css`, with base resets inside `@layer base`. |
 | `uikit` | [UIkit](https://getuikit.com/) 3 CSS/JS + icons | `uk-*` templates, UIkit accordion/FAQ, `uk-grid` attributes and anchor pagination state styles in `css/set.css`. |
 | `bulma` | [Bulma](https://bulma.io/) 1.0 CSS | Bulma columns, cards, buttons, forms, dark-mode-safe surfaces, native `<details>` `.tab-list` wrapper, `pagination-list` / `.pagination-link.is-disabled`, and hoverable dropdown defaults. |
 | `pico` | [Pico CSS](https://picocss.com/) 2 CSS | Semantic templates styled by Pico, with native `<details>` components and `.newsletter-align-*`/`.form-error`/`.form-success` rules in `css/set.css`. |
@@ -4009,7 +4022,7 @@ The subscription content part (CP 12) renders its form inline and does not load 
 
 ## Template set assets
 
-A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files (including the setup-only `presets.php` page layout presets) are blocked from web access by the shipped server rules. The `tailwind` set's `vendor/tailwind/tailwind.css` is compiled from `template/sets/tailwind/css/source.css`; rebuild it after editing `tmpl/`, `template_default.php` or `css/set.css`. See [template sets](template-system.md#template-sets).
+A template set under `template/sets/<slug>/` is self-contained: its `set.php` manifest lists the set-relative CSS and JS files emitted into the page head before template CSS, and templates reference set-local files with `{SET}` (`TEMPLATE_PATH . 'sets/<slug>/'`). Bundled framework files and their licenses live in the set's `vendor/` directory; `css/`, `js/` and `img/` hold set-specific assets. Sets never reference `template/lib/` or external URLs. `tmpl/` and the PHP manifest/config files (including the setup-only `presets.php` page layout presets) are blocked from web access by the shipped server rules. The `tailwind` set's `vendor/tailwind/tailwind.css` is compiled from `template/sets/tailwind/css/source.css`; its `@source` directives scan `tmpl/`, `custom/cntpart/`, `template_default.php` and `css/set.css`. Rebuild it after adding utility classes there. Tailwind CSS is precompiled and is not generated at runtime, so classes emitted only from database content or PHP strings are not available unless they are present in the scanned sources or added to the build. See [template sets](template-system.md#template-sets).
 
 ### Bundled framework libraries and licenses
 
@@ -4237,7 +4250,7 @@ Where a content part supports templates, its renderer resolves in this order:
 3. The legacy set fallback from `template/sets/legacy/custom/tmpl/<name>.tmpl`, then `template/sets/legacy/tmpl/<name>.tmpl`.
 4. A built-in skeleton hard-coded in the renderer.
 
-Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Module content parts (type 30) resolve templates through `phpwcms_template_set_module_file()`: their editors list the module's own `template/` files plus `template/sets/<set>/custom/module/<module>/` overlays as `<set>:<name>` choices, while shipped set templates in `template/sets/<set>/module/<module>/` remain fallback-only. See [Template system](../templates/template-system.md#template-sets) for the full module fallback order. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. The other shipped modern sets (`bootstrap-6`, `plain`, `tailwind`, `uikit`, `bulma`, `pico`) ship the same complete fallback tree. Available shipped legacy set templates:
+Custom templates live under `template/inc_cntpart/`; each backend dialog lists the files of the matching subdirectory. Shipped sets also provide selectable `custom/cntpart/` variants for `images` (`gallery-cards.tmpl`, `gallery-grid.tmpl`), `imagespecial` (`gallery-cards.tmpl`), `filelist` (`cards.tmpl`, `singleline.tmpl`), `faq` (`cards.tmpl`, `accordion.tmpl`) and `tabs` (`pills.tmpl` on Bootstrap sets, `accordion.tmpl` on the other sets), listed as `<set>:<file>`; see [Template sets](../templates/template-system.md#template-sets). Module content parts (type 30) resolve templates through `phpwcms_template_set_module_file()`: their editors list the module's own `template/` files plus `template/sets/<set>/custom/module/<module>/` overlays as `<set>:<name>` choices, while shipped set templates in `template/sets/<set>/module/<module>/` remain fallback-only. See [Template system](../templates/template-system.md#template-sets) for the full module fallback order. The default install selects the `bootstrap-5` set, which ships fallback defaults in `template/sets/bootstrap-5/tmpl/` for the same standard types plus `faq.tmpl`, `felogin.tmpl`, `map.tmpl` and `recipe.tmpl`. The other shipped modern sets (`bootstrap-6`, `plain`, `tailwind`, `uikit`, `bulma`, `pico`) ship the same complete fallback tree. Available shipped legacy set templates:
 
 ```text
 template/sets/legacy/tmpl/
@@ -4991,6 +5004,8 @@ There is no position selector; the renderer ignores the position value stored in
 
 Order: with an explicit template, `template/inc_cntpart/images/<name>.tmpl` or active set `custom/cntpart/images/<name>.tmpl` resolves first (in list mode the `list.<name>` variant before the unqualified name). Empty selection uses the active set fallback `template/sets/<set>/tmpl/list.images.tmpl` in list mode or `images.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton).
 
+Every shipped set provides selectable `custom/cntpart/images/gallery-cards.tmpl` (card grid) and `gallery-grid.tmpl` (compact thumbnail grid) variants, listed as `<set>:gallery-cards.tmpl` and `<set>:gallery-grid.tmpl`.
+
 The template consists of INI-like `IMAGE_SETTINGS` plus comment-marked sections `<!--IMAGES_HEADER_START//-->…`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`. Content outside these sections is ignored.
 
 ### IMAGE_SETTINGS
@@ -5114,7 +5129,9 @@ A WYSIWYG HTML editor (field `image_html`) sits below the entry list.
 
 ### Template selection
 
-With an explicit template, list mode tries `template/inc_cntpart/imagespecial/list.<selected>` or active set `custom/cntpart/imagespecial/list.<selected>`, and the article page tries the unqualified selected file; empty selection uses the active set fallback `template/sets/<set>/tmpl/list.imagespecial.tmpl` in list mode or `imagespecial.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton). Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
+With an explicit template, list mode tries `template/inc_cntpart/imagespecial/list.<selected>` or active set `custom/cntpart/imagespecial/list.<selected>`, and the article page tries the unqualified selected file; empty selection uses the active set fallback `template/sets/<set>/tmpl/list.imagespecial.tmpl` in list mode or `imagespecial.tmpl`, then the legacy set fallback. With no template resolved nothing renders (no built-in skeleton).
+
+Every shipped set provides a selectable `custom/cntpart/imagespecial/gallery-cards.tmpl` caption-overlay card gallery, listed as `<set>:gallery-cards.tmpl`. Sections and INI handling are identical to [Images &lt;div&gt;](10-images-div.md#rendering) (`IMAGE_SETTINGS`, `IMAGES_HEADER`, `IMAGES_ENTRY`, `IMAGES_ENTRY_SPACER`, `IMAGES_ROW_SPACER`, `IMAGES_FOOTER`; content outside sections is ignored).
 
 ### IMAGE_SETTINGS
 
@@ -5484,6 +5501,17 @@ The description hint under the textarea lists the columns in order. `target` acc
 ### Template selection
 
 Template source order: selected `template/inc_cntpart/filelist/<name>.tmpl` or active set `custom/cntpart/filelist/<name>.tmpl`, else the active set fallback `template/sets/<set>/tmpl/filelist.tmpl`, else the legacy set fallback `template/sets/legacy/tmpl/filelist.tmpl`, else the built-in skeleton:
+
+### Shipped set variants
+
+All shipped sets (`bootstrap-5`, `bootstrap-6`, `tailwind`, `uikit`, `bulma`, `pico`, `plain`, `legacy`) include selectable custom file list templates under `custom/cntpart/filelist/`:
+
+| Variant | Selector value | Markup |
+| --- | --- | --- |
+| `cards.tmpl` | `<set>:cards.tmpl` | Card grid with file icon or thumbnail (`thumbnail = 1`, 64×64), linked title, description, `{FILE_EXT}`, `{FILE_SIZE}`, `{FILE_DATE}`, `{FILE_COPYRIGHT}` and a Download button. |
+| `singleline.tmpl` | `<set>:singleline.tmpl` | Compact single-line rows with file icon (`thumbnail = 0`), linked title, inline description and `{FILE_EXT}` / `{FILE_SIZE}` metadata. |
+
+Both templates honor `{TITLE}`, `{SUBTITLE}`, `{TEXT}`, `{ATTR_CLASS}` and `{ATTR_ID}` and wrap their output in `[HAS_FILES]`, so an empty file list renders nothing.
 
 ```html
 [HAS_FILES][ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>
@@ -6841,6 +6869,8 @@ Built-in fallback skeleton:
 
 `template/sets/bootstrap-5/tmpl/faq.tmpl` uses the same tags to emit a Bootstrap 5 collapsed accordion item with `data-bs-parent` grouping keyed on `{FAQ_ID}`. `bootstrap-6` emits a `<details class="accordion-item">` accordion, `uikit` a `uk-accordion` list, and `plain`, `tailwind`, `bulma` and `pico` native `<details>` items (Bulma adds `box faq-item`). The legacy set has no FAQ fallback and uses the built-in skeleton.
 
+Every shipped set also provides selectable `custom/cntpart/faq/cards.tmpl` (always-visible card) and `accordion.tmpl` (collapsible accordion item, open by default) variants, listed as `<set>:cards.tmpl` and `<set>:accordion.tmpl`.
+
 ## Storage
 
 | Column | Content |
@@ -6958,7 +6988,9 @@ Without a WYSIWYG editor, tab text lacking `<` is converted with `plaintext_html
 
 ## Rendering
 
-Template resolution order: selected `template/inc_cntpart/tabs/<file>` (or active set `custom/cntpart/tabs/<file>`), else the active set fallback `template/sets/<set>/tmpl/tabs.tmpl`, then `template/sets/legacy/tmpl/tabs.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
+Template resolution order: selected `template/inc_cntpart/tabs/<file>` (or active set `custom/cntpart/tabs/<file>`), else the active set fallback `template/sets/<set>/tmpl/tabs.tmpl`, then `template/sets/legacy/tmpl/tabs.tmpl`.
+
+Bootstrap sets provide a selectable `custom/cntpart/tabs/pills.tmpl` pill-navigation variant; the other shipped sets provide `custom/cntpart/tabs/accordion.tmpl`, listed as `<set>:pills.tmpl` and `<set>:accordion.tmpl`. The template uses two sections, `TABS` (wrapper) and `TABS_ENTRY` (per tab).
 
 | Tag | Meaning |
 | --- | ------- |

@@ -1,0 +1,43 @@
+<!--IMAGE_SETTINGS_START//-->
+; Tailwind CSS custom Images div variant: card grid
+width          = 600
+height         = 400
+crop           = 1
+col            = 3
+space          = 24
+zoom           = 1
+lightbox       = 1
+nocaption      = 0
+thumb_class    = w-full
+center_image   = 0
+<!--IMAGE_SETTINGS_END//-->
+
+<!--IMAGES_HEADER_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="mb-2 text-2xl font-semibold">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="mb-3 text-base font-semibold text-slate-600">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="mb-4">{TEXT}</div>[/TEXT]
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 images images-count-{IMAGE_COUNT}" id="images{ID}">
+<!--IMAGES_HEADER_END//-->
+
+<!--IMAGES_ENTRY_START//-->
+    <div class="imageEntry[FIRST] first[/FIRST][LAST] last[/LAST][ROW] row{ROW}[/ROW]" id="img{IMGID}"[HIDDEN] hidden[/HIDDEN]>
+        <article class="flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-hidden">{IMAGE}</div>
+            <div class="p-4">
+                [CAPTION]<p class="mb-1 font-semibold text-slate-900">{CAPTION}</p>[/CAPTION][CAPTION_ELSE]<p class="mb-1 font-semibold text-slate-900">{IMGNAME}</p>[/CAPTION_ELSE]
+                [COPYRIGHT]<p class="mb-0 text-xs text-slate-500">&copy; {COPYRIGHT}</p>[/COPYRIGHT]
+            </div>
+        </article>
+    </div>
+<!--IMAGES_ENTRY_END//-->
+
+<!--IMAGES_ENTRY_SPACER_START//--><!--IMAGES_ENTRY_SPACER_END//-->
+<!--IMAGES_ROW_SPACER_START//--><!--IMAGES_ROW_SPACER_END//-->
+
+<!--IMAGES_FOOTER_START//-->
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--IMAGES_FOOTER_END//-->

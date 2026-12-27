@@ -1,0 +1,44 @@
+<!--FILE_SETTINGS_START//-->
+; Tailwind CSS custom File list variant: download cards
+icon_path           = ""
+icon_name           = ""
+thumbnail           = 1
+thumbnail_width     = 64
+thumbnail_height    = 64
+thumbnail_crop      = 1
+lightbox_init       = 0
+file_size_round     = 1
+file_size_space     = " "
+date_format         = "%m/%d/%y"
+set_locale          = "en_US.UTF-8"
+inline_download     = 1
+<!--FILE_SETTINGS_END//-->
+[HAS_FILES]
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="mb-2 text-2xl font-semibold">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="mb-3 text-base font-semibold text-slate-600">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="mb-4">{TEXT}</div>[/TEXT]
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 files files-count-{FILE_COUNT}">
+<!--FILE_ENTRY_START//-->
+    <article class="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm fileEntry" id="file-{FILE_ID}">
+        <div class="mb-3 flex gap-3">
+            <div class="shrink-0">
+                [FILE_IMAGE_ELSE]<img src="{FILE_ICON}" alt=""{LAZY_LOADING}>[/FILE_IMAGE_ELSE]
+                [FILE_IMAGE]<img src="{FILE_IMAGE}" alt=""{LAZY_LOADING}>[/FILE_IMAGE]
+            </div>
+            <h2 class="mb-0 font-semibold text-slate-900">
+                <a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} title="@@Download@@ &raquo;{FILE_NAME}&laquo;" class="text-blue-600 hover:underline">[FILE_TITLE]{FILE_TITLE}[/FILE_TITLE][FILE_TITLE_ELSE]{FILE_NAME}[/FILE_TITLE_ELSE]</a>
+            </h2>
+        </div>
+        [FILE_DESCRIPTION]<p class="mb-2 text-sm text-slate-600">{FILE_DESCRIPTION}</p>[/FILE_DESCRIPTION]
+        <p class="mb-3 text-xs text-slate-500">{FILE_EXT} &middot; {FILE_SIZE} &middot; {FILE_DATE}[FILE_COPYRIGHT] &middot; &copy; {FILE_COPYRIGHT}[/FILE_COPYRIGHT]</p>
+        <p class="mb-0 mt-auto"><a href="[FILE_URL]{FILE_URL}[/FILE_URL][FILE_URL_ELSE]{FILE_LINK}[/FILE_URL_ELSE]"{FILE_TARGET} class="inline-block rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">@@Download@@</a></p>
+    </article>
+<!--FILE_ENTRY_END//-->
+</div>
+
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+[/HAS_FILES]
+[HAS_FILES_ELSE][comment]<!-- No files: [TITLE]<h3>{TITLE}</h3>[/TITLE] -->[/comment][/HAS_FILES_ELSE]

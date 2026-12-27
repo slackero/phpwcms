@@ -1,0 +1,40 @@
+<!--IMAGE_SETTINGS_START//-->
+; Bulma custom Images div variant: compact thumbnail grid
+width          = 400
+height         = 300
+crop           = 1
+col            = 4
+space          = 8
+zoom           = 1
+lightbox       = 1
+nocaption      = 0
+thumb_class    = is-responsive
+center_image   = 0
+<!--IMAGE_SETTINGS_END//-->
+
+<!--IMAGES_HEADER_START//-->
+[ATTR_CLASS]<div class="{ATTR_CLASS}"[ATTR_ID] id="{ATTR_ID}"[/ATTR_ID]>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]<div id="{ATTR_ID}">[/ATTR_ID][/ATTR_CLASS_ELSE]
+
+[TITLE]<h3 class="title is-4 mb-2">{TITLE}</h3>[/TITLE]
+[SUBTITLE]<h4 class="subtitle is-6 has-text-grey mb-3">{SUBTITLE}</h4>[/SUBTITLE]
+[TEXT]<div class="content mb-3">{TEXT}</div>[/TEXT]
+
+<div class="columns is-mobile is-multiline images images-count-{IMAGE_COUNT}" id="images{ID}">
+<!--IMAGES_HEADER_END//-->
+
+<!--IMAGES_ENTRY_START//-->
+    <div class="column is-half-mobile is-one-third-tablet is-one-quarter-desktop imageEntry[FIRST] first[/FIRST][LAST] last[/LAST][ROW] row{ROW}[/ROW]" id="img{IMGID}"[HIDDEN] hidden[/HIDDEN]>
+        <figure class="mb-0">
+            {IMAGE}
+            <figcaption class="is-size-7 has-text-grey mt-1">[CAPTION]{CAPTION}[/CAPTION][CAPTION_ELSE]{IMGNAME}[/CAPTION_ELSE][COPYRIGHT]<span class="is-block">&copy; {COPYRIGHT}</span>[/COPYRIGHT]</figcaption>
+        </figure>
+    </div>
+<!--IMAGES_ENTRY_END//-->
+
+<!--IMAGES_ENTRY_SPACER_START//--><!--IMAGES_ENTRY_SPACER_END//-->
+<!--IMAGES_ROW_SPACER_START//--><!--IMAGES_ROW_SPACER_END//-->
+
+<!--IMAGES_FOOTER_START//-->
+</div>
+[ATTR_CLASS]</div>[/ATTR_CLASS][ATTR_CLASS_ELSE][ATTR_ID]</div>[/ATTR_ID][/ATTR_CLASS_ELSE]
+<!--IMAGES_FOOTER_END//-->
