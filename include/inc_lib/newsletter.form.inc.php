@@ -67,7 +67,7 @@ if(isset($_POST["newsletter_id"])) {
 
     $newsletter['newsletter_active']                = empty($_POST['newsletter_active']) ? 0 : 1;
 
-    if(!empty($_POST['newsletter_subscription']) && count($_POST['newsletter_subscription'] ?? [])) {
+    if(!empty($_POST['newsletter_subscription']) && is_array($_POST['newsletter_subscription'] ?? [])) {
         foreach($_POST['newsletter_subscription'] as $value) {
             $value = intval($value);
             if($value) {

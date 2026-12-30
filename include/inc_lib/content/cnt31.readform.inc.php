@@ -127,7 +127,7 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
         $image_entry['custom_fields'] = array();
 
         // first read all defined custom field values
-        if(!empty($tab_fieldgroup_fields)) {
+        if(!empty($tab_fieldgroup_fields) && (!isset($_POST['customfield']) || is_array($_POST['customfield'])) && (!isset($_POST['customfield'][$key]) || is_array($_POST['customfield'][$key]))) {
             foreach($tab_fieldgroup_fields as $custom_field => $custom_field_definition) {
 
                 $custom_field_value = isset($_POST['customfield'][$key][$custom_field]) ? $_POST['customfield'][$key][$custom_field] : null;
@@ -174,7 +174,7 @@ if(isset($_POST['cimage_id_thumb']) && is_array($_POST['cimage_id_thumb']) && co
         }
 
         // parse all non-defined custom fields (maybe left over from old definitions)
-        if(!empty($_POST['customfield'][$key]) && count($_POST['customfield'][$key])) {
+        if(!empty($_POST['customfield'][$key]) && is_array($_POST['customfield'][$key])) {
             foreach($_POST['customfield'][$key] as $custom_field => $custom_field_value) {
                 if($custom_field_value === null) {
                     continue;

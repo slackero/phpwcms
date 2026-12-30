@@ -164,7 +164,8 @@ $content["form"]["fields"] = array();
 /*
  * now retrieve all form entities and check based on type
  */
-foreach($_POST['cform_field_type'] as $key => $value) {
+$cform_field_types = is_array($_POST['cform_field_type'] ?? null) ? $_POST['cform_field_type'] : [];
+foreach($cform_field_types as $key => $value) {
 
     if(!isset($_POST['cform_field_delete'][$key])) {
 
@@ -172,18 +173,18 @@ foreach($_POST['cform_field_type'] as $key => $value) {
         if(isset($_POST['cform_field_value'][$key]) && !is_string($_POST['cform_field_value'][$key])) {
             $_POST['cform_field_value'][$key] = '';
         }
-        $field_counter = intval($_POST['cform_order'][$key]);
+        $field_counter = intval($_POST['cform_order'][$key] ?? 0);
         $content["form"]["fields"][$field_counter]['type'] = $value;
 
         // field name cannot include spaces and also should not include any special chars
-        $content['form']["fields"][$field_counter]['name'] = attribute_name_clean(clean_slweg($_POST['cform_field_name'][$key]));
-        $content['form']["fields"][$field_counter]['label'] = clean_slweg($_POST['cform_field_label'][$key]);
+        $content['form']["fields"][$field_counter]['name'] = attribute_name_clean(clean_slweg($_POST['cform_field_name'][$key] ?? ''));
+        $content['form']["fields"][$field_counter]['label'] = clean_slweg($_POST['cform_field_label'][$key] ?? '');
         $content['form']["fields"][$field_counter]['required'] = isset($_POST['cform_field_required'][$key]) ? 1 : 0;
-        $content['form']["fields"][$field_counter]['value'] = slweg($_POST['cform_field_value'][$key]);
-        $content['form']["fields"][$field_counter]['error'] = clean_slweg($_POST['cform_field_error'][$key]);
-        $content['form']["fields"][$field_counter]['style'] = clean_slweg($_POST['cform_field_style'][$key]);
-        $content['form']["fields"][$field_counter]['class'] = clean_slweg($_POST['cform_field_class'][$key]);
-        $content['form']["fields"][$field_counter]['placeholder'] = clean_slweg($_POST['cform_field_placeholder'][$key]);
+        $content['form']["fields"][$field_counter]['value'] = slweg($_POST['cform_field_value'][$key] ?? '');
+        $content['form']["fields"][$field_counter]['error'] = clean_slweg($_POST['cform_field_error'][$key] ?? '');
+        $content['form']["fields"][$field_counter]['style'] = clean_slweg($_POST['cform_field_style'][$key] ?? '');
+        $content['form']["fields"][$field_counter]['class'] = clean_slweg($_POST['cform_field_class'][$key] ?? '');
+        $content['form']["fields"][$field_counter]['placeholder'] = clean_slweg($_POST['cform_field_placeholder'][$key] ?? '');
         $content['form']["fields"][$field_counter]['profile'] = empty($_POST['cform_field_profile'][$key]) ? '' : clean_slweg($_POST['cform_field_profile'][$key]);
         $content['form']["fields"][$field_counter]['size'] = '';
         $content['form']["fields"][$field_counter]['max'] = '';

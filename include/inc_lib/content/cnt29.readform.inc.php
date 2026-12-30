@@ -119,7 +119,7 @@ if(empty($_POST['cnt_fieldgroup'])) {
 $content['custom_fields'] = array();
 
 // first read all defined custom field values
-if(!empty($cnt_fieldgroup_fields)) {
+if(!empty($cnt_fieldgroup_fields) && (!isset($_POST['customfield']) || is_array($_POST['customfield']))) {
     foreach($cnt_fieldgroup_fields as $custom_field => $custom_field_definition) {
         $custom_field_value = isset($_POST['customfield'][$custom_field]) ? $_POST['customfield'][$custom_field] : null;
         $_POST['customfield'][$custom_field] = null;
@@ -154,7 +154,7 @@ if(!empty($cnt_fieldgroup_fields)) {
 }
 
 // parse all non-defined custom fields (maybe left over from old definitions)
-if(!empty($_POST['customfield']) && count($_POST['customfield'])) {
+if(!empty($_POST['customfield']) && is_array($_POST['customfield'])) {
     foreach($_POST['customfield'] as $custom_field => $custom_field_value) {
         if($custom_field_value === null) {
             continue;
