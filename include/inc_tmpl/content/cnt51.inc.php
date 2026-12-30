@@ -73,7 +73,7 @@ if(is_array($imglist) && count($imglist)) {
         $g .= '<a href="javascript:void(0);" onmouseover="this.T_WIDTH=150;this.T_DELAY=100;this.T_PADDING=6;this.T_BGCOLOR=\'#ffffff\';';
         $gp = js_tooltip_string(trim($phpwcms["templates"], '/').'/inc_cntpart/map/map_img/'.$val);
         $g .= 'Tip(\'<img style=\\\'min-width:100px;max-width:225px\\\' src=\\\''.$gp.'\\\'>\');">';
-        $g .= '<img src="img/button/button_img_mouseover.gif" alt="" width="11" height="11" border="0">';
+        $g .= '<img src="img/button/button_img_mouseover.svg" alt="" width="11" height="11" border="0">';
         $g .= "</a></td></tr>\n";
     }
 }
@@ -123,13 +123,13 @@ if($map_selected) {
             $map_list .= '<td class="v09" width="90%"><strong>'.$map_row['map_title']."</strong></td>\n";
             $map_list .= '<td align="right" class="v09"><a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;';
             $map_list .= 'id='.$content["aid"].'&amp;acid='.$content["id"].'&amp;locid='.$map_row['map_id'].'">';
-			$map_list .= '<img src="img/button/edit_22x13.gif" width="22" height="13" border="0" alt=""></a>';
+			$map_list .= '<img src="img/button/edit_22x13.svg" width="22" height="13" border="0" alt=""></a>';
             $map_list .= '<img src="img/leer.gif" width="1" height="1" alt="" border="0">';
             $map_list .= '<a href="phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;';
             $map_list .= 'id='.$content["aid"].'&amp;acid='.$content["id"].'&amp;dellocid='.$map_row['map_id'];
             $map_list .= '" onclick="return confirm(\''.$BL['be_btn_delete'].' \n';
             $map_list .= $map_row['map_title'].'\');">';
-            $map_list .= '<img src="img/button/del_11x11.gif" width="11" height="11" alt="" border="0">';
+            $map_list .= '<img src="img/button/del_11x11.svg" width="11" height="11" alt="" border="0">';
             $map_list .= "</a></td>\n</tr>\n";
             $map_xy[] = $map_row['map_x'].':::'.$map_row['map_y'].':::'.$map_row['map_title'];
 

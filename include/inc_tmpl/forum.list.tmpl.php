@@ -41,9 +41,9 @@ if(isset($result[0]['forum_id'])) {
         echo '"><strong>'.html($row["forum_title"])."</strong></a></td>\n".'<td width="40" align="right">';
         echo '<a href="phpwcms.php?';
         echo $tempQuery;
-        echo '"><img src="img/button/edit_22x11.gif" width="22" height="11" border="0"></a>';
+        echo '"><img src="img/button/edit_22x11.svg" width="22" height="11" border="0"></a>';
         echo '<img src="img/leer.gif" width="2" height="1">';
-        echo '<img src="img/button/del_11x11.gif" width="11" height="11">';
+        echo '<img src="img/button/del_11x11.svg" width="11" height="11">';
         echo '<img src="img/leer.gif" width="2" height="1">'."</td>\n</tr>\n";
         $row_count++;
     }

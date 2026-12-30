@@ -143,7 +143,7 @@ if(isset($_POST["file_search"])) {
               <option value="0" <?php is_selected("0", $s2) ?>><?php echo $BL['be_fsearch_personal'] ?></option>
               <option value="1" <?php is_selected("1", $s2) ?>><?php echo $BL['be_fsearch_public'] ?></option>
               </select><img src="img/leer.gif" alt="" width="3" height="1" /></td>
-            <td><input name="submit" type="image" id="submit" src="img/button/go_search.gif" alt="<?php echo $BL['be_fsearch_startsearch'] ?>" width="22" height="14" /></td>
+            <td><input name="submit" type="image" id="submit" src="img/button/go_search.svg" alt="<?php echo $BL['be_fsearch_startsearch'] ?>" width="22" height="14" /></td>
             </tr>
           </table></td>
     </tr>
@@ -208,12 +208,12 @@ if(isset($search["result"])) {
 
             if($file_row['edit']) {
                 echo $file_row['edit'];
-                echo "<img src=\"img/button/edit_22x13.gif\" border=\"0\"></a>";
+                echo "<img src=\"img/button/edit_22x13.svg\" border=\"0\"></a>";
             }
 
             echo "<a href=\"include/inc_act/act_download.php?pl=1&dl=".$file_row["f_id"];
             echo "\" target=\"_blank\" title=\"".$BL['be_fprivfunc_dlfile'].": ".$filename."\" target=\"_blank\">";
-            echo "<img src=\"img/button/download_disc.gif\" border=\"0\" /></a>";
+            echo "<img src=\"img/button/download_disc.svg\" border=\"0\" /></a>";
             echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\" />"; //Spacer
             echo "</td>\n";
             //Ende Aufbau

@@ -47,7 +47,7 @@ if(isset($file_result[0]['f_id'])) {
         echo "<td width=\"15\" align=\"right\" class=\"msglist\">";
         echo "<a href=\"include/inc_act/act_download.php?dl=".$file_row["f_id"];
         echo "\" target=\"_blank\" title=\"".$BL['be_fprivfunc_dlfile'].": ".$filename."\" target=\"_blank\">";
-        echo "<img src=\"img/button/download_disc.gif\" border=\"0\"></a>";
+        echo "<img src=\"img/button/download_disc.svg\" border=\"0\"></a>";
         echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\">"; //Spacer
         echo "</td>\n";
         //Ende Aufbau

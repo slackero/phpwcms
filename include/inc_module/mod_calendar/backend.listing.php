@@ -163,9 +163,9 @@ if(isset($_SESSION['filter_calendar']) && is_array($_SESSION['filter_calendar'])
 
             <!--
                 <td><input type="checkbox" name="showactive" id="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_active'], 1) ?> /></td>
-                <td><label for="showactive"><img src="img/button/aktiv_12x13_1.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+                <td><label for="showactive"><img src="img/button/aktiv_12x13_1.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
                 <td><input type="checkbox" name="showinactive" id="showinactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_inactive'], 1) ?> /></td>
-                <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+                <td><label for="showinactive"><img src="img/button/aktiv_12x13_0.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 
                 <td class="chatlist">|&nbsp;</td>
 
@@ -424,12 +424,12 @@ for($_entry['x'] = 1, $_entry['timestamp']=$plugin['first_of_month']; $_entry['x
             echo '<a href="'.MODULE_HREF.'&amp;delete='.$_entry['date']['calendar_id'].'" class="calendarDateDel"';
             echo ' title="'.html($BLM['delete'].': '.$_entry['date']['calendar_title']).'"';
             echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_entry']).' \n'.js_inline_string($_entry['date']['calendar_title']).'\');">';
-            echo '<img src="img/button/del_9x9.gif" alt="" border="0" /></a>';
+            echo '<img src="img/button/del_9x9.svg" alt="" border="0" /></a>';
 
             /*
             echo '<img src="img/button/';
             if($_entry['date']['calendar_status'] == 0) echo 'in';
-            echo 'aktiv_mini1.gif" alt="" border="0" />';
+            echo 'aktiv_mini1.svg" alt="" border="0" />';
             */
 
             echo '</p>';

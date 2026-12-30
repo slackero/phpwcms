@@ -10,16 +10,16 @@
         "php": ">=8.2",
         "algo26-matthias/idna-convert": "^5.0.0",
         "tinymce/tinymce": "^8.12.0",
-        "mklkj/tinymce-i18n": "^26.12.15",
+        "mklkj/tinymce-i18n": "^26.12.21",
         "enshrined/svg-sanitize": "^1.1.1",
-        "netcarver/textile": "^4.1.19",
-        "league/commonmark": "^2.10.15",
-        "league/oauth2-client": "^2.10.0",
+        "netcarver/textile": "^4.1.20",
+        "league/commonmark": "^2.13.0",
+        "league/oauth2-client": "^2.10.1",
         "league/oauth2-google": "^5.0.0",
         "ezyang/htmlpurifier": "^4.19.1",
         "openpsa/universalfeedcreator": "^1.9.0",
-        "phpmailer/phpmailer": "^7.5.0",
-        "phpoffice/phpspreadsheet": "^5.13.0",
+        "phpmailer/phpmailer": "^7.5.3",
+        "phpoffice/phpspreadsheet": "^5.14.0",
         "simplepie/simplepie": "^1.9.0",
         "html2text/html2text": "^4.3.2",
         "php81_bc/strftime": "^0.7.9",
@@ -41,7 +41,7 @@
         "ext-curl": "*"
     },
     "require-dev": {
-        "phpstan/phpstan": "^2.4.0"
+        "phpstan/phpstan": "^2.4.1"
     },
     "scripts": {
         "phpstan": "phpstan analyse -c .phpstan/phpstan.neon --memory-limit=2G"

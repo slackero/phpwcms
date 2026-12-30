@@ -44,16 +44,16 @@ foreach($data as $row) {
 	echo '<td width="10%" align="right" nowrap="nowrap" class="button_td nowrap">';
 
 	echo '<a href="'.MODULE_HREF.'&amp;edit='.$row["cnt_id"].'">';
-	echo '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>';
+	echo '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>';
 
 	echo '<a href="'.MODULE_HREF.'&amp;editid='.$row["cnt_id"].'&amp;active=';
 	echo (($row["cnt_status"]) ? '0' : '1').'">';
-	echo '<img src="img/button/aktiv_12x13_'.$row["cnt_status"].'.gif" border="0" alt="" /></a>';
+	echo '<img src="img/button/aktiv_12x13_'.$row["cnt_status"].'.svg" border="0" alt="" /></a>';
 
 	echo '<a href="'.MODULE_HREF.'&amp;delete='.$row["cnt_id"];
 	echo '" title="' . $BL['be_cnt_delete'] .': '.html($row['cnt_name']).'"';
 	echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_entry'] . ' ' . $row['cnt_name']).'\');">';
-	echo '<img src="img/button/trash_13x13_1.gif" border="0" alt="" /></a>';
+	echo '<img src="img/button/trash_13x13_1.svg" border="0" alt="" /></a>';
 
 	echo "</td>\n</tr>\n";
 

@@ -23,7 +23,7 @@ use League\CommonMark\Extension\CommonMark\Node\Block\HtmlBlock;
  * Provides regular expressions and utilities for parsing Markdown
  *
  * All of the PARTIAL_ regex constants assume that they'll be used in case-insensitive searches
- * All other complete regexes provided by this class (either via constants or methods) will have case-insensitivity enabled.
+ * Complete regexes include the appropriate flags for each pattern.
  *
  * @phpcs:disable Generic.Strings.UnnecessaryStringConcat.Found
  *
@@ -87,11 +87,11 @@ final class RegexHelper
 
     public const REGEX_PUNCTUATION        = '/^[\p{P}\p{S}]/u';
     public const REGEX_UNSAFE_PROTOCOL    = '/^(?:javascript|vbscript|file|data):/i';
-    public const REGEX_SAFE_DATA_PROTOCOL = '/^data:image\/(?:png|gif|jpeg|webp)/i';
+    public const REGEX_SAFE_DATA_PROTOCOL = '/^data:image\/(?:png|gif|jpeg|webp)[;,]/i';
     public const REGEX_NON_SPACE          = '/[^ \t\f\v\r\n]/';
 
     public const REGEX_WHITESPACE_CHAR         = '/^[ \t\n\x0b\x0c\x0d]/';
-    public const REGEX_UNICODE_WHITESPACE_CHAR = '/^\pZ|\s/u';
+    public const REGEX_UNICODE_WHITESPACE_CHAR = '/^[\p{Zs}\t\n\f\r]/u';
     /** @deprecated since 2.10.9; no longer used. It will be removed in 3.0 */
     public const REGEX_THEMATIC_BREAK = '/^(?:(?:\*[ \t]*+){3,}+|(?:_[ \t]*+){3,}+|(?:-[ \t]*+){3,}+)$/';
     /**
@@ -189,7 +189,7 @@ final class RegexHelper
         // Both must be replaced in a single pass, otherwise the "&" of an escaped entity such as "\&copy;" would start a new entity
         $result = \preg_replace_callback(
             '/\\\\(' . self::PARTIAL_ESCAPABLE . ')|' . self::PARTIAL_ENTITY . '/i',
-            static fn (array $matches) => $matches[1] ?? Html5EntityDecoder::decode($matches[0]),
+            static fn (array $matches): string => $matches[1] ?? Html5EntityDecoder::decode($matches[0]),
             $string
         );
         \assert(\is_string($result));
@@ -224,9 +224,9 @@ final class RegexHelper
             case HtmlBlock::TYPE_4:
                 return '/^<![A-Z]/i';
             case HtmlBlock::TYPE_5_CDATA:
-                return '/^<!\[CDATA\[/i';
+                return '/^<!\[CDATA\[/';
             case HtmlBlock::TYPE_6_BLOCK_ELEMENT:
-                return '%^</?+(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[123456]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s++|[/]?+[>]|$)%i';
+                return '%^</?+(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[123456]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s++|[/]?+[>]|$)%i';
             case HtmlBlock::TYPE_7_MISC_ELEMENT:
                 return '/^(?:' . self::PARTIAL_OPENTAG . '|' . self::PARTIAL_CLOSETAG . ')\\s*$/i';
             default:

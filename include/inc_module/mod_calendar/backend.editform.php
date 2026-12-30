@@ -265,8 +265,8 @@ initMootoolsAutocompleter();
             <tr>
                 <td><input type="text" name="cnt_image_name" id="cnt_image_name" value="<?php echo html($plugin['data']['calendar_image']['name']) ?>" class="v12 width300" maxlength="250" /></td>
                 <td style="padding:2px 0 0 5px" width="100">
-                    <a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=7');return false;"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /></a>
-                    <a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="setImgIdName();return false;"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /></a>
+                    <a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="openFileBrowser('filebrowser.php?opt=7');return false;"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /></a>
+                    <a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="setImgIdName();return false;"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /></a>
                     <input name="cnt_image_id" id="cnt_image_id" type="hidden" value="<?php echo $plugin['data']['calendar_image']['id'] ?>" />
                 </td>
             </tr>

@@ -210,11 +210,11 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
             $sort_up .= $article[$akey]["article_id"] . '%7C' . $article[$akey]['sort_up'] . '%7C';
             $sort_up .= $article[$akey-1]["article_id"] . '%7C' . $article[$akey]['article_sort'];
             $sort_up .= '" title="'.$BL['be_func_struct_sort_up'].'">';
-            $sort_up .= '<img src="img/button/sort_1_1.gif" width="11" height="11" border="0" alt="" /></a>';
+            $sort_up .= '<img src="img/button/sort_1_1.svg" width="11" height="11" border="0" alt="" /></a>';
 
         } else {
 
-            $sort_up  = '<img src="img/button/sort_1_0.gif" width="11" height="11" border="0" alt="" />';
+            $sort_up  = '<img src="img/button/sort_1_0.svg" width="11" height="11" border="0" alt="" />';
 
         }
         // sort down
@@ -224,11 +224,11 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
             $sort_down .= $article[$akey]["article_id"] . '%7C' . $article[$akey]['sort_down'] . '%7C';
             $sort_down .= $article[$akey+1]["article_id"] . '%7C' . $article[$akey]['article_sort'];
             $sort_down .= '" title="'.$BL['be_func_struct_sort_down'].'">';
-            $sort_down .= '<img src="img/button/sort_2_1.gif" width="11" height="11" border="0" alt="" /></a>';
+            $sort_down .= '<img src="img/button/sort_2_1.svg" width="11" height="11" border="0" alt="" /></a>';
 
         } else {
 
-            $sort_down  = '<img src="img/button/sort_2_0.gif" width="11" height="11" border="0" alt="" />';
+            $sort_down  = '<img src="img/button/sort_2_0.svg" width="11" height="11" border="0" alt="" />';
 
         }
 
@@ -290,35 +290,35 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         if($article[$akey]["article_uid"] == $_SESSION["wcs_user_id"] || $_SESSION["wcs_user_admin"]) {
             $a .= "<a href=\"phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;id=".$article[$akey]["article_id"];
             $a .= "\" title=\"".$BL['be_func_struct_edit']." \n[".$at."]\">";
-			$a .= "<img src=\"img/button/edit_22x11.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\"></a>";
+			$a .= "<img src=\"img/button/edit_22x11.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\"></a>";
         } else {
-			$a .= "<img src=\"img/button/edit_22x11_0.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" />";
+			$a .= "<img src=\"img/button/edit_22x11_0.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" />";
         }
 
         if($cut_article != $article[$akey]["article_id"] && !$cut_article_content) {
             $a .= "<a href=\"phpwcms.php?do=articles&amp;acut=".$article[$akey]["article_id"];
             $a .= "\" title=\"".$BL['be_func_struct_cut']." \n[".$at."]\">";
-            $a .= "<img src=\"img/button/cut_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/cut_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
        } elseif($cut_article_content) {
             $a .= '<a href="include/inc_act/act_structure.php?do='.rawurlencode('7|'.$cut_article_content.'|'.$article[$akey]["article_id"].'|-10');
             $a .= '" title="'.$BL['be_func_content_paste0'];
-            $a .= " [".$at."]\"><img src=\"img/button/cut_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= " [".$at."]\"><img src=\"img/button/cut_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         } else {
             $a .= "<a href=\"phpwcms.php?do=articles\" title=\"".$BL['be_func_struct_nocut'].'">';
-            $a .= "<img src=\"img/button/cut_11x11_3.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/cut_11x11_3.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         }
 
         if($copy_article != $article[$akey]["article_id"] && !$copy_article_content) {
             $a .= "<a href=\"phpwcms.php?do=articles&amp;acopy=".$article[$akey]["article_id"];
             $a .= "\" title=\"".$BL['be_func_struct_copy']." \n[".$at."]\">";
-            $a .= "<img src=\"img/button/copy_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/copy_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         } elseif($copy_article_content) {
             $a .= '<a href="include/inc_act/act_structure.php?do='.rawurlencode('8|'.$copy_article_content.'|'.$article[$akey]["article_id"].'|-10');
             $a .= "\" title=\"".$BL['be_func_content_paste0'];
-            $a .= " [".$at."]\"><img src=\"img/button/copy_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= " [".$at."]\"><img src=\"img/button/copy_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         } else {
             $a .= "<a href=\"phpwcms.php?do=articles\" title=\"".$BL['be_func_struct_nocopy'].'">';
-            $a .= "<img src=\"img/button/copy_11x11_3.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/copy_11x11_3.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         }
 
         //Sortierungslink
@@ -331,16 +331,16 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
         //switch active status
         $a .= "<a href=\"include/inc_act/act_articlecontent.php?do=3,".$article[$akey]["article_id"].",,".(($article[$akey]["article_aktiv"])?0:1);
         $a .= '" title="'.$BL['be_func_struct_svisible'].'">';
-        $a .= "<img src=\"img/button/visible_11x11_".$article[$akey]["article_aktiv"].".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+        $a .= "<img src=\"img/button/visible_11x11_".$article[$akey]["article_aktiv"].".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
 
         //delete article
         if($article[$akey]["article_uid"] == $_SESSION["wcs_user_id"] || $_SESSION["wcs_user_admin"]) {
             $a .= "<a href=\"include/inc_act/act_articlecontent.php?do=1,".$article[$akey]["article_id"];
             $a .= "\" title=\"".$BL['be_func_struct_del_article']." \n[".$at."]\" ";
             $a .= "onclick=\"return confirm('".html_js_confirm($BL['be_func_struct_del_jsmsg'])." \\n[".js_inline_string($article[$akey]["article_title"])."] ');\">";
-            $a .= "<img src=\"img/button/del_11x11.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/del_11x11.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
         } else {
-            $a .= "<img src=\"img/button/del_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+            $a .= "<img src=\"img/button/del_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
         }
         $a .= "</td>\n</tr>\n";
         echo $a;
@@ -371,32 +371,32 @@ function struct_articlelist($struct_id, $counter, $copy_article_content, $cut_ar
             foreach($sbutton as $key => $value) {
                 if($key == 1) {
                     // if 1st content part in list
-                    $sbutton[$key]["top"] = "<img src=\"img/button/sort_1_0.gif\" border=\"0\" alt=\"\" />";
+                    $sbutton[$key]["top"] = "<img src=\"img/button/sort_1_0.svg\" border=\"0\" alt=\"\" />";
 
                 } elseif(isset($sbutton[$key-1]["block"]) && $sbutton[$key-1]["block"] != $value["block"]) {
                     // if this content part is selected for different block than previous
-                    $sbutton[$key]["top"] = "<img src=\"img/button/sort_1_0.gif\" border=\"0\" alt=\"\" />";
+                    $sbutton[$key]["top"] = "<img src=\"img/button/sort_1_0.svg\" border=\"0\" alt=\"\" />";
 
                 } else {
                     $sbutton[$key]["top"] = "<a href=\"include/inc_act/act_articlecontent.php?sort=".
                     rawurlencode($value["id"].":".$sbutton[$key-1]["sort"]."|".
                     $sbutton[$key-1]["id"].":". $value["sort"]).
-                    "\" title=\"".$BL['be_article_cnt_up']."\"><img src=\"img/button/sort_1_1.gif\" border=\"0\" alt=\"\" /></a>";
+                    "\" title=\"".$BL['be_article_cnt_up']."\"><img src=\"img/button/sort_1_1.svg\" border=\"0\" alt=\"\" /></a>";
 
                 }
                 if($key == $sc) {
                     // if this is the last content part in list
-                    $sbutton[$key]["bottom"] = "<img src=\"img/button/sort_2_0.gif\" border=\"0\" alt=\"\" />";
+                    $sbutton[$key]["bottom"] = "<img src=\"img/button/sort_2_0.svg\" border=\"0\" alt=\"\" />";
 
                 } elseif(isset($sbutton[$key+1]["block"]) && $sbutton[$key+1]["block"] != $sbutton[$key]["block"]) {
                     // if this is the last content part in current block and next is different
-                    $sbutton[$key]["bottom"] = "<img src=\"img/button/sort_2_0.gif\" border=\"0\" alt=\"\" />";
+                    $sbutton[$key]["bottom"] = "<img src=\"img/button/sort_2_0.svg\" border=\"0\" alt=\"\" />";
 
                 } else {
                     $sbutton[$key]["bottom"] = "<a href=\"include/inc_act/act_articlecontent.php?sort=".
                     rawurlencode($sbutton[$key]["id"].":".$sbutton[$key+1]["sort"]."|".
                     $sbutton[$key+1]["id"].":".$sbutton[$key]["sort"]).
-                    "\" title=\"".$BL['be_article_cnt_down']."\"><img src=\"img/button/sort_2_1.gif\" border=\"0\" alt=\"\" /></a>";
+                    "\" title=\"".$BL['be_article_cnt_down']."\"><img src=\"img/button/sort_2_1.svg\" border=\"0\" alt=\"\" /></a>";
                 }
                 $sbutton_string[$sbutton[$key]["id"]] = $sbutton[$key]["top"].
                 $sbutton[$key]["bottom"];
@@ -475,54 +475,54 @@ function struct_articlecontentlist($article, $akey, $copy_article_content, $cut_
             if($article[$akey]["article_uid"] == $_SESSION["wcs_user_id"] || $_SESSION["wcs_user_admin"]) {
                 $a .= "<a href=\"phpwcms.php?do=articles&amp;p=2&amp;s=1&amp;aktion=2&amp;id=".$article[$akey]["article_id"]."&amp;acid=".$article_content["acontent_id"];
                 $a .= "\" title=\"".$GLOBALS["BL"]['be_func_content_edit']." [".$at."]\">";
-				$a .= "<img src=\"img/button/edit_22x11.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+				$a .= "<img src=\"img/button/edit_22x11.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             } else {
-				$a .= "<img src=\"img/button/edit_22x11_0.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" />";
+				$a .= "<img src=\"img/button/edit_22x11_0.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" />";
             }
 
             if($cut_article_content) {
                 if($cut_article_content != $article_content["acontent_id"]) {
                     $a .= '<a href="include/inc_act/act_structure.php?do='.rawurlencode('7|'.$cut_article_content."|".$article_content["acontent_aid"]."|".$article_content["acontent_sorting"]);
                     $a .= "\" title=\"".$GLOBALS['BL']['be_func_content_paste'];
-                    $a .= " [".$at."]\"><img src=\"img/button/cut_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= " [".$at."]\"><img src=\"img/button/cut_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
                     $a .= "<a href=\"phpwcms.php?do=articles\" title=\"";
                     $a .= $GLOBALS['BL']['be_func_content_paste_cancel']." [".$at."]";
-                    $a .= "\"><img src=\"img/button/cut_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "\"><img src=\"img/button/cut_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 }
             } elseif($article_content["acontent_id"]) {
                 $a .= "<a href=\"phpwcms.php?do=articles&amp;accut=".$article_content["acontent_id"]."\" title=\"";
                 $a .= $GLOBALS['BL']['be_func_content_cut']." [".$at;
-                $a .= "]\"><img src=\"img/button/cut_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "]\"><img src=\"img/button/cut_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             } else {
                 $a .= "<a href=\"phpwcms.php?do=articles\" title=\"".$GLOBALS['BL']['be_func_content_no_cut']."\">";
-                $a .= "<img src=\"img/button/cut_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "<img src=\"img/button/cut_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             }
 
             if($copy_article_content) {
                 if($copy_article_content != $article_content["acontent_id"]) {
                     $a .= '<a href="include/inc_act/act_structure.php?do='.rawurlencode('8|'.$copy_article_content.'|'.$article_content["acontent_aid"].'|'.$article_content["acontent_sorting"]);
                     $a .= "\" title=\"".$GLOBALS['BL']['be_func_content_paste'];
-                    $a .= " [".$at."]\"><img src=\"img/button/copy_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= " [".$at."]\"><img src=\"img/button/copy_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
                     $a .= "<a href=\"phpwcms.php?do=articles\" title=\"";
                     $a .= $GLOBALS['BL']['be_func_content_paste_cancel']." [".$at."]";
-                    $a .= "\"><img src=\"img/button/copy_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "\"><img src=\"img/button/copy_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 }
             } elseif($article_content["acontent_id"]) {
                 $a .= "<a href=\"phpwcms.php?do=articles&amp;accopy=".$article_content["acontent_id"]."\" title=\"";
                 $a .= $GLOBALS['BL']['be_func_content_copy']." [".$at;
-                $a .= "]\"><img src=\"img/button/copy_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "]\"><img src=\"img/button/copy_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             } else {
                 $a .= "<a href=\"phpwcms.php?do=articles\" title=\"".$GLOBALS['BL']['be_func_content_no_copy']."\">";
-                $a .= "<img src=\"img/button/copy_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "<img src=\"img/button/copy_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             }
 
             $a .= $sbutton_string[$article_content["acontent_id"]];
 
             $a .= "<a href=\"include/inc_act/act_articlecontent.php?do=2,".$article_content["acontent_aid"].",".$article_content["acontent_id"].",".(($article_content["acontent_visible"])?0:1);
             $a .= '" title="'.$GLOBALS["BL"]['be_func_struct_svisible'].'">';
-            $a .= "<img src=\"img/button/visible_11x11_".$article_content["acontent_visible"].".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+            $a .= "<img src=\"img/button/visible_11x11_".$article_content["acontent_visible"].".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
 
             // added space between visible icon and delete icon
             //$a .= '<img src="img/leer.gif" width="11" height="1" border="0" alt="" />';
@@ -531,9 +531,9 @@ function struct_articlecontentlist($article, $akey, $copy_article_content, $cut_
                 $a .= "<a href=\"include/inc_act/act_articlecontent.php?do=9,".$article_content["acontent_aid"].",".$article_content["acontent_id"];
                 $a .= "\" title=\"".$GLOBALS['BL']['be_article_cnt_delpart']." [".$at."]\" ";
                 $a .= "onclick=\"return confirm('".js_inline_string($GLOBALS['BL']['be_article_cnt_delpart'])." \\n[".js_inline_string($at)."] ');\">";
-                $a .= "<img src=\"img/button/del_11x11.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "<img src=\"img/button/del_11x11.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
             } else {
-                $a .= "<img src=\"img/button/del_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                $a .= "<img src=\"img/button/del_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
             }
 
             $a .= "</td>\n</tr>";
@@ -561,72 +561,72 @@ function listmode_edits($listmode, $struct, $key, $an, $copy_article_content, $c
 
 		case 0:	$a .= "<a href=\"phpwcms.php?do=articles&amp;p=1&amp;struct=".$struct[$key]["acat_id"]."\" ";
                 $a .= "title=\"".$GLOBALS['BL']['be_func_struct_new_article']." \n[".$an."]\">";
-				$a .= "<img src=\"img/button/add_22x11.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+				$a .= "<img src=\"img/button/add_22x11.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 if($cut_article) { // Cut
                     $a .= '<a href="include/inc_act/act_structure.php?do=3'.'%7C'.$cut_article.'%7C';
                     $a .= $struct[$key]["acat_id"]."\" title=\"".$GLOBALS['BL']['be_func_struct_paste_article']." \n[".$an;
-                    $a .= "]\"><img src=\"img/button/cut_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "]\"><img src=\"img/button/cut_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
-                    $a .= "<img src=\"img/button/cut_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                    $a .= "<img src=\"img/button/cut_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
                 }
                 if($copy_article) {
                     $a .= '<a href="include/inc_act/act_structure.php?do=5'.'%7C'.$copy_article.'%7C';
                     $a .= $struct[$key]["acat_id"]."\" title=\"".$GLOBALS['BL']['be_func_struct_paste_article']." \n[".$an;
-                    $a .= "]\"><img src=\"img/button/copy_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "]\"><img src=\"img/button/copy_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
-                    $a .= "<img src=\"img/button/copy_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                    $a .= "<img src=\"img/button/copy_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
                 }
 
-                $a .= "<img src=\"img/button/sort_1_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
-                $a .= "<img src=\"img/button/sort_2_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
-                $a .= "<img src=\"img/button/visible_11x11a_".$struct[$key]["acat_aktiv"].".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                $a .= "<img src=\"img/button/sort_1_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                $a .= "<img src=\"img/button/sort_2_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                $a .= "<img src=\"img/button/visible_11x11a_".$struct[$key]["acat_aktiv"].".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
 
                 break;
 
 		case 1:	$a .= "<a href=\"phpwcms.php?do=admin&amp;p=6&amp;struct=".$struct[$key]["acat_id"]."&amp;sort=".$child_sort."\" title=\"";
-				$a .= $GLOBALS['BL']['be_func_struct_insert_level']." [".$an."]\"><img src=\"img/button/add_22x11.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+				$a .= $GLOBALS['BL']['be_func_struct_insert_level']." [".$an."]\"><img src=\"img/button/add_22x11.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
 
                 if($cut_id) {
                     if($cut_id != $struct[$key]["acat_id"] && !$forbid_cut) {
                         $a .= '<a href="include/inc_act/act_structure.php?do=1'.'%7C'.$cut_id.'%7C'.$struct[$key]["acat_id"].'%7C';
                         $a .= $child_sort."\" title=\"".$GLOBALS['BL']['be_func_struct_paste_level'];
-                        $a .= " [".$an."]\"><img src=\"img/button/cut_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                        $a .= " [".$an."]\"><img src=\"img/button/cut_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                     } else {
                         $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6\" title=\"";
                         $a .= ($forbid_cut) ? $GLOBALS['BL']['be_func_struct_no_paste1']."\n[".$an."]\n".
                         $GLOBALS['BL']['be_func_struct_no_paste2']."\n".
                         $GLOBALS['BL']['be_func_struct_no_paste3'] :
                         $GLOBALS['BL']['be_func_struct_paste_cancel']." [".$an."]";
-                        $a .= "\"><img src=\"img/button/cut_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                        $a .= "\"><img src=\"img/button/cut_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                     }
                 } elseif($struct[$key]["acat_id"]) {
                     $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6&amp;cut=".$struct[$key]["acat_id"]."\" title=\"";
                     $a .= $GLOBALS['BL']['be_func_struct_cut_level']." [".$an;
-                    $a .= "]\"><img src=\"img/button/cut_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "]\"><img src=\"img/button/cut_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
                     $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6\" title=\"".$GLOBALS['BL']['be_func_struct_no_cut']."\">";
-                    $a .= "<img src=\"img/button/cut_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "<img src=\"img/button/cut_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 }
                 if($copy_id) {
                     if($copy_id != $struct[$key]["acat_id"] && !$forbid_copy) {
                         $a .= '<a href="include/inc_act/act_structure.php?do=6'.'%7C'.$copy_id.'%7C'.$struct[$key]["acat_id"].'%7C';
                         $a .= $child_sort."\" title=\"".$GLOBALS['BL']['be_func_struct_paste_level'];
-                        $a .= " [".$an."]\"><img src=\"img/button/copy_11x11_1.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                        $a .= " [".$an."]\"><img src=\"img/button/copy_11x11_1.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                     } else {
                         $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6\" title=\"";
                         $a .= ($forbid_copy) ? $GLOBALS['BL']['be_func_struct_no_paste1']."\n[".$an."]\n".
                         $GLOBALS['BL']['be_func_struct_no_paste2']."\n".
                         $GLOBALS['BL']['be_func_struct_no_paste3'] :
                         $GLOBALS['BL']['be_func_struct_paste_cancel']." [".$an."]";
-                        $a .= "\"><img src=\"img/button/copy_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                        $a .= "\"><img src=\"img/button/copy_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                     }
                 } elseif($struct[$key]["acat_id"]) {
                     $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6&amp;cop=".$struct[$key]["acat_id"]."\" title=\"";
                     $a .= $GLOBALS['BL']['be_func_struct_copy_level']." [".$an;
-                    $a .= "]\"><img src=\"img/button/copy_11x11_0.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "]\"><img src=\"img/button/copy_11x11_0.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 } else {
                     $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6\" title=\"".$GLOBALS['BL']['be_func_struct_no_copy']."\">";
-                    $a .= "<img src=\"img/button/copy_11x11_9.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "<img src=\"img/button/copy_11x11_9.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 }
                 $a .= "<a href=\"phpwcms.php?do=admin&amp;p=6&amp;struct=";
                 if($struct[$key]["acat_id"]) {
@@ -635,7 +635,7 @@ function listmode_edits($listmode, $struct, $key, $an, $copy_article_content, $c
                     $a .= 'index';
                 }
                 $a .= '" title="'.$GLOBALS['BL']['be_func_struct_sedit'].' ['.$an.']">';
-                $a .= "<img src=\"img/button/edit_22x11.gif\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                $a .= "<img src=\"img/button/edit_22x11.svg\" width=\"22\" height=\"11\" border=\"0\" alt=\"\" /></a>";
 
                 //Sortierungslink
                 $sort_up        = (($count_row>1 && $key)?1:0);
@@ -644,18 +644,18 @@ function listmode_edits($listmode, $struct, $key, $an, $copy_article_content, $c
                 //davor sortieren
                 $a .= ($sort_up)? '<a href="include/inc_act/act_structure.php?do=2'.'%7C'.$struct[$key]["acat_id"].'%7C'.($key*10).'%7C'.$struct[$key-1]["acat_id"].
                 '%7C'.(($key+1)*10).'" title="'.$GLOBALS['BL']['be_func_struct_sort_up'].'">':'';
-                $a .= "<img src=\"img/button/sort_1_".$sort_up.".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />".(($sort_up)?"</a>":"");
+                $a .= "<img src=\"img/button/sort_1_".$sort_up.".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />".(($sort_up)?"</a>":"");
                 //dahinter sortieren
                 $a .= ($sort_down)? '<a href="include/inc_act/act_structure.php?do=2'.'%7C'.$struct[$key]["acat_id"].'%7C'.(($key+2)*10).'%7C'.$struct[$key+1]["acat_id"].
                 '%7C'.(($key+1)*10).'" title="'.$GLOBALS['BL']['be_func_struct_sort_down'].'">':'';
-                $a .= "<img src=\"img/button/sort_2_".$sort_down.".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />".(($sort_down)?"</a>":"");
-                $a .= "<img src=\"img/button/visible_11x11_".$struct[$key]["acat_aktiv"].".gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
+                $a .= "<img src=\"img/button/sort_2_".$sort_down.".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />".(($sort_down)?"</a>":"");
+                $a .= "<img src=\"img/button/visible_11x11_".$struct[$key]["acat_aktiv"].".svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" />";
 
                 if($struct[$key]["acat_id"]) {
                     $a .= '<a href="include/inc_act/act_structure.php?do=9'.'%7C'.$struct[$key]["acat_id"];
                     $a .= "\" title=\"".$GLOBALS['BL']['be_func_struct_del_struct']." [".$an."]\" ";
                     $a .= "onclick=\"return confirm('".js_inline_string($GLOBALS['BL']['be_func_struct_del_sjsmsg'])." \\n\\n[".js_inline_string($an_raw)."] ');\">";
-                    $a .= "<img src=\"img/button/del_11x11.gif\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
+                    $a .= "<img src=\"img/button/del_11x11.svg\" width=\"11\" height=\"11\" border=\"0\" alt=\"\" /></a>";
                 }
                 break;
 

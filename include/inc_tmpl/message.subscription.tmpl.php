@@ -55,12 +55,12 @@ if(isset($result[0]['subscription_id'])) {
         echo '<td align="right" class="nowrap button_td">';
 
         echo '<a href="phpwcms.php?do=messages&amp;p=2&amp;s='.$row["subscription_id"].'&amp;edit=1">';
-        echo '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>';
+        echo '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>';
 
         echo '<a href="phpwcms.php?do=messages&amp;p=2&amp;s='.$row["subscription_id"].'&amp;active=';
         echo ($row['subscription_active']) ? '0' : '1';
         echo '">';
-        echo '<img src="img/button/aktiv_12x13_'.$row['subscription_active'].'.gif" border="0" alt="" /></a>';
+        echo '<img src="img/button/aktiv_12x13_'.$row['subscription_active'].'.svg" border="0" alt="" /></a>';
 
         echo "</td>\n</tr>\n";
 

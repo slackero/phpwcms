@@ -1,47 +1,73 @@
-<svg width="9" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_241_4700)">
-<rect x="1.5" y="6.5" width="13" height="9" fill="url(#paint0_linear_241_4700)" stroke="url(#paint1_linear_241_4700)"/>
-<rect x="2.5" y="7.5" width="11" height="7" stroke="white" stroke-opacity="0.5" stroke-linejoin="round" style="mix-blend-mode:soft-light"/>
-<rect x="2.5" y="7.5" width="11" height="7" stroke="white" stroke-opacity="0.5" stroke-linejoin="round" style="mix-blend-mode:hard-light"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M6 9H4.5C4.22386 9 4 9.22386 4 9.5C4 9.77614 4.22386 10 4.5 10H6V9ZM6 11H4.5C4.22386 11 4 11.2239 4 11.5C4 11.7761 4.22386 12 4.5 12H6V11ZM10 12V11H11.5C11.7761 11 12 11.2239 12 11.5C12 11.7761 11.7761 12 11.5 12H10ZM6 13H4.5C4.22386 13 4 13.2239 4 13.5C4 13.7761 4.22386 14 4.5 14H11.5C11.7761 14 12 13.7761 12 13.5C12 13.2239 11.7761 13 11.5 13H10H6ZM10 10V9H11.5C11.7761 9 12 9.22386 12 9.5C12 9.77614 11.7761 10 11.5 10H10Z" fill="#CE6E01" fill-opacity="0.5"/>
-<g filter="url(#filter0_i_241_4700)">
-<rect x="7" y="9" width="2" height="3" rx="1" fill="#AB824D"/>
-</g>
-<mask id="path-5-inside-1_241_4700" fill="white">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M2.08296 7C2.0284 6.67479 2 6.34071 2 6C2 2.68629 4.68629 0 8 0C11.3137 0 14 2.68629 14 6C14 6.34071 13.9716 6.67479 13.917 7H10.8293C10.9398 6.68722 11 6.35064 11 6C11 4.34315 9.65685 3 8 3C6.34315 3 5 4.34315 5 6C5 6.35064 5.06015 6.68722 5.17071 7H2.08296Z"/>
-</mask>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M2.08296 7C2.0284 6.67479 2 6.34071 2 6C2 2.68629 4.68629 0 8 0C11.3137 0 14 2.68629 14 6C14 6.34071 13.9716 6.67479 13.917 7H10.8293C10.9398 6.68722 11 6.35064 11 6C11 4.34315 9.65685 3 8 3C6.34315 3 5 4.34315 5 6C5 6.35064 5.06015 6.68722 5.17071 7H2.08296Z" fill="url(#paint2_linear_241_4700)"/>
-<path d="M2.08296 7L1.09674 7.16546L1.23675 8H2.08296V7ZM13.917 7V8H14.7632L14.9033 7.16546L13.917 7ZM10.8293 7L9.88645 6.66675L9.41522 8H10.8293V7ZM5.17071 7V8H6.58478L6.11355 6.66675L5.17071 7ZM1 6C1 6.39638 1.03305 6.78579 1.09674 7.16546L3.06918 6.83454C3.02375 6.56379 3 6.28505 3 6H1ZM8 -1C4.13401 -1 1 2.13401 1 6H3C3 3.23858 5.23858 1 8 1V-1ZM15 6C15 2.13401 11.866 -1 8 -1V1C10.7614 1 13 3.23858 13 6H15ZM14.9033 7.16546C14.967 6.78579 15 6.39637 15 6H13C13 6.28505 12.9762 6.56379 12.9308 6.83454L14.9033 7.16546ZM10.8293 8H13.917V6H10.8293V8ZM11.7721 7.33325C11.92 6.91492 12 6.46573 12 6H10C10 6.23555 9.9597 6.45952 9.88645 6.66675L11.7721 7.33325ZM12 6C12 3.79086 10.2091 2 8 2V4C9.10457 4 10 4.89543 10 6H12ZM8 2C5.79086 2 4 3.79086 4 6H6C6 4.89543 6.89543 4 8 4V2ZM4 6C4 6.46573 4.08001 6.91492 4.22787 7.33325L6.11355 6.66675C6.0403 6.45952 6 6.23555 6 6H4ZM2.08296 8H5.17071V6H2.08296V8Z" fill="url(#paint3_linear_241_4700)" fill-opacity="0.5" mask="url(#path-5-inside-1_241_4700)"/>
-</g>
-<defs>
-<filter id="filter0_i_241_4700" x="7" y="9" width="2" height="3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dx="1" dy="1"/>
-<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.866667 0 0 0 0 0.592157 0 0 0 0 0.188235 0 0 0 1 0"/>
-<feBlend mode="normal" in2="shape" result="effect1_innerShadow_241_4700"/>
-</filter>
-<linearGradient id="paint0_linear_241_4700" x1="2" y1="12" x2="13.8478" y2="13.3428" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F8E48E"/>
-<stop offset="0.477181" stop-color="#FFF297"/>
-<stop offset="1" stop-color="#EEBA3C"/>
-</linearGradient>
-<linearGradient id="paint1_linear_241_4700" x1="2" y1="7" x2="14" y2="15" gradientUnits="userSpaceOnUse">
-<stop stop-color="#E0C259"/>
-<stop offset="1" stop-color="#CE6E01"/>
-</linearGradient>
-<linearGradient id="paint2_linear_241_4700" x1="5.42857" y1="3.42857" x2="11.4286" y2="9.42857" gradientUnits="userSpaceOnUse">
-<stop stop-color="#D9D9D9"/>
-<stop offset="1" stop-color="#737373"/>
-</linearGradient>
-<linearGradient id="paint3_linear_241_4700" x1="14" y1="12" x2="2" y2="5.10897e-08" gradientUnits="userSpaceOnUse">
-<stop stop-color="#404040"/>
-<stop offset="1" stop-color="#8D8D8D"/>
-</linearGradient>
-<clipPath id="clip0_241_4700">
-<rect width="16" height="16" fill="white"/>
-</clipPath>
-</defs>
+<svg width="9" height="11" viewBox="0 0 9 11" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="0" width="1" height="1" fill="#ECECEC"/>
+<rect x="3" y="0" width="1" height="1" fill="#BDBDBD"/>
+<rect x="4" y="0" width="1" height="1" fill="#B7B7B7"/>
+<rect x="5" y="0" width="1" height="1" fill="#B4B4B4"/>
+<rect x="6" y="0" width="1" height="1" fill="#E9E9E9"/>
+<rect x="1" y="1" width="1" height="1" fill="#F3F3F3"/>
+<rect x="2" y="1" width="1" height="1" fill="#C0C0B8"/>
+<rect x="3" y="1" width="1" height="1" fill="#BBBBB4"/>
+<rect x="4" y="1" width="1" height="1" fill="#BBBBAD"/>
+<rect x="5" y="1" width="1" height="1" fill="#AFAFA8"/>
+<rect x="6" y="1" width="1" height="1" fill="#A8A8A1"/>
+<rect x="7" y="1" width="1" height="1" fill="#EFEFEF"/>
+<rect x="1" y="2" width="1" height="1" fill="#C6C9D4"/>
+<rect x="2" y="2" width="1" height="1" fill="#BBBDBC"/>
+<rect x="3" y="2" width="1" height="1" fill="#F3F3FA"/>
+<rect x="5" y="2" width="1" height="1" fill="#F2F2F9"/>
+<rect x="6" y="2" width="1" height="1" fill="#9FA2A3"/>
+<rect x="7" y="2" width="1" height="1" fill="#ADB4BF"/>
+<rect x="0" y="3" width="1" height="1" fill="#FEF8E2"/>
+<rect x="1" y="3" width="1" height="1" fill="#B0AA95"/>
+<rect x="2" y="3" width="1" height="1" fill="#979CA7"/>
+<rect x="3" y="3" width="1" height="1" fill="#F4DA95"/>
+<rect x="4" y="3" width="1" height="1" fill="#F4D586"/>
+<rect x="5" y="3" width="1" height="1" fill="#F3D38D"/>
+<rect x="6" y="3" width="1" height="1" fill="#7E8693"/>
+<rect x="7" y="3" width="1" height="1" fill="#958972"/>
+<rect x="8" y="3" width="1" height="1" fill="#FEF0DA"/>
+<rect x="0" y="4" width="1" height="1" fill="#F2E3B9"/>
+<rect x="1" y="4" width="1" height="1" fill="#F8EAAA"/>
+<rect x="2" y="4" width="1" height="1" fill="#FCF3B2"/>
+<rect x="3" y="4" width="1" height="1" fill="#FDF3C1"/>
+<rect x="4" y="4" width="1" height="1" fill="#FEF7D4"/>
+<rect x="5" y="4" width="1" height="1" fill="#FDF1B8"/>
+<rect x="6" y="4" width="1" height="1" fill="#F9E693"/>
+<rect x="7" y="4" width="1" height="1" fill="#F5D790"/>
+<rect x="8" y="4" width="1" height="1" fill="#EDCDA9"/>
+<rect x="0" y="5" width="1" height="1" fill="#F2E4C3"/>
+<rect x="1" y="5" width="1" height="1" fill="#F6E5A6"/>
+<rect x="2" y="5" width="1" height="1" fill="#F8CC54"/>
+<rect x="3" y="5" width="1" height="1" fill="#FDD97B"/>
+<rect x="4" y="5" width="1" height="1" fill="#CC8D2D"/>
+<rect x="5" y="5" width="1" height="1" fill="#F5CA70"/>
+<rect x="6" y="5" width="1" height="1" fill="#EBB127"/>
+<rect x="7" y="5" width="1" height="1" fill="#F1D286"/>
+<rect x="8" y="5" width="1" height="1" fill="#EED0B4"/>
+<rect x="0" y="6" width="1" height="1" fill="#F1E1C0"/>
+<rect x="1" y="6" width="1" height="1" fill="#F5E19F"/>
+<rect x="2" y="6" width="1" height="1" fill="#F7CA4B"/>
+<rect x="3" y="6" width="1" height="1" fill="#FEE47D"/>
+<rect x="4" y="6" width="1" height="1" fill="#CEA756"/>
+<rect x="5" y="6" width="1" height="1" fill="#F4CC69"/>
+<rect x="6" y="6" width="1" height="1" fill="#ECAE25"/>
+<rect x="7" y="6" width="1" height="1" fill="#F1CB7E"/>
+<rect x="8" y="6" width="1" height="1" fill="#EDCDB4"/>
+<rect x="0" y="7" width="1" height="1" fill="#F0DCBA"/>
+<rect x="1" y="7" width="1" height="1" fill="#F5E2A5"/>
+<rect x="2" y="7" width="1" height="1" fill="#FCDC80"/>
+<rect x="3" y="7" width="1" height="1" fill="#FBE492"/>
+<rect x="4" y="7" width="1" height="1" fill="#FEF4AC"/>
+<rect x="5" y="7" width="1" height="1" fill="#FBD680"/>
+<rect x="6" y="7" width="1" height="1" fill="#F5CD6B"/>
+<rect x="7" y="7" width="1" height="1" fill="#F2D089"/>
+<rect x="8" y="7" width="1" height="1" fill="#ECC8B4"/>
+<rect x="0" y="8" width="1" height="1" fill="#F3E0BF"/>
+<rect x="1" y="8" width="1" height="1" fill="#DEA74A"/>
+<rect x="2" y="8" width="1" height="1" fill="#DFAB5D"/>
+<rect x="3" y="8" width="1" height="1" fill="#DDA352"/>
+<rect x="4" y="8" width="1" height="1" fill="#DA9E4D"/>
+<rect x="5" y="8" width="2" height="1" fill="#DB9846"/>
+<rect x="7" y="8" width="1" height="1" fill="#D5821E"/>
+<rect x="8" y="8" width="1" height="1" fill="#EFCFB4"/>
 </svg>

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace League\CommonMark\Extension\DescriptionList\Parser;
 
 use League\CommonMark\Extension\DescriptionList\Node\Description;
+use League\CommonMark\Extension\DescriptionList\Node\DescriptionList;
 use League\CommonMark\Node\Block\AbstractBlock;
 use League\CommonMark\Parser\Block\AbstractBlockContinueParser;
 use League\CommonMark\Parser\Block\BlockContinue;
@@ -61,11 +62,22 @@ final class DescriptionContinueParser extends AbstractBlockContinueParser
 
     public function closeBlock(): void
     {
-        // A blank line between two blocks of the description makes it loose, as in Markdown Extra
+        // Leave out trailing blank lines, as looseness checks compare the line numbers of neighboring blocks
+        $lastChild = $this->block->lastChild();
+        $this->block->setEndLine($lastChild instanceof AbstractBlock ? $lastChild->getEndLine() : $this->block->getStartLine());
+
+        // A blank line before an additional description, or between two of its blocks, makes it loose, as in Markdown Extra
+        $previous = $this->block->previous();
+        if ($previous instanceof Description && $previous->getEndLine() !== $this->block->getStartLine() - 1) {
+            $this->block->setTight(false);
+
+            return;
+        }
+
         $child = $this->block->firstChild();
         while ($child instanceof AbstractBlock) {
             $next = $child->next();
-            if ($next instanceof AbstractBlock && $child->getEndLine() !== $next->getStartLine() - 1) {
+            if ($next instanceof AbstractBlock && $child->getEndLine() !== $next->getStartLine() - 1 && ! self::endUpInSameList($child, $next)) {
                 $this->block->setTight(false);
 
                 return;
@@ -73,6 +85,12 @@ final class DescriptionContinueParser extends AbstractBlockContinueParser
 
             $child = $next;
         }
+    }
+
+    private static function endUpInSameList(AbstractBlock $block, AbstractBlock $next): bool
+    {
+        return ($block instanceof Description || $block instanceof DescriptionList)
+            && ($next instanceof Description || $next instanceof DescriptionList);
     }
 
     public function isContainer(): bool

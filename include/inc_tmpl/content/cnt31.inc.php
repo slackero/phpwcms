@@ -291,8 +291,8 @@ for($max_image_col = 1; $max_image_col <= 25; $max_image_col++) {
                         <input name="cimage_sort[<?php echo $key ?>]" id="cimage_sort_<?php echo $key ?>" type="hidden" value="<?php echo $value['sort'] ?>" />
                         <?php echo $BL['be_flashplayer_thumbnail'] ?>:&nbsp;</td>
                     <td><input name="cimage_name_thumb[<?php echo $key ?>]" type="text" id="cimage_name_thumb_<?php echo $key ?>" class="f11b imagename" value="<?php echo html($value['thumb_name']) ?>" size="30" onfocus="this.blur();" /></td>
-                    <td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser('thumb_<?php echo $key ?>');"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /></a></td>
-                    <td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData('thumb_<?php echo $key ?>', this);"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /></a></td>
+                    <td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser('thumb_<?php echo $key ?>');"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /></a></td>
+                    <td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData('thumb_<?php echo $key ?>', this);"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /></a></td>
                 </tr>
 
                 <tr><td colspan="3" class="spacerrow"></td></tr>
@@ -302,8 +302,8 @@ for($max_image_col = 1; $max_image_col <= 25; $max_image_col++) {
                         <input name="cimage_id_zoom[<?php echo $key ?>]" id="cimage_id_zoom_<?php echo $key ?>" type="hidden" value="<?php echo $value['zoom_id'] ?>" />
                         <?php echo $BL['be_image_zoom'] ?>:&nbsp;</td>
                     <td><input name="cimage_name_zoom[<?php echo $key ?>]" type="text" id="cimage_name_zoom_<?php echo $key ?>" class="f11b imagename" value="<?php echo html($value['zoom_name']) ?>" size="30" onfocus="this.blur();" /></td>
-                    <td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser('zoom_<?php echo $key ?>');"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /></a></td>
-                    <td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData('zoom_<?php echo $key ?>', this);"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /></a></td>
+                    <td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser('zoom_<?php echo $key ?>');"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /></a></td>
+                    <td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData('zoom_<?php echo $key ?>', this);"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /></a></td>
                 </tr>
 
                 <tr>
@@ -499,7 +499,7 @@ for($max_image_col = 1; $max_image_col <= 25; $max_image_col++) {
                                         href="#"
                                         title="<?php echo $BL['be_cnt_openmediabrowser'] ?>"
                                         onclick="openFileBrowser('filebrowser.php?opt=19&field=<?php echo $custom_field.'_'.$key; ?>&allowed=<?php echo $tab_fieldgroup['fields'][$custom_field]['filetypes']; ?>');return false;"
-                                        ><img src="img/button/open_image_button.gif" alt="" border="0" hspace="3" /></a></td>
+                                        ><img src="img/button/open_image_button.svg" alt="" border="0" hspace="3" /></a></td>
                                     <td><a
                                         href="#"
                                         title="<?php echo $BL['be_cnt_delmedia'] ?>"
@@ -507,7 +507,7 @@ for($max_image_col = 1; $max_image_col <= 25; $max_image_col++) {
                                             echo $custom_field.'_'.$key; ?>_name').value='';getObjectById('customfield_<?php
                                             echo $custom_field.'_'.$key; ?>_id').value='';getObjectById('customfield_<?php
                                             echo $custom_field.'_'.$key; ?>_description').value='';this.blur();return false;"
-                                        ><img src="img/button/del_image_button.gif" alt="" border="0" /></a></td>
+                                        ><img src="img/button/del_image_button.svg" alt="" border="0" /></a></td>
                                 </tr>
                                 <tr>
                                     <td colspan="3" class="tdtop5">
@@ -723,8 +723,8 @@ include PHPWCMS_ROOT.'/include/inc_lib/wysiwyg.editor.inc.php';
         new_entry += '<'+'input name="cimage_sort['+entry_number+']" id="cimage_sort_'+entry_number+'" type="hidden" value="'+entry_number+'" /'+'>';
         new_entry += '<?php echo $BL['be_flashplayer_thumbnail'] ?>:&nbsp;<'+'/td'+'>';
         new_entry += '<'+'td><input name="cimage_name_thumb['+entry_number+']" type="text" id="cimage_name_thumb_'+entry_number+'" class="f11b imagename" value="" size="30" onfocus="this.blur();" /><'+'/td>';
-        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser(\'thumb_'+entry_number+'\');"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /'+'><'+'/a><'+'/td>';
-        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData(\'thumb_'+entry_number+'\', this);"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /><'+'/a><'+'/td>';
+        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser(\'thumb_'+entry_number+'\');"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /'+'><'+'/a><'+'/td>';
+        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData(\'thumb_'+entry_number+'\', this);"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /><'+'/a><'+'/td>';
         new_entry += '<'+'/tr>';
         new_entry += '<'+'tr><td colspan="3" class="spacerrow"><'+'/td><'+'/tr>';
         new_entry += '<'+'tr>';
@@ -732,8 +732,8 @@ include PHPWCMS_ROOT.'/include/inc_lib/wysiwyg.editor.inc.php';
         new_entry += '<'+'input name="cimage_id_zoom['+entry_number+']" id="cimage_id_zoom_'+entry_number+'" type="hidden" value="" /'+'>';
         new_entry += '<?php echo $BL['be_image_zoom'] ?>:&nbsp;<'+'/td>';
         new_entry += '<'+'td><input name="cimage_name_zoom['+entry_number+']" type="text" id="cimage_name_zoom_'+entry_number+'" class="f11b imagename" value="" size="30" onfocus="this.blur();" /><'+'/td>';
-        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser(\'zoom_'+entry_number+'\');"><img src="img/button/open_image_button.gif" alt="" width="20" height="15" border="0" /><'+'/a><'+'/td>';
-        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData(\'zoom_'+entry_number+'\', this);"><img src="img/button/del_image_button.gif" alt="" width="15" height="15" border="0" /><'+'/a><'+'/td>';
+        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_openimagebrowser'] ?>" onclick="return openImageFileBrowser(\'zoom_'+entry_number+'\');"><img src="img/button/open_image_button.svg" alt="" width="20" height="15" border="0" /><'+'/a><'+'/td>';
+        new_entry += '<'+'td><a href="#" title="<?php echo $BL['be_cnt_delimage'] ?>" onclick="return deleteImageData(\'zoom_'+entry_number+'\', this);"><img src="img/button/del_image_button.svg" alt="" width="15" height="15" border="0" /><'+'/a><'+'/td>';
         new_entry += '<'+'/tr>';
         new_entry += '<'+'tr>';
         new_entry += '<'+'td class="spacerrow"><'+'/td>';
@@ -840,7 +840,7 @@ include PHPWCMS_ROOT.'/include/inc_lib/wysiwyg.editor.inc.php';
         new_entry += '              href="#"';
         new_entry += '              title="<?php echo $BL['be_cnt_openmediabrowser'] ?>"';
         new_entry += '              onclick="openFileBrowser(\'filebrowser.php?opt=19&field=<?php echo $custom_field; ?>_' + entry_number + '&allowed=<?php echo $tab_fieldgroup['fields'][$custom_field]['filetypes']; ?>\');return false;"';
-        new_entry += '          ><img src="img/button/open_image_button.gif" alt="" border="0" hspace="3" /><'+'/a><'+'/td>';
+        new_entry += '          ><img src="img/button/open_image_button.svg" alt="" border="0" hspace="3" /><'+'/a><'+'/td>';
         new_entry += '      <td><a';
         new_entry += '              href="#"';
         new_entry += '              title="<?php echo $BL['be_cnt_delmedia'] ?>"';
@@ -848,7 +848,7 @@ include PHPWCMS_ROOT.'/include/inc_lib/wysiwyg.editor.inc.php';
                                     echo $custom_field; ?>_' + entry_number + '_name\').value=\'\';getObjectById(\'customfield_<?php
                                     echo $custom_field; ?>_' + entry_number + '_id\').value=\'\';getObjectById(\'customfield_<?php
                                     echo $custom_field; ?>_' + entry_number + '_description\').value=\'\';this.blur();return false;"';
-        new_entry += '          ><img src="img/button/del_image_button.gif" alt="" border="0" /><'+'/a><'+'/td>';
+        new_entry += '          ><img src="img/button/del_image_button.svg" alt="" border="0" /><'+'/a><'+'/td>';
         new_entry += '  <'+'/tr>';
         new_entry += '  <tr>';
         new_entry += '      <td colspan="3" class="tdtop5">';

@@ -40,7 +40,7 @@
 
 		this.objName        = objName;
 		this.callbackFunc   = callbackFunc;
-		this.imagesPath     = arguments[2] ? arguments[2] : 'images/';
+		this.imagesPath     = (arguments[2] ? arguments[2] : 'images').replace(/\/+$/, '') + '/';
 		this.layerID        = arguments[3] ? arguments[3] : 'dynCalendar_layer_' + dynCalendar_layers.length;
 		this.imgID        	= arguments[3] ? 'img'+arguments[3] : 'dynCalendar_img_' + dynCalendar_layers.length;
 
@@ -212,9 +212,9 @@
 			nextYear++;
 		}
 
-		prevImgHTML  = '<img src="' + this.imagesPath + '/prev.gif" alt="<<" border="0" />';
+		prevImgHTML  = '<img src="' + this.imagesPath + 'prev.svg" alt="<<" border="0" />';
 		prevLinkHTML = '<a href="javascript: ' + this.objName + '.show(' + previousMonth + ', ' + previousYear + ')">' + prevImgHTML + '</a>';
-		nextImgHTML  = '<img src="' + this.imagesPath + '/next.gif" alt="<<" border="0" />';
+		nextImgHTML  = '<img src="' + this.imagesPath + 'next.svg" alt="<<" border="0" />';
 		nextLinkHTML = '<a href="javascript: ' + this.objName + '.show(' + nextMonth + ', ' + nextYear + ')">' + nextImgHTML + '</a>';
 
 		/**
@@ -274,7 +274,7 @@
 	{
 		// expect modern browser
 		//if (is_ie5up || is_nav6up || is_gecko) {
-			document.write('<a href="javascript: ' + this.objName + '.show()"><img src="' + this.imagesPath + 'dynCalendar.gif" border="0" id="' + this.imgID + '" /></a>');
+			document.write('<a href="javascript: ' + this.objName + '.show()"><img src="' + this.imagesPath + 'dynCalendar.svg" border="0" id="' + this.imgID + '" /></a>');
 			document.write('<div class="dynCalendar" id="' + this.layerID + '" onmouseover="' + this.objName + '._mouseover(true)" onmouseout="' + this.objName + '._mouseover(false)"></div>');
 		//}
 	}
@@ -329,7 +329,7 @@
 */
 	function dynCalendar_setImagesPath(path)
 	{
-		this.imagesPath = path;
+		this.imagesPath = String(path).replace(/\/+$/, '') + '/';
 	}
 
 /**

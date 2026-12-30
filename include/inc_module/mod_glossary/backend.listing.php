@@ -119,9 +119,9 @@ if($_SESSION['glossary_page'] > $_entry['pages_total']) {
 			<tr>
 
 				<td><input type="checkbox" name="showactive" id="showactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_active'], 1) ?> /></td>
-				<td><label for="showactive"><img src="img/button/aktiv_12x13_1.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+				<td><label for="showactive"><img src="img/button/aktiv_12x13_1.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 				<td><input type="checkbox" name="showinactive" id="showinactive" value="1" onclick="this.form.submit();"<?php is_checked(1, $_entry['list_inactive'], 1) ?> /></td>
-				<td><label for="showinactive"><img src="img/button/aktiv_12x13_0.gif" alt="" style="margin:1px 1px 0 1px;" /></label></td>
+				<td><label for="showinactive"><img src="img/button/aktiv_12x13_0.svg" alt="" style="margin:1px 1px 0 1px;" /></label></td>
 
 <?php
 if($_entry['pages_total'] > 1) {
@@ -208,16 +208,16 @@ if($data) {
 		echo '<td align="right" nowrap="nowrap" class="button_td nowrap">';
 
 		echo '<a href="'.GLOSSARY_HREF.'&amp;edit='.$row["glossary_id"].'">';
-		echo '<img src="img/button/edit_22x13.gif" border="0" alt="" /></a>';
+		echo '<img src="img/button/edit_22x13.svg" border="0" alt="" /></a>';
 
 		echo '<a href="'.GLOSSARY_HREF.'&amp;editid='.$row["glossary_id"].'&amp;verify=';
 		echo (($row["glossary_status"]) ? '0' : '1').'">';
-		echo '<img src="img/button/aktiv_12x13_'.$row["glossary_status"].'.gif" border="0" alt="" /></a>';
+		echo '<img src="img/button/aktiv_12x13_'.$row["glossary_status"].'.svg" border="0" alt="" /></a>';
 
 		echo '<a href="'.GLOSSARY_HREF.'&amp;delete='.$row["glossary_id"];
 		echo '" title="delete: '.html($row["glossary_title"]).'"';
 		echo ' onclick="return confirm(\''.html_js_confirm($BLM['delete_entry'].' '.$row["glossary_title"]).'\');">';
-		echo '<img src="img/button/trash_13x13_1.gif" border="0" alt=""></a>';
+		echo '<img src="img/button/trash_13x13_1.svg" border="0" alt=""></a>';
 
 		echo "</td>\n</tr>\n";
 

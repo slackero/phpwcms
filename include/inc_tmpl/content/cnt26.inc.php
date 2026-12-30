@@ -63,7 +63,7 @@ if(count($content['recipe']['all_keywords'])) {
 	}
 
 	echo '</select></td>';
-	echo '<td><img src="img/button/go04.gif" width="15" height="15" title="Insert" border="0" ';
+	echo '<td><img src="img/button/go04.svg" width="15" height="15" title="Insert" border="0" ';
 	echo 'onclick="insertAtCursorPos(document.articlecontent.recipe_category, ';
 	echo '\', \'+document.articlecontent.ph1.options[document.articlecontent.ph1.selectedIndex].value);" style="margin:3px;">';
 	echo '</td></tr></table></td></tr>'.LF;

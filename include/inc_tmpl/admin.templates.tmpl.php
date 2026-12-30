@@ -168,17 +168,17 @@ if(isset($result[0]['template_id'])) {
         echo ($row["template_default"]) ? " (".$BL['be_admin_tmpl_default'].")" : "";
         echo "</a></td>\n".'<td width="60" align="right">';
         echo '<a href="phpwcms.php?'.$edit_link;
-        echo '"><img src="img/button/edit_22x11.gif" width="22" height="11" alt=""></a>';
+        echo '"><img src="img/button/edit_22x11.svg" width="22" height="11" alt=""></a>';
         echo '<img src="img/leer.gif" width="2" height="1" alt="">';
 
         echo '<a href="phpwcms.php?'.$edit_link.'&amp;c=1'; // c=1 -> do copy
-        echo '" title="copy template"><img src="img/button/copy_11x11_0.gif" width="11" height="11" alt=""></a>';
+        echo '" title="copy template"><img src="img/button/copy_11x11_0.svg" width="11" height="11" alt=""></a>';
         echo '<img src="img/leer.gif" width="2" height="1" alt="">';
 
         echo '<a href="include/inc_act/act_frontendsetup.php?do=2|'.$row["template_id"].'" ';
         echo 'title="'.$BL['be_cnt_delete'].': '.html($row["template_name"]).'" ';
         echo 'onclick="return confirm(\''.html_js_confirm($BL['be_cnt_delete'].': '.$row["template_name"]).'\');">';
-        echo '<img src="img/button/del_11x11.gif" width="11" height="11" alt=""></a>';
+        echo '<img src="img/button/del_11x11.svg" width="11" height="11" alt=""></a>';
         echo '<img src="img/leer.gif" width="2" height="1" alt="">'."</td>\n</tr>\n";
 
         $row_count++;
@@ -568,9 +568,9 @@ foreach($unselected_css as $value) {
             </select></td>
 
           <td valign="top" align="center">
-        <img src="img/button/list_pos_up.gif" alt="" width="15" height="15" onclick="moveOptionUp(document.blocks.template_css);" /><br />
+        <img src="img/button/list_pos_up.svg" alt="" width="15" height="15" onclick="moveOptionUp(document.blocks.template_css);" /><br />
         <img src="img/leer.gif" width="23" height="3" alt="" /><br />
-        <img src="img/button/list_pos_down.gif" alt="" width="15" height="15" onclick="moveOptionDown(document.blocks.template_css);" /></td>
+        <img src="img/button/list_pos_down.svg" alt="" width="15" height="15" onclick="moveOptionDown(document.blocks.template_css);" /></td>
           <td valign="top">&nbsp;</td>
 
           </tr>

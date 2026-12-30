@@ -91,35 +91,35 @@ function list_private($pid, $vor, $zieldatei, $userID, $cutID, $phpwcms) {
         echo "<td width=\"100\" align=\"right\" class=\"msglist\">";
         //Button zum Uploaden einer Datei in dieses Verzeichnisses
         echo "<a href=\"".$zieldatei."&amp;upload=".$row["f_id"]."\" title=\"".$GLOBALS['BL']['be_fprivfunc_upload'].": ".$dirname."\">";
-        echo "<img src=\"img/button/upload_13x13.gif\" border=\"0\" alt=\"\" /></a>";
+        echo "<img src=\"img/button/upload_13x13.svg\" border=\"0\" alt=\"\" /></a>";
         if(!$cutID) { //Button zum Erzeugen eines Neuen Unterverzeichnisses
             echo "<a href=\"".$zieldatei."&amp;mkdir=".$row["f_id"]."\" title=\"".$GLOBALS['BL']['be_fprivfunc_makenew'].": ".$dirname."\">";
-            echo "<img src=\"img/button/add_13x13.gif\" border=\"0\" alt=\"\" /></a>";
+            echo "<img src=\"img/button/add_13x13.svg\" border=\"0\" alt=\"\" /></a>";
         } else {  //Button zum Einfügen der Clipboard-Datei in das Verzeichnis
             echo "<a href=\"include/inc_act/act_file.php?paste=".$cutID.'%7C'.$row["f_id"].
                  "\" title=\"".$GLOBALS['BL']['be_fprivfunc_paste'].": ".$dirname."\">";
-            echo "<img src=\"img/button/paste_13x13.gif\" border=\"0\" alt=\"\" /></a>";
+            echo "<img src=\"img/button/paste_13x13.svg\" border=\"0\" alt=\"\" /></a>";
         }
         //Button zum Bearbeiten des Verzeichnisses
         echo "<a href=\"".$zieldatei."&amp;editdir=".$row["f_id"]."\" title=\"".$GLOBALS['BL']['be_fprivfunc_edit'].": ".$dirname."\">";
-        echo "<img src=\"img/button/edit_22x13.gif\" border=\"0\" alt=\"\" /></a>";
+        echo "<img src=\"img/button/edit_22x13.svg\" border=\"0\" alt=\"\" /></a>";
         //Button zum Umschalten zwischen Aktiv/Inaktiv
         echo "<a href=\"include/inc_act/act_file.php?aktiv=".$row["f_id"].'%7C'.true_false($row["f_aktiv"]).
              "\" title=\"".$GLOBALS['BL']['be_fprivfunc_cactive'].": ".$dirname."\">";
-        echo "<img src=\"img/button/aktiv_12x13_".$row["f_aktiv"].".gif\" border=\"0\" alt=\"\" /></a>";
+        echo "<img src=\"img/button/aktiv_12x13_".$row["f_aktiv"].".svg\" border=\"0\" alt=\"\" /></a>";
         //Button zum Umschalten zwischen Public/Non-Public
         echo "<a href=\"include/inc_act/act_file.php?public=".$row["f_id"].'%7C'.true_false($row["f_public"]).
              "\" title=\"".$GLOBALS['BL']['be_fprivfunc_cpublic'].": ".$dirname."\">";
-        echo "<img src=\"img/button/public_12x13_".$row["f_public"].".gif\" border=\"0\" alt=\"\" /></a>";
+        echo "<img src=\"img/button/public_12x13_".$row["f_public"].".svg\" border=\"0\" alt=\"\" /></a>";
         echo "<img src=\"img/leer.gif\" width=\"5\" height=\"1\">"; //Spacer
         //Button zum Löschen des Verzeichnisses, wenn leer
         if(!$count_wert) {
             echo "<a href=\"include/inc_act/act_file.php?delete=".$row["f_id"].'%7C'."9".
                  "\" title=\"".$GLOBALS['BL']['be_fprivfunc_deldir'].": ".$dirname."\" onclick=\"return confirm('".
                  js_inline_string($GLOBALS['BL']['be_fprivfunc_jsdeldir'] ." \n[".$row["f_name"]."]? ")."');\">";
-            echo "<img src=\"img/button/trash_13x13_1.gif\" border=\"0\" alt=\"\" /></a>";
+            echo "<img src=\"img/button/trash_13x13_1.svg\" border=\"0\" alt=\"\" /></a>";
         } else {
-            echo "<img src=\"img/button/trash_13x13_0.gif\" title=\"";
+            echo "<img src=\"img/button/trash_13x13_0.svg\" title=\"";
             echo str_replace('{VAL}', $dirname, $GLOBALS['BL']['be_fprivfunc_notempty']).'" border="0" alt="" />';
         }
         echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\" border=\"0\" alt=\"\" />"; //Spacer
@@ -177,25 +177,25 @@ function list_private($pid, $vor, $zieldatei, $userID, $cutID, $phpwcms) {
                     //Button zum Downloaden der Datei
                     echo "<a href=\"include/inc_act/act_download.php?dl=".$file_row["f_id"].
                          "\"  target=\"_blank\" title=\"".$GLOBALS['BL']['be_fprivfunc_dlfile'].": ".$filename."\">".
-                         "<img src=\"img/button/download_disc.gif\" border=\"0\" alt=\"\" /></a>"; //target='_blank'
+                         "<img src=\"img/button/download_disc.svg\" border=\"0\" alt=\"\" /></a>"; //target='_blank'
                     //Button zum Erzeugen eines Neuen Unterverzeichnisses
                     if($cutID == $file_row["f_id"]) {
-                        echo "<img src=\"img/button/cut_13x13_1.gif\" border=\"0\" title=\"".$GLOBALS['BL']['be_fprivfunc_clipfile'].": ".$filename."\" alt=\"\" />";
+                        echo "<img src=\"img/button/cut_13x13_1.svg\" border=\"0\" title=\"".$GLOBALS['BL']['be_fprivfunc_clipfile'].": ".$filename."\" alt=\"\" />";
                     } else {
                         echo "<a href=\"".$zieldatei."&amp;cut=".$file_row["f_id"]."\" title=\"".$GLOBALS['BL']['be_fprivfunc_cutfile'].": ".$filename."\">";
-                        echo "<img src=\"img/button/cut_13x13_0.gif\" border=\"0\" alt=\"\" /></a>";
+                        echo "<img src=\"img/button/cut_13x13_0.svg\" border=\"0\" alt=\"\" /></a>";
                     }
                     //Button zum Bearbeiten der Dateiinformationn
                     echo $file_row["edit"];
-                    echo "<img src=\"img/button/edit_22x13.gif\" border=\"0\" alt=\"\" /></a>";
+                    echo "<img src=\"img/button/edit_22x13.svg\" border=\"0\" alt=\"\" /></a>";
                     //Button zum Umschalten zwischen Aktiv/Inaktiv
                     echo "<a href=\"include/inc_act/act_file.php?aktiv=".$file_row["f_id"].'%7C'.true_false($file_row["f_aktiv"]).
                          "\" title=\"".$GLOBALS['BL']['be_fprivfunc_cactivefile'].": ".$filename."\">";
-                    echo "<img src=\"img/button/aktiv_12x13_".$file_row["f_aktiv"].".gif\" border=\"0\" alt=\"\" /></a>";
+                    echo "<img src=\"img/button/aktiv_12x13_".$file_row["f_aktiv"].".svg\" border=\"0\" alt=\"\" /></a>";
                     //Button zum Umschalten zwischen Public/Non-Public
                     echo "<a href=\"include/inc_act/act_file.php?public=".$file_row["f_id"].'%7C'.true_false($file_row["f_public"]).
                          "\" title=\"".$GLOBALS['BL']['be_fprivfunc_cpublicfile'].": ".$filename."\">";
-                    echo "<img src=\"img/button/public_12x13_".$file_row["f_public"].".gif\" border=\"0\" alt=\"\" /></a>";
+                    echo "<img src=\"img/button/public_12x13_".$file_row["f_public"].".svg\" border=\"0\" alt=\"\" /></a>";
                     echo "<img src=\"img/leer.gif\" width=\"5\" height=\"1\">"; //Spacer
                     //Button zum Löschen der Datei
                     if ($file_row["f_uid"] == intval($_SESSION["wcs_user_id"])) {
@@ -204,9 +204,9 @@ function list_private($pid, $vor, $zieldatei, $userID, $cutID, $phpwcms) {
                          "\" title=\"".$GLOBALS['BL']['be_fprivfunc_movetrash'].": ".$filename."\" onclick=\"return confirm('".
                          js_inline_string($GLOBALS['BL']['be_fprivfunc_jsmovetrash1']."\n[".$file_row["f_name"]."]\n".$GLOBALS['BL']['be_fprivfunc_jsmovetrash2']).
                          "');\">".
-                         "<img src=\"img/button/trash_13x13_1.gif\" border=\"0\" alt=\"\" /></a>";
+                         "<img src=\"img/button/trash_13x13_1.svg\" border=\"0\" alt=\"\" /></a>";
                     } else {
-                        echo "<img src=\"img/button/trash_13x13_0.gif\" border=\"0\">";
+                        echo "<img src=\"img/button/trash_13x13_0.svg\" border=\"0\">";
                     }
                     echo "<img src=\"img/leer.gif\" width=\"2\" height=\"1\" border=\"0\" alt=\"\" />"; //Spacer
                     echo "</td>\n";
