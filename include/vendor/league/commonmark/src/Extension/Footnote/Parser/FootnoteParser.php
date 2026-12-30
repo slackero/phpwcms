@@ -27,9 +27,6 @@ final class FootnoteParser extends AbstractBlockContinueParser
     /** @psalm-readonly */
     private Footnote $block;
 
-    /** @psalm-readonly-allow-private-mutation */
-    private ?int $indentation = null;
-
     public function __construct(ReferenceInterface $reference)
     {
         $this->block = new Footnote($reference);
@@ -47,13 +44,19 @@ final class FootnoteParser extends AbstractBlockContinueParser
         }
 
         if ($cursor->isIndented()) {
-            $this->indentation ??= $cursor->getIndent();
-            $cursor->advanceBy($this->indentation, true);
+            $cursor->advanceBy(Cursor::INDENT_LEVEL, true);
 
             return BlockContinue::at($cursor);
         }
 
         return BlockContinue::none();
+    }
+
+    public function closeBlock(): void
+    {
+        // Leave out trailing blank lines, as looseness checks compare the line numbers of neighboring blocks
+        $lastChild = $this->block->lastChild();
+        $this->block->setEndLine($lastChild instanceof AbstractBlock ? $lastChild->getEndLine() : $this->block->getStartLine());
     }
 
     public function isContainer(): bool
