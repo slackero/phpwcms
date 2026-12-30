@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [2.0.0-beta.14] - 2026-12-30
 
 ### Changed
 - **Composer dependencies:** `league/commonmark` 2.11.5 → 2.13.0, `league/oauth2-client` 2.10.0 → 2.10.1, `phpmailer/phpmailer` 7.5.0 → 7.5.3, `phpoffice/phpspreadsheet` 5.13.0 → 5.14.0, `voku/anti-xss` 4.2.4 → 4.2.5, `voku/portable-utf8` 7.2.3 → 7.2.5 (with `voku/portable-ascii` 3.1.5 → 3.1.6, `guzzlehttp/guzzle` 8.8.1 → 8.9.1, `guzzlehttp/promises` 3.2.1 → 3.3.0 and `nette/utils` 4.1.6 → 4.1.7). Constraints state the installed versions as caret ranges. Fixes advisories PKSA-xfng-ksst-nh51 / GHSA-5gh6-chcf-gvwv (CommonMark Embed fetching, medium), PKSA-pw3p-wnwk-mfk3 / GHSA-p23h-7qxh-jj2j (PHPMailer `base64EncodeWrapMB()`, medium) and PKSA-n1cr-865k-z8y6 / GHSA-hccp-p4jh-xqp3 (nette/utils `webalize()`, low); `composer audit` is clean.
