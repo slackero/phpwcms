@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.12.14] - 2026-12-30
 
 ### Changed
 - **Composer Dependencies:** `league/commonmark` 2.11.1 → 2.13.0, `league/oauth2-client` 2.10.0 → 2.10.1, `netcarver/textile` 4.1.19 → 4.1.20, `phpmailer/phpmailer` 7.5.0 → 7.5.3, `phpoffice/phpspreadsheet` 5.13.0 → 5.14.0 and transitive `guzzlehttp/guzzle` 8.8.1 → 8.9.1, `guzzlehttp/psr7` 3.7.0 → 3.8.0, `guzzlehttp/promises` 3.2.0 → 3.3.0 and `nette/utils` 4.1.6 → 4.1.7. Constraints state the installed versions as caret ranges. Fixes advisories PKSA-xfng-ksst-nh51 / GHSA-5gh6-chcf-gvwv (CommonMark Embed fetching, medium), PKSA-pw3p-wnwk-mfk3 / GHSA-p23h-7qxh-jj2j (PHPMailer `base64EncodeWrapMB()`, medium) and PKSA-n1cr-865k-z8y6 / GHSA-hccp-p4jh-xqp3 (nette/utils `webalize()`, low); `composer audit` is clean.
