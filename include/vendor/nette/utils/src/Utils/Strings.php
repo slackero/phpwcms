@@ -122,8 +122,8 @@ class Strings
 		// remove control characters; leave \t + \n
 		$s = self::pcre('preg_replace', ['#[\x00-\x08\x0B-\x1F\x7F-\x9F]+#u', '', $s]);
 
-		// right trim
-		$s = self::pcre('preg_replace', ['#[\t ]+$#m', '', $s]);
+		// right trim; (*SKIP) prevents quadratic time on a long run of spaces inside a line
+		$s = self::pcre('preg_replace', ['#[\t ]++(*SKIP)$#m', '', $s]);
 
 		// leading and trailing blank lines
 		$s = trim($s, "\n");
@@ -167,7 +167,12 @@ class Strings
 		}
 
 		if ($transliterator) {
-			$s = $transliterator->transliterate($s);
+			// long string by pieces, the transliterator needs quadratic time for a long run of some scripts (Greek)
+			$s = self::pcre('preg_replace_callback', [
+				'#^.{1,500}$|[^\x00-\x20]{1,500}\pM*+#Dsu',
+				function (array $m) use ($transliterator) { return $transliterator->transliterate($m[0]); },
+				$s,
+			]);
 			// use iconv because The transliterator leaves some characters out of ASCII, eg → ʾ
 			if ($iconv === 'glibc') {
 				$s = strtr($s, '?', "\x01"); // temporarily hide ? to distinguish them from the garbage that iconv creates
@@ -370,7 +375,8 @@ class Strings
 	public static function trim(string $s, string $charlist = self::TRIM_CHARACTERS): string
 	{
 		$charlist = preg_quote($charlist, '#');
-		return self::replace($s, '#^[' . $charlist . ']+|[' . $charlist . ']+$#Du', '');
+		// (*SKIP) prevents quadratic time on a long run of the characters inside the string
+		return self::replace($s, '#^[' . $charlist . ']+|[' . $charlist . ']++(*SKIP)$#Du', '');
 	}
 
 
