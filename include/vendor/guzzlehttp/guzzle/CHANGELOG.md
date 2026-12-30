@@ -3,6 +3,43 @@
 Please refer to [UPGRADING](UPGRADING.md) guide for upgrading to a major version.
 
 
+## 8.9.1 - 2026-12-26
+
+### Fixed
+
+- Ignore the weekday in cookie `Expires` dates
+
+
+## 8.9.0 - 2026-12-26
+
+### Changed
+
+- Adjusted `guzzlehttp/promises` version constraint to `^3.3`
+- Adjusted `guzzlehttp/psr7` version constraint to `^3.8`
+- Redact the URL credentials in the cURL handlers' `sink` directory error
+- Redact the URL credentials in `FileCookieJar` error messages
+- Redact the URL credentials in the stream handler's missing CA bundle error
+- Redact response headers in handler exception traces on PHP 8.2+
+- Redact the request URI in client exception traces on PHP 8.2+
+- Return `Pool::batch()` results in request order instead of sorted by key
+
+
+## 8.8.2 - 2026-12-26
+
+### Fixed
+
+- Run ready cURL multi handler transfers before sleeping for delayed requests
+- Stop the cURL multi handler busy-waiting on a delay after a proxy change
+- Stop the stream handler keeping exceptions that `on_stats` throws
+- Fix `CookieJar` keeping duplicates of a cookie that is set again unchanged
+- Stop the cURL handlers re-applying `delay` when retrying a failed rewind
+- Read cookie `Expires` dates without a time zone as UTC
+
+### Changed
+
+- Adjusted `guzzlehttp/promises` version constraint to `^3.2.2`
+
+
 ## 8.8.1 - 2026-12-17
 
 ### Security

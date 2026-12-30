@@ -6,6 +6,83 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+## [2.13.0] - 2026-12-30
+
+### Added
+- Added a new `EmojiExtension` that converts shortcodes like `:heart:` to emoji (#421)
+
+### Changed
+- Attributes written in the Markdown now always win over the default ones, such as `loading` in `![](hero.jpg){loading=eager}`; before, that depended on the order the Attributes and Default Attributes extensions were added in, and attributes placed before a block always lost. Classes are still combined. If you use default attributes to enforce something like `rel="nofollow"`, see the [upgrading guide](https://commonmark.thephpleague.com/2.x/upgrading/) (#1297)
+- The Default Attributes extension now keeps any attribute a node already has, even if a callback returns another value for it, and runs its `DocumentParsedEvent` listener at priority `-1` instead of `0` (#1297)
+- Extra spaces and tabs after the colon of a footnote definition are now ignored, as on GitHub, instead of indenting what follows. This can change a list or fenced code block that starts on that line: below `[^1]:   - one`, a `- two` indented by six spaces is now nested instead of being the next item. To get the next item, indent it by four spaces (#1298)
+
+### Fixed
+- Fixed links and images to an IPv6 host, such as `[foo](http://[::1]/)` or `<http://[::1]/>`, being broken because the brackets around the address were percent-encoded; such a host can now also be listed in `external_link/internal_hosts`, with its brackets (#1296)
+- Fixed the text of a footnote becoming a code block when five or more spaces, or two or more tabs, follow the colon, as in `[^1]:     text`; to start a note with indented code, put the code on the next line, indented by eight spaces (#1298)
+- Fixed `allow_unsafe_links` not blocking `data:` URLs whose type only starts with the name of a permitted image format, such as `data:image/png+xml,...`; the format must now be followed by `;` or `,` (#1299)
+
+## [2.12.2] - 2026-12-29
+
+### Fixed
+- Fixed the External Link extension not recognizing some links to other hosts: those with a port of more than five digits because of leading zeros, such as `https://example.com:000443/`, and some with a colon and a five-digit number over 65535 in the path, such as `https://example.com/foo:70000` (#1290)
+- Fixed a link blocked by `allow_unsafe_links` pointing to the `href` set with the Attributes or Default Attributes extension, such as in `[foo](javascript:bar){href="https://example.com"}`; now it has no `href` (#1290)
+- Fixed front matter not being recognized when spaces or tabs follow the opening or closing `---`, which left the YAML in the output as ordinary Markdown; a document that starts with `--- ` as a thematic break and has another `---` line is now read as front matter too, as it already was without the space (#1287)
+- Fixed the footnote backlink being rendered as an unclosed `<a ... />` when `footnote/backref_symbol` is empty, which made browsers extend the link over the content after it (#1288)
+- Fixed lowercase and mixed-case spellings of `<![CDATA[`, such as `<![cdata[`, starting an HTML block; they're now treated as text, as the spec requires (#1286)
+- Fixed footnotes being given `role="doc-endnote"`, which DPUB-ARIA 1.1 deprecated because it isn't valid inside a list; the container around the list still has `role="doc-endnotes"`, and a `role` you set on a footnote yourself is no longer overwritten (#1289)
+- Fixed `XmlRenderer` producing XML that parsers reject when the document contains characters XML doesn't allow, such as most ASCII control characters (also when written like `&#x1B;`); they're now replaced with U+FFFD, as in cmark (#1293)
+- Fixed the Table of Contents placeholder being left in the output as text when spaces or tabs follow it, or up to three spaces come before it; like the bare placeholder, such a line now becomes a table of contents even right after a paragraph or above a `---` line, where it used to be part of that paragraph or of a heading (#1292)
+- Fixed the External Link extension treating links with a short number after the scheme, such as `tel:112` or `sms:12345`, as external; a `host:port` link without `//`, such as `example.com:8080`, no longer counts as external either, as browsers read it as a scheme (#1294)
+
+## [2.12.1] - 2026-12-29
+
+### Fixed
+- Fixed the Autolink extension not linking an email address at the end of underscore emphasis, such as `_foo@example.com_`; now it's linked, as on GitHub (#1249)
+- Fixed the External Link extension treating a link to an internal host written with a trailing dot, as in `https://example.com./page`, as external (#1279)
+- Fixed links to a non-ASCII `external_link/internal_hosts` host, such as `münchen.example`, being treated as external unless the host is percent-encoded in the configuration; regexes still need the encoded form (#1278)
+- Fixed a blank line after a footnote definition not making the list, list item or description around it loose; `Footnote` blocks no longer include trailing blank lines in their line ranges (#1282)
+- Fixed autolinked URLs being cut off at the first combining mark or zero-width (non-)joiner in the path, query, or fragment, such as the vowel signs in `https://hi.wikipedia.org/wiki/हिन्दी` (#1275)
+- Fixed the Table of Contents extension joining the words around a line break when a heading spans several lines, as in `Gettingstarted` for `Getting⏎started⏎===` (#1273)
+- Fixed SmartPunct using a closing quote right after `(` or `[` when formatting or punctuation follows, such as in `("*Foo*")` or `("...")`; now it can open a quotation, as in cmark (#1272)
+- Fixed invalid XML element names when rendering custom nodes defined as anonymous classes (#1276)
+- Fixed the later lines of a description that has a tab after the colon keeping part of their indentation, which nested the items of a list and added spaces to indented code; a new paragraph now needs to line up with the description's text, as it already did with spaces (#1277)
+- Fixed SmartPunct ignoring the configured `double_quote_opener` and `double_quote_closer` for double quotes without a pair, such as at the start of each paragraph of a longer quotation (#1281)
+- Fixed SmartPunct replacing a configured quote character that is a straight `"` or `'` with a curly one (#1281)
+- Fixed a heading getting the same ID as another heading's custom ID, such as `{#installation}`, when `heading_permalink/apply_id_to_heading` is enabled; now the custom ID is kept and the other heading gets a different one, normally with a suffix like `-1` (#1283)
+
+## [2.12.0] - 2026-12-28
+
+### Added
+- Added `TransparentDelimiterProcessorInterface`, a marker interface for delimiter processors whose delimiters shouldn't stop the ones next to them from opening or closing (#1256)
+- Added the `embed/max_embeds` configuration option, which limits how many URLs the `EmbedExtension` embeds in each document (GHSA-5gh6-chcf-gvwv)
+- Added an `$onError` callback to `OscaroteroEmbedAdapter`, which is called when URLs can't be fetched, and a `$retrySeconds` argument
+
+### Changed
+- With the strikethrough extension, delimiters next to tildes can now also open or close as if the tildes weren't there, even if the tildes aren't strikethrough. This applies to asterisks, as on GitHub, and also to `==` from the highlight extension and custom delimiters. For example, `3*~5* hotels` now contains emphasis, while some input like `*a**~b` no longer does (#1256)
+- The Autolink extension now ends a URL before an unmatched `]` in its query if there is an open `[` earlier in the text, even when the brackets don't form a link: `[see http://x.com/?q=1]` links `http://x.com/?q=1` instead of `http://x.com/?q=1]`. Pairs such as `?filter[name]=x` stay in the URL (#1261)
+- With the SmartPunct extension, a single quote right after `]` or `)` no longer opens a quotation, as in cmark: `(a)'b'` now gives `(a)’b’` instead of `(a)‘b’`, also when custom single quote characters are configured. To still get a quotation, add a space before the quote or write the curly quotes yourself (#1265)
+- Regexes in `external_link/internal_hosts` now ignore letter case, as if they had the `i` flag; add `(?-i)` at the start of a pattern to keep it case-sensitive (#1250)
+- When a full reference's label isn't defined, the text before it no longer becomes a link on its own if that label has a backslash at the end of a line, or is over 1,000 bytes but within the 999-character limit, as in `[foo][bar\⏎baz]` (#1254)
+- The `EmbedExtension` now embeds only the first 20 URLs of a document by default and uses the `fallback` for the rest; set `embed/max_embeds` to a higher number, or to `null` for no limit (GHSA-5gh6-chcf-gvwv)
+
+### Fixed
+- Fixed delimiters around strikethrough text, such as the asterisks in `foo**~~bar~~**baz`, not working when they touch a word; now they work as on GitHub (#1256)
+- Fixed `XmlRenderer` throwing an error when a custom node without its own XML renderer has an uninitialized typed property; the property is now left out (#1259)
+- Fixed the Autolink extension consuming the closing bracket of links and images when a URL in the text has a query, as in `[see http://x.com/?a=1](https://y.com)` (#1261)
+- Fixed SmartPunct turning an apostrophe right after `]` or `)` into an opening quote when another single quote follows, such as in `[Foo](/url)'s friends' house` (#1265)
+- Fixed links to an `external_link/internal_hosts` host being treated as external when the host is written in a different letter case, such as `https://Example.com` for `example.com` (#1250)
+- Fixed full reference links and images not being recognized when the label has a backslash at the end of a line, or is over 1,000 bytes but within the 999-character limit (#1254)
+- Fixed `LinkParserHelper::parseLinkLabel()` leaving the cursor advanced after rejecting a label over 999 characters (#1254)
+- Fixed attributes directly below a fenced code block being lost, or being added to the block quote or loose list item around it, instead of being added to the code block (#1255)
+- Fixed attributes on several lines below a block being lost at the end of the document, or being added to the block quote or loose list item around it when they are its last lines (#1255)
+- Fixed the Attributes and Default Attributes extensions dropping the class name `0` (#1257)
+- Fixed `OscaroteroEmbedAdapter` throwing an exception when a URL can't be fetched, instead of using the configured `fallback`; if one of several URLs fails, they are fetched again one by one, starting no new one after 5 seconds from the start of the first attempt, and the rest also use the `fallback`
+- Fixed some code spans not being recognized after an unclosed run of backticks, such as the second one in ```` ```a `b``c` ``d`` ````, so their contents were parsed as Markdown
+- Fixed runs of more than 1,000 backticks being able to close a shorter code span
+- Fixed the rest of an escaped backtick's run not opening a code span after five or more backslashes
+- Fixed footnote references and inline footnotes ending at a `]` inside a code span, autolink or HTML tag (or, in an inline footnote, a link's destination), such as ``^[note `a] b` c]``; these now take precedence, as they do for links
+- Fixed inline footnotes not being recognized after a `^[` that is escaped or inside a code span
+
 ## [2.11.5] - 2026-12-25
 
 ### Changed
@@ -1070,7 +1147,11 @@ No changes were introduced since the previous release.
     - Alternative 1: Use `CommonMarkConverter` or `GithubFlavoredMarkdownConverter` if you don't need to customize the environment
     - Alternative 2: Instantiate a new `Environment` and add the necessary extensions yourself
 
-[unreleased]: https://github.com/thephpleague/commonmark/compare/2.11.5...HEAD
+[unreleased]: https://github.com/thephpleague/commonmark/compare/2.13.0...HEAD
+[2.13.0]: https://github.com/thephpleague/commonmark/compare/2.12.2...2.13.0
+[2.12.2]: https://github.com/thephpleague/commonmark/compare/2.12.1...2.12.2
+[2.12.1]: https://github.com/thephpleague/commonmark/compare/2.12.0...2.12.1
+[2.12.0]: https://github.com/thephpleague/commonmark/compare/2.11.5...2.12.0
 [2.11.5]: https://github.com/thephpleague/commonmark/compare/2.11.4...2.11.5
 [2.11.4]: https://github.com/thephpleague/commonmark/compare/2.11.3...2.11.4
 [2.11.3]: https://github.com/thephpleague/commonmark/compare/2.11.2...2.11.3

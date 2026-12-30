@@ -111,7 +111,14 @@ final class ExternalLinkProcessor
         // Without slashes ("https:example.com") a browser may instead resolve the URL relative to the current page,
         // but we can't know the page's scheme, so we assume the worst and treat it as a host.
         if (\preg_match('~^(?:(?:https?|ftp|wss?):|(?=[/\\\\]{2}))~i', $url, $matches) === 1) {
-            $url = '//' . \ltrim(\strtr(\substr($url, \strlen($matches[0])), '\\', '/'), '/');
+            $url = \ltrim(\strtr(\substr($url, \strlen($matches[0])), '\\', '/'), '/');
+
+            // parse_url() also rejects some ports that browsers accept (like "000443"), and can mistake a colon in the
+            // path for one, so we only give it the part before the path, without the port
+            $url = '//' . \preg_replace('/:\d*$/', '', \substr($url, 0, \strcspn($url, '/?#')));
+        } elseif (\preg_match('~^[a-z][a-z0-9+.-]*://~i', $url) !== 1) {
+            // Other schemes only have a host after "//", but parse_url() takes "tel:112" for a host with a port
+            return null;
         }
 
         $host = \parse_url($url, PHP_URL_HOST);
@@ -126,16 +133,29 @@ final class ExternalLinkProcessor
      */
     public static function hostMatches(string $host, $compareTo): bool
     {
+        // A trailing dot denotes the DNS root, so "example.com." is the same host as "example.com"
+        $host = \rtrim($host, '.');
+
+        // Host names are case-insensitive
         foreach ((array) $compareTo as $c) {
             if (\strpos($c, '/') === 0) {
-                if (\preg_match($c, $host)) {
+                // Not decoded, because the bytes of a letter like "é" could pass for a word boundary
+                if (\preg_match($c . 'i', $host)) {
                     return true;
                 }
-            } elseif ($c === $host) {
+            } elseif (self::normalizeHost($c) === self::normalizeHost($host)) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * The parser percent-encodes non-ASCII characters, which browsers decode again in host names
+     */
+    private static function normalizeHost(string $host): string
+    {
+        return \mb_strtolower(\rtrim(\rawurldecode($host), '.'), 'UTF-8');
     }
 }
