@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Fixed
+- **Setup finalization check:** the final setup step reported the private storage directory as not writable because it prefixed the resolved absolute storage path with the document root again; absolute paths in the permission check are now used as they are, so private storage folders show their real writability status.
+
 ## [2.0.0-beta.14] - 2026-12-30
 
 ### Changed

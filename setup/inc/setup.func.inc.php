@@ -79,24 +79,24 @@ function write_textfile($filename, $text) {
     return $result;
 }
 
-function set_chmod($path, $rights, $status, $file_folder = 0) {
-    $Cpath = $_SERVER['DOCUMENT_ROOT'] . $path;
+function set_chmod($path, $rights, $status, $file_folder = 0, $absolute = false) {
+    $Cpath = $absolute ? $path : $_SERVER['DOCUMENT_ROOT'] . $path;
     if (@file_exists($Cpath) && @chmod($Cpath, $rights)) {
-        $status = $file_folder ? check_path_status($path) : check_file_status($path);
+        $status = $file_folder ? check_path_status($path, $absolute) : check_file_status($path, $absolute);
     }
     return $status;
 }
 
-function check_path_status($path) {
-    $path = $_SERVER['DOCUMENT_ROOT'] . $path;
+function check_path_status($path, $absolute = false) {
+    $path = $absolute ? $path : $_SERVER['DOCUMENT_ROOT'] . $path;
     if (is_dir($path) && is_writable($path)) {
         return 1;
     }
     return 0;
 }
 
-function check_file_status($path) {
-    $path = $_SERVER['DOCUMENT_ROOT'] . $path;
+function check_file_status($path, $absolute = false) {
+    $path = $absolute ? $path : $_SERVER['DOCUMENT_ROOT'] . $path;
     if (is_file($path) || is_dir($path)) {
         return is_writable($path) ? 2 : 1;
     }

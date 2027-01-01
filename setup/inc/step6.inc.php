@@ -65,9 +65,10 @@ $phpwcms['root'] = !empty($phpwcms['root']) ? '/' . trim($phpwcms['root'], '/') 
         }
 
         foreach ($dir_checks as $label => $path):
-            $status = check_path_status($path);
+            $is_private = isset($private_checks[$label]);
+            $status = check_path_status($path, $is_private);
             if ($status !== 1 && $status !== 2) {
-                $status = set_chmod($path, in_array($path, $private_checks, true) ? $private_mode : 0775, $status);
+                $status = set_chmod($path, $is_private ? $private_mode : 0775, $status, 0, $is_private);
             }
             $is_ok = ($status === 2 || $status === 1);
             ?>
